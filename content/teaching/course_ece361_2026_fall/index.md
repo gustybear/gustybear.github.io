@@ -152,7 +152,7 @@ ECE 361 is an undergraduate-level course on computer organization and processor 
 | Week 16 — Mon. 12/7/2026              | I/O: Applications and Examples                               | I/O applications and design examples                          | --            |
 | Week 16 — Wed. 12/9/2026              | Final Review                                                 | Comprehensive final review                                    | --            |
 | Study Period — 12/11/2026–12/12/2026  | **Study Period**                                             | --                                                            | --            |
-| Finals — Mon. 12/14/2026              | **Final Exam — In Person**                                   | Comprehensive Final Exam                                      | 9:45–11:45 AM |
+| Finals — Mon. 12/14/2026 | **Final Exam — In Person** | Comprehensive Final Exam, Holmes Hall 242 (HOLM 242). [UH Mānoa final exam schedule](https://manoa.hawaii.edu/undergrad/schedule/final-exams/fall/) | **9:45–11:45 a.m. HST** |
 
 > **Note:** Lecture topics are organized from the provided ECE361 slide set. Midterm placement follows the natural gaps and review material in that sequence; adjust the two midterm dates if the official Fall 2026 exam plan differs.
 
