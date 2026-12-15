@@ -1,4 +1,4 @@
-"""Check that every rendered page uses the shared shell and stylesheet."""
+"""Check that rendered Hugo pages use the shared shell and stylesheet."""
 from html.parser import HTMLParser
 from pathlib import Path
 import sys
@@ -27,6 +27,10 @@ root = Path(sys.argv[1])
 errors = []
 count = 0
 for file in root.rglob('*.html'):
+    relative_path = file.relative_to(root)
+    # QEMI is a standalone workshop landing page with its own shell and CSS.
+    if relative_path == Path('qemi-2027/index.html'):
+        continue
     html = file.read_text()
     # Hugo pagination redirects have no page shell.
     if 'http-equiv="refresh"' in html.lower() or "http-equiv=refresh" in html.lower():
@@ -35,7 +39,7 @@ for file in root.rglob('*.html'):
     page.feed(html)
     count += 1
     if page.heads != 1 or page.mains != 1 or len(page.styles) != 1:
-        errors.append(str(file.relative_to(root)))
+        errors.append(str(relative_path))
 if errors:
     raise SystemExit('Missing or duplicate shared shell/styles: ' + ', '.join(errors))
 if not count:
