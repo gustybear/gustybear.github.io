@@ -1,6 +1,6 @@
 ---
 title: "IEEE INFOCOM 2027 Workshop on Integrated Sensing and Communication with Cognition (ISAC²)"
-summary: "Honolulu, Hawaiʻi · Proposed for May 24, 2027. Papers on how wireless networks sense their surroundings and adapt to what they learn are due December 29, 2026."
+summary: "Honolulu, Hawaiʻi · Proposed for May 24, 2027. ISAC² explores how wireless networks use AI and feedback to adapt sensing, communication and computing in real time. Papers are due December 29, 2026."
 date: 2027-05-24
 publishDate: 2026-12-01
 location: Honolulu, Hawaiʻi
