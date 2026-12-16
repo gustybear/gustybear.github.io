@@ -35,7 +35,7 @@ h1{font-size:min(5.35vw,4.5rem);margin:0 0 24px}
 .button:hover{background:#ffcaad}
 .button span{font:1.22rem/1 Arial,sans-serif}
 .art{position:relative;min-height:100%;overflow:hidden}
-.art img{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:57% 55%}
+.art img{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:87% 55%}
 .facts{background:#e6efed}
 .facts dl{display:grid;grid-template-columns:1.1fr 1fr 1fr;padding:23px 0;gap:26px}
 .facts dl,.dates dl{margin-block:0}
@@ -79,16 +79,20 @@ h3{font-size:1.2rem;line-height:1.3;margin-bottom:9px}
 footer{background:var(--ink);color:#fff}
 .foot>a:not(.brand){font-size:.93rem}
 .foot{padding-block:12px}
+@media(min-width:651px) and (max-width:1080px){
+.art img{object-position:94% center}
+}
 @media(max-width:800px){.hero{grid-template-columns:1.12fr 1fr}
 .hero-copy{padding-right:20px}
 h1{font-size:5.75vw}
-.actions{gap:14px 18px}
+.actions{gap:14px 17px}
+.button{padding:12px 15px;gap:8px}
 .actions a{font-size:.94rem}
 .paper-block,.program-layout{gap:32px}
 .dates{padding:20px}
 .facts dl{gap:15px}}
 @media(min-width:651px) and (max-width:900px){
-.art img{object-position:62% center}
+
 .dates dl div{display:block}
 .program-layout{grid-template-columns:1fr 1.6fr}
 }
@@ -120,6 +124,9 @@ h1{font-size:5.75vw}
 .dates dl div{gap:10px}
 .program td,.program th{padding:10px 0}
 .program th:first-child{padding-right:12px}}
+@media(max-width:380px),(min-width:651px) and (max-width:740px){
+.button span{display:none}
+}
 @media(max-width:360px){.nav nav a{font-size:.82rem}
 .dates dl div{display:block}
 .actions{align-items:flex-start;flex-direction:column}
