@@ -46,7 +46,7 @@
               "formats" (slice "avif" "webp" "jpg")
           ) }}
           <a href="{{ $link }}" {{ $target | safeHTMLAttr }} class="block">
-            <img class="w-full h-full transition-transform duration-500 ease-out group-hover:scale-105 {{ if $fill_image }}object-fill{{ else }}object-contain project-card-image-contained{{ end }}" 
+            <img class="w-full h-full transition-transform duration-500 ease-out {{ if $fill_image }}object-fill group-hover:scale-105{{ else }}object-contain project-card-image-contained{{ end }}" 
                  srcset="{{ $responsive.srcset }}"
                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                  src="{{ $responsive.fallback.RelPermalink }}" 
@@ -60,7 +60,7 @@
           </a>
         {{ else }}
           <a href="{{ $link }}" {{ $target | safeHTMLAttr }} class="block">
-            <img class="w-full h-full transition-transform duration-500 ease-out group-hover:scale-105 {{ if $fill_image }}object-fill{{ else }}object-contain project-card-image-contained{{ end }}"
+            <img class="w-full h-full transition-transform duration-500 ease-out {{ if $fill_image }}object-fill group-hover:scale-105{{ else }}object-contain project-card-image-contained{{ end }}"
                  src="{{ .RelPermalink }}"
                  width="{{ .Width }}"
                  height="{{ .Height }}"
