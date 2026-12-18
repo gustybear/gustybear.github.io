@@ -22,7 +22,7 @@ const server = createServer(async (req, res) => {
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
 const origin = `http://127.0.0.1:${server.address().port}`;
 const browser = await chromium.launch({ headless: true });
-const routes = [''];
+const routes = ['', 'projects/x96_robotics_spiderx/'];
 // Include each main section and a representative detail page.
 for (const section of ['grant', 'publication', 'projects', 'teaching', 'event', 'team', 'facility']) {
   routes.push(section + '/');

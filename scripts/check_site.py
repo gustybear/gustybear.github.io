@@ -1,4 +1,4 @@
-"""Check that every rendered page uses the shared shell and stylesheet."""
+"""Check Hugo-rendered pages use the shared shell and stylesheet."""
 from html.parser import HTMLParser
 from pathlib import Path
 import sys
@@ -24,9 +24,17 @@ class Page(HTMLParser):
 
 
 root = Path(sys.argv[1])
+static_root = Path(__file__).resolve().parents[1] / 'static'
 errors = []
 count = 0
+static_count = 0
 for file in root.rglob('*.html'):
+    # Standalone HTML copied from static/ owns its own shell and stylesheet.
+    # Only exempt exact copies; generated/modified pages still require checks.
+    static_source = static_root / file.relative_to(root)
+    if static_source.is_file() and file.read_bytes() == static_source.read_bytes():
+        static_count += 1
+        continue
     html = file.read_text()
     # Hugo pagination redirects have no page shell.
     if 'http-equiv="refresh"' in html.lower() or "http-equiv=refresh" in html.lower():
@@ -40,4 +48,5 @@ if errors:
     raise SystemExit('Missing or duplicate shared shell/styles: ' + ', '.join(errors))
 if not count:
     raise SystemExit('No HTML pages found')
-print(f'Checked shared shell and stylesheet on {count} pages.')
+print(f'Checked shared shell and stylesheet on {count} pages; '
+      f'excluded {static_count} standalone static pages.')
