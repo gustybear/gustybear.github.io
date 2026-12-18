@@ -6,7 +6,8 @@ summary: "Hands-on introduction to embedded and wireless systems using the Pico 
 
 image:
   filename: featured.png
-  focal_point: Smart
+  focal_point: Center
+  fit: contain
   preview_only: true
 
 date: 2025-10-29T04:14:54-08:00
