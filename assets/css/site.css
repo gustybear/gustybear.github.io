@@ -170,3 +170,10 @@ section.blox-collection article { min-width: 0; }
 @media (prefers-reduced-motion: reduce) {
   .team-member-card, .facility-item, .facility-display-image, .social-icon, .read-more-link { transition: none; }
 }
+
+/* Keep opted-in project thumbnails fully visible, including on hover. */
+section.blox-collection img.project-card-image-contained {
+  object-fit: contain;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  transform: none;
+}
