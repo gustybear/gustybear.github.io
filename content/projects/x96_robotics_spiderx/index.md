@@ -105,6 +105,14 @@ This platform is well suited to motion control, embedded systems, and hardware t
 
 A commanded servo angle is not a measured joint angle. Likewise, completion of a PWM update does not prove that a physical joint has reached its target. Students must distinguish electrical timing measurements from mechanical performance and add sensing when feedback is required. Accelerometer-based tilt estimates are most useful in stationary or slow-motion tests; walking acceleration can distort them.
 
+### AI-Assisted Development
+
+An optional AI coding assistant in VS Code can help students explain and revise C++/RTL, draft testbenches, and interpret build errors. Quartus provides command-line and Tcl interfaces, allowing a supervised assistant to run the validated build flow and examine actual reports. See [VS Code agent tools](https://code.visualstudio.com/docs/agents/concepts/tools) and [Quartus scripting](https://www.altera.com/developers/software/sof-qts-scripting).
+
+The proposed lab workflow is: define a requirement, inspect an AI-assisted change, run simulation and compilation, examine timing/results, and then validate on the robot. Students remain responsible for explaining their code and checking pin assignments, clock constraints, pulse bounds, and measured behavior before actuating hardware. AI service subscriptions or API usage are separate from the free FPGA tools.
+
+Altera also offers [QuartusIQ](https://www.altera.com/products/software-tools/quartusiq), an AI companion for Quartus Prime Pro with VS Code and MCP integration. Compatibility with the SpiderX Lite/legacy baseline has not been established, so it is not a course dependency.
+
 ## Course Structure
 
 The proposed course combines **nine guided labs** with a team project. Every team establishes a working baseline, documents its interfaces, and demonstrates an extension with measurable results.
@@ -130,7 +138,7 @@ Teams maintain a shared repository throughout the semester. Each student documen
 | **6. Gait Generation** | Weeks 7–8 | Implement and compare two conservative walking patterns on a controlled surface. |
 | **7. Sensing and Feedback** | Week 9 | Use body-tilt measurements or an approved distance sensor for a simple motion response. |
 | **8. Teleoperation and Timing** | Week 10 | Add command handling, telemetry, and timeout behavior; measure response latency. |
-| **9. Validation and Reproducibility** | Week 11 | Consolidate software/RTL checks, experiment procedures, and clean build instructions. |
+| **9. AI-Assisted Design and Validation** | Week 11 | Review an AI-assisted change; verify it with software/RTL tests; document limitations and reproducible build instructions. |
 | **Final Project: Integrated Robotic System** | Weeks 12–15 | Complete a proposal, prototype review, quantitative evaluation, demonstration, and report. |
 
 ## Final Project Directions
