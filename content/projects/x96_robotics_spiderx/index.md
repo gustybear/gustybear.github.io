@@ -103,7 +103,7 @@ The resource page currently lists CD-ROM 1.0.1 and Linux Image 1.0. The guide co
 
 This platform is well suited to motion control, embedded systems, and hardware timing experiments. The initial course scope uses the supplied Linux system and reference design; ROS integration, a replacement boot image, vision, and machine learning are optional extensions.
 
-A commanded servo angle is not a measured joint angle. Likewise, completion of a PWM update does not prove that a physical joint has reached its target. Students must distinguish electrical timing measurements from mechanical performance and add sensing when feedback is required.
+A commanded servo angle is not a measured joint angle. Likewise, completion of a PWM update does not prove that a physical joint has reached its target. Students must distinguish electrical timing measurements from mechanical performance and add sensing when feedback is required. Accelerometer-based tilt estimates are most useful in stationary or slow-motion tests; walking acceleration can distort them.
 
 ## Course Structure
 
@@ -143,7 +143,7 @@ Choose a focused question that can be answered through a working implementation 
 | Sensor-assisted motion | Obstacle response accuracy and stopping distance using an added distance sensor |
 | Tilt-aware control | Body-tilt variation before and after a conservative posture adjustment |
 | FPGA command buffering or watchdog | Update timing, command-loss response, and FPGA resource cost |
-| Teleoperation and telemetry | Command-to-actuation latency and behavior during communication interruptions |
+| Teleoperation and telemetry | Command-to-PWM latency and behavior during communication interruptions |
 | Hardware–software partitioning | Compare software scheduling with FPGA timing under processor load |
 
 Each project delivers source code, a system/interface diagram, calibration records, test evidence, quantitative results, a final demonstration, and an individual contribution statement. Measurements of energy or joint position require suitable instrumentation.
