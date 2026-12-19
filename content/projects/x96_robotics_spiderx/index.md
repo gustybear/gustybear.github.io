@@ -38,7 +38,7 @@ This proposed x396–x496 project course introduces **embedded robotics and FPGA
 
 The course builds on the practical approach of [Introduction to Computer Engineering with R-Pi Pico W]({{< relref "/projects/x96_intro_ceng_pico" >}}). Teams begin with a working vendor example, then develop and evaluate a gait, sensor interface, or control-system extension. The emphasis is on understanding interfaces, measuring behavior, and producing a reproducible engineering demonstration.
 
-**Status:** Proposed course, with an eight-lab curriculum and individual workbooks available below. The offering term, enrollment arrangements, and equipment allocation remain to be announced. These are planning materials; the instructor must commission the local hardware and toolchain before student actuation.
+**Status:** Proposed course, with an eight-lab curriculum and individual workbooks available below. Enrollment is capped at **10 students**, with a target of **8 students**, using **four SpiderX kits**. The offering term and registration arrangements remain to be announced. These are planning materials; the instructor must commission the local hardware and toolchain before student actuation.
 
 ## Logistics {#logistics}
 
@@ -46,6 +46,8 @@ The course builds on the practical approach of [Introduction to Computer Enginee
 | --- | --- |
 | Intended course levels | ECE 396 and ECE 496 (x396–x496) |
 | Semester and CRNs | To be announced |
+| Enrollment limit | Maximum 10 students; target enrollment of 8 |
+| Hardware and teams | Four SpiderX kits; four teams of 2-3 students, with one kit per team |
 | Faculty contact | [Yao Zheng](mailto:yao.zheng@hawaii.edu?subject=SpiderX%20x396-x496%20Project) — use “[x396–x496 SpiderX]” in the subject line |
 | Office hours | [Schedule a meeting](https://calendly.com/yaozheng-hawaii/30min) |
 | Meeting time and location | To be announced |
@@ -119,7 +121,7 @@ Altera also offers [QuartusIQ](https://www.altera.com/products/software-tools/qu
 
 The course develops one robotic system through **eight labs across 15 teaching weeks**, progressing from guided bring-up to an integrated capstone. Lab 8 is the final project. AI-assisted review and validation are optional practices throughout the sequence.
 
-Teams of two or three are recommended, subject to equipment availability. Plan approximately 6-8 hours per student per week, including supervised laboratory time. For two-week labs, use the first week for models, software tests, and simulation, and the second for supervised measurement and analysis. Rotate operating, testing, and documentation roles.
+Enrollment is limited to **10 students**, with a target of **8**. Four SpiderX kits support four teams: four pairs at 8 students; three pairs and one team of three at 9; or two pairs and two teams of three at 10. Assign one kit to each team and rotate operating, testing, and documentation roles so every student gets hands-on experience. Plan approximately 6-8 hours per student per week, including supervised laboratory time. For two-week labs, use the first week for models, software tests, and simulation, and the second for supervised measurement and analysis.
 
 | Level | Proposed project expectation |
 | --- | --- |
@@ -183,7 +185,7 @@ Each project delivers source code, a system/interface diagram, calibration recor
 
 ## Required Lab Components
 
-Equipment allocation will be confirmed before enrollment. The planned shared setup includes:
+Four SpiderX kits are available, with one assigned to each of the four teams. This supports the target enrollment of 8 students and the maximum of 10. Each team's setup and shared laboratory equipment include:
 
 - A Terasic SpiderX with DE10-Nano and servo motor card.
 - Manufacturer-specified power supply or battery arrangement, microSD card, and card reader.

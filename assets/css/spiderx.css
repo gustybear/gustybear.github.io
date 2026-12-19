@@ -1,0 +1,7 @@
+/* The article's inherited anywhere wrapping can collapse short table labels. */
+.article-content table th:first-child,
+.article-content table td:first-child {
+  min-width: 6rem;
+  overflow-wrap: normal;
+  word-break: normal;
+}

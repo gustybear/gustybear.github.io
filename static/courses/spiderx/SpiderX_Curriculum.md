@@ -2,7 +2,7 @@
 
 Proposed ECE x396 / x496 project sequence, University of Hawaii at Manoa
 
-Planning release: December 18, 2026. Eight labs across 15 teaching weeks. Course enrollment, credit, meeting times, and equipment allocation remain to be announced. The workbooks are teaching materials; their procedures have not yet been tested on the local robot. An instructor must complete the hardware profile and commission the matched reference system before student actuation.
+Planning release: December 18, 2026. Eight labs across 15 teaching weeks. Enrollment is capped at 10 students, with a target of 8, using four SpiderX kits. Course credit, meeting times, and registration details remain to be announced. The workbooks are teaching materials; their procedures have not yet been tested on the local robot. An instructor must complete the hardware profile and commission the matched reference system before student actuation.
 
 ## Course purpose
 
@@ -33,11 +33,23 @@ Students must distinguish commanded joint angle from measured joint angle. The s
 
 The schedule contains 15 teaching weeks, with Lab 8 serving as the final project. Holidays and exam periods are mapped to the actual course calendar when the offering is scheduled. No calendar dates are implied by these week numbers.
 
+## Enrollment and equipment capacity
+
+The course has four SpiderX kits. Set a maximum enrollment of 10 students and a target enrollment of 8. Organize four teams of two or three students, assigning one robot to each team throughout the semester so that calibration records and hardware configurations remain consistent.
+
+| Enrollment | Team arrangement | Kit allocation |
+| --- | --- | --- |
+| 8 students, target | Four teams of two | One kit per team |
+| 9 students | Three teams of two and one team of three | One kit per team |
+| 10 students, maximum | Two teams of two and two teams of three | One kit per team |
+
+Rotate operator, test observer, and recorder roles within each team; combine observer and recorder for a two-person team. Each student must perform hands-on work and explain their individual contribution.
+
 ## Weekly rhythm and scaffolding
 
-Plan approximately 6-8 hours per student per week, including a suggested two-hour supervised session, two to three hours of implementation and analysis, and two to three hours of preparation, testing, and documentation. These are planning estimates, not approved credit-hour requirements. Teams of two or three are recommended, subject to hardware availability. Rotate the operator, test observer, and recorder roles; combine observer/recorder for a two-person team.
+Plan approximately 6-8 hours per student per week, including a suggested two-hour supervised session, two to three hours of implementation and analysis, and two to three hours of preparation, testing, and documentation. These are planning estimates, not approved credit-hour requirements. Use the four-team allocation above and rotate responsibilities within each team.
 
-For each two-week lab, use the first week for models, software tests, and simulation, and the second for supervised hardware measurement and analysis. A shared kit can support staggered hardware bookings while other teams work with mocks and saved data. Hardware access should be scheduled before each lab begins. Demonstration time is not a substitute for individual understanding.
+For each two-week lab, use the first week for models, software tests, and simulation, and the second for supervised hardware measurement and analysis. Each team shares its assigned kit internally. Schedule supervised robot access and shared measurement instruments before each lab begins; other team members can work with mocks and saved data while awaiting a hardware turn. Demonstration time is not a substitute for individual understanding.
 
 | Stage | Instructor scaffolding | Student responsibility |
 | --- | --- | --- |

@@ -8,7 +8,14 @@
   {{ $styles = $styles | append (resources.Get "css/directory.css") }}
 {{ end }}
 {{ $styles = $styles | append (resources.Get "css/site.css") }}
+{{/* Keep the SpiderX table labels readable without changing other pages. */}}
+{{ with .File }}
+  {{ if eq .Path "projects/x96_robotics_spiderx/index.md" }}
+    {{ $styles = $styles | append (resources.Get "css/spiderx.css") }}
+  {{ end }}
+{{ end }}
 {{ $css := $styles | resources.Concat (printf "css/site-%s-%s.css" (.Section | default "home") .Kind) | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}" crossorigin="anonymous">
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+

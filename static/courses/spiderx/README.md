@@ -5,6 +5,8 @@ Proposed ECE x396/x496, University of Hawaii at Manoa.
 
 Start with SpiderX_Curriculum.html, .pdf, or .docx.
 Eight numbered workbooks cover 15 teaching weeks, with Lab 8 as the final project.
+Enrollment: maximum 10 students, target 8, using four SpiderX kits.
+Four teams of 2-3 students share one assigned kit per team.
 
 Formats:
 - HTML: open locally in a browser; no network needed for workbook content.
