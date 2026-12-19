@@ -20,6 +20,8 @@ image:
   focal_point: Smart
   preview_only: true
 links:
+  - name: Lab Workbooks
+    url: "#workbooks"
   - name: Project Logistics
     url: "#logistics"
   - name: SpiderX Platform
@@ -36,7 +38,7 @@ This proposed x396–x496 project course introduces **embedded robotics and FPGA
 
 The course builds on the practical approach of [Introduction to Computer Engineering with R-Pi Pico W]({{< relref "/projects/x96_intro_ceng_pico" >}}). Teams begin with a working vendor example, then develop and evaluate a gait, sensor interface, or control-system extension. The emphasis is on understanding interfaces, measuring behavior, and producing a reproducible engineering demonstration.
 
-**Status:** Proposed course. The outline below is a planning framework; the offering term, enrollment arrangements, and equipment allocation will be announced after coordination.
+**Status:** Proposed course, with an eight-lab curriculum and individual workbooks available below. The offering term, enrollment arrangements, and equipment allocation remain to be announced. These are planning materials; the instructor must commission the local hardware and toolchain before student actuation.
 
 ## Logistics {#logistics}
 
@@ -115,31 +117,54 @@ Altera also offers [QuartusIQ](https://www.altera.com/products/software-tools/qu
 
 ## Course Structure
 
-The proposed course combines **nine guided labs** with a team project. Every team establishes a working baseline, documents its interfaces, and demonstrates an extension with measurable results.
+The course develops one robotic system through **eight labs across 15 teaching weeks**, progressing from guided bring-up to an integrated capstone. Lab 8 is the final project. AI-assisted review and validation are optional practices throughout the sequence.
+
+Teams of two or three are recommended, subject to equipment availability. Plan approximately 6-8 hours per student per week, including supervised laboratory time. For two-week labs, use the first week for models, software tests, and simulation, and the second for supervised measurement and analysis. Rotate operating, testing, and documentation roles.
 
 | Level | Proposed project expectation |
 | --- | --- |
-| x396 | Implement a focused subsystem or integrated feature using the reference architecture; demonstrate correctness and repeatability. |
-| x496 | Justify a substantive hardware–software extension or architectural comparison; evaluate it against a baseline and explain tradeoffs and failure cases. |
+| x396 | Complete the core sequence and implement a focused, measured system improvement. |
+| x496 | Complete the same core and an instructor-approved architectural comparison or substantive hardware-software extension. Select an extension; completing every workbook extension is not required. |
 
-Teams maintain a shared repository throughout the semester. Each student documents their own technical contribution.
+Teams maintain a repository with calibration, source, tests, raw data, and reproduction instructions. Each student explains their technical contribution. The [curriculum guide](../../courses/spiderx/SpiderX_Curriculum.html) includes learning outcomes, assessment weights, pacing, equipment planning, and an instructor commissioning worksheet.
 
 ## Lab Schedule
 
-*Proposed 15-week sequence; pacing will be adjusted after platform bring-up.*
+*Proposed 15-week sequence. Week numbers represent teaching weeks; the actual calendar will be announced with the course offering.*
 
-| Lab | Time Range | Focus and Demonstrable Result |
+| Lab | Weeks | Demonstrable result |
 | --- | --- | --- |
-| **1. Platform and Toolchain Bring-up** | Week 1 | Boot the reference system; establish console access and Git; reproduce the example build. |
-| **2. Servo Calibration and Joint Control** | Week 2 | Record neutral positions, joint limits, and bounded single-joint commands. |
-| **3. FPGA Timing and PWM** | Week 3 | Simulate a configurable PWM channel and verify pulse timing before enabling multiple joints. |
-| **4. Linux–FPGA Integration** | Weeks 4–5 | Trace the register interface; control coordinated channels from Linux; log commands and status. |
-| **5. Leg Geometry and Kinematics** | Week 6 | Model a leg and compare commanded configurations with measured foot positions. |
-| **6. Gait Generation** | Weeks 7–8 | Implement and compare two conservative walking patterns on a controlled surface. |
-| **7. Sensing and Feedback** | Week 9 | Use body-tilt measurements or an approved distance sensor for a simple motion response. |
-| **8. Teleoperation and Timing** | Week 10 | Add command handling, telemetry, and timeout behavior; measure response latency. |
-| **9. AI-Assisted Design and Validation** | Week 11 | Review an AI-assisted change; verify it with software/RTL tests; document limitations and reproducible build instructions. |
-| **Final Project: Integrated Robotic System** | Weeks 12–15 | Complete a proposal, prototype review, quantitative evaluation, demonstration, and report. |
+| [1. Bring-up and reproducibility](../../courses/spiderx/SpiderX_Lab_01_Bringup.html) | 1 | Boot the reference system, build the unchanged Linux application, and record a recoverable baseline. |
+| [2. Servo calibration](../../courses/spiderx/SpiderX_Lab_02_Servo_Calibration.html) | 2 | Map all 18 joints, measure conservative motion ranges, and reject invalid commands. |
+| [3. FPGA PWM design](../../courses/spiderx/SpiderX_Lab_03_FPGA_PWM.html) | 3-4 | Simulate bounded PWM logic and measure an isolated output before connecting experimental actuation. |
+| [4. Linux-FPGA integration](../../courses/spiderx/SpiderX_Lab_04_Linux_FPGA.html) | 5-6 | Trace the actual register interface, validate software commands, and measure interface behavior. |
+| [5. Leg geometry and gaits](../../courses/spiderx/SpiderX_Lab_05_Kinematics_Gaits.html) | 7-8 | Check a forward model, coordinate a conservative gait, and compare stride settings. |
+| [6. Sensing and supervision](../../courses/spiderx/SpiderX_Lab_06_Sensing.html) | 9-10 | Validate accelerometer tilt in static tests and implement a bounded supervisory response. |
+| [7. Teleoperation and timeouts](../../courses/spiderx/SpiderX_Lab_07_Teleoperation.html) | 11-12 | Implement explicit arming, command validation, communication-loss handling, and timing measurements. |
+| [8. Integrated capstone](../../courses/spiderx/SpiderX_Lab_08_Capstone.html) | 13-15 | Propose, prototype, and evaluate a focused improvement against a repeatable baseline. |
+
+## Lab Workbooks {#workbooks}
+
+Each workbook includes learning objectives, preparation questions, step-by-step procedures, measurement tables, acceptance tests, instructor checkoffs, analysis questions, a submission checklist, and a 100-point rubric. The Word editions are editable; the PDFs are ready to print. The online editions also support browser printing.
+
+**Start here:** [Curriculum and instructor setup guide](../../courses/spiderx/SpiderX_Curriculum.html) · [Curriculum PDF](../../courses/spiderx/SpiderX_Curriculum.pdf) · [Editable curriculum](../../courses/spiderx/SpiderX_Curriculum.docx).
+
+| Workbook | Read online | Printable PDF | Editable Word |
+| --- | --- | --- | --- |
+| 1. Bring-up and reproducibility | [Open](../../courses/spiderx/SpiderX_Lab_01_Bringup.html) | [PDF](../../courses/spiderx/SpiderX_Lab_01_Bringup.pdf) | [Word](../../courses/spiderx/SpiderX_Lab_01_Bringup.docx) |
+| 2. Servo calibration | [Open](../../courses/spiderx/SpiderX_Lab_02_Servo_Calibration.html) | [PDF](../../courses/spiderx/SpiderX_Lab_02_Servo_Calibration.pdf) | [Word](../../courses/spiderx/SpiderX_Lab_02_Servo_Calibration.docx) |
+| 3. FPGA PWM design | [Open](../../courses/spiderx/SpiderX_Lab_03_FPGA_PWM.html) | [PDF](../../courses/spiderx/SpiderX_Lab_03_FPGA_PWM.pdf) | [Word](../../courses/spiderx/SpiderX_Lab_03_FPGA_PWM.docx) |
+| 4. Linux-FPGA integration | [Open](../../courses/spiderx/SpiderX_Lab_04_Linux_FPGA.html) | [PDF](../../courses/spiderx/SpiderX_Lab_04_Linux_FPGA.pdf) | [Word](../../courses/spiderx/SpiderX_Lab_04_Linux_FPGA.docx) |
+| 5. Leg geometry and gaits | [Open](../../courses/spiderx/SpiderX_Lab_05_Kinematics_Gaits.html) | [PDF](../../courses/spiderx/SpiderX_Lab_05_Kinematics_Gaits.pdf) | [Word](../../courses/spiderx/SpiderX_Lab_05_Kinematics_Gaits.docx) |
+| 6. Sensing and supervision | [Open](../../courses/spiderx/SpiderX_Lab_06_Sensing.html) | [PDF](../../courses/spiderx/SpiderX_Lab_06_Sensing.pdf) | [Word](../../courses/spiderx/SpiderX_Lab_06_Sensing.docx) |
+| 7. Teleoperation and timeouts | [Open](../../courses/spiderx/SpiderX_Lab_07_Teleoperation.html) | [PDF](../../courses/spiderx/SpiderX_Lab_07_Teleoperation.pdf) | [Word](../../courses/spiderx/SpiderX_Lab_07_Teleoperation.docx) |
+| 8. Integrated capstone | [Open](../../courses/spiderx/SpiderX_Lab_08_Capstone.html) | [PDF](../../courses/spiderx/SpiderX_Lab_08_Capstone.pdf) | [Word](../../courses/spiderx/SpiderX_Lab_08_Capstone.docx) |
+
+**Complete collection:** [Download all eight workbooks and the curriculum guide](../../courses/spiderx/SpiderX_Workbooks.zip), including PDF, Word, offline HTML, and Markdown sources.
+
+Proposed semester weights for Labs 1-8 are **8%, 8%, 12%, 12%, 15%, 12%, 13%, and 20%**, respectively. These planning weights and the workload estimates require adoption in the course syllabus.
+
+**Hardware preparation:** Use the stock servos and onboard accelerometer for the required sequence. Added cameras, range sensors, ROS, and toolchain migrations are optional extensions. The instructor must complete the local hardware profile and validate the procedures on the actual kit. Pulse limits, pins, register addresses, and power connections must come from that verified configuration. The workbooks do not claim completed hardware testing.
 
 ## Final Project Directions
 
@@ -178,4 +203,5 @@ Initial tests use bounded joint commands with the robot supported and a reachabl
 - [DE10-Nano platform](https://de10-nano.terasic.com)
 - [Companion x196–x296 Pico W project]({{< relref "/projects/x96_intro_ceng_pico" >}})
 
-*Documentation reviewed December 18, 2026. Hardware bring-up and toolchain compatibility remain to be validated before the course offering.*
+*Curriculum and workbook planning release: December 18, 2026. Hardware bring-up, workbook procedures, and toolchain compatibility must be validated before the course offering.*
+

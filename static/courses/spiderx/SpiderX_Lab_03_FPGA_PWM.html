@@ -1,0 +1,221 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Lab 3: Design and Verify FPGA PWM | SpiderX</title><style>
+:root{color-scheme:light;--ink:#182b35;--muted:#516570;--accent:#00695b;--line:#d4e0e2;--paper:#fff;--wash:#f1f7f7}
+*{box-sizing:border-box}body{margin:0;background:var(--wash);color:var(--ink);font:17px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:#005c70;text-underline-offset:3px}nav{max-width:1100px;margin:auto;padding:22px 32px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:14px}nav .spacer{flex:1}button{font:inherit;color:white;background:var(--accent);border:0;padding:8px 15px;border-radius:5px;cursor:pointer}
+main{max-width:960px;margin:0 auto 50px;background:white;border:1px solid var(--line);padding:48px 60px;box-shadow:0 8px 30px #18303808}h1{font-size:2.05rem;line-height:1.18;margin:0 0 24px;font-weight:750;letter-spacing:-.025em}h2{font-size:1.35rem;line-height:1.3;margin:36px 0 12px;border-top:1px solid var(--line);padding-top:22px}h3{font-size:1.1rem;line-height:1.35;margin:24px 0 10px}p,ul,ol{margin:10px 0 16px}li{padding-left:3px;margin:7px 0}blockquote{border-left:4px solid var(--accent);margin:18px 0;padding:2px 20px;color:var(--muted)}code{background:#edf3f3;border-radius:3px;padding:2px 4px;font-size:.88em;overflow-wrap:anywhere}pre{background:#eff4f5;border:1px solid var(--line);border-radius:5px;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.83em;line-height:1.5}pre code{padding:0;background:none}.table-wrap{overflow-x:auto;margin:20px 0}table{border-collapse:collapse;width:100%;font-size:.9rem;line-height:1.45}th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top;min-width:105px}th{background:#eaf3f2;font-weight:700}tr:nth-child(even) td{background:#fafcfc}footer{max-width:960px;margin:20px auto 50px;font-size:13px;color:var(--muted);padding:0 24px}hr{border:0;border-top:1px solid var(--line);margin:28px 0}a,td{overflow-wrap:anywhere}
+@media(max-width:700px){body{font-size:16px}nav{padding:16px 18px;gap:10px}main{margin:0;border-left:0;border-right:0;padding:28px 20px}h1{font-size:1.7rem}th,td{padding:8px;font-size:14px}nav .spacer{display:none}}
+@media print{@page{size:letter;margin:.8in}body{background:white;font:11pt/1.3 Georgia,"Times New Roman",serif;color:black}nav,footer{display:none}main{border:0;box-shadow:none;padding:0;margin:0;max-width:none}h1{font-size:18pt}h2{font-size:14pt;margin-top:20pt;padding-top:0;border:0}h3{font-size:12pt}h1,h2,h3{break-after:avoid}p,li{orphans:3;widows:3}.table-wrap{overflow:visible}table{font-size:10pt;line-height:1.25}thead{display:table-header-group}tr{break-inside:avoid}th,td{min-width:0;padding:6pt}pre{font-size:9pt;break-inside:avoid}a{color:black;text-decoration:none}}
+</style></head><body><nav aria-label="Workbook navigation"><a href="https://gustybear.github.io/projects/x96_robotics_spiderx/">← SpiderX course</a><span class="spacer"></span><a href="SpiderX_Lab_03_FPGA_PWM.pdf">PDF</a><a href="SpiderX_Lab_03_FPGA_PWM.docx">Editable Word</a><a href="SpiderX_Lab_03_FPGA_PWM.md">Markdown</a><button onclick="window.print()">Print workbook</button></nav><main><h1>Lab 3: Design and Verify FPGA PWM</h1>
+<p><strong>ECE x396/x496 SpiderX workbook. Weeks 3-4.</strong> Plan for 6-8 hours per week, including scheduled lab time. Team: __________ Student names: __________ Date: __________</p>
+<p>Build one pulse-width-modulation (PWM) channel that can be tested without moving a joint. Your goal is a measured, explainable timing circuit, ready for Linux integration in Lab 4. A successful simulation is the first checkpoint; an isolated electrical measurement is the second.</p>
+<p>This is a planning release. The instructor must validate the installed reference design, electrical connections, and operating limits before hardware use. The activities below have not been physically validated on your assigned robot.</p>
+<h2>Objectives and preparation</h2>
+<p>By the end of this lab, you should be able to:</p>
+<ul>
+<li>Convert a documented clock frequency, frame period, and pulse width into integer counter values.</li>
+<li>Design a PWM channel with bounded commands, frame-boundary updates, and explicit reset and rearm behavior.</li>
+<li>Write a self-checking testbench that checks timing and invalid-command behavior.</li>
+<li>Interpret timing constraints and implementation reports, then compare simulation with measured output.</li>
+</ul>
+<p>Complete Labs 1 and 2 first. Bring your baseline version record and joint-calibration limits. Use a supported workstation, the instructor-approved Quartus project and simulator, source control, an oscilloscope or logic analyzer, and the instructor&#39;s isolated-output test fixture. The SpiderX reference system uses FPGA-generated commands for its 18 servos; this lab replaces only a test channel, not the complete robot controller.</p>
+<p><strong>Hardware rule:</strong> Disconnect the test signal from all actuators during development. Do not modify the servo motor card&#39;s protection circuitry. A low PWM output is a signal state, not proof of power removal or a guaranteed mechanical stop. Support the robot and preserve access to its power disconnect whenever an actuator is later connected.</p>
+<h2>Before lab</h2>
+<p>Answer these questions before editing RTL:</p>
+<ol>
+<li>What determines the difference between PWM frame period and high-pulse duration?</li>
+<li>Why can changing the active pulse width halfway through a frame create an unintended pulse?</li>
+<li>How can a counter that counts from zero introduce an off-by-one error?</li>
+<li>What does a passing static timing report establish? What mechanical behavior does it leave untested?</li>
+<li>Where, in your verified baseline, are the clock source, output pin, electrical standard, and allowable pulse bounds defined?</li>
+</ol>
+<p>Record actual values from the instructor-approved configuration. Never substitute a generic servo pulse range or an assumed frame rate.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Configuration item</th>
+<th>Verified value and unit</th>
+<th>Source file or record</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>FPGA clock frequency</td>
+<td>__________</td>
+<td>__________</td>
+</tr>
+<tr>
+<td>Frame period and period ticks</td>
+<td>__________</td>
+<td>__________</td>
+</tr>
+<tr>
+<td>Minimum and maximum pulse ticks</td>
+<td>__________</td>
+<td>__________</td>
+</tr>
+<tr>
+<td>Approved initial pulse ticks</td>
+<td>__________</td>
+<td>__________</td>
+</tr>
+<tr>
+<td>Isolated test output and I/O standard</td>
+<td>__________</td>
+<td>__________</td>
+</tr>
+<tr>
+<td>Instrument timing uncertainty</td>
+<td>__________</td>
+<td>__________</td>
+</tr>
+</tbody></table></div>
+<p>Use <code>period_ticks = round(frame_seconds * clock_hz)</code> and <code>pulse_ticks = round(pulse_seconds * clock_hz)</code> as conversion rules. Report the resulting quantization error. Check that all permitted pulse counts are positive and smaller than the period count. Select counter width to represent every required count without overflow; document the calculation.</p>
+<h2>Part A: Write the interface contract</h2>
+<ol>
+<li>Create a branch and a new PWM module. Retain the instructor&#39;s working project and bitstream for recovery. Record the baseline revision and your starting commit.</li>
+<li>Define inputs for clock, synchronized reset, inhibit, arm request, command-valid, and requested pulse ticks. Define outputs for PWM, armed status, and a command-error indication. These are lab design signals, not claims about the vendor register interface.</li>
+<li>Specify command behavior: a valid request updates a pending width; an invalid request leaves the pending and active widths unchanged and raises an error indication. When several valid requests arrive before the next frame, the latest accepted request wins. A request coincident with a frame boundary takes effect at the following boundary; use this rule consistently in the testbench.</li>
+<li>Specify the stop path: reset or inhibit forces PWM low and clears armed status and any pending arm request on the next clock edge. After inhibit is released, latch a fresh arm-request strobe until the next frame boundary; restore operation there using a verified valid pending width. Reset initializes that width to the approved value. Ignore arm strobes while inhibited. Holding an old external arm control high must not automatically restart operation; the wrapper must require a new release-and-press event.</li>
+<li>Document how the instructor&#39;s test wrapper synchronizes external controls and creates single-cycle request strobes. Do not connect asynchronous switches directly to the PWM state machine.</li>
+</ol>
+<p><strong>Checkpoint A:</strong> Explain the timing contract to a partner. Draw one normal frame and one inhibited frame, labeling edges, active width, pending width, and rearm. Partner initials: __________</p>
+<h2>Part B: Implement and simulate</h2>
+<ol>
+<li>Implement a free-running frame counter that counts <code>0</code> through <code>period_ticks - 1</code> and then returns to zero. Use one clock domain; use enables rather than creating a new clock in ordinary logic.</li>
+<li>Generate the high interval from the active width and counter. Keep active and pending widths separate. Apply reset and inhibit with higher priority than arming or PWM generation. Use explicit widths and unsigned comparisons for tick counters.</li>
+<li>Add a self-checking testbench. Count high clock intervals and frame intervals directly; do not rely only on visually plausible waveforms. Use deliberately small legal simulation parameters for fast corner-case tests, then repeat with the approved hardware parameters.</li>
+<li>Exercise the matrix below. Include commands one tick before, exactly at, and one tick after a boundary. Test minimum, midpoint, and maximum permitted widths. Submit assertion messages and a waveform for one deliberately injected RTL defect, followed by the corrected result.</li>
+<li>Run at least 100 consecutive armed frames for each legal width, plus at least 20 changes at different frame phases. Save the test seed if randomized stimulus is used.</li>
+</ol>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Required result</th>
+<th>Observed evidence</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Reset during a high pulse</td>
+<td>PWM low and disarmed by next edge</td>
+<td>__________</td>
+</tr>
+<tr>
+<td>Inhibit during a high pulse</td>
+<td>Low by next edge; no automatic restart</td>
+<td>__________</td>
+</tr>
+<tr>
+<td>Fresh arm after inhibit</td>
+<td>First complete pulse starts at boundary</td>
+<td>__________</td>
+</tr>
+<tr>
+<td>Three legal widths</td>
+<td>Exactly requested high ticks each full frame</td>
+<td>__________</td>
+</tr>
+<tr>
+<td>Mid-frame valid update</td>
+<td>Current pulse unchanged; contract obeyed</td>
+<td>__________</td>
+</tr>
+<tr>
+<td>Below/above permitted range</td>
+<td>Error; active and pending values unchanged</td>
+<td>__________</td>
+</tr>
+<tr>
+<td>Multiple pending requests</td>
+<td>Latest valid request wins</td>
+<td>__________</td>
+</tr>
+<tr>
+<td>Long run and counter rollover</td>
+<td>Exact period; no extra or missing edges</td>
+<td>__________</td>
+</tr>
+</tbody></table></div>
+<p>For intentionally interrupted frames, check the stop rule instead of demanding a full pulse. For all uninterrupted frames, the pass criterion is zero tick-count mismatches and zero failed assertions. A testbench that never arms the module is not a valid pass.</p>
+<h2>Part C: Compile and measure one isolated output</h2>
+<ol>
+<li>Connect your module only to the instructor-approved test wrapper and isolated output. Review the top-level port, pin assignment, I/O voltage standard, and return-ground connection with the instructor. Keep every servo disconnected from this signal.</li>
+<li>Verify the clock constraint matches the actual clock. Inspect unconstrained paths, clock warnings, reset handling, and resource use. Explain every remaining warning. Do not apply false-path constraints simply to make a report pass.</li>
+<li>Compile and record the timing result and logic/register usage. The design must meet the selected clock requirement with no unexplained unconstrained functional paths. Receive instructor signoff before programming.</li>
+<li>Measure at least 20 frames at each of the three legal widths. Record period, high duration, and observed spread. Convert ticks back to time with the verified clock. Declare a measurement tolerance from clock accuracy and instrument uncertainty before comparing results.</li>
+<li>Exercise inhibit and fresh rearm at the isolated output. Capture both traces. Do not claim that this establishes joint stopping time or servo position accuracy.</li>
+</ol>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Width setting</th>
+<th>Expected high time</th>
+<th>Measured range</th>
+<th>Pass and trace ID</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Minimum</td>
+<td>__________</td>
+<td>__________</td>
+<td>__________</td>
+</tr>
+<tr>
+<td>Midpoint</td>
+<td>__________</td>
+<td>__________</td>
+<td>__________</td>
+</tr>
+<tr>
+<td>Maximum</td>
+<td>__________</td>
+<td>__________</td>
+<td>__________</td>
+</tr>
+</tbody></table></div>
+<p><strong>Checkpoint B:</strong> Simulation passed: __________ Timing reviewed: __________ Pin/fixture reviewed: __________ Electrical measurements passed: __________</p>
+<p>Actuator testing is optional and requires instructor approval, the Lab 2 limits, a supported robot, and one joint only. Completing the isolated-output experiment fully satisfies this lab&#39;s hardware requirement.</p>
+<h2>Analysis and troubleshooting</h2>
+<p>Explain your counter-width choice, maximum timing quantization error, and why pending registers prevent mid-pulse changes. Compare simulation tick accuracy with instrument uncertainty. Explain why a measured command pulse does not establish the actual joint angle. Describe what additional interface information Lab 4 will need.</p>
+<p>If no pulse appears, check armed status and inhibit before changing pins. If every duration is consistently scaled, inspect the clock frequency and constraint. If one cycle is too long or short, inspect counter rollover and comparison endpoints. If updates distort pulses, inspect assignment priority and active/pending separation. Resolve simulation defects before repeating hardware tests.</p>
+<h2>Submission and assessment</h2>
+<p>Submit RTL, testbench and run instructions; configuration worksheet; annotated waveforms; implementation and timing reports; electrical measurements; short analysis; and individual contributions. Include the final commit identifier and recovery instructions.</p>
+<p>If an AI assistant helped, identify the files or suggestions used, explain what you changed, and attach independent test evidence. Never treat generated pin assignments or pulse bounds as authoritative.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Assessed work</th>
+<th>Points</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Interface contract and tick calculations</td>
+<td>15</td>
+</tr>
+<tr>
+<td>RTL correctness and controlled restart</td>
+<td>25</td>
+</tr>
+<tr>
+<td>Self-checking coverage and defect demonstration</td>
+<td>25</td>
+</tr>
+<tr>
+<td>Constraints, compilation, and isolated measurements</td>
+<td>20</td>
+</tr>
+<tr>
+<td>Analysis, reproducibility, and contributions</td>
+<td>15</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>100</strong></td>
+</tr>
+</tbody></table></div>
+<p><strong>x496 extension:</strong> Implement two isolated channels sharing a frame counter with independent pending widths. Compare resource use with two complete single-channel instances and demonstrate that simultaneous updates preserve channel independence. Keep actuator wiring unchanged.</p>
+<h2>Reference material</h2>
+<ul>
+<li><a href="https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=238&No=1334&PartNo=4#contents">Terasic SpiderX resources and source package</a>.</li>
+<li><a href="https://www.terasic.com.tw/cgi-bin/page/archive_download.pl?Language=English&No=1334&FID=df828d3309665f13eb1da625a1eb4d2a">Terasic Spider Programming Guide</a>. Consult the reference PWM architecture; this lab&#39;s interface contract is a teaching design, not a quotation of the vendor implementation.</li>
+</ul>
+</main><footer>University of Hawaiʻi at Mānoa, ECE x396/x496. Curriculum planning release, December 18, 2026.</footer></body></html>

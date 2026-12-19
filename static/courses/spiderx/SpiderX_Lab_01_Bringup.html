@@ -1,0 +1,232 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Lab 1: Bring Up the SpiderX Reference System | SpiderX</title><style>
+:root{color-scheme:light;--ink:#182b35;--muted:#516570;--accent:#00695b;--line:#d4e0e2;--paper:#fff;--wash:#f1f7f7}
+*{box-sizing:border-box}body{margin:0;background:var(--wash);color:var(--ink);font:17px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:#005c70;text-underline-offset:3px}nav{max-width:1100px;margin:auto;padding:22px 32px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:14px}nav .spacer{flex:1}button{font:inherit;color:white;background:var(--accent);border:0;padding:8px 15px;border-radius:5px;cursor:pointer}
+main{max-width:960px;margin:0 auto 50px;background:white;border:1px solid var(--line);padding:48px 60px;box-shadow:0 8px 30px #18303808}h1{font-size:2.05rem;line-height:1.18;margin:0 0 24px;font-weight:750;letter-spacing:-.025em}h2{font-size:1.35rem;line-height:1.3;margin:36px 0 12px;border-top:1px solid var(--line);padding-top:22px}h3{font-size:1.1rem;line-height:1.35;margin:24px 0 10px}p,ul,ol{margin:10px 0 16px}li{padding-left:3px;margin:7px 0}blockquote{border-left:4px solid var(--accent);margin:18px 0;padding:2px 20px;color:var(--muted)}code{background:#edf3f3;border-radius:3px;padding:2px 4px;font-size:.88em;overflow-wrap:anywhere}pre{background:#eff4f5;border:1px solid var(--line);border-radius:5px;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.83em;line-height:1.5}pre code{padding:0;background:none}.table-wrap{overflow-x:auto;margin:20px 0}table{border-collapse:collapse;width:100%;font-size:.9rem;line-height:1.45}th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top;min-width:105px}th{background:#eaf3f2;font-weight:700}tr:nth-child(even) td{background:#fafcfc}footer{max-width:960px;margin:20px auto 50px;font-size:13px;color:var(--muted);padding:0 24px}hr{border:0;border-top:1px solid var(--line);margin:28px 0}a,td{overflow-wrap:anywhere}
+@media(max-width:700px){body{font-size:16px}nav{padding:16px 18px;gap:10px}main{margin:0;border-left:0;border-right:0;padding:28px 20px}h1{font-size:1.7rem}th,td{padding:8px;font-size:14px}nav .spacer{display:none}}
+@media print{@page{size:letter;margin:.8in}body{background:white;font:11pt/1.3 Georgia,"Times New Roman",serif;color:black}nav,footer{display:none}main{border:0;box-shadow:none;padding:0;margin:0;max-width:none}h1{font-size:18pt}h2{font-size:14pt;margin-top:20pt;padding-top:0;border:0}h3{font-size:12pt}h1,h2,h3{break-after:avoid}p,li{orphans:3;widows:3}.table-wrap{overflow:visible}table{font-size:10pt;line-height:1.25}thead{display:table-header-group}tr{break-inside:avoid}th,td{min-width:0;padding:6pt}pre{font-size:9pt;break-inside:avoid}a{color:black;text-decoration:none}}
+</style></head><body><nav aria-label="Workbook navigation"><a href="https://gustybear.github.io/projects/x96_robotics_spiderx/">← SpiderX course</a><span class="spacer"></span><a href="SpiderX_Lab_01_Bringup.pdf">PDF</a><a href="SpiderX_Lab_01_Bringup.docx">Editable Word</a><a href="SpiderX_Lab_01_Bringup.md">Markdown</a><button onclick="window.print()">Print workbook</button></nav><main><h1>Lab 1: Bring Up the SpiderX Reference System</h1>
+<p><strong>ECE x396/x496 | Week 1 | Planned effort: 6–8 hours</strong></p>
+<p>Make a reproducible starting point for the semester: boot the supplied system, explain its hardware/software boundary, build the unchanged Linux application, and demonstrate an instructor-approved reference action. Your deliverable is a documented baseline that another team could restore.</p>
+<p><strong>Planning release:</strong> The instructor must validate the kit, source package, image, workstation, and operating procedure before this workbook is used with powered hardware. No measurements in this workbook represent completed SpiderX testing.</p>
+<p>Team: ____________________  Members: ____________________  Date: __________</p>
+<h2>1. What you will learn</h2>
+<p>By the end of this lab, you should be able to:</p>
+<ul>
+<li>Identify the processor, programmable logic, servo motor card, power connections, and communication paths.</li>
+<li>Explain why Linux application code and an FPGA configuration must agree on their interface.</li>
+<li>Cross-compile a supplied C/C++ application and distinguish the host executable format from the target format.</li>
+<li>Record enough versions and observations to reproduce a working system.</li>
+</ul>
+<p>SpiderX uses a DE10-Nano with an ARM processor running Linux and FPGA logic that produces servo control signals. Its six legs contain 18 servos. The vendor programming guide describes the <code>spider_linux_app_18.1</code> application and a SoC EDS 18.1 build flow. The instructor supplies a matching FPGA baseline in this lab; rebuilding or replacing that FPGA design comes later.</p>
+<h2>2. Before the session</h2>
+<p>Read the vendor resources and programming guide linked at the end. Locate the sections on the Linux application, FPGA project, and boot files. Then answer:</p>
+<ol>
+<li>Which computer runs the compiler, and which processor runs the resulting application?</li>
+<li>What could happen if software uses a register layout from a different FPGA build?</li>
+<li>Which interface is used for console access, and which is used for file transfer in your assigned setup?</li>
+<li>Does a servo command prove that a joint reached the requested position? Explain.</li>
+</ol>
+<p><strong>Bring:</strong> Assigned SpiderX, approved power equipment, supported workstation, instructor-supplied image and source package, microSD reader, verified serial/programming cables, Ethernet connection when used, support stand, and access to a Git repository. Bluetooth is unnecessary for this lab unless the instructor selects the vendor Bluetooth demonstration.</p>
+<p><strong>Instructor preparation:</strong> Provide the approved startup/shutdown sequence, reference image, original boot files, validated toolchain instructions, source version, known-good FPGA configuration, and a reference action whose startup behavior has been checked. Provide a spare or recoverable image. Students must not guess credentials, boot switches, connector polarity, or power arrangements.</p>
+<h2>3. Record the baseline</h2>
+<p>Spend approximately one hour on preparation, three hours on supervised bring-up, and two to four hours on documentation and recovery checks.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Assigned value or location</th>
+<th>Evidence recorded</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Robot and board revision</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Servo card revision</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Source package/version</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Linux image/version</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>FPGA configuration/version</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Host OS and compiler</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Target OS and architecture</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Reference procedure</td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table></div>
+<p>For each file that defines the baseline, record its filename and checksum using the instructor&#39;s standard file-integrity command. Checksums identify files; they do not establish that a configuration is electrically or mechanically safe.</p>
+<h2>4. Procedure</h2>
+<h3>A. Inspect without power</h3>
+<ol>
+<li>Photograph or sketch the assigned configuration. Identify the DE10-Nano, servo motor card, six legs, power paths, console cable, and network connection. Label what you can verify from the actual kit and documentation.</li>
+<li>Put the robot on the approved support stand so that a permitted reference action cannot cause it to walk off a table. Check cable slack and keep hands outside joint travel.</li>
+<li>With the instructor, identify the physical power disconnect and the normal stop procedure. Confirm that the motor card&#39;s protective functions remain intact. Record who operates the disconnect during testing.</li>
+<li>Check that the microSD card contains the assigned baseline. Preserve the original files before making changes. Do not overwrite a working image merely to obtain a newer Linux release.</li>
+</ol>
+<p><strong>Checkoff A:</strong> The instructor approves the physical setup and identifies the allowed reference action. Initials/date: ____________________</p>
+<h3>B. Boot and inspect Linux</h3>
+<ol start="5">
+<li>Connect and configure the serial console using the assigned port settings. Follow the approved power sequence, capture the boot log, and mark any warnings. If startup unexpectedly actuates a joint, use the instructor&#39;s stop procedure before investigating.</li>
+<li>After login, record the target architecture, kernel, available storage, and running application or service responsible for robot control. Commands such as <code>uname -a</code>, <code>pwd</code>, and <code>df -h</code> may help; use only commands appropriate to the supplied image. Never start a second controller while a reference controller owns the actuators.</li>
+<li>Establish the assigned file-transfer route. Transfer a harmless text file first, read it on the target, and record the method. Do not infer network configuration from another team&#39;s robot.</li>
+<li>Draw the command path: host build, transferred Linux application, processor-to-FPGA interface, PWM output, servo motor card, physical joint. Identify where each observation in this lab is made.</li>
+</ol>
+<h3>C. Build the unchanged application</h3>
+<ol start="9">
+<li>Preserve an untouched source copy. Create your own working copy and Git repository, or use the instructor-provided repository. Keep passwords, personal keys, and proprietary vendor downloads out of public commits.</li>
+<li>Open the validated development environment. Record the compiler version and build command. The vendor guide uses the SoC EDS command shell and <code>make</code>; use the course&#39;s verified instructions for your workstation.</li>
+<li>Build the unchanged application and save the complete build log. Confirm that the output targets the assigned ARM Linux system. A successful host build alone does not establish target compatibility.</li>
+<li>Inspect the application&#39;s entry point and startup code with your partner. Identify initialization, command handling, actuator calls, and shutdown behavior. Record whether the application moves joints immediately when launched. Do not invent a dry-run flag; use one only if the supplied program actually implements it.</li>
+<li>Transfer the new executable under a distinct filename. Preserve the known-good executable. Compare the transferred file with the build output using the approved integrity check and record its permissions.</li>
+</ol>
+<p><strong>Checkoff B:</strong> Build log, target format, startup behavior, and backup have been reviewed. Initials/date: ____________________</p>
+<h3>D. Reproduce and recover</h3>
+<ol start="14">
+<li>With the robot supported and the instructor present, run only the approved reference action. Observe whether it starts, accepts the intended command, stops, and exits as documented. If the reference application has no harmless mode, the instructor controls the first powered demonstration.</li>
+<li>Record the application&#39;s output and observable behavior. Separate software success messages from physical observations: “command accepted” and “joint moved” are different pieces of evidence.</li>
+<li>Perform a normal shutdown and a second approved boot. Reproduce the same action without changing the image or configuration. Do not conduct abrupt power-failure tests in this lab.</li>
+<li>Have a teammate follow your README from a clean working copy. Rebuild and transfer again. Resolve missing steps until the teammate can repeat the process without verbal hints.</li>
+</ol>
+<h2>5. Evidence and acceptance tests</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Required evidence</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Two normal boots</td>
+<td>Two dated logs; same intended image/configuration</td>
+<td></td>
+</tr>
+<tr>
+<td>Unchanged source builds</td>
+<td>Build command, compiler version, complete log</td>
+<td></td>
+</tr>
+<tr>
+<td>Transfer integrity</td>
+<td>Matching build and target file identifiers</td>
+<td></td>
+</tr>
+<tr>
+<td>Reference behavior</td>
+<td>Two trials; start, approved action, normal stop</td>
+<td></td>
+</tr>
+<tr>
+<td>Teammate reproduction</td>
+<td>Completed README walkthrough and corrections</td>
+<td></td>
+</tr>
+</tbody></table></div>
+<p>Record any difference between the two trials, even if both appear successful. If repeated builds differ because the build embeds timestamps or paths, identify and document the cause rather than claiming bit-for-bit reproducibility.</p>
+<p><strong>Final hardware checkoff:</strong> The robot is left in the instructor-approved safe state; original files remain recoverable. Initials/date: ____________________</p>
+<h2>6. Explain your results</h2>
+<ol>
+<li>Which evidence proves that the application was cross-compiled correctly? Which evidence proves that it actually ran?</li>
+<li>Which parts of the system can change independently, and which must be versioned together?</li>
+<li>Identify one failure that would be invisible in a Linux success message but visible on the robot.</li>
+<li>What exact steps restore your baseline after an unsuccessful application change?</li>
+</ol>
+<p>Answer here or in your submitted report: __________________________________________</p>
+<h2>7. Troubleshooting</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>First check</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>No console text</td>
+<td>Assigned serial port/settings, cable type, approved power sequence</td>
+</tr>
+<tr>
+<td>Executable will not run</td>
+<td>Target architecture, permissions, linked runtime dependencies</td>
+</tr>
+<tr>
+<td>Build fails immediately</td>
+<td>Validated shell, compiler path, original package structure</td>
+</tr>
+<tr>
+<td>Commands appear ineffective</td>
+<td>Correct controller process and matching FPGA baseline</td>
+</tr>
+<tr>
+<td>Unexpected motion or protective shutdown</td>
+<td>Stop; preserve logs; ask the instructor to inspect the setup</td>
+</tr>
+</tbody></table></div>
+<p>Do not bypass protection, substitute unverified power equipment, or repeatedly restart a faulting robot.</p>
+<h2>8. Submit and demonstrate</h2>
+<p>Submit a README, system diagram, baseline inventory, two boot logs, build log, transfer check, brief reference-action record, answers, and an individual contribution statement. Include the source changes, if any were necessary, as a small reviewable diff. Do not redistribute vendor files unless their license permits it.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Assessment</th>
+<th align="right">Points</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Setup, baseline inventory, and safe procedure</td>
+<td align="right">20</td>
+</tr>
+<tr>
+<td>Successful documented build and deployment</td>
+<td align="right">25</td>
+</tr>
+<tr>
+<td>Repeatable reference demonstration</td>
+<td align="right">20</td>
+</tr>
+<tr>
+<td>Reproduction README and recovery procedure</td>
+<td align="right">20</td>
+</tr>
+<tr>
+<td>Analysis and individual explanation</td>
+<td align="right">15</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td align="right"><strong>100</strong></td>
+</tr>
+</tbody></table></div>
+<p><strong>x496 extension:</strong> Compare two clean builds or two deployment methods. Quantify build or deployment time for three trials, explain variation, and recommend a reproducibility improvement without changing the robot&#39;s baseline architecture.</p>
+<p><strong>Optional AI use:</strong> You may ask an assistant to explain build messages or improve documentation. Record the tool, purpose, suggestions accepted, and evidence used to verify them. Each student must explain the startup path and recovery procedure without relying on an assistant.</p>
+<h2>References</h2>
+<ul>
+<li><a href="https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=238&No=1334&PartNo=4#contents">Terasic SpiderX resources: manuals, source, and Linux image</a>.</li>
+<li><a href="https://www.terasic.com.tw/cgi-bin/page/archive_download.pl?Language=English&No=1334&FID=df828d3309665f13eb1da625a1eb4d2a">Terasic Spider Programming Guide</a>.</li>
+</ul>
+</main><footer>University of Hawaiʻi at Mānoa, ECE x396/x496. Curriculum planning release, December 18, 2026.</footer></body></html>

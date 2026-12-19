@@ -1,0 +1,266 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Lab 6: Sensing and Conservative Motion Supervision | SpiderX</title><style>
+:root{color-scheme:light;--ink:#182b35;--muted:#516570;--accent:#00695b;--line:#d4e0e2;--paper:#fff;--wash:#f1f7f7}
+*{box-sizing:border-box}body{margin:0;background:var(--wash);color:var(--ink);font:17px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:#005c70;text-underline-offset:3px}nav{max-width:1100px;margin:auto;padding:22px 32px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:14px}nav .spacer{flex:1}button{font:inherit;color:white;background:var(--accent);border:0;padding:8px 15px;border-radius:5px;cursor:pointer}
+main{max-width:960px;margin:0 auto 50px;background:white;border:1px solid var(--line);padding:48px 60px;box-shadow:0 8px 30px #18303808}h1{font-size:2.05rem;line-height:1.18;margin:0 0 24px;font-weight:750;letter-spacing:-.025em}h2{font-size:1.35rem;line-height:1.3;margin:36px 0 12px;border-top:1px solid var(--line);padding-top:22px}h3{font-size:1.1rem;line-height:1.35;margin:24px 0 10px}p,ul,ol{margin:10px 0 16px}li{padding-left:3px;margin:7px 0}blockquote{border-left:4px solid var(--accent);margin:18px 0;padding:2px 20px;color:var(--muted)}code{background:#edf3f3;border-radius:3px;padding:2px 4px;font-size:.88em;overflow-wrap:anywhere}pre{background:#eff4f5;border:1px solid var(--line);border-radius:5px;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.83em;line-height:1.5}pre code{padding:0;background:none}.table-wrap{overflow-x:auto;margin:20px 0}table{border-collapse:collapse;width:100%;font-size:.9rem;line-height:1.45}th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top;min-width:105px}th{background:#eaf3f2;font-weight:700}tr:nth-child(even) td{background:#fafcfc}footer{max-width:960px;margin:20px auto 50px;font-size:13px;color:var(--muted);padding:0 24px}hr{border:0;border-top:1px solid var(--line);margin:28px 0}a,td{overflow-wrap:anywhere}
+@media(max-width:700px){body{font-size:16px}nav{padding:16px 18px;gap:10px}main{margin:0;border-left:0;border-right:0;padding:28px 20px}h1{font-size:1.7rem}th,td{padding:8px;font-size:14px}nav .spacer{display:none}}
+@media print{@page{size:letter;margin:.8in}body{background:white;font:11pt/1.3 Georgia,"Times New Roman",serif;color:black}nav,footer{display:none}main{border:0;box-shadow:none;padding:0;margin:0;max-width:none}h1{font-size:18pt}h2{font-size:14pt;margin-top:20pt;padding-top:0;border:0}h3{font-size:12pt}h1,h2,h3{break-after:avoid}p,li{orphans:3;widows:3}.table-wrap{overflow:visible}table{font-size:10pt;line-height:1.25}thead{display:table-header-group}tr{break-inside:avoid}th,td{min-width:0;padding:6pt}pre{font-size:9pt;break-inside:avoid}a{color:black;text-decoration:none}}
+</style></head><body><nav aria-label="Workbook navigation"><a href="https://gustybear.github.io/projects/x96_robotics_spiderx/">← SpiderX course</a><span class="spacer"></span><a href="SpiderX_Lab_06_Sensing.pdf">PDF</a><a href="SpiderX_Lab_06_Sensing.docx">Editable Word</a><a href="SpiderX_Lab_06_Sensing.md">Markdown</a><button onclick="window.print()">Print workbook</button></nav><main><h1>Lab 6: Sensing and Conservative Motion Supervision</h1>
+<p><strong>SpiderX student workbook | Weeks 9-10 | ECE x396/x496</strong></p>
+<p>Team: ____________________  Members: ____________________  Date: ____________________</p>
+<p>Convert DE10-Nano accelerometer readings into stationary or slow-motion tilt estimates, then use them to request a conservative halt. Demonstrate measured supervision; do not claim dynamic balance control.</p>
+<p><strong>Planning release:</strong> The instructor must commission the sensor interface and approve motion limits. Budget 12-16 hours, including scheduled labs: static calibration in Week 9; filtering, supervision, and evaluation in Week 10.</p>
+<h2>Learning objectives</h2>
+<ul>
+<li>Trace raw sensor readings through axis mapping, units, bias correction, filtering, and a decision.</li>
+<li>Quantify repeatability and error against independently measured static poses.</li>
+<li>Explain why walking acceleration can corrupt an accelerometer-only tilt estimate.</li>
+<li>Implement hysteresis, dwell time, invalid-data handling, and a bounded halt request.</li>
+<li>Separate sensing accuracy, software response time, and physical stopping behavior.</li>
+</ul>
+<h2>Preparation and equipment</h2>
+<p>Complete Labs 1-5; retain the working image, joint calibration, gait controller, and recovery procedure. Use SpiderX, its onboard I2C accelerometer, approved power, stand, console, and an independent angle reference. Document the reference resolution. No additional robot sensor is required.</p>
+<p>The instructor supplies the verified sensor model, orientation, interface, scale settings, and sampling method. Do not copy another board&#39;s addresses or scale factors. Keep servo-card protections active; begin with motion inhibited and the body supported.</p>
+<h2>Prelab questions</h2>
+<ol>
+<li>Draw the sensor axes and robot body axes. Which signs or permutations connect them?</li>
+<li>What does an accelerometer measure while stationary? What additional contribution appears during walking?</li>
+<li>Explain why commanding a servo angle does not measure its actual joint angle.</li>
+<li>Predict how a low-pass filter changes noise and response delay.</li>
+<li>Propose separate enter and exit thresholds for a tilt event. Explain the need for dwell time and explicit operator rearming.</li>
+</ol>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Configuration item</th>
+<th>Verified value</th>
+<th>Evidence or file</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Sensor model and interface</td>
+<td>__________</td>
+<td>__________</td>
+</tr>
+<tr>
+<td>Raw format and configured range</td>
+<td>__________</td>
+<td>__________</td>
+</tr>
+<tr>
+<td>Conversion to m/s^2</td>
+<td>__________</td>
+<td>__________</td>
+</tr>
+<tr>
+<td>Body-axis mapping</td>
+<td>__________</td>
+<td>__________</td>
+</tr>
+<tr>
+<td>Sample interval and stale-data bound</td>
+<td>__________</td>
+<td>__________</td>
+</tr>
+</tbody></table></div>
+<h2>Procedure A: Acquire and validate static data</h2>
+<ol>
+<li>Locate the approved accelerometer reader, its range setting, return values, and error handling. Preserve the unchanged version.</li>
+<li>Log raw x/y/z, converted body-axis acceleration, monotonic target timestamps, and validity flags. Include units, sensor configuration, and application revision.</li>
+<li>Collect 200 stationary samples. Compute mean, standard deviation, interval median, and largest interval. Nominal sample rate does not establish actual acquisition timing.</li>
+<li>With motors inhibited, change one known body-axis orientation at a time. Confirm signs and dominant components before proceeding.</li>
+<li>Perform the instructor-approved bias calibration. A level-only measurement cannot determine every axis scale and bias independently. Use multiple known orientations for calibration if permitted, or explicitly label the result a limited offset correction. Record the procedure and calibration coefficients.</li>
+<li>Use a separate validation set of five stable poses: level, positive and negative roll, and positive and negative pitch, all within approved fixture angles. Acquire three repeated records per pose. Do not use the validation samples to choose calibration coefficients.</li>
+</ol>
+<p>For the body-axis convention x forward, y left, and z upward, a common gravity-based estimate is <code>roll = atan2(ay, az)</code> and <code>pitch = atan2(-ax, sqrt(ay*ay + az*az))</code>. Confirm the signs against your sensor convention; accelerometer output conventions can differ. Convert radians to degrees when reporting degrees. These estimates assume acceleration is dominated by gravity and are unsuitable for unrestricted dynamic orientation.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Pose and reference angle</th>
+<th>Run 1 estimate</th>
+<th>Run 2 estimate</th>
+<th>Run 3 estimate</th>
+<th>Mean error</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Level: ______ deg</td>
+<td>______</td>
+<td>______</td>
+<td>______</td>
+<td>______</td>
+</tr>
+<tr>
+<td>Roll positive: ______ deg</td>
+<td>______</td>
+<td>______</td>
+<td>______</td>
+<td>______</td>
+</tr>
+<tr>
+<td>Roll negative: ______ deg</td>
+<td>______</td>
+<td>______</td>
+<td>______</td>
+<td>______</td>
+</tr>
+<tr>
+<td>Pitch positive: ______ deg</td>
+<td>______</td>
+<td>______</td>
+<td>______</td>
+<td>______</td>
+</tr>
+<tr>
+<td>Pitch negative: ______ deg</td>
+<td>______</td>
+<td>______</td>
+<td>______</td>
+<td>______</td>
+</tr>
+</tbody></table></div>
+<p><strong>Checkoff A:</strong> Demonstrate all five poses, explain axis signs, and show fifteen independent records with units and timestamps. Agree on a static-error target with the instructor before evaluating the final data; this target is a course design requirement, not a manufacturer specification.</p>
+<h2>Procedure B: Filter and define the supervisor</h2>
+<ol>
+<li>Implement a first-order low-pass filter using the measured sample interval: <code>alpha = dt/(tau + dt)</code>, then <code>filtered = previous + alpha*(sample - previous)</code>. Apply it consistently to the acceleration components before computing tilt. Record tau and initialization behavior.</li>
+<li>Plot raw and filtered estimates for a slow fixture change. Measure the time to cross a chosen threshold and explain the noise-delay tradeoff. Do not tune solely for a smooth plot.</li>
+<li>Write a decision table with NORMAL, HALT_REQUESTED, and LATCHED_HOLD states. An out-of-band estimate sustained for the selected dwell time requests a halt. The lower release threshold permits recovery evaluation, but returning in-band does not automatically resume walking.</li>
+<li>Treat read failures, nonfinite values, implausible acceleration magnitude, and stale timestamps explicitly. Evaluate stale-data deadlines from a periodic monotonic timer even when no sample arrives; use bounded or nonblocking acquisition so a blocked read cannot suspend this check. Track the last confirmed new sample using a documented data-ready indication, sample counter, or verified driver behavior. Repeated register reads alone cannot prove sensor freshness. If freshness cannot be established, state that limitation and halt rather than claiming healthy sensing. Select limits from measured stationary behavior and the approved operating envelope. Invalid data must not silently become zero tilt.</li>
+<li>Replay recorded data and synthetic boundary cases with motion disabled. Include threshold equality, repeated crossings, an isolated spike, a sustained excursion, a missing sample interval, and a sensor-read error.</li>
+<li>Connect the supervisor to the Lab 5 gait controller. A request may finish a permitted short movement to an approved support configuration, but must meet a predeclared maximum halt delay. If the controller cannot reach that configuration within the bound, enter the defined fault response and require operator intervention.</li>
+</ol>
+<p>Do not command an automatic stand-up sequence while the body is tipped or its support is uncertain. Cutting PWM may release support and collapse the robot. The operator must be able to support the body and use the physical power disconnect when required.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Design parameter</th>
+<th>Proposed value</th>
+<th>Reason</th>
+<th>Approved value</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Filter time constant</td>
+<td>______</td>
+<td>______</td>
+<td>______</td>
+</tr>
+<tr>
+<td>Enter/exit tilt thresholds</td>
+<td>______</td>
+<td>______</td>
+<td>______</td>
+</tr>
+<tr>
+<td>Dwell time</td>
+<td>______</td>
+<td>______</td>
+<td>______</td>
+</tr>
+<tr>
+<td>Stale-data deadline</td>
+<td>______</td>
+<td>______</td>
+<td>______</td>
+</tr>
+<tr>
+<td>Maximum halt delay</td>
+<td>______</td>
+<td>______</td>
+<td>______</td>
+</tr>
+</tbody></table></div>
+<h2>Procedure C: Evaluate the response</h2>
+<ol>
+<li>Test the complete software path on the stand first. Inject a sensor event through a clearly marked test interface; do not physically tip a walking robot to create an event.</li>
+<li>Perform three repetitions each of a valid threshold event, stale-data event, and ordinary operator halt. Record detection and halt acknowledgments on the same target clock. An acknowledgment proves controller state, not physical joint arrival.</li>
+<li>After instructor checkoff, compare the same approved slow gait in shadow and active supervision modes, with logging enabled in both. Shadow mode records would-trigger events without changing motion; active mode requests the approved halt. Keep ordinary operator stopping and existing protections available in both. Use identical surface, stride, load, and observation method. Save at least three runs per condition. Label shadow false-trigger counts separately from active false-halt counts, using external observation and the declared event definition.</li>
+<li>Report the maximum observed software halt delay, event-detection success count, false-halt count, and static-angle error. If measuring physical stopping time, define the external observation method and its timing uncertainty separately.</li>
+</ol>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Event or condition</th>
+<th>Trials passed/total</th>
+<th>Maximum delay</th>
+<th>False halts</th>
+<th>Evidence file</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Threshold event</td>
+<td>____ / 3</td>
+<td>______ ms</td>
+<td>______</td>
+<td>______</td>
+</tr>
+<tr>
+<td>Stale data</td>
+<td>____ / 3</td>
+<td>______ ms</td>
+<td>______</td>
+<td>______</td>
+</tr>
+<tr>
+<td>Operator halt</td>
+<td>____ / 3</td>
+<td>______ ms</td>
+<td>______</td>
+<td>______</td>
+</tr>
+<tr>
+<td>Slow gait, shadow supervisor</td>
+<td>____ / 3</td>
+<td>______ ms</td>
+<td>______ false triggers</td>
+<td>______</td>
+</tr>
+<tr>
+<td>Slow gait, active supervisor</td>
+<td>____ / 3</td>
+<td>______ ms</td>
+<td>______ false halts</td>
+<td>______</td>
+</tr>
+</tbody></table></div>
+<p><strong>Checkoff B:</strong> All injected events must produce the specified response within the approved bound, with no automatic restart. Report failures rather than discarding them.</p>
+<h2>Analysis, troubleshooting, and extension</h2>
+<p>Explain the worst static error and its reference uncertainty; identify whether filtering changes bias; compare halt delays with and without dwell time; and explain why a walking tilt spike may reflect translation rather than body rotation. If axes appear reversed, inspect the coordinate transform. If values saturate, check configured range and raw decoding. If the supervisor chatters, inspect validity, hysteresis, dwell timing, and filter lag before changing thresholds.</p>
+<p>For x496, compare two supervisory designs using identical replay data and physical trials. Quantify detection delay and false halts, or move an independent stale-data monitor into FPGA logic. Document the additional interface and verify its failure behavior before enabling servos.</p>
+<h2>Submission and assessment</h2>
+<p>Submit source and revision ID, configuration/calibration sheet, fifteen static records, raw-versus-filtered plots, replay tests, supervisor decision table, response measurements, a short demonstration, and individual contributions. If AI assisted development, include the relevant suggestion, your review, an identified risk or correction, and the actual test evidence; an AI explanation is not verification.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Assessment</th>
+<th>Points</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Sensor configuration, calibration, and units</td>
+<td>20</td>
+</tr>
+<tr>
+<td>Static validation and uncertainty</td>
+<td>20</td>
+</tr>
+<tr>
+<td>Filter and supervisory logic</td>
+<td>25</td>
+</tr>
+<tr>
+<td>Fault tests and measured response</td>
+<td>20</td>
+</tr>
+<tr>
+<td>Reproducibility, analysis, and individual explanation</td>
+<td>15</td>
+</tr>
+<tr>
+<td>Total</td>
+<td>100</td>
+</tr>
+</tbody></table></div>
+<h2>Sources and local records</h2>
+<p><a href="https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=238&No=1334&PartNo=4#contents">Terasic SpiderX resources</a> and the <a href="https://www.terasic.com.tw/cgi-bin/page/archive_download.pl?Language=English&No=1334&FID=df828d3309665f13eb1da625a1eb4d2a">Spider Programming Guide</a> provide the baseline. Use the installed configuration and approved calibration. These are planned tests, not completed validation.</p>
+</main><footer>University of Hawaiʻi at Mānoa, ECE x396/x496. Curriculum planning release, December 18, 2026.</footer></body></html>

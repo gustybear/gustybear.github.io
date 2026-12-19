@@ -1,0 +1,246 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Lab 4: Linux-to-FPGA Control | SpiderX</title><style>
+:root{color-scheme:light;--ink:#182b35;--muted:#516570;--accent:#00695b;--line:#d4e0e2;--paper:#fff;--wash:#f1f7f7}
+*{box-sizing:border-box}body{margin:0;background:var(--wash);color:var(--ink);font:17px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:#005c70;text-underline-offset:3px}nav{max-width:1100px;margin:auto;padding:22px 32px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:14px}nav .spacer{flex:1}button{font:inherit;color:white;background:var(--accent);border:0;padding:8px 15px;border-radius:5px;cursor:pointer}
+main{max-width:960px;margin:0 auto 50px;background:white;border:1px solid var(--line);padding:48px 60px;box-shadow:0 8px 30px #18303808}h1{font-size:2.05rem;line-height:1.18;margin:0 0 24px;font-weight:750;letter-spacing:-.025em}h2{font-size:1.35rem;line-height:1.3;margin:36px 0 12px;border-top:1px solid var(--line);padding-top:22px}h3{font-size:1.1rem;line-height:1.35;margin:24px 0 10px}p,ul,ol{margin:10px 0 16px}li{padding-left:3px;margin:7px 0}blockquote{border-left:4px solid var(--accent);margin:18px 0;padding:2px 20px;color:var(--muted)}code{background:#edf3f3;border-radius:3px;padding:2px 4px;font-size:.88em;overflow-wrap:anywhere}pre{background:#eff4f5;border:1px solid var(--line);border-radius:5px;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.83em;line-height:1.5}pre code{padding:0;background:none}.table-wrap{overflow-x:auto;margin:20px 0}table{border-collapse:collapse;width:100%;font-size:.9rem;line-height:1.45}th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top;min-width:105px}th{background:#eaf3f2;font-weight:700}tr:nth-child(even) td{background:#fafcfc}footer{max-width:960px;margin:20px auto 50px;font-size:13px;color:var(--muted);padding:0 24px}hr{border:0;border-top:1px solid var(--line);margin:28px 0}a,td{overflow-wrap:anywhere}
+@media(max-width:700px){body{font-size:16px}nav{padding:16px 18px;gap:10px}main{margin:0;border-left:0;border-right:0;padding:28px 20px}h1{font-size:1.7rem}th,td{padding:8px;font-size:14px}nav .spacer{display:none}}
+@media print{@page{size:letter;margin:.8in}body{background:white;font:11pt/1.3 Georgia,"Times New Roman",serif;color:black}nav,footer{display:none}main{border:0;box-shadow:none;padding:0;margin:0;max-width:none}h1{font-size:18pt}h2{font-size:14pt;margin-top:20pt;padding-top:0;border:0}h3{font-size:12pt}h1,h2,h3{break-after:avoid}p,li{orphans:3;widows:3}.table-wrap{overflow:visible}table{font-size:10pt;line-height:1.25}thead{display:table-header-group}tr{break-inside:avoid}th,td{min-width:0;padding:6pt}pre{font-size:9pt;break-inside:avoid}a{color:black;text-decoration:none}}
+</style></head><body><nav aria-label="Workbook navigation"><a href="https://gustybear.github.io/projects/x96_robotics_spiderx/">← SpiderX course</a><span class="spacer"></span><a href="SpiderX_Lab_04_Linux_FPGA.pdf">PDF</a><a href="SpiderX_Lab_04_Linux_FPGA.docx">Editable Word</a><a href="SpiderX_Lab_04_Linux_FPGA.md">Markdown</a><button onclick="window.print()">Print workbook</button></nav><main><h1>Lab 4: Linux-to-FPGA Control</h1>
+<p>ECE x396/x496 SpiderX Laboratory Workbook</p>
+<p>Weeks 5-6. Plan for 12-16 hours total, including scheduled laboratory time. Complete Labs 1-3 first.</p>
+<p><strong>Planning release, December 18, 2026.</strong> The instructor must commission the supplied hardware/software pair and confirm the local interface sheet before students actuate the robot. This workbook reports no completed hardware testing.</p>
+<p>Team: __________  Students: __________  Robot ID: __________  Date: __________</p>
+<h2>Your task</h2>
+<p>Build a small C/C++ command application that turns validated joint requests into documented FPGA register operations. Demonstrate correct rejection of invalid requests, bounded commands on a supported robot, and an honest measurement of software and electrical timing. Carry the calibration from Lab 2 and the waveform checks from Lab 3 into one reproducible system.</p>
+<p>The reference SpiderX application runs on the DE10-Nano ARM processor under Linux; FPGA PWM controllers drive 18 servos. Use the actual supplied design and <a href="https://www.terasic.com.tw/cgi-bin/page/archive_download.pl?Language=English&No=1334&FID=df828d3309665f13eb1da625a1eb4d2a">Terasic programming guide</a> to trace the interface. Register addresses, units, and access behavior must come from the commissioned package, not a generic DE10 example.</p>
+<p>The core exercise uses the verified vendor PWM peripheral. Lab 3&#39;s teaching module has its own signal contract and does not automatically implement the vendor register map. Integrating it requires a matching memory-mapped adapter, documented software interface, and verified FPGA build; treat this as an extension unless the instructor supplies that integration.</p>
+<h2>Learning objectives</h2>
+<ul>
+<li>Trace a request from a command-line argument through software, the HPS bridge, an FPGA register, and a PWM output.</li>
+<li>Implement a testable interface with explicit units, bounds, and error handling.</li>
+<li>Explain why a successful write or PWM update does not establish physical joint position.</li>
+<li>Measure timing with defined events and compatible clocks.</li>
+</ul>
+<h2>Equipment and preparation</h2>
+<p>Use the commissioned SpiderX, support stand, reachable power disconnect, approved power arrangement, console/Ethernet connection, Lab 2 calibration, and Lab 3 waveform evidence. Reserve a logic analyzer or oscilloscope for the electrical check. Use the validated toolchain and reference source package; preserve the working image and bitstream.</p>
+<p>Before touching hardware, answer:</p>
+<ol>
+<li>What units does your program accept, and what units does the target register use?</li>
+<li>Which information changes if the FPGA design is rebuilt with a different peripheral layout?</li>
+<li>Why can two sequential writes produce an intermediate robot pose?</li>
+<li>What can a software timestamp prove about a servo command? What remains unobserved?</li>
+</ol>
+<p>Pre-lab notes: __________________________________________________________</p>
+<h2>Part A: Recover the interface contract</h2>
+<ol>
+<li>Record the application commit, FPGA build identifier, generated-header version, Linux image identifier, compiler, and calibration-file revision. Confirm with the instructor that they form a compatible pair.</li>
+<li>Follow one channel through the source: parser, command conversion, access function, bridge address calculation, peripheral instance, register decoding, and output connection. Record file names and line references in your notebook.</li>
+<li>Determine access width, alignment, byte-versus-word offsets, signedness, valid range, reset behavior, and whether each register is readable, writable, or has side effects. A readback value may be a command mirror, not a measurement.</li>
+<li>Complete an interface row for each distinct register type and a separate mapping for all 18 calibrated joints. Reuse the Lab 2 physical channel map; do not infer left/right symmetry.</li>
+</ol>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Interface item</th>
+<th>Source file or diagram</th>
+<th>Verified value/units</th>
+<th>Reviewer/date</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Bridge base and span</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Peripheral offset and access width</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Channel index to physical joint</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Command encoding and bounds</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Reset, enable, and status behavior</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Update/latching semantics</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table></div>
+<p><strong>Checkoff A:</strong> The instructor can trace one selected joint end to end using your records. Every address and limit has a source; unresolved fields block hardware writes.</p>
+<h2>Part B: Separate validation from hardware access</h2>
+<ol start="5">
+<li>Create three small components: input parsing, command validation/conversion, and a transport interface. The transport has a mock implementation and a hardware implementation. Use the instructor-approved access method; do not introduce arbitrary physical-memory writes or change system permissions.</li>
+<li>Provide a dry-run mode that emits the intended channel, converted value, units, and rejection reason without opening hardware. Validate every element of a multi-joint request before issuing any write. Reject an entire malformed request rather than applying a valid prefix.</li>
+<li>Reject nonnumeric input, non-finite values, missing fields, unknown channels, duplicate channels, and commands outside the calibrated range. Use conversion types that cannot silently wrap. Log rejected input separately from accepted commands.</li>
+<li>Add a bounded sequence mode with an explicit maximum step size and dwell interval approved from Lab 2. Start disabled. Require an explicit operator enable, preserve the servo card protections, and define the normal stop action before testing.</li>
+</ol>
+<p>Suggested control flow, expressed as pseudocode:</p>
+<pre><code class="language-text">parse the complete request
+validate every channel, value, and transition
+if any check fails: reject without a hardware write
+convert using the verified calibration and register units
+if dry_run: record planned operations
+otherwise: use the approved transport and record its result
+</code></pre>
+<p>This is an application structure, not a claim that the vendor interface supports atomic multi-channel updates. If the reference interface updates channels separately, document its order and possible intermediate states. A student-designed staging/commit interface is an extension and needs its own RTL verification.</p>
+<h2>Part C: Test without actuator motion</h2>
+<ol start="9">
+<li>Run at least 12 documented software cases. Include interior values, both valid boundaries, values just outside both boundaries, bad channel, duplicate channel, empty request, missing field, malformed number, non-finite value, and a mixed valid/invalid request. Add further cases when these categories require separate inputs.</li>
+<li>Use a mock write log to verify exact channel/value ordering. The acceptance condition is zero writes for every rejected request, correct conversions for every accepted request, and no partial write sequence from a validation failure.</li>
+<li>Run the logic-only electrical check approved in Lab 3. Verify register-to-output behavior at two interior settings and one safe boundary. The servo power state and probe connection must follow the instructor&#39;s fixture procedure; do not move cables while energized.</li>
+</ol>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Test ID and input class</th>
+<th>Expected writes/result</th>
+<th>Observed result</th>
+<th>Pass and evidence</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Valid interior</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Valid boundaries</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Invalid range/channel</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Malformed/mixed request</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Electrical waveform</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table></div>
+<p><strong>Checkoff B:</strong> Present passing mock tests, matching interface versions, and waveform captures before enabling a joint.</p>
+<h2>Part D: Integrate on the supported robot</h2>
+<ol start="12">
+<li>Support the body so the tested leg cannot carry weight or strike the bench. Keep hands clear. Reconfirm the calibrated neutral, conservative motion bounds, and maximum increment with the instructor.</li>
+<li>Execute a single approved joint command, then a three-command sequence around neutral. Stop for unexpected direction, mechanical interference, unusual heating, protection trips, or uncommanded motion. Do not increase limits to force a demonstration.</li>
+<li>Demonstrate a short, slow sequence on one leg. Record intended commands and visually observed behavior separately. Coordinate additional channels only after the instructor checks intermediate poses. A graceful stop may hold a supported pose; emergency power removal can release support, so keep the body secured.</li>
+</ol>
+<h2>Part E: Measure the interface</h2>
+<ol start="15">
+<li>Measure at least 30 software command-service intervals using one monotonic clock on the target Linux processor. Define both timestamp locations precisely. Report minimum, median, maximum, and sample count. These intervals exclude unobserved bridge/FPGA/servo activity.</li>
+<li>For electrical latency, observe a verified request marker and the relevant PWM transition on the same instrument timebase. The marker must represent a defined event in your implementation; document marker overhead and probe resolution. If no trustworthy marker is available, report PWM timing only and mark command-to-PWM latency unmeasured. Never subtract unrelated host and FPGA timestamps.</li>
+</ol>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Quantity and event definition</th>
+<th>Samples</th>
+<th>Median</th>
+<th>Maximum</th>
+<th>Instrument/resolution</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Software command-service interval</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Electrical interval, if observable</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>PWM period and high time</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table></div>
+<p><strong>Checkoff C:</strong> Show the bounded sequence, stop behavior, and timing evidence. Explain which measurements concern software, electrical output, and physical motion.</p>
+<h2>Analysis and submission</h2>
+<p>Answer in your report:</p>
+<ol>
+<li>What mismatch would be most dangerous if software headers and bitstream came from different builds?</li>
+<li>Can your current interface guarantee simultaneous updates? Support your answer with the design.</li>
+<li>Which latency variation comes from Linux scheduling, and which conclusions does your evidence not support?</li>
+<li>What remains unknown about actual joint position after a valid command?</li>
+</ol>
+<p>Submit source and build instructions; completed interface and test worksheets; calibration reference; mock test output; waveform captures; timing data; a short demonstration record; and individual contribution statements. Record AI-assisted changes, explain the accepted code, and identify the tests that checked it. AI use is optional.</p>
+<h2>Assessment and extension</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Points</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Traceable interface and version record</td>
+<td>20</td>
+</tr>
+<tr>
+<td>Parser, conversion, and rejection tests</td>
+<td>25</td>
+</tr>
+<tr>
+<td>Supported hardware integration and stop behavior</td>
+<td>25</td>
+</tr>
+<tr>
+<td>Timing methods and interpretation</td>
+<td>20</td>
+</tr>
+<tr>
+<td>Reproducibility and individual explanation</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Total</td>
+<td>100</td>
+</tr>
+</tbody></table></div>
+<p>For x496, add a staged-command/commit interface or compare two verified scheduling strategies. Demonstrate malformed-request handling and characterize the additional resource or timing cost. This extends the same rubric; it does not excuse missing core tests.</p>
+<h2>Troubleshooting</h2>
+<ul>
+<li><strong>Wrong joint moves:</strong> stop, support the body, and recheck the complete channel map before another write.</li>
+<li><strong>Write succeeds but output does not change:</strong> check enable state, bitstream/header pairing, units, and documented latching behavior.</li>
+<li><strong>Intermittent timing:</strong> separate host scheduling from electrical timing; save raw observations before changing priorities.</li>
+<li><strong>Protection shutdown:</strong> preserve the protection, inspect the mechanical load and approved power arrangement, and ask the instructor to diagnose the cause.</li>
+</ul>
+<p>Reference files and revisions are available from the <a href="https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=238&No=1334&PartNo=4#contents">Terasic resources page</a>.</p>
+</main><footer>University of Hawaiʻi at Mānoa, ECE x396/x496. Curriculum planning release, December 18, 2026.</footer></body></html>

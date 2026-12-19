@@ -1,0 +1,316 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SpiderX Semester Curriculum | SpiderX</title><style>
+:root{color-scheme:light;--ink:#182b35;--muted:#516570;--accent:#00695b;--line:#d4e0e2;--paper:#fff;--wash:#f1f7f7}
+*{box-sizing:border-box}body{margin:0;background:var(--wash);color:var(--ink);font:17px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:#005c70;text-underline-offset:3px}nav{max-width:1100px;margin:auto;padding:22px 32px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:14px}nav .spacer{flex:1}button{font:inherit;color:white;background:var(--accent);border:0;padding:8px 15px;border-radius:5px;cursor:pointer}
+main{max-width:960px;margin:0 auto 50px;background:white;border:1px solid var(--line);padding:48px 60px;box-shadow:0 8px 30px #18303808}h1{font-size:2.05rem;line-height:1.18;margin:0 0 24px;font-weight:750;letter-spacing:-.025em}h2{font-size:1.35rem;line-height:1.3;margin:36px 0 12px;border-top:1px solid var(--line);padding-top:22px}h3{font-size:1.1rem;line-height:1.35;margin:24px 0 10px}p,ul,ol{margin:10px 0 16px}li{padding-left:3px;margin:7px 0}blockquote{border-left:4px solid var(--accent);margin:18px 0;padding:2px 20px;color:var(--muted)}code{background:#edf3f3;border-radius:3px;padding:2px 4px;font-size:.88em;overflow-wrap:anywhere}pre{background:#eff4f5;border:1px solid var(--line);border-radius:5px;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.83em;line-height:1.5}pre code{padding:0;background:none}.table-wrap{overflow-x:auto;margin:20px 0}table{border-collapse:collapse;width:100%;font-size:.9rem;line-height:1.45}th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top;min-width:105px}th{background:#eaf3f2;font-weight:700}tr:nth-child(even) td{background:#fafcfc}footer{max-width:960px;margin:20px auto 50px;font-size:13px;color:var(--muted);padding:0 24px}hr{border:0;border-top:1px solid var(--line);margin:28px 0}a,td{overflow-wrap:anywhere}
+@media(max-width:700px){body{font-size:16px}nav{padding:16px 18px;gap:10px}main{margin:0;border-left:0;border-right:0;padding:28px 20px}h1{font-size:1.7rem}th,td{padding:8px;font-size:14px}nav .spacer{display:none}}
+@media print{@page{size:letter;margin:.8in}body{background:white;font:11pt/1.3 Georgia,"Times New Roman",serif;color:black}nav,footer{display:none}main{border:0;box-shadow:none;padding:0;margin:0;max-width:none}h1{font-size:18pt}h2{font-size:14pt;margin-top:20pt;padding-top:0;border:0}h3{font-size:12pt}h1,h2,h3{break-after:avoid}p,li{orphans:3;widows:3}.table-wrap{overflow:visible}table{font-size:10pt;line-height:1.25}thead{display:table-header-group}tr{break-inside:avoid}th,td{min-width:0;padding:6pt}pre{font-size:9pt;break-inside:avoid}a{color:black;text-decoration:none}}
+</style></head><body><nav aria-label="Workbook navigation"><a href="https://gustybear.github.io/projects/x96_robotics_spiderx/">← SpiderX course</a><span class="spacer"></span><a href="SpiderX_Curriculum.pdf">PDF</a><a href="SpiderX_Curriculum.docx">Editable Word</a><a href="SpiderX_Curriculum.md">Markdown</a><button onclick="window.print()">Print workbook</button></nav><main><h1>SpiderX Semester Curriculum</h1>
+<p>Proposed ECE x396 / x496 project sequence, University of Hawaii at Manoa</p>
+<p>Planning release: December 18, 2026. Eight labs across 15 teaching weeks. Course enrollment, credit, meeting times, and equipment allocation remain to be announced. The workbooks are teaching materials; their procedures have not yet been tested on the local robot. An instructor must complete the hardware profile and commission the matched reference system before student actuation.</p>
+<h2>Course purpose</h2>
+<p>Build a walking robot while learning how embedded software and FPGA logic cooperate. Begin with the supplied working system, progress through single-joint control and verified digital timing, and finish with a measured improvement to the integrated robot. Each lab produces an artifact used by the next lab, so students build one coherent system over the semester.</p>
+<p>The intended students have introductory C/C++, digital logic, and basic Verilog preparation. ECE 260 and ECE 361 experience is useful. Basic Linux commands and Git are introduced during the first lab. This is an advanced companion to the Pico W project; the early labs provide a controlled entry point to the more complex platform.</p>
+<h2>Hardware basis and scope</h2>
+<p>The <a href="https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=238&No=1334">Terasic SpiderX overview</a> describes a six-legged robot with 18 servo motors, a DE10-Nano controller, and FPGA-generated PWM. The <a href="https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=238&No=1334&PartNo=2#contents">official specifications</a> identify MG996R servos, an I2C accelerometer, and a servo card with voltage/current protection. Linux runs the robot application; programmable logic provides actuator timing.</p>
+<p>The required sequence uses the existing robot, accelerometer, serial console or Ethernet, and reference source. It does not depend on an added camera, distance sensor, ROS installation, new boot image, or an AI subscription. A compatible Bluetooth dongle can be used for an optional communications extension. Rulers, a protractor or inclinometer, a support stand, and a shared oscilloscope or logic analyzer supply external measurements.</p>
+<p>Students must distinguish commanded joint angle from measured joint angle. The stock servo command connection does not establish external joint-position feedback. Accelerometer-derived tilt is useful when stationary or moving slowly, but walking acceleration can distort it. The presence of motor-card protection does not establish that Linux can log current or voltage; verify an interface before claiming such measurements.</p>
+<h2>Semester map</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Lab</th>
+<th>Weeks</th>
+<th>Student task</th>
+<th>Evidence carried forward</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1. Bring-up and reproducibility</td>
+<td>1</td>
+<td>Boot the reference image, use the console, and rebuild the unchanged Linux application.</td>
+<td>Hardware inventory, version record, boot/build logs, recovery procedure.</td>
+</tr>
+<tr>
+<td>2. Servo calibration</td>
+<td>2</td>
+<td>Map channels to physical joints and characterize bounded, slow single-joint commands.</td>
+<td>Approved 18-joint mapping, calibration table, direction and conservative limits.</td>
+</tr>
+<tr>
+<td>3. FPGA PWM</td>
+<td>3-4</td>
+<td>Design and simulate a bounded PWM channel, then measure an isolated output.</td>
+<td>Testbench, timing evidence, pin/clock review, enable and reset behavior.</td>
+</tr>
+<tr>
+<td>4. Linux-FPGA integration</td>
+<td>5-6</td>
+<td>Trace the real register interface and implement validated software commands.</td>
+<td>Interface contract, mock tests, measured command behavior and coordinated updates.</td>
+</tr>
+<tr>
+<td>5. Kinematics and gaits</td>
+<td>7-8</td>
+<td>Model a leg, check a foot trajectory, and compare conservative gait settings.</td>
+<td>Geometry model, supported trajectory checks, repeated traversal results.</td>
+</tr>
+<tr>
+<td>6. Sensing and supervision</td>
+<td>9-10</td>
+<td>Calibrate accelerometer interpretation and add a bounded tilt-aware response.</td>
+<td>Static-pose validation, filtering comparison, threshold and failure tests.</td>
+</tr>
+<tr>
+<td>7. Teleoperation and timeouts</td>
+<td>11-12</td>
+<td>Add command handling, telemetry, explicit arming, and communication-loss handling.</td>
+<td>State-machine tests, delay measurements, documented failure coverage.</td>
+</tr>
+<tr>
+<td>8. Integrated capstone</td>
+<td>13-15</td>
+<td>Propose, implement, and evaluate one focused system improvement.</td>
+<td>Reproducible release, baseline comparison, demonstration, report and contributions.</td>
+</tr>
+</tbody></table></div>
+<p>The schedule contains 15 teaching weeks, with Lab 8 serving as the final project. Holidays and exam periods are mapped to the actual course calendar when the offering is scheduled. No calendar dates are implied by these week numbers.</p>
+<h2>Weekly rhythm and scaffolding</h2>
+<p>Plan approximately 6-8 hours per student per week, including a suggested two-hour supervised session, two to three hours of implementation and analysis, and two to three hours of preparation, testing, and documentation. These are planning estimates, not approved credit-hour requirements. Teams of two or three are recommended, subject to hardware availability. Rotate the operator, test observer, and recorder roles; combine observer/recorder for a two-person team.</p>
+<p>For each two-week lab, use the first week for models, software tests, and simulation, and the second for supervised hardware measurement and analysis. A shared kit can support staggered hardware bookings while other teams work with mocks and saved data. Hardware access should be scheduled before each lab begins. Demonstration time is not a substitute for individual understanding.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Instructor scaffolding</th>
+<th>Student responsibility</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Labs 1-2</td>
+<td>Working image, application, verified wiring, safe initial pose and limits.</td>
+<td>Reproduce, map, measure, and explain the supplied system.</td>
+</tr>
+<tr>
+<td>Labs 3-4</td>
+<td>Known clocks/pins, baseline HDL/headers, integration example and rollback image.</td>
+<td>Design one timing block, trace interfaces, write tests and bounded commands.</td>
+</tr>
+<tr>
+<td>Labs 5-7</td>
+<td>Baseline gait, measurement area, approved sensor access and stop policy.</td>
+<td>Select parameters, compare alternatives, integrate supervision and communications.</td>
+</tr>
+<tr>
+<td>Lab 8</td>
+<td>Scope review, scheduled checkpoint and demonstration area.</td>
+<td>Define a question, justify a change, evaluate it, and produce a reproducible release.</td>
+</tr>
+</tbody></table></div>
+<p>An electrical or software checkoff is required before enabling an experimental actuator output. Demonstrating walking early does not waive the interface, calibration, or measurement work.</p>
+<h2>Learning outcomes and assessment</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Outcome</th>
+<th>Primary evidence</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Explain the processor, FPGA, sensor, and actuator roles.</td>
+<td>Labs 1 and 4 system/interface diagrams.</td>
+</tr>
+<tr>
+<td>Design and verify deterministic digital timing.</td>
+<td>Lab 3 tests, waveforms, pin/clock constraints and measured PWM.</td>
+</tr>
+<tr>
+<td>Implement robust hardware-software interfaces.</td>
+<td>Lab 4 software validation, register trace and invalid-command tests.</td>
+</tr>
+<tr>
+<td>Relate geometry and joint commands to observed motion.</td>
+<td>Labs 2 and 5 calibration and trajectory measurements.</td>
+</tr>
+<tr>
+<td>Use sensing while stating measurement limitations.</td>
+<td>Lab 6 static-pose errors and supervised response evaluation.</td>
+</tr>
+<tr>
+<td>Analyze timing and fault behavior across layers.</td>
+<td>Lab 7 command-loss and latency evidence.</td>
+</tr>
+<tr>
+<td>Evaluate a design against a reproducible baseline.</td>
+<td>Lab 8 repeated trials, results and individual contribution review.</td>
+</tr>
+</tbody></table></div>
+<p>Each workbook includes a 100-point rubric for that lab. The following proposed weights turn those scores into a semester total; final adoption belongs in the approved course syllabus.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Lab</th>
+<th>Semester weight</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>8%</td>
+</tr>
+<tr>
+<td>2</td>
+<td>8%</td>
+</tr>
+<tr>
+<td>3</td>
+<td>12%</td>
+</tr>
+<tr>
+<td>4</td>
+<td>12%</td>
+</tr>
+<tr>
+<td>5</td>
+<td>15%</td>
+</tr>
+<tr>
+<td>6</td>
+<td>12%</td>
+</tr>
+<tr>
+<td>7</td>
+<td>13%</td>
+</tr>
+<tr>
+<td>8</td>
+<td>20%</td>
+</tr>
+<tr>
+<td>Total</td>
+<td>100%</td>
+</tr>
+</tbody></table></div>
+<p>Semester score = sum of each lab score out of 100 multiplied by its fractional weight. Pair each team submission with a short individual explanation and contribution record. Apply the rubric to the submitted evidence; an undocumented claim of successful operation does not earn measurement credit. An unsafe or unverified hardware setup pauses actuation until corrected, while simulation and analysis can continue.</p>
+<p>Students in x396 complete the core sequence and a focused final improvement. Students in x496 complete the same core and an instructor-approved extension that compares implementations or adds a substantive hardware-software feature. Select an extension with the instructor; students are not required to complete every extension listed in the workbooks. The extension should replace an equivalent portion of the capstone scope, rather than silently doubling the workload. Advanced extensions may include inverse kinematics, an independent FPGA watchdog, or command buffering with a measured timing comparison.</p>
+<h2>Common workbook and submission format</h2>
+<p>Every workbook contains a goal, prerequisites, prelab questions, procedures, data tables, acceptance checks, analysis prompts, deliverables, troubleshooting, and a rubric. Students should answer in the editable workbook or in a clearly cross-referenced report. Save raw measurements, including unsuccessful trials; add columns or rows when the experiment requires them. Workbook blanks are for local configuration or student observations, never fabricated example results.</p>
+<p>A suggested team repository has directories named <code>docs</code>, <code>src</code>, <code>rtl</code>, <code>sim</code>, <code>calibration</code>, <code>data</code>, and <code>results</code>. Use a tag or commit identifier for each submission. Keep proprietary or licensed vendor files according to their supplied terms; link to the official download and record the local version rather than automatically republishing the vendor package.</p>
+<p>Each submission includes the lab identifier; students and roles; code revision; hardware/software versions; approved configuration; test procedure; raw data; a concise interpretation; deviations; and individual contributions. For logs, label timestamps with their clock domain and units. For plots, include axes, units, trial counts, and the tested configuration. Report electrical timing separately from mechanical response.</p>
+<h2>AI-assisted work</h2>
+<p>An AI coding assistant is optional throughout the sequence. It can help explain source, suggest a test, or draft a small change. Each student remains responsible for the code and must be able to explain it. Record meaningful AI assistance, inspect the resulting changes, and provide tests that would expose an incorrect answer. Do not submit generated waveforms, invented measurements, or untested code as experimental evidence. A student choosing not to use AI completes the same technical objectives.</p>
+<h2>Instructor commissioning before release</h2>
+<p>Obtain the source, manuals, and matching image from <a href="https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=238&No=1334&PartNo=4#contents">Terasic resources</a>. The existing project page identifies the <code>spider_linux_app_18.1</code> application and SoC EDS 18.1 baseline. Verify these against the actual package and its <a href="https://www.terasic.com.tw/cgi-bin/page/archive_download.pl?Language=English&No=1334&FID=df828d3309665f13eb1da625a1eb4d2a">Programming Guide</a>. Preserve a recoverable image and unchanged FPGA configuration before modifying either layer. Legacy names in documentation must not determine the DE10-Nano pin assignments.</p>
+<ol>
+<li>Record the kit revision, source release, boot image identifier, application compiler and FPGA tool versions. Confirm the actual lab workstation can compile the baseline and access the serial and JTAG interfaces. Mac users need access to the validated development host.</li>
+<li>Inspect assembly, cabling, power connectors, strain relief, body support, and the reachable disconnect. Follow the manufacturer&#39;s power routing; adapter voltage labels do not specify a safe voltage for every board or motor rail.</li>
+<li>Reproduce reference operation, then establish a conservative supported pose, per-joint software bounds, and a limited floor-test area. Do not locate limits by deliberately stalling a motor.</li>
+<li>Verify the actual FPGA clock, counter semantics, pin assignments, register address units, and software mappings. Provide source locations and values in the profile below; do not make students guess them from a generic servo tutorial.</li>
+<li>Confirm an accelerometer access path on the supplied image and its axis orientation, range, scale, and update behavior. Define a sample-logging method and approve static/slow-motion tests.</li>
+<li>Define hold, disarm, emergency disconnect, and recovery behavior. Removing servo drive may let the body collapse. A software timeout cannot protect against every failure of its own process; document the independent protection actually present.</li>
+<li>Pilot the eight lab procedures on the local configuration, adjust time estimates and thresholds, and retain representative reference results privately for TA preparation. Record the date and approver. Publish a revision when commissioning changes a procedure.</li>
+</ol>
+<h2>Local hardware profile</h2>
+<p>Complete one profile per robot before Lab 1 and update it after approved configuration changes. The instructor supplies initial limits for Lab 2; students then refine the documented calibration within those bounds. Detailed 18-channel measurements belong in Lab 2.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Required field</th>
+<th>Approved value or source location</th>
+<th>Verified by / date</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Kit ID, DE10-Nano and servo-card revisions</td>
+<td>____________________</td>
+<td>____________________</td>
+</tr>
+<tr>
+<td>Vendor package and image identifier</td>
+<td>____________________</td>
+<td>____________________</td>
+</tr>
+<tr>
+<td>Baseline application and FPGA build revisions</td>
+<td>____________________</td>
+<td>____________________</td>
+</tr>
+<tr>
+<td>Host OS, compiler, Quartus and simulator versions</td>
+<td>____________________</td>
+<td>____________________</td>
+</tr>
+<tr>
+<td>Console settings and target-access instructions</td>
+<td>____________________</td>
+<td>____________________</td>
+</tr>
+<tr>
+<td>Power connections and startup/shutdown order</td>
+<td>____________________</td>
+<td>____________________</td>
+</tr>
+<tr>
+<td>Reference pose and initial joint bounds</td>
+<td>____________________</td>
+<td>____________________</td>
+</tr>
+<tr>
+<td>Joint/channel/pin-map file</td>
+<td>____________________</td>
+<td>____________________</td>
+</tr>
+<tr>
+<td>PWM clock, frame period, counter convention</td>
+<td>____________________</td>
+<td>____________________</td>
+</tr>
+<tr>
+<td>Initial pulse bounds and maximum step/rate</td>
+<td>____________________</td>
+<td>____________________</td>
+</tr>
+<tr>
+<td>Register/header source, address units and span</td>
+<td>____________________</td>
+<td>____________________</td>
+</tr>
+<tr>
+<td>Reset, output inhibit and hold behavior</td>
+<td>____________________</td>
+<td>____________________</td>
+</tr>
+<tr>
+<td>Accelerometer interface, axes, scale and range</td>
+<td>____________________</td>
+<td>____________________</td>
+</tr>
+<tr>
+<td>Timeout and maximum safe-stop delay</td>
+<td>____________________</td>
+<td>____________________</td>
+</tr>
+<tr>
+<td>Sensor stale-data and tilt-response thresholds</td>
+<td>____________________</td>
+<td>____________________</td>
+</tr>
+<tr>
+<td>Approved floor area and permitted gait/stride</td>
+<td>____________________</td>
+<td>____________________</td>
+</tr>
+<tr>
+<td>Recovery image, procedure and verification</td>
+<td>____________________</td>
+<td>____________________</td>
+</tr>
+<tr>
+<td>Commissioning completion and release revision</td>
+<td>____________________</td>
+<td>____________________</td>
+</tr>
+</tbody></table></div>
+<h2>Capstone directions</h2>
+<p>Choose one question that can be answered with the available hardware and a controlled comparison. Examples include changing a gait parameter to reduce lateral drift; reducing PWM-update jitter with a documented buffer; improving tilt-trigger behavior while measuring false triggers; or comparing command handling under host load. Extra sensors are optional only after their availability, interface voltage, and time cost are approved.</p>
+<p>Use at least five trials per configuration in the final comparison, report all attempts, and state the limited generality of a small experiment. Lab 8 supplies the proposal, prototype, final evaluation and demonstration worksheets. A successful capstone explains why the change helped, failed, or made a tradeoff, with enough evidence for another team to reproduce the conclusion.</p>
+</main><footer>University of Hawaiʻi at Mānoa, ECE x396/x496. Curriculum planning release, December 18, 2026.</footer></body></html>
