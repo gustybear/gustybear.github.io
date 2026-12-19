@@ -1,13 +1,13 @@
 {{- define "main" -}}
 
-<div class="facility-list-page">
+<div class="facility-list-page facility-directory">
   <div class="facility-split-layout">
     <!-- Left Side - Image Display -->
     <div class="facility-images-section">
       <div class="image-container top-image">
         <img id="topImage" alt="" class="facility-display-image" hidden>
       </div>
-      <div class="image-container bottom-image">
+      <div class="image-container bottom-image" hidden>
         <img id="bottomImage" alt="" class="facility-display-image" hidden>
       </div>
     </div>
@@ -33,7 +33,7 @@
               {{ $page := . }}
               {{ with .Params.image }}
                 {{ $topFilename := .filename_top | default .filename }}
-                {{ $bottomFilename := .filename_bottom | default .filename }}
+                {{ $bottomFilename := .filename_bottom }}
                 {{ with $topFilename }}
                   {{ $topResource := $page.Resources.GetMatch . }}
                   {{ if not $topResource }}
@@ -86,3 +86,4 @@
 {{ partial "directory-script.html" . }}
 
 {{- end -}}
+

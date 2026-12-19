@@ -1,5 +1,6 @@
 {{/* Load component CSS before the shared design tokens and layout rules. */}}
 {{ $styles := slice (resources.Get "css/article.css") }}
+{{ $styleVariant := "" }}
 {{ if and (eq .Section "team") .IsPage }}
   {{ $styles = $styles | append (resources.Get "css/profile.css") }}
 {{ else if eq .Section "team" }}
@@ -12,9 +13,10 @@
 {{ with .File }}
   {{ if eq .Path "projects/x96_robotics_spiderx/index.md" }}
     {{ $styles = $styles | append (resources.Get "css/spiderx.css") }}
+    {{ $styleVariant = "-spiderx" }}
   {{ end }}
 {{ end }}
-{{ $css := $styles | resources.Concat (printf "css/site-%s-%s.css" (.Section | default "home") .Kind) | minify | fingerprint }}
+{{ $css := $styles | resources.Concat (printf "css/site-%s-%s%s.css" (.Section | default "home") .Kind $styleVariant) | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}" crossorigin="anonymous">
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">

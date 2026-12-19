@@ -7,6 +7,7 @@ project_type: x96
 date: 2026-12-18T08:00:00-10:00
 authors:
   - Yao Zheng
+  - cho-hao-yu
 tags:
   - x96 project
   - robotics

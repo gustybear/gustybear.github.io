@@ -15,6 +15,7 @@ date: 2025-10-29T04:14:54-08:00
 authors:
   - Galen Sasaki
   - Yao Zheng
+  - cho-hao-yu
 
 tags:
   - x96 project

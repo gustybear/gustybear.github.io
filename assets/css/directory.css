@@ -187,6 +187,40 @@
   transform: translateX(5px);
 }
 
+/* Facilities use a single preview unless a distinct second image is supplied. */
+.facility-directory .image-container[hidden] {
+  display: none;
+}
+
+.facility-directory .facility-images-section.single-image {
+  height: auto;
+  max-height: none;
+  align-self: start;
+}
+
+.facility-directory .single-image .image-container {
+  flex: none;
+  width: 100%;
+}
+
+.facility-directory .single-image .facility-display-image {
+  display: block;
+  height: auto;
+  object-fit: contain;
+}
+
+.facility-directory .facility-section > .section-title {
+  border-left: 0 !important;
+  padding-left: 0;
+}
+
+.facility-directory .facility-item,
+.facility-directory .facility-card-link:hover .facility-item,
+.facility-directory .facility-card-link:focus-visible .facility-item {
+  padding: 1.5rem;
+  border-radius: var(--site-radius);
+}
+
 /* Responsive Design */
 @media (max-width: 1200px) {
   .decorative-bg {
@@ -296,3 +330,4 @@
     font-size: 1.3rem;
   }
 }
+
