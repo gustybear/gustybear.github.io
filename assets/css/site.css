@@ -177,3 +177,53 @@ section.blox-collection img.project-card-image-contained {
   padding: clamp(1rem, 2vw, 1.5rem);
   transform: none;
 }
+
+/* More room for the proposed How to Fix Everything course's dense schedule. */
+.article-single-page.course-wide-tables {
+  max-width: 1440px;
+  gap: clamp(1rem, 2vw, 1.75rem);
+}
+.course-wide-tables .article-content-container {
+  padding: clamp(1.125rem, 2.5vw, 2rem);
+}
+@media (min-width: 1025px) {
+  .course-wide-tables .article-toc {
+    width: 220px;
+    flex: 0 0 220px;
+  }
+}
+.course-wide-tables .article-content table {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.course-wide-tables .article-content table :is(th, td) {
+  vertical-align: top;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+/* Give the two descriptive columns enough room; keep the week/level compact. */
+.course-wide-tables .article-content table:has(thead th:nth-child(3)) :is(th, td):first-child {
+  width: 7%;
+  min-width: 4.75rem;
+  white-space: nowrap;
+}
+.course-wide-tables .article-content table:has(thead th:nth-child(3)) :is(th, td):nth-child(2) {
+  width: 45%;
+  min-width: 16rem;
+}
+.course-wide-tables .article-content table:has(thead th:nth-child(3)) :is(th, td):nth-child(3) {
+  width: 48%;
+  min-width: 18rem;
+}
+/* Keep longer logistics entries readable without forcing the whole page wider. */
+.course-wide-tables .article-content #tentative-logistics + table :is(th, td):first-child {
+  width: 25%;
+  min-width: 11rem;
+}
+.course-wide-tables .article-content #tentative-logistics + table :is(th, td):nth-child(2) {
+  width: 75%;
+  min-width: 19rem;
+}
