@@ -1,14 +1,16 @@
 ---
 draft: false
-title: "MONET: Millimeter-wave Communication and Sensing Integration"
+title: "MONET: Machine Intelligence for Open Network Communications, Edge Computing, and Target Sensing"
 
 subtitle: "Vertically Integrated Project (VIP), Spring 2022 - present"
 
-summary: "This VIP project aims to develop mmWave communication systems with integrated radar sensing functionality in cellular networks and Wi-Fi networks for drone detection, physiological sensing, smart RAN, etc."
+summary: "Integrate communication, sensing, edge computing, and machine intelligence for intelligent wireless networks and applications."
 
 tags:
 - vip-project
 - integrated sensing and communication
+- edge computing
+- machine intelligence
 - drone detection
 - physiological sensing
 - recent-project
@@ -23,7 +25,7 @@ authors:
 
 image:
   filename: featured.png
-  focal_point: Smart
+  focal_point: Center
   preview_only: true
 
 links:
@@ -32,7 +34,7 @@ links:
 ---
 ---
 ## Executive Summary
-Imagine a future where our wireless devices do more than just talk to each other. They can also "see" and "feel" their surroundings, gathering valuable information about the environment. This is the promise of Integrated Sensing and Communication (ISAC), and millimeter-wave (mmWave) frequencies are the key to unlocking its full potential. Leveraging the abundant bandwidth at mmWave band (30GHz ~ 300GHz), which are currently being explored for future generation of wireless communication systems (cellular and Wi-Fi), radar-like precise and multi-target detection can be implemented, with applications in drone detection, physiological monitoring, smart RAN etc. This VIP project, therefore, see to develop new techniques and technologies to make ISAC a reality at mmWave frequencies.
+MONET brings communication, sensing, edge computing, and machine intelligence together in cellular and Wi-Fi networks. Students develop wireless systems that exchange data, sense their surroundings, process observations at the network edge, and make intelligent decisions. Applications include drone detection, physiological monitoring, and intelligent radio access networks (RAN), including mmWave and O-RAN platforms.
 ---
 
 ## Logistics {#logistics}

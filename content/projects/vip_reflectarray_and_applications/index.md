@@ -1,14 +1,16 @@
 ---
 draft: false
-title: "RASRE: Reflectarray and Applications in Smart Radio Environment"
+title: "RASRE: Reconfigurable Arrays for Smart Radio Environments"
 
 subtitle: "Vertically Integrated Project (VIP), Spring 2025 - present"
 
-summary: "This VIP project aims to investigate the fundamental principles of reflectarray operation, develop novel reflectarray architectures and control algorithms, and explore their application in a wide range of wireless communication, sensing, energy transfer, and security scenarios."
+summary: "Design programmable mmWave and terahertz arrays with embedded computing for wireless communication, sensing, energy transfer, and security."
 
 tags:
 - vip-project
 - reflectarray
+- embedded computing
+- terahertz
 - communication
 - sensing
 - 3D print
@@ -28,7 +30,7 @@ authors:
 image:
   filename: featured.png
   filename_top: featured.png
-  focal_point: Smart
+  focal_point: Center
   preview_only: true
 
 links:
@@ -37,7 +39,7 @@ links:
 ---
 ---
 ## Executive Summary
-Reflectarray present a paradigm shift in wireless communication and sensing in mmWave and sub-THz region by offering unprecedented control over the propagation environment. Traditional wireless systems are largely at the mercy of the channel, which can be severely impaired by obstacles, fading, and interference. Reflectarray, however, introduce a new degree of freedom by enabling programmable manipulation of the wireless channel. Through precise control of the reflection and refraction properties of an array of elements, reflectarray can be used to mitigate path loss, combat fading, null interference, and shape radiation patterns, which can be used to enhancing spectral efficiency, energy efficiency, and expanding coverage. This project aims to investigate the fundamental principles of reflectarray operation, develop novel reflectarray architectures and control algorithms, and explore their applications in a wide range of wireless communication, sensing, energy transfer, and security scenarios. 
+RASRE explores programmable reflectarrays and metasurfaces at millimeter-wave and terahertz frequencies. Students co-design RF unit cells, embedded control and computing electronics, and algorithms that adapt electromagnetic wavefronts. Applications include coverage enhancement, interference mitigation, high-resolution sensing, wireless energy transfer, and secure communications.
 ---
 
 ## Logistics {#logistics}
