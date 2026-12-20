@@ -127,6 +127,56 @@ class PageDatesTest(unittest.TestCase):
         prepare(self.root)
         self.assertEqual(self.stamp(self.event), "2026-12-08T03:00:00Z")
 
+    def test_named_static_pages_without_footer_are_independent(self):
+        lab1 = "static/courses/spiderx/SpiderX_Lab_01.html"
+        lab2 = "static/courses/spiderx/SpiderX_Lab_02.html"
+        first_source = '<!doctype html><html><head><title>Lab 1</title></head><body><h1>Lab 1</h1><img src="photo.png?v=1"><a href="SpiderX_Lab_02.html">Next lab</a></body></html>'
+        second_source = '<!doctype html><html><head><title>Lab 2</title></head><body><h1>Lab 2</h1><a href="SpiderX_Lab_01.html">Previous lab</a></body></html>'
+        self.write(lab1, first_source)
+        self.write(lab2, second_source)
+        self.write("static/courses/spiderx/photo.png", "first photo")
+        self.commit("Add lab pages", "2026-12-02T14:00:00Z")
+        self.write(lab1, first_source.replace("<h1>Lab 1</h1>", "<h1>Updated lab 1</h1>"))
+        self.commit("Update only lab 1", "2026-12-03T14:00:00Z")
+        counts = prepare(self.root)
+        self.assertEqual(counts["standalone_pages"], 4)
+        self.assertIn('content="2026-12-03T14:00:00Z"', self.read(lab1))
+        self.assertIn('content="2026-12-02T14:00:00Z"', self.read(lab2))
+        self.assertIn('<footer class="page-dates-footer">', self.read(lab1))
+        self.assertLess(self.read(lab1).index("</footer>"), self.read(lab1).index("</body>"))
+        self.assertEqual(self.read(lab1).count('class="page-last-updated frame"'), 1)
+        self.assertEqual(prepare(self.root)["changed_files"], 0)
+        self.reset_prepared()
+        self.write("static/courses/spiderx/photo.png", "updated photo")
+        self.commit("Update embedded photo", "2026-12-04T14:00:00Z")
+        prepare(self.root)
+        self.assertIn('content="2026-12-04T14:00:00Z"', self.read(lab1))
+        self.assertIn('content="2026-12-02T14:00:00Z"', self.read(lab2))
+        self.reset_prepared()
+        (self.root / "static/courses/spiderx/photo.png").unlink()
+        self.commit("Remove embedded photo", "2026-12-05T14:00:00Z")
+        prepare(self.root)
+        self.assertIn('content="2026-12-05T14:00:00Z"', self.read(lab1))
+        self.assertIn('content="2026-12-02T14:00:00Z"', self.read(lab2))
+
+    def test_static_redirects_and_404_are_not_stamped(self):
+        redirect = '<html><head><meta http-equiv="refresh" content="0;url=/event/"></head></html>'
+        missing = '<html><head><title>Not found</title></head><body>Not found</body></html>'
+        self.write("static/old/index.html", redirect)
+        self.write("static/404.html", missing)
+        self.commit("Add redirects and error page", "2026-12-02T14:00:00Z")
+        self.assertEqual(prepare(self.root)["standalone_pages"], 2)
+        self.assertEqual(self.read("static/old/index.html"), redirect)
+        self.assertEqual(self.read("static/404.html"), missing)
+
+    def test_invalid_static_document_fails_before_any_write(self):
+        self.write("static/broken.html", "<html><body>Incomplete source</body></html>")
+        self.commit("Add broken page fixture", "2026-12-02T14:00:00Z")
+        before = self.read(self.event)
+        with self.assertRaisesRegex(DatePreparationError, "static/broken.html: Standalone page has no closing head"):
+            prepare(self.root)
+        self.assertEqual(self.read(self.event), before)
+
     def test_shallow_checkout_rejected_before_writes(self):
         clone = Path(self.temp.name) / "shallow"
         subprocess.run(["git", "clone", "--depth", "1", self.root.as_uri(), str(clone)],

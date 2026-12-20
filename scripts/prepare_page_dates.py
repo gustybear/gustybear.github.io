@@ -11,10 +11,12 @@ from __future__ import annotations
 
 import argparse
 from datetime import datetime, timezone
+from html.parser import HTMLParser
 from pathlib import Path
 import re
 import subprocess
 import sys
+from urllib.parse import unquote, urlsplit
 from zoneinfo import ZoneInfo
 
 
@@ -103,6 +105,50 @@ def page_url(source: str) -> str:
     return match.group(1).strip("/") if match else ""
 
 
+class StaticPage(HTMLParser):
+    """Read only embedded local assets; navigation links are not dependencies."""
+
+    def __init__(self, source: str):
+        super().__init__()
+        self.redirect = False
+        self.assets: set[str] = set()
+        self.feed(source)
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "meta" and (attrs.get("http-equiv") or "").lower() == "refresh":
+            self.redirect = True
+        if tag == "link" and set((attrs.get("rel") or "").lower().split()) & {"stylesheet", "icon", "preload", "modulepreload"}:
+            if attrs.get("href"):
+                self.assets.add(attrs["href"])
+        if tag in {"img", "script", "source", "video", "audio", "iframe"}:
+            if attrs.get("src"):
+                self.assets.add(attrs["src"])
+            if tag == "video" and attrs.get("poster"):
+                self.assets.add(attrs["poster"])
+        if tag == "object" and attrs.get("data"):
+            self.assets.add(attrs["data"])
+
+
+def static_dependencies(root: Path, page: Path, parsed: StaticPage) -> set[Path]:
+    paths = {page}
+    static_root = (root / "static").resolve()
+    for asset in parsed.assets:
+        url = urlsplit(asset)
+        if url.scheme or url.netloc or not url.path:
+            continue
+        filename = unquote(url.path)
+        candidate = (static_root / filename.lstrip("/")) if filename.startswith("/") else (root / page.parent / filename)
+        try:
+            relative = candidate.resolve().relative_to(static_root)
+        except ValueError:
+            continue
+        # A referenced file may have been deleted: retain its literal Git path so
+        # the deletion still advances the containing page's modification date.
+        paths.add(Path("static") / relative)
+    return paths
+
+
 def replace_marker(source: str, start: str, end: str, contents: str, closing_tag: str) -> str:
     block = start + "\n" + contents + "\n" + end
     if (source.count(start) != source.count(end) or source.count(start) > 1
@@ -118,6 +164,9 @@ def replace_marker(source: str, start: str, end: str, contents: str, closing_tag
 
 
 def standalone_html(source: str, updated: datetime) -> str:
+    for tag in ("head", "body"):
+        if not re.search(r"</" + tag + r"\s*>", source, flags=re.I):
+            raise DatePreparationError(f"Standalone page has no closing {tag} tag")
     # Remove any pre-existing modified-time tags before installing one canonical tag.
     meta_tag = re.compile(r"<meta\b[^>]*>", re.I)
     modified_property = re.compile(r"\bproperty\s*=\s*(?:\"article:modified_time\"|'article:modified_time'|article:modified_time(?=\s|/?>))", re.I)
@@ -131,17 +180,29 @@ def standalone_html(source: str, updated: datetime) -> str:
     label = f"{MONTHS[local.month]} {local.day}, {local.year} at {hour}:{local.minute:02d} {period} HST"
     footer = (f'<p class="page-last-updated frame">Last updated: '
               f'<time datetime="{local.isoformat(timespec="seconds")}">{label}</time></p>')
+    if not re.search(r"</footer\s*>", source, flags=re.I):
+        source = re.sub(r"</body\s*>",
+                        lambda match: '<footer class="page-dates-footer">\n</footer>\n' + match.group(),
+                        source, count=1, flags=re.I)
     return replace_marker(source, FOOTER_START, FOOTER_END, footer, "footer")
 
 
 def prepare(root: Path) -> dict[str, int]:
     root = root.resolve()
     check_history(root)
-    tracked = git(root, "ls-files", "-z", "--", "content").split("\0")
-    pages = sorted(Path(name) for name in tracked if name and Path(name).suffix.lower() in (".md", ".markdown") and (root / name).is_file())
+    tracked = [Path(name) for name in git(root, "ls-files", "-z", "--", "content", "static").split("\0") if name]
+    pages = sorted(path for path in tracked if path.parts[0] == "content" and path.suffix.lower() in (".md", ".markdown") and (root / path).is_file())
     sources = {path: (root / path).read_bytes().decode("utf-8") for path in pages}
+    static_sources: dict[Path, tuple[str, StaticPage]] = {}
+    for path in tracked:
+        if path.parts[0] != "static" or path.suffix.lower() != ".html" or path.name.lower() == "404.html" or not (root / path).is_file():
+            continue
+        source = (root / path).read_bytes().decode("utf-8")
+        parsed = StaticPage(source)
+        if not parsed.redirect:
+            static_sources[path] = (source, parsed)
     workshops = {slug: Path("static") / slug for slug in STATIC_WORKSHOPS
-                 if (root / "static" / slug / "index.html").is_file()}
+                 if Path("static") / slug / "index.html" in static_sources}
     mapped_pages = {page: page_url(source) for page, source in sources.items()
                     if page_url(source) in workshops}
     cache: dict[tuple[str, ...], datetime] = {}
@@ -171,12 +232,17 @@ def prepare(root: Path) -> dict[str, int]:
                     paths.add(workshops[slug])
         writes[page] = inject_git_lastmod(source, utc_iso(latest(paths)))
 
-    for slug, directory in workshops.items():
-        paths = {directory}
-        paths.update(page.parent if page.stem.lower() in ("index", "_index") else page
-                     for page, mapped_slug in mapped_pages.items() if mapped_slug == slug)
-        index = directory / "index.html"
-        writes[index] = standalone_html((root / index).read_bytes().decode("utf-8"), latest(paths))
+    for static_page, (source, parsed) in static_sources.items():
+        paths = static_dependencies(root, static_page, parsed)
+        for slug, directory in workshops.items():
+            if static_page == directory / "index.html":
+                paths.add(directory)
+                paths.update(page.parent if page.stem.lower() in ("index", "_index") else page
+                             for page, mapped_slug in mapped_pages.items() if mapped_slug == slug)
+        try:
+            writes[static_page] = standalone_html(source, latest(paths))
+        except DatePreparationError as error:
+            raise DatePreparationError(f"{static_page}: {error}") from error
 
     # All validation happens before writes, so invalid/shallow history cannot partly stamp a site.
     changed = 0
@@ -186,7 +252,7 @@ def prepare(root: Path) -> dict[str, int]:
         if output != target.read_bytes():
             target.write_bytes(output)
             changed += 1
-    return {"content_pages": len(pages), "standalone_pages": len(workshops), "changed_files": changed}
+    return {"content_pages": len(pages), "standalone_pages": len(static_sources), "changed_files": changed}
 
 
 def main() -> int:
