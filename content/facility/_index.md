@@ -1,6 +1,6 @@
 ---
 title: Facilities
-summary: Research testbeds, design software, and measurement tools.
+summary: Research infrastructure for networking, RF and microwave engineering, chip design, fabrication and testing, and collaborative platforms.
 type: facility
 
 cascade:
