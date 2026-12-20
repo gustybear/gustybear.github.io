@@ -1,9 +1,9 @@
 ---
 title: "ECE 693x (Special Topics): How to Fix Everything — From Electrical Appliances to Integrated Circuits"
 subtitle: "Fall, 2027 (Proposed) — Computer Engineering"
-summary: "A computer engineering approach to diagnosing and repairing systems across the hardware–software stack, from electrical appliances and analog circuits through PCBs, embedded systems, processor architectures, IC testing, semiconductor failure analysis, and intelligent diagnostics."
+summary: "Diagnose and repair systems from appliances to integrated circuits through computer engineering, physical evidence, and human–AI collaboration."
 date: 2026-12-18T00:00:00-10:00
-lastmod: 2026-12-19T00:00:00-10:00
+lastmod: 2026-12-20T00:00:00-10:00
 featured: false
 draft: false
 authors:
@@ -21,7 +21,7 @@ tags:
 - integrated circuits
 - semiconductor failure analysis
 - design for testability
-- AI-assisted diagnostics
+- human-AI collaboration
 categories: []
 projects: []
 ---
@@ -30,11 +30,11 @@ projects: []
 
 # Executive Summary
 
-What happens when an engineered system stops working? How do we diagnose an unfamiliar device without a schematic, locate a fault across multiple layers of abstraction, restore its functionality, and verify that the problem is truly resolved?
+How do we diagnose an unfamiliar device, locate its fault, restore functionality, and prove the repair works?
 
-This course takes a computer engineering approach to troubleshooting, repair, and reliability: follow energy, signals, data and control across the full hardware–software stack. Beginning with electrical appliances, wiring, motors, power and analog electronics, students progress to digital logic, printed circuit boards (PCBs), embedded firmware, processor and memory subsystems, chip packages and integrated circuits (ICs). The electrical foundations remain essential: a software symptom may originate in an unstable rail, damaged connector, timing violation, or a semiconductor fault. The central emphasis is on cross-layer observability, architecture-aware fault localization, verification, and hardware–software co-design for repairability.
+This computer engineering course follows energy, signals, data, and control from **electrical appliances to integrated circuits**. Students investigate faults across circuits, PCBs, firmware, processors, memory, and chip packages, learning to design more testable and repairable systems.
 
-Rather than memorizing repair recipes, students learn a transferable, evidence-driven methodology: **observe, understand, diagnose, repair, verify, and improve.** Each laboratory starts with a real or deliberately fault-injected system; the objective is to justify a diagnosis, not simply to make a device work again.
+Instead of memorizing repair recipes, students collaborate with AI to investigate symptoms, develop hypotheses, plan experiments, and evaluate measurements. The goal is evidence-driven engineering: **observe, understand, diagnose, repair, verify, and improve**.
 
 ## Six Levels of Repair: The Hardware–Software Stack
 
@@ -47,7 +47,7 @@ Rather than memorizing repair recipes, students learn a transferable, evidence-d
 | 5 | Chip packages and integrated circuits | Package interconnects, functional tests, boundary scan, scan chains and on-chip diagnostics |
 | 6 | Semiconductor devices | Device-level degradation, failure mechanisms, physical inspection and reliability |
 
-At the last two levels, **repair** may mean board or package replacement, error correction, redundancy or reconfiguration rather than physical restoration of transistors in a fabricated die. Students learn when repair is possible, when analysis is the appropriate outcome, and when replacement or redesign is justified.
+At chip level, repair may mean replacement, error correction, redundancy, or reconfiguration—not physical restoration of fabricated transistors. Students learn when repair, analysis, or redesign is appropriate.
 
 # Learning Objectives
 
@@ -60,7 +60,7 @@ By the end of the course, students should be able to:
 5. Interpret schematics, datasheets, waveforms, protocol traces, and PCB interconnects.
 6. Relate IC fabrication, packaging, interconnect failure, testability and physical failure mechanisms to observable architectural behavior, including the limits of die-level repair.
 7. Implement and evaluate RTL verification, digital fault injection, design for testability (DFT), fault coverage and hardware–software fault-tolerant recovery on an FPGA or simulator.
-8. Use AI as a diagnostic assistant while independently validating its claims against physical evidence.
+8. Collaborate with AI to generate and challenge fault hypotheses, design tests, and independently validate conclusions against physical evidence.
 9. Document repairs, verify functionality and identify design changes that improve maintainability, reliability and safety.
 
 # Tentative Logistics
@@ -79,13 +79,13 @@ By the end of the course, students should be able to:
 
 # Schedule
 
-The proposed 15 instructional weeks are grouped into four successive modules. The exact calendar and equipment allocation will be determined before the course is offered.
+Proposed 15-week schedule; calendar and equipment allocation TBD.
 
 ## Module I — Electrical and Electromechanical Systems
 
 | Week | Lecture topics | Laboratory challenge |
 | --- | --- | --- |
-| 1 | Laboratory safety, measurement, systems thinking, root-cause analysis and diagnostic evidence | Characterize an unknown low-voltage device; produce a fault-tree and measurement plan |
+| 1 | Safety, measurement, systems thinking, root-cause analysis | Characterize a low-voltage device; build a fault tree and test plan |
 | 2 | Wiring, connectors, switches, fuses, grounding and protective devices | Locate intermittent connections in an isolated low-voltage lamp or wiring trainer |
 | 3 | Power supplies, transformers, motors, relays and battery management | Diagnose a faulty low-voltage motor-driven device or regulated supply trainer |
 
@@ -93,43 +93,43 @@ The proposed 15 instructional weeks are grouped into four successive modules. Th
 
 | Week | Lecture topics | Laboratory challenge |
 | --- | --- | --- |
-| 4 | Passive components, diodes, transistors, MOSFETs and analog amplifiers; analog front ends and digital interfaces | Identify a defective component in a sensor or amplifier interface using measurements and a reference circuit |
-| 5 | Linear and switching regulators, power management ICs, feedback, power sequencing and board-level power integrity | Find an incorrect rail or feedback fault in a current-limited low-voltage regulator; relate the fault to system boot and brownout behavior |
-| 6 | Combinational logic, finite-state machines, clock/reset networks, processor datapaths, memory and timing failures | Use SystemVerilog testbenches, assertions, a logic analyzer and waveforms to isolate a digital subsystem fault |
-| 7 | Microcontrollers and SoCs, boot firmware, device drivers, memory-mapped I/O, sensors, actuators, UART, SPI and I2C | Restore an embedded controller with a fault spanning hardware, firmware, and peripheral communication; validate with a regression test |
-| 8 | RF fundamentals, signal paths, antennas, wireless connectivity and hardware–protocol interfaces | Diagnose a deliberately degraded receive link using authorized bench test equipment; distinguish RF, configuration and protocol faults |
+| 4 | Passives, diodes, transistors, MOSFETs, amplifiers and interfaces | Identify a sensor or amplifier fault using a reference circuit |
+| 5 | Regulators, power management ICs, feedback, sequencing and power integrity | Diagnose a low-voltage, current-limited regulator fault and boot/brownout behavior |
+| 6 | Logic, FSMs, clock/reset, processor datapaths, memory and timing faults | Isolate a digital fault using SystemVerilog tests, assertions and waveforms |
+| 7 | MCUs/SoCs, boot, drivers, MMIO, sensors, actuators, UART/SPI/I2C | Restore an embedded controller across hardware/firmware and run regression tests |
+| 8 | RF, signal paths, antennas, wireless links and protocols | Diagnose a degraded receive link with authorized bench equipment |
 
 ## Module III — Board, Package and Chip Diagnostics
 
 | Week | Lecture topics | Laboratory challenge |
 | --- | --- | --- |
-| 9 | PCB structure, schematics, interconnects, signal and power integrity, solder defects, thermal inspection and component rework | Reconstruct the hardware architecture of an undocumented training board, locate a defect and perform supervised low-voltage rework |
-| 10 | IC architecture, semiconductor fabrication foundations, package types (QFN, BGA, flip-chip), SoCs, chiplets and advanced packaging | Analyze package specimens and reference cross-sections; distinguish board, package and die-level fault hypotheses using architectural interfaces |
-| 11 | DFT, scan chains, JTAG boundary scan, built-in self-test (BIST), test patterns and fault coverage | Implement a small scan/BIST circuit in SystemVerilog; use an authorized FPGA or board boundary-scan exercise |
-| 12 | Stuck-at, open, short, bridging and timing faults; memory error models, ESD, thermal cycling, electromigration and aging | Inject model faults into a reference CPU or memory subsystem; measure diagnostic accuracy, coverage and error propagation |
-| 13 | IC and package failure analysis; optical, thermal, X-ray and acoustic inspection; exploratory THz sensing | Compare reference defect images and non-destructive measurements; propose an inspection plan and explain limitations |
+| 9 | PCBs, schematics, interconnects, signal/power integrity, solder and thermal inspection | Trace an undocumented board; locate a fault and perform supervised low-voltage rework |
+| 10 | IC architecture, fabrication, QFN/BGA/flip-chip, SoCs, chiplets and packaging | Use package specimens and cross-sections to distinguish board/package/die faults |
+| 11 | DFT, scan chains, JTAG, BIST, test patterns and fault coverage | Implement scan/BIST in SystemVerilog; use authorized FPGA or boundary-scan tests |
+| 12 | Stuck-at/open/short/bridging/timing faults, memory errors, ESD, thermal cycling, electromigration and aging | Inject CPU or memory faults; measure accuracy, coverage and error propagation |
+| 13 | IC and package failure analysis; optical, thermal, X-ray and acoustic inspection; exploratory THz sensing | Compare defect images and non-destructive measurements; plan inspection |
 
 ## Module IV — Intelligent Diagnosis and Repair
 
 | Week | Lecture topics | Laboratory challenge |
 | --- | --- | --- |
-| 14 | AI-assisted troubleshooting, evidence ranking, error correction, redundancy, firmware recovery and FPGA reconfiguration | Diagnose a fault-injected FPGA system and demonstrate a verified hardware–software recovery mechanism |
-| 15 | Design for repairability, cost-risk tradeoffs, reliability and verification | Final repair challenge: demonstrate a cross-layer diagnosis, verified intervention and redesign recommendation |
+| 14 | Human–AI collaborative diagnosis, evidence ranking, error correction, redundancy, firmware recovery and FPGA reconfiguration | Collaboratively diagnose an FPGA fault and verify hardware–software recovery |
+| 15 | Design for repairability, cost-risk tradeoffs, reliability and verification | Final challenge: cross-layer diagnosis, verified repair and redesign |
 
 ## Chip Laboratory: FPGA as an Experimental IC
 
-An FPGA provides a controllable environment for studying digital fault models without requiring a fabrication run or invasive work on commercial chips. Students may work with a small CPU datapath, such as an educational RISC-V core, or a simpler digital subsystem.
+Use an FPGA or simulator to study digital faults in a small CPU (e.g., RISC-V) or other subsystem without fabricating or invasively modifying chips.
 
 - **Fault models:** stuck-at logic, corrupt register or memory state, faulty arithmetic output, missing control transitions, and simulated timing errors.
 - **Observability:** test programs, reference models, assertions, waveform traces, scan-style test logic and on-chip logic analyzers.
 - **Recovery:** corrected RTL, error-detecting or correcting memory codes, redundant logic, or FPGA reconfiguration.
 - **Evaluation:** fault-detection and localization accuracy, measured coverage over the injected fault set, functional correctness after recovery, and resource/performance tradeoffs.
 
-Synthetic FPGA faults approximate selected digital failure modes. They do not reproduce the underlying physics of all defects in fabricated silicon.
+FPGA fault models approximate digital symptoms, not all physical silicon defects.
 
 # Diagnostic Methodology
 
-Every lab uses a common engineering workflow.
+Every lab follows a common engineering workflow, with AI collaboration where authorized.
 
 1. **Observe:** Record symptoms, operating conditions, and safety constraints.
 2. **Understand:** Identify system boundaries, energy and signal paths, functional blocks and normal behavior.
@@ -138,7 +138,11 @@ Every lab uses a common engineering workflow.
 5. **Verify:** Repeat functional and regression tests; document residual uncertainty.
 6. **Improve:** Propose changes to make the system more testable, reliable and repairable.
 
-The intellectual foundation includes systems thinking, causal reasoning, Bayesian belief updating, information gain, fault-tree analysis, failure mode and effects analysis (FMEA), and reliability engineering. Graduate work emphasizes quantitative fault coverage, observability, test efficiency, confidence in root-cause inference, and tradeoffs among diagnostic latency, hardware overhead, performance, power and reliability.
+Foundations include systems thinking, causal reasoning, Bayesian updating, information gain, fault trees, FMEA, and reliability. Graduate work quantifies fault coverage, observability, test efficiency, and performance/power/reliability tradeoffs.
+
+## Human–AI Collaboration
+
+AI is a **collaborative diagnostic partner**. Students share observations, ask AI to challenge hypotheses and suggest discriminating tests, then supply new measurements and refine the diagnosis together. Students decide which interventions are safe and justified; physical evidence—not an AI response—determines the conclusion.
 
 # Laboratory Resources
 
@@ -151,15 +155,11 @@ The intellectual foundation includes systems thinking, causal reasoning, Bayesia
 
 ## Broken Device Library
 
-A curated collection of donated, decommissioned or purpose-built faulty equipment will allow students to practice on unfamiliar systems rather than relying exclusively on scripted experiments. Proposed items include low-voltage lamps, fans, audio circuits, battery-powered devices, embedded controllers, wireless modules, obsolete laboratory instruments and fault-injected PCBs.
-
-Each device should be screened by the instructional team, with a known safe operating envelope, a reference functionality check and a documented fault or fault hypothesis for assessment.
+Practice on unfamiliar, screened low-voltage lamps, fans, audio circuits, battery-powered devices, embedded controllers, wireless modules, instruments, and fault-injected PCBs. The instructional team establishes the safe operating envelope, reference functionality, and known fault or hypothesis.
 
 ## Advanced IC Inspection
 
-Optical inspection and non-destructive thermal measurements may be incorporated where equipment is available. X-ray imaging, scanning acoustic microscopy and other specialized failure-analysis techniques would use supervised demonstrations, facility-approved workflows or curated datasets as appropriate. Access to advanced equipment is not assumed.
-
-A research extension could investigate multimodal, non-contact IC or package diagnostics using AI, RF and terahertz sensing. The objective is to evaluate observability and physical limitations, not to claim that such techniques can image arbitrary internal silicon structures or bypass device security.
+Use optical and thermal inspection where available; X-ray, acoustic microscopy, and specialized methods require supervised demonstrations, approved facilities, or curated data. Equipment access is not assumed. Optional research explores AI, RF and THz sensing for non-contact package diagnostics, evaluating physical limits rather than claiming arbitrary silicon imaging or device-security bypass.
 
 # Assessment
 
@@ -174,11 +174,11 @@ The following breakdown is illustrative and subject to approval.
 | Safety and professional practice | 5% |
 | **Total** | **100%** |
 
-During the practical examination, each student receives an unfamiliar, screened malfunctioning device or trainer and is evaluated on the quality of their diagnostic plan, measurement evidence, root-cause reasoning, safe intervention and verification. Successful restoration without a defensible explanation does not earn full credit.
+The individual practical assesses diagnosis, measurements, root-cause reasoning, safe intervention, and verification on an unfamiliar screened device. Restoration alone is insufficient.
 
 # Capstone — The Repair Challenge
 
-Teams select a screened, faulty electrical or electronic system or an approved FPGA fault-injection project. The project should require reasoning across at least two layers of the electrical-to-chip stack, including a computing or control layer wherever feasible. Graduate projects additionally compare alternative diagnostic methods and report quantitative reliability, test coverage or performance results.
+Teams repair a screened faulty system or approved FPGA fault-injection project spanning at least two stack layers, preferably including computing or control. Graduate projects compare diagnostic alternatives and quantify reliability, coverage or performance.
 
 Deliverables include:
 
@@ -195,10 +195,10 @@ Possible projects include a low-voltage appliance controller with a firmware or 
 
 Student laboratories use screened, de-energized or isolated current-limited low-voltage equipment under appropriate supervision. Mains-powered equipment, high-voltage supplies, hazardous batteries, radiation-based inspection and destructive semiconductor processes are excluded from independent student work. Specialized demonstrations require qualified personnel, appropriate facilities, and institutional approval. Students must document safety checks and follow the laboratory's approved procedures before testing or re-energizing a device.
 
-AI tools are permitted where explicitly authorized. Students must disclose their use and independently substantiate diagnostic conclusions; responsibility for safety, test design and engineering decisions remains with the student. Work is limited to equipment and firmware for which the instructional team has authorization.
+AI collaboration is permitted where explicitly authorized. Disclose its contributions and independently verify conclusions. Students retain responsibility for safety, tests, and decisions. Work only on authorized equipment and firmware.
 
 # Relationship to the ECE Curriculum
 
-The course is anchored in computer engineering, building on ECE 260 (digital design), ECE 361 (computer organization), embedded systems, processor architecture, and hardware–software co-design. It also integrates introductory circuit theory, analog electronics, electrical systems, VLSI and semiconductor devices, and RF communications. It reverses the conventional design exercise: instead of starting with a fully specified system, students begin with incomplete information and unexpected behavior.
+The course builds on ECE 260, ECE 361, embedded systems, processor architecture, hardware–software co-design, circuits, electronics, VLSI and RF. It reverses conventional design: students start with incomplete information and unexpected behavior.
 
 The course bridges electrical engineering practice, chip-level testing and physical AI through a common question: **How can we infer a hidden fault from observable evidence, restore a system safely, and make its next generation easier to maintain?**

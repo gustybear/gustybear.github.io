@@ -2,7 +2,7 @@
 title: "Embedded Robotics and FPGA–SoC Design with Terasic SpiderX"
 subtitle: "Proposed x396–x496 project course"
 subtext: "ECE 396 / ECE 496 · Proposed project course"
-summary: "Develop a six-legged robot through embedded Linux, FPGA design, sensing, and motion control. A proposed advanced companion to the x196–x296 Raspberry Pi Pico W project."
+summary: "Build a six-legged robot through FPGA–SoC co-design, embedded Linux, sensing, motion control, and human–AI collaboration."
 project_type: x96
 date: 2026-12-18T08:00:00-10:00
 authors:
@@ -35,11 +35,11 @@ links:
 
 ## Executive Summary
 
-This proposed x396–x496 project course introduces **embedded robotics and FPGA–SoC hardware–software co-design** using the Terasic SpiderX. Students move from programming a microcontroller to designing a system in which Linux software and programmable logic cooperate to control a physical robot.
+Build a walking robot with the Terasic SpiderX while learning **embedded robotics and FPGA–SoC hardware–software co-design**. In this advanced companion to the [Pico W project]({{< relref "/projects/x96_intro_ceng_pico" >}}), teams extend a working reference design, measure its behavior, and demonstrate a reproducible improvement.
 
-The course builds on the practical approach of [Introduction to Computer Engineering with R-Pi Pico W]({{< relref "/projects/x96_intro_ceng_pico" >}}). Teams begin with a working vendor example, then develop and evaluate a gait, sensor interface, or control-system extension. The emphasis is on understanding interfaces, measuring behavior, and producing a reproducible engineering demonstration.
+Students can collaborate with AI throughout the design cycle: explore ideas, develop code and tests, critique results, and refine the system. Students make engineering decisions and validate them on real hardware.
 
-**Status:** Proposed course, with an eight-lab curriculum and individual workbooks available below. Enrollment is capped at **10 students**, with a target of **8 students**, using **four SpiderX kits**. The offering term and registration arrangements remain to be announced. These are planning materials; the instructor must commission the local hardware and toolchain before student actuation.
+**Status:** Proposed x396–x496 project with eight lab workbooks, four kits, and a maximum of 10 students (target: 8). Offering and registration are TBD; the instructor must commission the hardware and toolchain before student actuation.
 
 ## Logistics {#logistics}
 
@@ -67,15 +67,15 @@ By completing the proposed project, students will be able to:
 - Calibrate servo commands, model leg geometry, and implement conservative walking patterns.
 - Integrate sensing and use measurements to improve motion or supervisory control.
 - Compare implementations using latency, repeatability, resource use, and task performance.
-- Maintain a collaborative repository with build instructions, test evidence, and individual contributions.
+- Collaborate with peers and AI, critically review proposed designs, and maintain reproducible code and test evidence.
 
 ## Platform and Development Environment
 
 ### Hardware platform
 
-SpiderX has six legs and 18 MG996R servos. Its DE10-Nano combines a **Cyclone V SoC FPGA (110K logic elements)** with a **dual-core ARM Cortex-A9 processor and 1 GB DDR3**. The FPGA generates servo PWM signals; Linux runs the robot application. A separate servo motor card distributes power and includes current/voltage monitoring and protective shutdown.
+SpiderX has six legs and 18 MG996R servos. Its DE10-Nano combines a **Cyclone V SoC FPGA (110K logic elements)** with a **dual-core ARM Cortex-A9 and 1 GB DDR3**. Linux runs the robot application; the FPGA generates servo PWM. The servo motor card provides power monitoring and protection.
 
-The board provides Ethernet, USB, microSD, an accelerometer, and expansion I/O. Terasic identifies one available 2×20 GPIO header for extensions. Bluetooth teleoperation uses a compatible USB Bluetooth adapter and the Linux Bluetooth stack. See the [official specifications](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=238&No=1334&PartNo=2#contents).
+Interfaces include Ethernet, USB, microSD, an accelerometer, and one available 2×20 GPIO expansion header. Bluetooth requires a compatible USB adapter. See the [official specifications](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=238&No=1334&PartNo=2#contents).
 
 ### Development tools
 
@@ -88,11 +88,11 @@ The board provides Ethernet, USB, microSD, an accelerometer, and expansion I/O. 
 | Verification | RTL simulation, timing analysis, logic analyzer or oscilloscope, and experiment logs | Check correctness in simulation and measure physical behavior |
 | Collaboration | Git/GitHub and a code editor; optional host-side Python analysis | Track changes, review work, and plot experimental results |
 
-The [Spider Programming Guide](https://www.terasic.com.tw/cgi-bin/page/archive_download.pl?Language=English&No=1334&FID=df828d3309665f13eb1da625a1eb4d2a) documents the software build in the SoC EDS command shell using `make`. The FPGA design contains 18 PWM controllers connected to the HPS through Qsys; the supplied boot flow uses `soc_system.rbf` on microSD. The course should preserve a working image and matching hardware/software versions before changes.
+The [Spider Programming Guide](https://www.terasic.com.tw/cgi-bin/page/archive_download.pl?Language=English&No=1334&FID=df828d3309665f13eb1da625a1eb4d2a) documents the SoC EDS `make` build, 18 PWM controllers, Qsys interfaces, and microSD boot flow. Preserve the matching source and a working image.
 
-**Host computer:** Plan for an x86-64 Windows or Linux workstation with the OS supported by the selected tool release. Quartus has no native macOS release; Mac users should use a compatible lab workstation or remote host. Compiler and simulator OS support differ; validate both, along with USB/JTAG and serial access, before the first lab.
+**Host:** Use a supported x86-64 Windows or Linux workstation; Mac users can access a compatible lab host remotely. Verify compiler, simulator, USB/JTAG and serial support.
 
-**Licensing and versions:** Quartus Prime Lite requires no license file, and the published Lite 25.1 package includes Cyclone V support. Questa Altera FPGA Starter is free but requires a zero-cost license. These facts do **not** establish that the complete legacy SpiderX project works unchanged with newer tools. Confirm the supplied Quartus project version and IP, reproduce its baseline, and validate any migration separately. The make-based application workflow does not require adopting the optional DS-5 IDE. See [device support and download](https://www.altera.com/downloads/fpga-development-tools/quartus-prime-lite-edition-design-software-version-25-1-linux), [OS support](https://www.altera.com/developers/software/os-support), and [licensing](https://docs.altera.com/r/docs/683472/26.1/altera-fpga-software-installation-and-licensing/licensing-altera-fpga-software).
+**Tool compatibility:** Quartus Prime Lite supports Cyclone V without a license file; Questa Altera FPGA Starter requires a free license. Legacy SpiderX compatibility with newer releases is unverified: reproduce the original build before migrating. See [downloads](https://www.altera.com/downloads/fpga-development-tools/quartus-prime-lite-edition-design-software-version-25-1-linux), [OS support](https://www.altera.com/developers/software/os-support), and [licensing](https://docs.altera.com/r/docs/683472/26.1/altera-fpga-software-installation-and-licensing/licensing-altera-fpga-software).
 
 ### First working milestone
 
@@ -106,30 +106,28 @@ The resource page currently lists CD-ROM 1.0.1 and Linux Image 1.0. The guide co
 
 ### Practical scope
 
-This platform is well suited to motion control, embedded systems, and hardware timing experiments. The initial course scope uses the supplied Linux system and reference design; ROS integration, a replacement boot image, vision, and machine learning are optional extensions.
+Start with the stock robot and reference design; ROS, vision, machine learning, and replacement boot images are optional extensions. A servo command is not a measured joint angle, and a PWM update is not proof of physical motion. Validate motion with measurements; accelerometer tilt is most reliable during static or slow motion.
 
-A commanded servo angle is not a measured joint angle. Likewise, completion of a PWM update does not prove that a physical joint has reached its target. Students must distinguish electrical timing measurements from mechanical performance and add sensing when feedback is required. Accelerometer-based tilt estimates are most useful in stationary or slow-motion tests; walking acceleration can distort them.
+### Human–AI Collaboration
 
-### AI-Assisted Development
+AI is a **collaborative engineering partner**, not merely a coding tool. Students can work with AI to discuss architectures, co-develop C++/RTL, create testbenches, analyze Quartus reports, and challenge design assumptions.
 
-An optional AI coding assistant in VS Code can help students explain and revise C++/RTL, draft testbenches, and interpret build errors. Quartus provides command-line and Tcl interfaces, allowing a supervised assistant to run the validated build flow and examine actual reports. See [VS Code agent tools](https://code.visualstudio.com/docs/agents/concepts/tools) and [Quartus scripting](https://www.altera.com/developers/software/sof-qts-scripting).
+**Workflow:** define requirements together → explore alternatives → implement and simulate → inspect timing and results → validate on the robot → iterate. Students must explain the design, verify pin assignments, clock constraints and pulse bounds, and approve changes before actuation.
 
-The proposed lab workflow is: define a requirement, inspect an AI-assisted change, run simulation and compilation, examine timing/results, and then validate on the robot. Students remain responsible for explaining their code and checking pin assignments, clock constraints, pulse bounds, and measured behavior before actuating hardware. AI service subscriptions or API usage are separate from the free FPGA tools.
-
-Altera also offers [QuartusIQ](https://www.altera.com/products/software-tools/quartusiq), an AI companion for Quartus Prime Pro with VS Code and MCP integration. Compatibility with the SpiderX Lite/legacy baseline has not been established, so it is not a course dependency.
+Optional [VS Code agents](https://code.visualstudio.com/docs/agents/concepts/tools) can use validated [Quartus scripts](https://www.altera.com/developers/software/sof-qts-scripting). [QuartusIQ](https://www.altera.com/products/software-tools/quartusiq) targets Quartus Pro; compatibility with SpiderX's Lite/legacy baseline is unverified. AI subscriptions are separate from free FPGA tools and are not required.
 
 ## Course Structure
 
-The course develops one robotic system through **eight labs across 15 teaching weeks**, progressing from guided bring-up to an integrated capstone. Lab 8 is the final project. AI-assisted review and validation are optional practices throughout the sequence.
+**Eight labs over 15 teaching weeks**, from guided bring-up to the integrated capstone (Lab 8). Human–AI collaboration is encouraged throughout, subject to available tools and independent verification.
 
-Enrollment is limited to **10 students**, with a target of **8**. Four SpiderX kits support four teams: four pairs at 8 students; three pairs and one team of three at 9; or two pairs and two teams of three at 10. Assign one kit to each team and rotate operating, testing, and documentation roles so every student gets hands-on experience. Plan approximately 6-8 hours per student per week, including supervised laboratory time. For two-week labs, use the first week for models, software tests, and simulation, and the second for supervised measurement and analysis.
+Four kits support four teams of 2–3 students (8–10 total). Rotate operating, testing, and documentation roles. Plan **6–8 hours per student per week**; two-week labs split modeling/simulation and supervised measurement/analysis.
 
 | Level | Proposed project expectation |
 | --- | --- |
 | x396 | Complete the core sequence and implement a focused, measured system improvement. |
 | x496 | Complete the same core and an instructor-approved architectural comparison or substantive hardware-software extension. Select an extension; completing every workbook extension is not required. |
 
-Teams maintain a repository with calibration, source, tests, raw data, and reproduction instructions. Each student explains their technical contribution. The [curriculum guide](../../courses/spiderx/SpiderX_Curriculum.html) includes learning outcomes, assessment weights, pacing, equipment planning, and an instructor commissioning worksheet.
+Teams maintain source, calibration, tests, raw data, and reproduction instructions; each student explains their contribution. See the [curriculum guide](../../courses/spiderx/SpiderX_Curriculum.html) for pacing, assessment, equipment, and commissioning.
 
 ## Lab Schedule
 
@@ -148,7 +146,7 @@ Teams maintain a repository with calibration, source, tests, raw data, and repro
 
 ## Lab Workbooks {#workbooks}
 
-Each workbook includes learning objectives, preparation questions, step-by-step procedures, measurement tables, acceptance tests, instructor checkoffs, analysis questions, a submission checklist, and a 100-point rubric. The Word editions are editable; the PDFs are ready to print. The online editions also support browser printing.
+Each workbook includes objectives, procedures, measurements, acceptance tests, checkoffs, submissions, and a 100-point rubric. Read online, print the PDF, or edit the Word version.
 
 **Start here:** [Curriculum and instructor setup guide](../../courses/spiderx/SpiderX_Curriculum.html) · [Curriculum PDF](../../courses/spiderx/SpiderX_Curriculum.pdf) · [Editable curriculum](../../courses/spiderx/SpiderX_Curriculum.docx).
 
@@ -167,7 +165,7 @@ Each workbook includes learning objectives, preparation questions, step-by-step 
 
 Proposed semester weights for Labs 1-8 are **8%, 8%, 12%, 12%, 15%, 12%, 13%, and 20%**, respectively. These planning weights and the workload estimates require adoption in the course syllabus.
 
-**Hardware preparation:** Use the stock servos and onboard accelerometer for the required sequence. Added cameras, range sensors, ROS, and toolchain migrations are optional extensions. The instructor must complete the local hardware profile and validate the procedures on the actual kit. Pulse limits, pins, register addresses, and power connections must come from that verified configuration. The workbooks do not claim completed hardware testing.
+**Hardware preparation:** The workbooks have not been tested on the local robot. The instructor must verify hardware, pulse limits, pins, register addresses, power connections, and procedures before student use.
 
 ## Final Project Directions
 
@@ -182,11 +180,11 @@ Choose a focused question that can be answered through a working implementation 
 | Teleoperation and telemetry | Command-to-PWM latency and behavior during communication interruptions |
 | Hardware–software partitioning | Compare software scheduling with FPGA timing under processor load |
 
-Each project delivers source code, a system/interface diagram, calibration records, test evidence, quantitative results, a final demonstration, and an individual contribution statement. Measurements of energy or joint position require suitable instrumentation.
+Deliver source code, interface diagram, calibration, test evidence, quantitative results, a demonstration, and individual contributions. Energy and joint-position measurements require suitable instrumentation.
 
 ## Required Lab Components
 
-Four SpiderX kits are available, with one assigned to each of the four teams. This supports the target enrollment of 8 students and the maximum of 10. Each team's setup and shared laboratory equipment include:
+Each team uses one SpiderX kit and shared laboratory equipment:
 
 - A Terasic SpiderX with DE10-Nano and servo motor card.
 - Manufacturer-specified power supply or battery arrangement, microSD card, and card reader.

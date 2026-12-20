@@ -2,7 +2,7 @@
 title: "Introduction to Computer Engineering with R-Pi Pico W"
 subtitle: "x96 Project, Spring 2026 - present"  
 
-summary: "Hands-on introduction to embedded and wireless systems using the Pico platform. Students design small prototypes integrating sensors, hardware, and software, building skills for advanced VIP and capstone projects in automation and intelligent sensing."
+summary: "Learn embedded and wireless systems through Pico W prototyping, teamwork, and human–AI collaboration."
 
 image:
   filename: featured.png
@@ -48,7 +48,12 @@ links:
 
 
 ## Executive Summary
-This project course introduces students to hands-on Computer Engineering (CENG) projects through the Pico platform. Students learn fundamentals of embedded systems, sensors, and wireless communication while designing small-scale prototypes that integrate hardware and software. The course emphasizes practical experimentation, teamwork, and iterative design—preparing students for advanced VIP and capstone projects in automation, robotics, and intelligent sensing systems.
+
+Explore computer engineering with the Raspberry Pi Pico W. Build prototypes that connect sensors, software, and wireless communication through hands-on experiments and teamwork, preparing for advanced VIP and capstone projects.
+
+### Human–AI Collaboration
+
+Students learn to work with AI as a **collaborative engineering partner**: brainstorm designs, co-develop Python code, troubleshoot, and refine prototypes based on real measurements. Students explain their decisions, test their own systems, and verify AI-generated suggestions rather than accepting them automatically.
 
 ## Logistics {#logistics}
 - **CRN**
@@ -79,14 +84,12 @@ Pi Pico (RP2040).
   - Develop personal projects.
   - Seek internships, on-campus jobs, and professional opportunities.
   - Participate in hackathons and engineering competitions.
-* Cultivate creativity and innovation in engineering design.
+* Collaborate with peers and AI, critically evaluate suggestions, and independently verify solutions.
 
 
 # Course Structure
-* Labs: Nine hands-on laboratories.
-* Homework: Assignments for the labs.
-* Final Project: Students will design, develop, and demonstrate a personal project applying the
-concepts learned throughout the course.
+* Nine hands-on labs with related homework.
+* Final project: design, build, and demonstrate an integrated system.
 
 
 # Lab Schedule
@@ -101,7 +104,7 @@ concepts learned throughout the course.
 | **Lab 6: Internet Services and Performance** | Week 7 → Week 8 (first half) | REST APIs and cloud data ingestion<br>Latency and throughput considerations<br>Sensorless “weather station” |
 | **Lab 7: Concurrent and Multicore Systems** | Week 8 (second half) → Week 9 | Multicore programming on Pico W<br>Concurrent sensing and display tasks<br>Synchronization primitives |
 | **Lab 8: Collaborative Software Development** | Week 10 | Git and GitHub workflows<br>Branching, pull requests, and code review<br>Team-based development |
-| **Lab 9: AI-Assisted Development** | Week 11 | AI-assisted coding and refactoring<br>Debugging with AI tools<br>Validation and responsible use |
+| **Lab 9: Human–AI Collaborative Development** | Week 11 | Co-design and iterative coding with AI<br>Collaborative debugging and critique<br>Independent testing and responsible use |
 | **Final Project: Integrated IoT System** | Weeks 12–15 | End-to-end embedded and networked system<br> |
 
 
