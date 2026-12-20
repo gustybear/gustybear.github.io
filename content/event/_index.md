@@ -13,7 +13,7 @@ sections:
   - block: collection
     id: events
     content:
-      title: Events
+      title: ""
       filters:
         folders:
           - event

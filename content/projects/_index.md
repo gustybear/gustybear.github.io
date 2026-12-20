@@ -13,7 +13,7 @@ sections:
   - block: collection
     id: projects
     content:
-      title: Projects
+      title: ""
       filters:
         folders:
           - projects
