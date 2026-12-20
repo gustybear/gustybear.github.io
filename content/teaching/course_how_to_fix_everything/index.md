@@ -1,6 +1,6 @@
 ---
-title: "ECE 693x (Special Topics): How to Fix Everything — From Electrical Appliances to Integrated Circuits"
-subtitle: "Fall, 2027 (Proposed) — Computer Engineering"
+title: "ECE 491x / 693x (Special Topics): How to Fix Everything — From Electrical Appliances to Integrated Circuits"
+subtitle: "Fall 2027 (Proposed) — Stacked Undergraduate and Graduate Course"
 summary: "Diagnose and repair systems from appliances to integrated circuits through computer engineering, physical evidence, and human–AI collaboration."
 date: 2026-12-18T00:00:00-10:00
 lastmod: 2026-12-20T00:00:00-10:00
@@ -26,7 +26,7 @@ categories: []
 projects: []
 ---
 
-> **Fall 2027 course proposal — not yet offered.** ECE 693x is a temporary designation; the suffix (x) will be finalized in consultation with the department. Enrollment, prerequisites, meeting times and university approval are provisional.
+> **Fall 2027 proposal — not yet offered.** ECE 491x / 693x is a proposed stacked undergraduate–graduate course. The matching suffix (C: Circuits or E: Computer Hardware), enrollment, schedule, and approvals remain TBD.
 
 # Executive Summary
 
@@ -63,16 +63,26 @@ By the end of the course, students should be able to:
 8. Collaborate with AI to generate and challenge fault hypotheses, design tests, and independently validate conclusions against physical evidence.
 9. Document repairs, verify functionality and identify design changes that improve maintainability, reliability and safety.
 
+## Undergraduate and Graduate Expectations
+
+| ECE 491x — Undergraduate | ECE 693x — Graduate |
+| --- | --- |
+| Apply established diagnostic methods; locate and verify faults. | Develop and compare diagnostic strategies; quantify uncertainty and fault coverage. |
+| Complete guided laboratory challenges and a reproducible cross-layer repair project. | Complete extended analytical and experimental assignments, including quantitative tradeoff analysis. |
+| Demonstrate practical competency, sound reasoning, and safe engineering. | Critically evaluate relevant literature and defend a more rigorous, independent capstone investigation. |
+
+Both sections share instruction and laboratory activities, with separate syllabi and rubrics reflecting their respective academic levels.
+
 # Tentative Logistics
 
 | Item | Proposed arrangement |
 | --- | --- |
 | Department | Electrical and Computer Engineering, University of Hawaiʻi at Mānoa |
-| Course level | Graduate special topics; qualified upper-division students may be considered subject to applicable approvals |
-| Credits | 3 (proposed) |
-| Format | Two lecture/discussion sessions and one supervised laboratory per week |
+| Course level | ECE 491x: juniors and seniors; ECE 693x: graduate students |
+| Credits | 3 per course (proposed) |
+| Format | Shared lectures and supervised labs; separate level-specific assignments and assessment expectations |
 | Recommended preparation | Circuit analysis, basic electronics, digital design and computer organization (e.g., ECE 260 and ECE 361 or equivalent); programming experience helpful; instructor consent |
-| Course number / CRN | ECE 693x (suffix TBD); CRN TBD |
+| Course number / CRN | ECE 491x / ECE 693x; matching suffix and separate CRNs TBD |
 | Semester | Fall 2027 (proposed) |
 | Schedule and location | TBD |
 | Materials | Instructor-provided notes, component datasheets, device manuals and open technical documentation |
@@ -163,7 +173,7 @@ Use optical and thermal inspection where available; X-ray, acoustic microscopy, 
 
 # Assessment
 
-The following breakdown is illustrative and subject to approval.
+The following breakdown is illustrative for both sections and subject to approval. ECE 693x uses graduate-level assignments, practical examination criteria, and capstone requirements.
 
 | Component | Weight |
 | --- | ---: |
@@ -178,7 +188,7 @@ The individual practical assesses diagnosis, measurements, root-cause reasoning,
 
 # Capstone — The Repair Challenge
 
-Teams repair a screened faulty system or approved FPGA fault-injection project spanning at least two stack layers, preferably including computing or control. Graduate projects compare diagnostic alternatives and quantify reliability, coverage or performance.
+Teams repair a screened faulty system or approved FPGA fault-injection project spanning at least two stack layers, preferably including computing or control. Undergraduate projects demonstrate a justified repair and reproducible verification. Graduate projects additionally compare alternative methods, review relevant literature, and quantify uncertainty, reliability, coverage or performance.
 
 Deliverables include:
 
