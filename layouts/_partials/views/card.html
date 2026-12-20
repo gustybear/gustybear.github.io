@@ -19,10 +19,20 @@
 {{ $showReadMore := .config.show_read_more | default true }}
 {{ $hasMeta := or $showDate $showReadTime $showReadMore }}
 {{ $index := .index }}
+{{ $image_alt := $item.Params.image.alt | default (printf "%s featured image" ($item.Title | plainify)) }}
+{{/* Preserve 3:2 event artwork while keeping the default card ratio elsewhere. */}}
+{{ $thumbnail_size := "800x450" }}
+{{ $thumbnail_aspect := "16 / 9" }}
+{{ $contained_class := "project-card-image-contained" }}
+{{ if eq $item.Params.image.aspect_ratio "3/2" }}
+  {{ $thumbnail_size = "900x600" }}
+  {{ $thumbnail_aspect = "3 / 2" }}
+  {{ $contained_class = "event-card-image-contained" }}
+{{ end }}
 
-<div class="group bg-white/90 dark:bg-zinc-900/90 backdrop-blur-sm rounded-2xl ring-1 ring-zinc-900/5 dark:ring-white/10 shadow-lg overflow-hidden transition-all duration-300 ease-out hover:shadow-xl hover:shadow-blue-500/10 hover:-translate-y-2 focus-within:ring-2 focus-within:ring-blue-500/50" role="article" aria-labelledby="card-title-{{ $item.File.UniqueID }}">
+<div class="site-collection-card group bg-white/90 dark:bg-zinc-900/90 backdrop-blur-sm rounded-2xl ring-1 ring-zinc-900/5 dark:ring-white/10 shadow-lg overflow-hidden transition-all duration-300 ease-out hover:shadow-xl hover:shadow-emerald-500/10 hover:-translate-y-2 focus-within:ring-2 focus-within:ring-emerald-500/50" role="article" aria-labelledby="card-title-{{ $item.File.UniqueID }}">
     <!-- Image Section -->
-    <div class="relative overflow-hidden aspect-[16/9] bg-gradient-to-br from-zinc-100 to-zinc-200 dark:from-zinc-800 dark:to-zinc-900">
+    <div class="relative overflow-hidden bg-gradient-to-br from-zinc-100 to-zinc-200 dark:from-zinc-800 dark:to-zinc-900" style="aspect-ratio: {{ $thumbnail_aspect | safeCSS }};">
       {{ with $item.Params.content_meta }}
         {{ if .trending }}
           <div class="absolute top-3 right-3 z-10 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-black/55 backdrop-blur-sm text-white shadow-sm">
@@ -35,9 +45,9 @@
         {{ if ne .MediaType.SubType "gif" }}
           {{ $original_image := "" }}
           {{ if $fill_image }}
-            {{ $original_image = .Fill (printf "800x450 %s" $anchor) }}
+            {{ $original_image = .Fill (printf "%s %s" $thumbnail_size $anchor) }}
           {{ else }}
-            {{ $original_image = .Fit (printf "800x450 %s" $anchor) }}
+            {{ $original_image = .Fit (printf "%s %s" $thumbnail_size $anchor) }}
           {{ end }}
           {{ $responsive := partial "functions/process_responsive_image.html" (dict 
               "image" $original_image 
@@ -46,7 +56,7 @@
               "formats" (slice "avif" "webp" "jpg")
           ) }}
           <a href="{{ $link }}" {{ $target | safeHTMLAttr }} class="block">
-            <img class="w-full h-full transition-transform duration-500 ease-out {{ if $fill_image }}object-fill group-hover:scale-105{{ else }}object-contain project-card-image-contained{{ end }}" 
+            <img class="w-full h-full transition-transform duration-500 ease-out {{ if $fill_image }}object-fill group-hover:scale-105{{ else }}object-contain {{ $contained_class }}{{ end }}" 
                  srcset="{{ $responsive.srcset }}"
                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                  src="{{ $responsive.fallback.RelPermalink }}" 
@@ -56,24 +66,24 @@
                  decoding="async"
                  {{ if eq $index 0 }}fetchpriority="high"{{ end }}
                  style="position: absolute; height: 100%; width: 100%; inset: 0px; color: transparent;"
-                 alt="{{ $item.Title | plainify }} featured image">
+                 alt="{{ $image_alt }}">
           </a>
         {{ else }}
           <a href="{{ $link }}" {{ $target | safeHTMLAttr }} class="block">
-            <img class="w-full h-full transition-transform duration-500 ease-out {{ if $fill_image }}object-fill group-hover:scale-105{{ else }}object-contain project-card-image-contained{{ end }}"
+            <img class="w-full h-full transition-transform duration-500 ease-out {{ if $fill_image }}object-fill group-hover:scale-105{{ else }}object-contain {{ $contained_class }}{{ end }}"
                  src="{{ .RelPermalink }}"
                  width="{{ .Width }}"
                  height="{{ .Height }}"
                  loading="lazy"
                  decoding="async"
                  style="position: absolute; height: 100%; width: 100%; inset: 0px; color: transparent;"
-                 alt="{{ $item.Title | plainify }} featured image">
+                 alt="{{ $image_alt }}">
           </a>
         {{ end }}
       {{ else }}
         <!-- Fallback gradient with subtle pattern - make clickable for consistency -->
         <a href="{{ $link }}" {{ $target | safeHTMLAttr }} class="block w-full h-full">
-          <div class="w-full h-full bg-gradient-to-br from-blue-500/20 to-purple-500/20 flex items-center justify-center hover:from-blue-500/30 hover:to-purple-500/30 transition-colors duration-300">
+          <div class="w-full h-full bg-gradient-to-br from-emerald-500/20 to-green-500/20 flex items-center justify-center hover:from-emerald-500/30 hover:to-green-500/30 transition-colors duration-300">
             <div class="w-16 h-16 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
               <svg class="w-8 h-8 text-white/60" fill="currentColor" viewBox="0 0 20 20">
                 <path fill-rule="evenodd" d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z" clip-rule="evenodd"/>
@@ -93,7 +103,7 @@
         {{ if or .content_type .difficulty }}
         <div class="flex items-center gap-x-4">
           {{ with .content_type }}
-          <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-300">
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-emerald-100 text-emerald-800 dark:bg-emerald-900 dark:text-emerald-300">
             {{ . }}
           </span>
           {{ end }}
@@ -116,7 +126,7 @@
       </div>
       {{ end }}
 
-      <h3 id="card-title-{{ $item.File.UniqueID }}" class="text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-200 leading-tight">
+      <h3 id="card-title-{{ $item.File.UniqueID }}" class="text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors duration-200 leading-tight">
         <a href="{{ $link }}" {{ $target | safeHTMLAttr }} class="hover:underline">
           {{ $item.Title }}
           {{ if $item.Params.external_link }}
@@ -208,7 +218,7 @@
       
       <!-- Optional AI metadata -->
       {{ if $item.Params.ai_insights }}
-        <div class="flex items-center gap-2 pt-2 text-xs text-blue-500 bg-blue-50 dark:bg-blue-950/30 rounded-lg px-3 py-2">
+        <div class="flex items-center gap-2 pt-2 text-xs text-emerald-500 bg-emerald-50 dark:bg-emerald-950/30 rounded-lg px-3 py-2">
           <svg class="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
             <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
           </svg>

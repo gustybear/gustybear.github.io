@@ -15,13 +15,13 @@
 }
 html.dark {
   color-scheme: dark;
-  --site-bg: #111815;
-  --site-surface: #1b2520;
-  --site-text: #e5eee8;
-  --site-muted: #afc0b5;
-  --site-accent: #6ee7b7;
+  --site-bg: #081c15;
+  --site-surface: #103326;
+  --site-text: #e8f5ed;
+  --site-muted: #b2cebd;
+  --site-accent: #6ee7a8;
   --site-accent-hover: #a7f3d0;
-  --site-border: #34473c;
+  --site-border: #285b43;
 }
 body { background: var(--site-bg); color: var(--site-text); line-height: 1.7; }
 *, *::before, *::after { box-sizing: border-box; }
@@ -73,6 +73,16 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .page-header { background: var(--site-bg); border-bottom: 1px solid var(--site-border); }
 .page-header a { color: var(--site-text); }
 .page-header a:hover { color: var(--site-accent); }
+/* Carry the forest-green palette through the navigation and collection cards. */
+html.dark .page-header,
+html.dark .page-header .navbar,
+html.dark .page-header .navbar-collapse,
+html.dark .page-footer { background: var(--site-bg); }
+html.dark .site-collection-card { background: var(--site-surface); border-color: var(--site-border); }
+html.dark .site-collection-card p,
+html.dark .site-collection-card time { color: var(--site-muted); }
+html.dark .site-collection-card:hover { box-shadow: 0 12px 30px #16a34a24; }
+html.dark .page-footer { border-top: 1px solid var(--site-border); }
 .article-title { margin: 0 0 1rem; }
 .article-header { border-color: var(--site-border); }
 .article-content { color: var(--site-text); overflow-wrap: anywhere; }
@@ -176,6 +186,12 @@ section.blox-collection article { min-width: 0; }
 section.blox-collection img.project-card-image-contained {
   object-fit: contain;
   padding: clamp(1rem, 2vw, 1.5rem);
+  transform: none;
+}
+/* Event artwork with its own aspect ratio fills the frame without padding or cropping. */
+section.blox-collection img.event-card-image-contained {
+  object-fit: contain;
+  padding: 0;
   transform: none;
 }
 
