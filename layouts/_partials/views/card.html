@@ -8,6 +8,14 @@
 {{ end }}
 
 {{ $resource := partial "functions/get_featured_image.html" $item }}
+{{/* Facility pages explicitly choose an image; do not pick a legacy *featured* file. */}}
+{{ if eq $item.Section "facility" }}
+  {{ with $item.Params.image.filename }}
+    {{ with $item.Resources.GetMatch . }}
+      {{ $resource = . }}
+    {{ end }}
+  {{ end }}
+{{ end }}
 {{ $anchor := $item.Params.image.focal_point | default "Center" }}
 {{ $fill_image := .config.fill_image | default true }}
 {{/* Opt in to an uncropped, padded thumbnail for hardware illustrations. */}}
