@@ -30,46 +30,56 @@ links:
   - name: CRN
     url: /projects/vip_mmwave_comm_and_sensg_integtn/#logistics
 ---
----
+
 ## Executive Summary
+
 MONET brings communication, sensing, edge computing, and machine intelligence together in cellular and Wi-Fi networks. Students develop wireless systems that exchange data, sense their surroundings, process observations at the network edge, and make intelligent decisions. Applications include drone detection, physiological monitoring, and intelligent radio access networks (RAN), including mmWave and O-RAN platforms.
+
 ---
 
 ## Logistics {#logistics}
-- **CRN**
+
+### CRN
+
 | Semester    | ENGR196 | ENGR296 | ENGR396 | ECE496 |
 | ---         | ---     | ---     | ---     | ---   |
 | Spring 2022 | 90034   | 90035   | 90036   | 85708 |
 | Fall   2022 | 80343   | 80344   | 80345   | 75344 |
 | Spring 2025 | 89726   | 86653   | 86654   | 88158 |
 
-- **Personnel**
+### Personnel
+
 | Advisor                                                                                                                          | Office Hours                |
 | ----                                                                                                                             | ---                         |
 | {{< spoiler text="Yao Zheng">}} Email yao.zheng@hawaii.edu with ''[VIP MONET]'' in the subject line.{{< /spoiler >}} | See [here](https://calendly.com/yaozheng-hawaii/30min) |
 
-- **Meeting**:
+### Meeting
+
 | Time | Location    |
 | ---- | ---         |
 | TBD  | HH488, Zoom |
 
-- **Workload**
+### Workload
+
 | ENGR196        | ENGR296        | ENGR396        | EE496[^1]          | Deliverables[^2]                                                                                            |
 | ---            | ---            | ---            | ---            | ---                                                                                                     |
 | $ \geq $ 3 H/W | $ \geq $ 3 H/W | $ \geq $ 6 H/W | $ \geq $ 8 H/W | {{< spoiler text="One per group">}} Indicate the authors of the appropriate sections.{{< /spoiler >}} |
- 
+
+
 ---
 
-# Grading
+## Grading
 
-- **General Breakdown**
+### General Breakdown
+
 | Category                                                                                                                                                                                                                             | Portion of Grade |
 | ---                                                                                                                                                                                                                                  | ---              |
 | {{< spoiler text="1- Quality of project work">}} Engagement, pursuit of knowledge necessary for project, contributions to technical progress of project, (396 and 496: contributions to management of project). {{< /spoiler >}} | 35%                  |
 | {{< spoiler text="2- Documentation and records">}} Design notebook, wiki documentation, presentations, Reports. {{< /spoiler >}}                                                                                                   | 35%                |
 | {{< spoiler text="3- Teamwork and interaction">}} Attendance to meetings, contributions to team, peer evaluations, team presentations and reports {{< /spoiler >}}                                                                 | 30%                |
 
-- **Breakdown by Deliverable**
+### Breakdown by Deliverable
+
 | Deliverable                            | ENGR 196/296/396 | EE496/499 | Applicable Categories |
 | ---                                    | ---              | ---       | ---                   |
 | Project proposal report                | 10%              | 10%       | 1,2,3                 |
@@ -81,13 +91,16 @@ MONET brings communication, sensing, edge computing, and machine intelligence to
 | Final report                           | 25%              | 15%       | 1,2,3                 |
 | Design notebook final check            | 10%              | 10%       | 1,2                   |
 
-- **Cutoffs**
+### Cutoffs
+
 | A-     | B-    | C-    |
 | ------ | ----- | ----- |
 | 70%    | 50%   | 30%   |
 
 ---
-# Iterations
+
+## Iterations
+
 | SEMESTER     | TOPICS                                       | DOCUMENTS                    |
 | ---          | ---                                          | ---                          |
 | Spring, 2025 | Setup an O-RAN based ISAC System at FR2 band | [doc sp2025][doc sp2025 url] |
