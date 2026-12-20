@@ -10,6 +10,7 @@ image:
   focal_point: Smart
 date: 2026-12-20
 authors:
+  - xiaochan-xue
   - yao-zheng
 tags:
   - collaboration
