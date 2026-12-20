@@ -94,7 +94,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .team-content-wrapper { padding: 0; }
 .team-header, .facility-header { text-align: left; padding: 0; margin-bottom: 2.5rem; }
 .team-subtitle, .facility-subtitle { font-size: 1.125rem; color: var(--site-muted); line-height: 1.7; }
-.team-members-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 1.5rem; padding: 0; }
+/* Keep the same card and headshot widths in both student and alumni grids. */
+.team-members-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 1.5rem; padding: 0; }
 .team-member-card { border: 1px solid var(--site-border); border-radius: var(--site-radius); box-shadow: none; }
 .team-member-card:hover { box-shadow: 0 8px 24px #00000012; transform: translateY(-3px); }
 .member-name { color: var(--site-accent); }
