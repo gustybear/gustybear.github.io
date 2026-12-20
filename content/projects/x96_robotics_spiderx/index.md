@@ -17,9 +17,9 @@ tags:
   - ceng
   - active project
 image:
-  filename: featured.jpg
-  focal_point: Smart
-  preview_only: true
+  filename: featured.png
+  filename_top: featured.png
+  focal_point: Center
 links:
   - name: Lab Workbooks
     url: "#workbooks"
@@ -28,10 +28,6 @@ links:
   - name: SpiderX Platform
     url: "https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=238&No=1334"
 ---
-
-![Terasic SpiderX six-legged robot with the DE10-Nano controller and servo motor card.](featured.jpg)
-
-*SpiderX platform photograph: [Terasic](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=238&No=1334).*
 
 ## Executive Summary
 
@@ -72,6 +68,10 @@ By completing the proposed project, students will be able to:
 ## Platform and Development Environment
 
 ### Hardware platform
+
+![Terasic SpiderX six-legged robot with the DE10-Nano controller and servo motor card.](spiderx-platform.jpg)
+
+*SpiderX platform photograph: [Terasic](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=238&No=1334).*
 
 SpiderX has six legs and 18 MG996R servos. Its DE10-Nano combines a **Cyclone V SoC FPGA (110K logic elements)** with a **dual-core ARM Cortex-A9 and 1 GB DDR3**. Linux runs the robot application; the FPGA generates servo PWM. The servo motor card provides power monitoring and protection.
 

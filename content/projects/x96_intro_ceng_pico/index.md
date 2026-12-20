@@ -6,9 +6,8 @@ summary: "Learn embedded and wireless systems through Pico W prototyping, teamwo
 
 image:
   filename: featured.png
+  filename_top: featured.png
   focal_point: Center
-  fit: contain
-  preview_only: true
 
 date: 2025-10-29T04:14:54-08:00
 
@@ -43,9 +42,6 @@ links:
   - name: CRN
     url: /projects/x96_intro_ceng_pico/#logistics
 ---
-
-![](./images/raspi-pico.png)
-
 
 ## Executive Summary
 
@@ -109,6 +105,9 @@ Pi Pico (RP2040).
 
 
 # Required Lab Components
+
+![Raspberry Pi Pico W board](./images/raspi-pico.png)
+
 Components will be  provided.
 * [SunFounder Raspberry Pi Pico W kit](https://www.amazon.com/SunFounder-Raspberry-Kit-MicroPython-Compatible/dp/B0BDFVL6FX)
 * [OLED display](https://www.amazon.com/gp/product/B072Q2X2LL)
