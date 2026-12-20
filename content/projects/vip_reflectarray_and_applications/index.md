@@ -4,7 +4,7 @@ title: "RASRE: Reconfigurable Arrays for Sensing, RF Computing, and Electromagne
 
 subtitle: "Vertically Integrated Project (VIP), Spring 2025 - present"
 
-summary: "Co-design large-scale programmable RF arrays and embedded intelligence for electromagnetic wave computing, communication, sensing, and wireless energy transfer."
+summary: "Explore large-aperture passive and active array architectures with under-array computation for intelligent electromagnetic applications."
 
 tags:
 - vip-project
@@ -15,7 +15,8 @@ tags:
 - embedded computing
 - electromagnetic computing
 - intelligent metasurfaces
-- terahertz
+- passive arrays
+- active arrays
 - communication
 - sensing
 - 3D print
@@ -41,7 +42,7 @@ links:
 
 ## Executive Summary
 
-RASRE explores large-scale programmable RF arrays, including reflectarrays and transmitarrays, with scope for future phased-array architectures. Students co-design millimeter-wave and terahertz array elements, embedded computing and control circuits, and intelligent algorithms for wave-domain computation, beamforming, spatial filtering, and sensing. Applications include communication, sensing, wireless energy transfer, and security.
+RASRE explores diverse architectures for large-aperture passive and active arrays with integrated under-array computation, enabling intelligent electromagnetic wave processing for communication, sensing, wireless energy transfer, and other applications.
 
 ---
 
