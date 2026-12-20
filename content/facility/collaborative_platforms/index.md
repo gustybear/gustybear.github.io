@@ -20,14 +20,13 @@ Our research is complemented by shared facilities, collaborative testbeds, and o
 
 ## Equipment & platforms
 
-### OpenISAC-Edge
-Developed by Xiaochan Xue and collaborators at the University of Hawaiʻi at Mānoa WINGS Lab, OpenISAC-Edge provides an open experimental platform for integrated sensing and communication over an operational 5G network.
+### [OpenISAC-Edge](https://luna-xue.github.io/pages/open-source/openisac-edge/)
+An open experimental platform from the University of Hawaiʻi at Mānoa WINGS Lab for integrated sensing and communication over an operational 5G network.
 
 - **Network infrastructure:** OCUDU-based radio access network and free5GC core reference configuration.
 - **Data and computing:** Channel state information (CSI) streaming, sensing-model evaluation, and visualization tools, with modular interfaces to radios and edge computing devices.
 - **Access:** Open-source software, deployment documentation, and reference configurations.
 
-[Project website](https://luna-xue.github.io/pages/open-source/openisac-edge/) · [GitHub repository](https://github.com/OpenISAC-Edge/OpenISAC-Edge)
 
 ## Research capabilities
 - Reproducible end-to-end wireless network and sensing experiments.
