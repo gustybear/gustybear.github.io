@@ -4,7 +4,7 @@ title: "MONET: Machine Intelligence for Open Network Communications, Edge Comput
 
 subtitle: "Vertically Integrated Project (VIP), Spring 2022 - present"
 
-summary: "Integrate communication, sensing, edge computing, and machine intelligence for intelligent wireless networks and applications."
+summary: "Develop intelligent RF integrated sensing and communication (ISAC) systems combining wireless connectivity, sensing, edge computing, and machine intelligence."
 
 tags:
 - vip-project
@@ -12,7 +12,10 @@ tags:
 - edge computing
 - machine intelligence
 - drone detection
-- physiological sensing
+- localization
+- environmental mapping
+- autonomous systems
+- industrial automation
 - recent-project
 - active-project
 
@@ -33,7 +36,7 @@ links:
 
 ## Executive Summary
 
-MONET brings communication, sensing, edge computing, and machine intelligence together in cellular and Wi-Fi networks. Students develop wireless systems that exchange data, sense their surroundings, process observations at the network edge, and make intelligent decisions. Applications include drone detection, physiological monitoring, and intelligent radio access networks (RAN), including mmWave and O-RAN platforms.
+MONET integrates RF communication, sensing, edge computing, and machine intelligence in cellular and Wi-Fi networks. Applications span object detection and tracking, localization and environmental mapping, connected mobility, autonomous systems, industrial automation, and sensing-aware network optimization.
 
 ---
 
