@@ -5,6 +5,10 @@ summary: "Diagnose and repair systems from appliances to integrated circuits thr
 date: 2026-12-18T00:00:00-10:00
 lastmod: 2026-12-20T00:00:00-10:00
 featured: false
+image:
+  filename: featured.png
+  filename_top: featured.png
+  focal_point: Center
 draft: false
 authors:
 - Yao Zheng
