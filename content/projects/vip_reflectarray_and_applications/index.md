@@ -24,10 +24,6 @@ date: 2024-12-10T00:00:00-10:00
 
 authors:
 - Yao Zheng
-- Hanqing Guo
-- Liuwan Zhu
-- Haofan Cai
-- Xiaochan Xue
 
 image:
   filename: featured.png
