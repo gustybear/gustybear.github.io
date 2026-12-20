@@ -209,10 +209,10 @@ section.blox-collection img.project-card-image-contained {
   padding: clamp(1rem, 2vw, 1.5rem);
   transform: none;
 }
-/* Event artwork with its own aspect ratio fills the frame without padding or cropping. */
+/* Event cards share matching padding and keep the complete artwork visible. */
 section.blox-collection img.event-card-image-contained {
   object-fit: contain;
-  padding: 0;
+  padding: clamp(1rem, 2vw, 1.5rem);
   transform: none;
 }
 

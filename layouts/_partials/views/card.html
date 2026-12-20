@@ -28,13 +28,19 @@
 {{ $hasMeta := or $showDate $showReadTime $showReadMore }}
 {{ $index := .index }}
 {{ $image_alt := $item.Params.image.alt | default (printf "%s featured image" ($item.Title | plainify)) }}
-{{/* Preserve 3:2 event artwork while keeping the default card ratio elsewhere. */}}
+{{/* Preserve the source artwork ratio when generating thumbnails. */}}
 {{ $thumbnail_size := "800x450" }}
 {{ $thumbnail_aspect := "16 / 9" }}
 {{ $contained_class := "project-card-image-contained" }}
 {{ if eq $item.Params.image.aspect_ratio "3/2" }}
   {{ $thumbnail_size = "900x600" }}
   {{ $thumbnail_aspect = "3 / 2" }}
+  {{ $contained_class = "event-card-image-contained" }}
+{{ end }}
+{{/* Event cards share one frame and padding, regardless of the artwork ratio. */}}
+{{ if eq $item.Section "event" }}
+  {{ $thumbnail_aspect = "16 / 9" }}
+  {{ $fill_image = false }}
   {{ $contained_class = "event-card-image-contained" }}
 {{ end }}
 
