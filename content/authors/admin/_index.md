@@ -162,6 +162,4 @@ awards:
 #      Object-oriented programming (OOP) lets you specify relationships between functions and the objects that they can act on, helping you manage complexity in your code. This is an intermediate level course, providing an introduction to OOP, using the S3 and R6 systems. S3 is a great day-to-day R programming tool that simplifies some of the functions that you write. R6 is especially useful for industry-specific analyses, working with web APIs, and building GUIs.
 ---
 
-## Curriculum Vitae
-
 I am an Associate Professor of Electrical and Computer Engineering at the University of Hawaiʻi at Mānoa and an IEEE Senior Member. My research focuses on **intelligent electronic and computer systems**, spanning electronic devices and hardware, communication and networking, computing architectures, and sensing and cyber-physical systems. I explore fundamental principles and emerging technologies at the intersection of electronics, computing, and artificial intelligence, with an emphasis on device–architecture–algorithm co-design and experimental validation. My research seeks to develop new ways for engineered systems to sense, communicate, compute, and interact with the physical world.

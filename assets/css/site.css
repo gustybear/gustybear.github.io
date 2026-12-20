@@ -153,6 +153,24 @@ html.dark .page-footer { border-top: 1px solid var(--site-border); }
 .team-profile .btn-dark:hover { background: var(--site-accent-hover); }
 .team-profile .skill-tag { background: var(--site-bg); color: var(--site-accent); border-color: var(--site-border); }
 .team-profile .education-content .institution, .team-profile .experience-item .description { color: var(--site-muted); }
+/* Keep Education and Interests headings consistent at every screen size. */
+#section-resume-biography-3 h3 {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+}
+@media (min-width: 640px) {
+  #section-resume-biography-3 h3 {
+    font-size: 1.5rem;
+    line-height: 2rem;
+  }
+}
+@media (min-width: 1024px) {
+  #section-resume-biography-3 h3 {
+    font-size: 1.875rem;
+    line-height: 2.25rem;
+  }
+}
+
 /* Collection blocks keep their HugoBlox grid and citation views. */
 section.blox-collection { padding-inline: var(--site-gutter); }
 section.blox-collection > .flex { padding-inline: 0; }
