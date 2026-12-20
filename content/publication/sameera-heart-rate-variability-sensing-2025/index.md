@@ -32,7 +32,6 @@ tags:
 - sensors
 categories: []
 date: '2025-11-10'
-lastmod: 2025-11-10T17:30:00-10:00
 featured: false
 draft: false
 

@@ -8,7 +8,6 @@ subtitle: "Fall, 2026"
 summary: "EE 361 is a undergraduate-level course on processor design, control design, memory organization, system organization. Pre: 205 and 260, or consent."
 
 date: 2026-08-10T02:58:53+00:00
-lastmod: 2026-08-12T02:58:53+00:00
 featured: false
 draft: false
 

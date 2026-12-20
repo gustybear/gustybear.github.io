@@ -12,7 +12,6 @@ authors:
 tags: []
 categories: []
 date: '2015-09-01'
-lastmod: 2020-12-29T18:00:16-10:00
 featured: false
 draft: false
 

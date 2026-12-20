@@ -18,7 +18,6 @@ tags:
 - prepare
 categories: []
 date: '2024-06-08'
-lastmod: 2024-12-04T16:44:58-05:00
 featured: false
 draft: false
 

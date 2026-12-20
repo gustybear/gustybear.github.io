@@ -8,7 +8,6 @@ subtitle: "Fall, 2020"
 summary: "The Fall 2020 iteration of EE693e studies research on wireless and mobile security based on the proceeding of ACM WiSec 2020."
 
 date: 2020-08-23T20:07:39-10:00
-lastmod: 2020-08-23T20:07:39-10:00
 featured: false
 draft: false
 

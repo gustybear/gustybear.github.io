@@ -23,7 +23,6 @@ authors:
 tags: []
 categories: []
 date: '2021-12-07'
-lastmod: 2021-12-07T08:37:30-10:00
 featured: false
 draft: false
 

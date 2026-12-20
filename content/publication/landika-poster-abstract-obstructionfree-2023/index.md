@@ -15,7 +15,6 @@ tags:
 - Physiological Sensing
 categories: []
 date: '2023-01-01'
-lastmod: 2024-12-07T13:30:14-05:00
 featured: false
 draft: false
 

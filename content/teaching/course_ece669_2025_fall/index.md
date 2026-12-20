@@ -8,7 +8,6 @@ subtitle: "Spring, 2025"
 summary: "Secure the Future of Wireless: Explore how FutureG, O-RAN, ISAC, and RIS redefine communication, sensing, and security in next-generation networks.."
 
 date: 2025-08-27T02:58:53+00:00
-lastmod: 2025-08-27T02:58:53+00:00
 featured: false
 draft: true
 

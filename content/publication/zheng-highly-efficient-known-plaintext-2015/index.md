@@ -20,7 +20,6 @@ tags:
 - known plaintext attack
 categories: []
 date: '2015-02-01'
-lastmod: 2020-12-29T20:12:27-10:00
 featured: false
 draft: false
 

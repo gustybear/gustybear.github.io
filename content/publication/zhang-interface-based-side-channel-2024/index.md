@@ -17,7 +17,6 @@ tags:
 - journal
 categories: []
 date: '2022-04-01'
-lastmod: 2024-12-04T16:44:58-05:00
 featured: false
 draft: false
 

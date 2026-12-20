@@ -13,7 +13,6 @@ authors:
 tags: []
 categories: []
 date: '2021-04-30'
-lastmod: 2021-05-04T08:44:35-10:00
 featured: false
 draft: false
 

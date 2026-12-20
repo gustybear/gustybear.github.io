@@ -22,7 +22,6 @@ tags:
 
 categories: []
 date: '2019-11-01'
-lastmod: 2020-12-27T16:09:54-10:00
 featured: false
 draft: false
 

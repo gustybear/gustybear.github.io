@@ -100,6 +100,9 @@ html.dark .page-footer { border-top: 1px solid var(--site-border); }
 .author-social a { background: var(--site-accent); color: var(--site-bg); }
 .author-social a:hover { background: var(--site-accent-hover); }
 .author-role, .article-date, .article-subtext { color: var(--site-muted); }
+.page-last-updated { color: var(--site-muted); font-size: .875rem; line-height: 1.5; margin: 1rem 0; }
+.page-update-footer { max-width: var(--site-width); margin: 0 auto; padding: 0 var(--site-gutter); }
+.page-update-footer:empty { display: none; }
 .team-list-page { padding: var(--site-space) var(--site-gutter); background: var(--site-bg); }
 .team-content-wrapper { padding: 0; }
 .team-header, .facility-header { text-align: left; padding: 0; margin-bottom: 2.5rem; }

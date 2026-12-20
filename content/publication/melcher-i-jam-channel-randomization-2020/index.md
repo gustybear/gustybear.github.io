@@ -28,7 +28,6 @@ tags:
 
 categories: []
 date: '2020-07-09'
-lastmod: 2020-09-10T12:51:56-10:00
 featured: false
 draft: false
 

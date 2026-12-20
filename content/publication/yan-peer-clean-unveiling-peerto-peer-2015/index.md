@@ -14,7 +14,6 @@ tags:
 - conference
 categories: []
 date: '2015-01-01'
-lastmod: 2024-12-07T19:28:00-05:00
 featured: false
 draft: false
 

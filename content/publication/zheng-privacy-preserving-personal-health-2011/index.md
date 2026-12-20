@@ -15,7 +15,6 @@ tags:
 - authentication
 categories: []
 date: '2011-01-01'
-lastmod: 2020-12-29T20:29:07-10:00
 featured: false
 draft: false
 

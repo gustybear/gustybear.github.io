@@ -23,7 +23,6 @@ tags:
 
 categories: []
 date: '2017-07-01'
-lastmod: 2020-12-29T17:23:38-10:00
 featured: false
 draft: false
 

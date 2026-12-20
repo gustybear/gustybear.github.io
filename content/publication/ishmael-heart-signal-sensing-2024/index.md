@@ -29,7 +29,6 @@ tags:
 - Wireless communication
 categories: []
 date: '2024-01-01'
-lastmod: 2024-12-07T13:30:14-05:00
 featured: false
 draft: false
 

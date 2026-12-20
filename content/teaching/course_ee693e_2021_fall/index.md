@@ -8,7 +8,6 @@ subtitle: "Fall, 2021"
 summary: "The Fall 2021 iteration of EE693e studies the research on wireless communication and sensor for Telemedicine."
 
 date: 2021-08-02T10:07:39-10:00
-lastmod: 2021-08-02T10:07:39-10:00
 featured: false
 draft: false
 

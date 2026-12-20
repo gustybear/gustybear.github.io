@@ -3,7 +3,6 @@ title: "ECE 491x / 693x (Special Topics): How to Fix Everything — From Electri
 subtitle: "Fall 2027 (Proposed) — Stacked Undergraduate and Graduate Course"
 summary: "Diagnose and repair systems from appliances to integrated circuits through computer engineering, physical evidence, and human–AI collaboration."
 date: 2026-12-18T00:00:00-10:00
-lastmod: 2026-12-20T00:00:00-10:00
 featured: false
 image:
   filename: featured.png

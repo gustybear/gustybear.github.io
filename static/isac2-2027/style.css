@@ -148,3 +148,5 @@ footer{background:var(--ink);color:#fff}
 .facts dl{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
+
+.page-last-updated{font-size:.85rem;color:inherit;opacity:.85;padding-block:0 20px;margin-block:0}

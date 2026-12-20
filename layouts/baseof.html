@@ -14,6 +14,11 @@
         <header class="site-page-heading"><h1 class="site-page-title">{{ .Title }}</h1></header>
       {{ end }}
       {{ block "main" . }}{{ end }}
+      {{/* Article templates show the timestamp in their header; other pages use this footer. */}}
+      {{ $articleHeader := and .IsPage (not (in (slice "team" "landing") .Type)) }}
+      {{ if and (ne .Kind "404") (not $articleHeader) }}
+        <div class="page-update-footer">{{ partial "page-last-updated.html" . }}</div>
+      {{ end }}
     </main>
     <div class="page-footer">{{ partial "site_footer" . }}</div>
     {{ partial "notification-container" . }}

@@ -13,7 +13,6 @@ tags:
 - journal
 categories: []
 date: '2022-01-20'
-lastmod: 2022-01-20T10:24:00
 featured: false
 draft: false
 

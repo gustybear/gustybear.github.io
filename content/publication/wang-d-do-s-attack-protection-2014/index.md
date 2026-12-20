@@ -18,7 +18,6 @@ tags:
 
 categories: []
 date: '2014-10-01'
-lastmod: 2020-12-29T19:51:29-10:00
 featured: false
 draft: false
 

@@ -6,7 +6,6 @@ subtitle: "Spring, 2025"
 summary: "ECE602 is the graduate level course to study the design and evaluation of machine representations, techniques and algorithms for sorting, pattern processing, computational geometry, mathematical computations, and engineering applications. Introduction to computational issues of time, space, communication, and program correctness. Pre: 367 or consent."
 
 date: 2024-12-09T10:07:39-10:00
-lastmod: 2024-12-09T10:07:39-10:00
 featured: false
 draft: false
 

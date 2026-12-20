@@ -109,3 +109,5 @@ h1{font-size:clamp(3rem,6.4vw,4.3rem)}
 @media(max-width:360px){.nav{flex-wrap:wrap;padding-block:12px}
 .nav nav{width:100%;justify-content:space-between}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.page-last-updated{font-size:.85rem;color:inherit;opacity:.85;padding-block:0 20px;margin-block:0}

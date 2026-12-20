@@ -84,7 +84,10 @@ jobs:
           HUGO_ENVIRONMENT: production
         run: |
           echo "Hugo Cache Dir: $(hugo config | grep cachedir)"
+          python3 scripts/prepare_page_dates.py
           hugo --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
+          python3 scripts/check_site.py public
+          python3 scripts/check_page_dates.py public
 
       - name: Generate Pagefind search index (if applicable)
         run: |

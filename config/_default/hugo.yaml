@@ -23,7 +23,12 @@ removePathAccents: true
 
 build:
   writeStats: true
-enableGitInfo: false
+enableGitInfo: true
+timeZone: Pacific/Honolulu
+# The build derives git_lastmod from each page's source and bundled assets.
+# Plain Hugo builds fall back to Git history, never to an event/publication date.
+frontmatter:
+  lastmod: [git_lastmod, ':git']
 summaryLength: 30
 pagination:
   pagerSize: 10

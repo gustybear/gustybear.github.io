@@ -29,7 +29,6 @@ tags:
 - adversarial sensing
 categories: []
 date: '2025-11-10'
-lastmod: 2025-11-10T17:47:00-10:00
 featured: false
 draft: false
 

@@ -14,11 +14,7 @@
       {{ with .Params.subtext }}
         <p class="article-subtext">{{ . }}</p>
       {{ end }}
-      {{ with .Date }}
-        <p class="article-date">
-          <time datetime="{{ .Format "2006-01-02" }}">{{ .Format "January 2, 2006" }}</time>
-        </p>
-      {{ end }}
+      {{ partial "page-last-updated.html" . }}
     </header>
 
     <!-- Top Featured Image (for facility pages) -->

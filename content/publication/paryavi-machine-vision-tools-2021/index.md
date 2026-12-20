@@ -15,7 +15,6 @@ authors:
 tags: []
 categories: []
 date: '2021-04-02'
-lastmod: 2021-04-02T12:56:20-10:00
 featured: false
 draft: false
 

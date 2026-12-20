@@ -21,7 +21,6 @@ tags:
 - automotive radar
 categories: []
 date: '2025-11-10'
-lastmod: '2025-11-10T20:43:03-10:00'
 featured: false
 draft: false
 

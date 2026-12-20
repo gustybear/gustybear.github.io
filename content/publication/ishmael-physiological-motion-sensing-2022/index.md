@@ -17,7 +17,6 @@ tags:
 - submit
 categories: []
 date: '2022-12-14'
-lastmod: 2024-12-04T17:56:19-05:00
 featured: false
 draft: false
 

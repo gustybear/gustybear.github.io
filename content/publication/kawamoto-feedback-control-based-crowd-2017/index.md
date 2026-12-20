@@ -15,7 +15,6 @@ tags: []
 
 categories: []
 date: '2017-07-11'
-lastmod: 2020-12-29T17:05:34-10:00
 featured: false
 draft: false
 

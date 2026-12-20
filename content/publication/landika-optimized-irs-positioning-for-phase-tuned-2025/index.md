@@ -31,7 +31,6 @@ tags:
 - intelligent reflective surface
 categories: []
 date: '2025-11-10'
-lastmod: 2025-11-10T18:09:00-10:00
 featured: false
 draft: false
 

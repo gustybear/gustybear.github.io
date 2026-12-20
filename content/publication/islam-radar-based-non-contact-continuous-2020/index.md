@@ -19,7 +19,6 @@ tags:
 
 categories: []
 date: '2020-07-01'
-lastmod: 2020-12-27T16:02:54-10:00
 featured: false
 draft: false
 

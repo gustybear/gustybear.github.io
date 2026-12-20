@@ -20,7 +20,6 @@ tags:
 - authentication
 categories: []
 date: '2013-01-01'
-lastmod: 2020-12-29T20:18:07-10:00
 featured: false
 draft: false
 
