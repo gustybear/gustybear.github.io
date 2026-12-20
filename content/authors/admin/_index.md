@@ -45,9 +45,10 @@ profiles:
 
 
 interests:
-  - Wireless comm., sensing, and security
-  - Biomedical sensors
-  - mmWave/sub-THz radar sensing and integration
+  - Electronic devices and hardware systems
+  - Communication and networked systems
+  - Computing architectures and intelligence
+  - Sensing and cyber-physical systems
 
 education:
   - area: Visiting Scientist, Terahertz Integrated Electronics Group, EECS
@@ -163,4 +164,4 @@ awards:
 
 ## Curriculum Vitae
 
-I am an Associate Professor of Electrical and Computer Engineering at the University of Hawaiʻi at Mānoa and an IEEE Senior Member. My general research field is intelligent wireless systems, at the intersection of wireless communications, RF sensing, and artificial intelligence. My research specialties include hardware–software–AI co-design, integrated sensing and communication (ISAC), programmable wireless environments, RF/mmWave sensing, software-defined radio systems, and digital twins. 
+I am an Associate Professor of Electrical and Computer Engineering at the University of Hawaiʻi at Mānoa and an IEEE Senior Member. My research focuses on **intelligent electronic and computer systems**, spanning electronic devices and hardware, communication and networking, computing architectures, and sensing and cyber-physical systems. I explore fundamental principles and emerging technologies at the intersection of electronics, computing, and artificial intelligence, with an emphasis on device–architecture–algorithm co-design and experimental validation. My research seeks to develop new ways for engineered systems to sense, communicate, compute, and interact with the physical world.
