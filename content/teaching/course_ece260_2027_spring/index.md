@@ -156,24 +156,24 @@ The final exam time follows the [official Spring 2027 final examination schedule
 
 ## Laboratory
 
-Both sections meet on Tuesdays and follow the same laboratory schedule. Labs begin in Week 1. Numbering Systems and Multi-Output Circuits each span two weeks, following the Fall 2026 pacing. Finite State Machines also has two lab meetings, with spring recess in between. Deadlines apply at the end of each lab's allotted period.
+Both sections meet on Tuesdays and follow the same laboratory schedule. Labs begin in Week 1. Numbering Systems and Multi-Output Circuits each span two weeks, following the Fall 2026 pacing. Finite State Machines also has two lab meetings, with spring recess in between. Vlabs 01, 05, and 07 each span two weeks; their second weeks overlap the start of Vlabs 02, 06, and 09, respectively. Vlab 09 also has two weeks, overlapping Vlab 10, to stagger deadlines. Overlapping labs share the indicated Tuesday meeting. Deadlines apply at the end of each lab's allotted period.
 
 | TIME | MATERIALS | VIRTUAL | DEADLINE |
 | --- | --- | --- | --- |
 | Week 1 (1/12) | [Vivado Tutorial][lab video 00 url] | [Vlab 00][vlab00 url] | 1/17, 11:59 p.m. |
-| Week 2 (1/19) | [Modeling Concepts][lab video 01 url] | [Vlab 01][vlab01 url] | 1/24, 11:59 p.m. |
-| Week 3 (1/26) | [Numbering Systems][lab video 02 url] | [Vlab 02][vlab02 url] | -- |
+| Week 2 (1/19) | [Modeling Concepts][lab video 01 url] | [Vlab 01][vlab01 url] | — |
+| Week 3 (1/26) | [Modeling Concepts][lab video 01 url] / [Numbering Systems][lab video 02 url] | [Vlab 01][vlab01 url] / [Vlab 02][vlab02 url] | Vlab 01: 1/31, 11:59 p.m.; Vlab 02: -- |
 | Week 4 (2/2) | [Numbering Systems][lab video 02 url] | [Vlab 02][vlab02 url] | 2/7, 11:59 p.m. |
 | Week 5 (2/9) | [Multi-Output Circuits][lab video 03 url] | [Vlab 03][vlab03 url] | -- |
 | Week 6 (2/16) | [Multi-Output Circuits][lab video 03 url] | [Vlab 03][vlab03 url] | 2/21, 11:59 p.m. |
 | Week 7 (2/23) | [Tasks, Functions, and Testbench][lab video 04 url] | [Vlab 04][vlab04 url] | 2/28, 11:59 p.m. |
-| Week 8 (3/2) | [Modeling Latches and Flip-Flops][lab video 05 url] | [Vlab 05][vlab05 url] | 3/7, 11:59 p.m. |
-| Week 9 (3/9) | [Finite State Machines][lab video 06 url] | [Vlab 06][vlab06 url] | -- |
+| Week 8 (3/2) | [Modeling Latches and Flip-Flops][lab video 05 url] | [Vlab 05][vlab05 url] | — |
+| Week 9 (3/9) | [Modeling Latches and Flip-Flops][lab video 05 url] / [Finite State Machines][lab video 06 url] | [Vlab 05][vlab05 url] / [Vlab 06][vlab06 url] | Vlab 05: 3/14, 11:59 p.m.; Vlab 06: -- |
 | Week 10 (3/16) | **SPRING RECESS — No laboratory** | -- | -- |
 | Week 11 (3/23) | [Finite State Machines][lab video 06 url] | [Vlab 06][vlab06 url] | 3/28, 11:59 p.m. |
-| Week 12 (3/30) | [Modeling Registers and Counters][lab video 07 url] | [Vlab 07][vlab07 url] | 4/4, 11:59 p.m. |
-| Week 13 (4/6) | [Behavioral Modeling and Timing Constraints][lab video 09 url] | [Vlab 09][vlab09 url] | 4/11, 11:59 p.m. |
-| Week 14 (4/13) | [Sequential System Design using ASM Charts][lab video 10 url] | [Vlab 10][vlab10 url] | -- |
+| Week 12 (3/30) | [Modeling Registers and Counters][lab video 07 url] | [Vlab 07][vlab07 url] | — |
+| Week 13 (4/6) | [Modeling Registers and Counters][lab video 07 url] / [Behavioral Modeling and Timing Constraints][lab video 09 url] | [Vlab 07][vlab07 url] / [Vlab 09][vlab09 url] | Vlab 07: 4/11, 11:59 p.m.; Vlab 09: — |
+| Week 14 (4/13) | [Behavioral Modeling and Timing Constraints][lab video 09 url] / [Sequential System Design using ASM Charts][lab video 10 url] | [Vlab 09][vlab09 url] / [Vlab 10][vlab10 url] | Vlab 09: 4/18, 11:59 p.m.; Vlab 10: -- |
 | Week 15 (4/20) | [Sequential System Design using ASM Charts][lab video 10 url] | [Vlab 10][vlab10 url] | 4/25, 11:59 p.m. |
 | Week 16 (4/27) | Lab Completion / Catch-up | -- | -- |
 | Week 17 (5/4) | Lab Completion / Catch-up | -- | 5/4, 11:59 p.m. |
