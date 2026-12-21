@@ -153,6 +153,13 @@ html.dark .page-footer { border-top: 1px solid var(--site-border); }
 .team-profile .btn-dark:hover { background: var(--site-accent-hover); }
 .team-profile .skill-tag { background: var(--site-bg); color: var(--site-accent); border-color: var(--site-border); }
 .team-profile .education-content .institution, .team-profile .experience-item .description { color: var(--site-muted); }
+/* Keep the opening biography close to the navigation without changing its bottom spacing. */
+#section-resume-biography-3 {
+  padding-top: 0;
+}
+#section-resume-biography-3 .resume-biography {
+  padding-top: clamp(1.5rem, 3vw, 3rem);
+}
 /* Keep Education and Interests headings consistent at every screen size. */
 #section-resume-biography-3 h3 {
   font-size: 1.25rem;
