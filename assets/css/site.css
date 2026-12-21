@@ -511,16 +511,16 @@ section.blox-collection img.event-card-image-contained {
   transform: none;
 }
 
-/* More room for the proposed How to Fix Everything course's dense schedule. */
-.article-single-page.course-wide-tables {
+/* Wider content layout for project and teaching detail pages. */
+.article-single-page.wide-academic-page {
   max-width: 1440px;
   gap: clamp(1rem, 2vw, 1.75rem);
 }
-.course-wide-tables .article-content-container {
+.wide-academic-page .article-content-container {
   padding: clamp(1.125rem, 2.5vw, 2rem);
 }
 @media (min-width: 1025px) {
-  .course-wide-tables .article-toc {
+  .wide-academic-page .article-toc {
     width: 220px;
     flex: 0 0 220px;
   }

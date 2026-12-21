@@ -44,7 +44,7 @@ links:
 
 # CRN access note (source only): Spring 2027 passcode is Invent27.
 # To add a semester, copy the list entry below, change semester/passcode and its
-# course CRNs. Keep earlier entries to retain their separate semester passcodes.
+# course CRNs. Each entry has its own passcode; remove obsolete semesters.
 # These settings are public in GitHub; the prompt is a casual reveal gate.
 crn_semesters:
   - semester: "Spring 2027"
@@ -74,11 +74,6 @@ Students learn to work with AI as a **collaborative engineering partner**: brain
 
 {{< crn-access >}}
 
-#### Previous semesters
-
-| Semester    | ECE 196   |  ECE 296 |
-| ---         | ---       |  ---     |
-| Spring 2026 | 86916     |  86945   |
 
 - **Personnel**
 | Advisor                                                                                                                          | Office Hours                |
