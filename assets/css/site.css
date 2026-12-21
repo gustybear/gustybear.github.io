@@ -172,8 +172,21 @@ html.dark .page-footer {
 }
 .article-content table {
   display: block;
+  width: 100%;
   max-width: 100%;
   overflow-x: auto;
+  scrollbar-width: thin;
+}
+/* Keep words intact inside tables; wide tables scroll within the article. */
+.article-content table :is(th, td) {
+  overflow-wrap: normal;
+  word-break: normal;
+  white-space: normal;
+  vertical-align: top;
+}
+/* Dense schedules need readable columns, while small numeric tables can fit. */
+.article-content table:where(:has(tr > :nth-child(4))) :is(th, td) {
+  min-width: 8rem;
 }
 .article-content a,
 .article-content a:visited {
