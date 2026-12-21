@@ -105,7 +105,8 @@
             class="w-full h-full transition-transform duration-500 ease-out {{ if $fill_image }}
               object-fill group-hover:scale-105
             {{ else }}
-              object-contain {{ $contained_class }}
+              object-contain
+              {{ $contained_class }}
             {{ end }}"
             srcset="{{ $responsive.srcset }}"
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
@@ -125,7 +126,8 @@
             class="w-full h-full transition-transform duration-500 ease-out {{ if $fill_image }}
               object-fill group-hover:scale-105
             {{ else }}
-              object-contain {{ $contained_class }}
+              object-contain
+              {{ $contained_class }}
             {{ end }}"
             src="{{ .RelPermalink }}"
             width="{{ .Width }}"
@@ -213,12 +215,13 @@
       </a>
     </h3>
 
-    <p
-      class="text-zinc-600 dark:text-zinc-400 text-base leading-relaxed line-clamp-3{{ if eq $item.Section "grant" }}
-        no-math
-      {{ end }}"
-    >
-      {{ ($item.Params.summary | default $item.Summary) | plainify | htmlUnescape | truncate 180 }}
+    {{ $summary := ($item.Params.summary | default $item.Summary) | plainify | htmlUnescape | truncate 180 }}
+    <p class="text-zinc-600 dark:text-zinc-400 text-base leading-relaxed line-clamp-3">
+      {{ if eq $item.Section "grant" }}
+        <span class="no-math">{{ $summary }}</span>
+      {{ else }}
+        {{ $summary }}
+      {{ end }}
     </p>
 
     {{ with $item.Params.content_meta.prerequisites }}
