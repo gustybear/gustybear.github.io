@@ -49,30 +49,30 @@ crn_semesters:
         crn: "56561"
 ---
 
-## Executive Summary
+# Executive Summary
 
 MONET integrates RF communication, sensing, edge computing, and machine intelligence in cellular and Wi-Fi networks. Applications span object detection and tracking, localization and environmental mapping, connected mobility, autonomous systems, industrial automation, and sensing-aware network optimization.
 
-## Logistics {#logistics}
+# Logistics {#logistics}
 
-### CRN
+## CRN
 
 {{< crn-access >}}
 
 
-### Personnel
+## Personnel
 
 | Advisor                                                                                                                          | Office Hours                |
 | ----                                                                                                                             | ---                         |
 | {{< spoiler text="Yao Zheng">}} Email yao.zheng@hawaii.edu with ''[VIP MONET]'' in the subject line.{{< /spoiler >}} | See [here](https://calendly.com/yaozheng-hawaii/30min) |
 
-### Meeting
+## Meeting
 
 | Time | Location    |
 | ---- | ---         |
 | TBD  | HH488, Zoom |
 
-### Workload
+## Workload
 
 | ENGR196        | ENGR296        | ENGR396        | EE496[^1]          | Deliverables[^2]                                                                                            |
 | ---            | ---            | ---            | ---            | ---                                                                                                     |
@@ -81,9 +81,9 @@ MONET integrates RF communication, sensing, edge computing, and machine intellig
 
 ---
 
-## Grading
+# Grading
 
-### General Breakdown
+## General Breakdown
 
 | Category                                                                                                                                                                                                                             | Portion of Grade |
 | ---                                                                                                                                                                                                                                  | ---              |
@@ -91,7 +91,7 @@ MONET integrates RF communication, sensing, edge computing, and machine intellig
 | {{< spoiler text="2- Documentation and records">}} Design notebook, wiki documentation, presentations, Reports. {{< /spoiler >}}                                                                                                   | 35%                |
 | {{< spoiler text="3- Teamwork and interaction">}} Attendance to meetings, contributions to team, peer evaluations, team presentations and reports {{< /spoiler >}}                                                                 | 30%                |
 
-### Breakdown by Deliverable
+## Breakdown by Deliverable
 
 | Deliverable                            | ENGR 196/296/396 | EE496/499 | Applicable Categories |
 | ---                                    | ---              | ---       | ---                   |
@@ -104,7 +104,7 @@ MONET integrates RF communication, sensing, edge computing, and machine intellig
 | Final report                           | 25%              | 15%       | 1,2,3                 |
 | Design notebook final check            | 10%              | 10%       | 1,2                   |
 
-### Cutoffs
+## Cutoffs
 
 | A-     | B-    | C-    |
 | ------ | ----- | ----- |
@@ -112,7 +112,7 @@ MONET integrates RF communication, sensing, edge computing, and machine intellig
 
 ---
 
-## Iterations
+# Iterations
 
 | SEMESTER     | TOPICS                                       | DOCUMENTS                    |
 | ---          | ---                                          | ---                          |

@@ -34,13 +34,13 @@ links:
 
 ***
 
-## Executive Summary
+# Executive Summary
 
 this course focuses on selected research topics of current interest in wireless security and is intended for undergraduate, master, or doctoral students who are interested in wireless security. at the end of this course, students will have a in-depth knowledge of the state-of-the-art and open problems in wireless security, thus enhancing their potential to do research or pursue a career in this rapidly developing area. this course is structured as a research seminar and laboratory where research papers from leading conferences & journals will be presented by the instructor and students. main topics of interests include: pairing, authentication, access control, wireless sensing and localization, jamming and anti-jamming, security analysis of wireless applications, hardware/firmware, side-channel analysis, IoT privacy, wireless fingerprinting, location privacy, and security in future cellular networks.
 
 ---
 
-## Textbook
+# Textbook
 
 - required: [wisec '20: proceedings of the 13th acm conference on security and
   privacy in wireless and mobile
@@ -48,7 +48,7 @@ this course focuses on selected research topics of current interest in wireless 
 
 ---
 
-## Logistics
+# Logistics
 
 - _lecturer_: [yao zheng](mailto:yao.zheng@hawaii.edu) et al.
 - _lecture_: mondays wednesday 9:00am-10:15am,
@@ -60,14 +60,14 @@ this course focuses on selected research topics of current interest in wireless 
 
 ---
 
-## Policies
+# Policies
 
 - _presenter_: you may work in teams of two or three. each team will be assigned with two topics (four papers). each team needs to complete two tasks on each paper: (1) give a in-depth presentation (60 min) and answer all the questions during the q&a (15 min); (2) write a one-page (excluding citations) summary of the paper (in ieee conference format).
 - _audience_: you must work alone and complete the following tasks for each presentation: (1) watch the conference presentation that accompanies the paper; (2) prepare at least one relevent question for the presenter; (3) grade the presenter's presentation and report.
 
 ---
 
-## Schedule
+# Schedule
 
 | time                     | lecture/presentations                | presenter                             | papers                                                                       | video/slides                                                                                 | report                    |
 | ------------------------ | ------------------------------------ | ------------------------------------- | ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | ------------------------- |
@@ -90,7 +90,7 @@ this course focuses on selected research topics of current interest in wireless 
 
 ---
 
-## Acknowledgement
+# Acknowledgement
 
 This course is developed with the materials provided by ACM WiSec
 2020, and the supports of University of Hawaii at Manoa

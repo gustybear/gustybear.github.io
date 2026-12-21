@@ -20,12 +20,12 @@ This course focuses on selected research topics of current interest in wireless 
 *Wireless Spectrum Security*: spectrum scarcity has emerged as a primary problem encountered when trying to launch new wireless services. The effects of this scarcity is most noticeable in the spectrum auctions where the operators often need to invest billions of dollars to secure access to specified bands in the available spectrum. This segment discusses the theory and method to enforce secure spectrum access and detection of unauthorized use of wireless spectrum.
 
 ***
-## Textbook
+# Textbook
 - *Optional*: [Digital Communication Fourth/Fifth Edition](https://www.amazon.com/Digital-Communications-5th-John-Proakis/dp/0072957166), by John G. Proakis and Masoud Salehi.
   - Laboratory Reserve: fourth edition available at HH488.
 
 ***
-## Logistics
+# Logistics
 - *Lecturer*: [Yao Zheng](mailto:yao.zheng@hawaii.edu) et al.
 - *Lecture*: Mondays Wednesday 9:00am-10:15am, Watanabe Hall 113 or
   Holmes Hall 488.
@@ -35,12 +35,12 @@ This course focuses on selected research topics of current interest in wireless 
 
 ***
 
-## Policies
+# Policies
 - *Presentation and Laboratory*: You may work in teams of two or three. Each team will be assigned with one paper. Each team needs to complete two out of the three tasks: (1) give a presentation surveying the method described in the paper; (2) give a online or offline demonstration of the method described in the paper; (3) write a report surveying the work cited by the paper.
 
 ***
 
-## Schedule
+# Schedule
 | TIME                        | LECTURE/LABORATORY                                                       | Presenter                                      | READING                                                                             |
 | ---                         | ---                                                                      | ---                                            | ---                                                                                 |
 | Week 01 (Aug 26, 28)        | Course logistic and lab setup                                            | Yao Zheng                                      |                                                                                     |
@@ -64,14 +64,14 @@ This course focuses on selected research topics of current interest in wireless 
 
 ***
 
-## Resources
+# Resources
 
-### Templates
+## Templates
 - [Presentation Template][presentation template url]
 - [Report Template][report template url]
 - Project Template
 
-### Software
+## Software
 - LabVIEW Help
 - MATLAB Help
 

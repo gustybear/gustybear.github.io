@@ -22,7 +22,7 @@ tags:
 
 > **Proposed for summer 2027 — acceptance pending.** This mini-course is planned for a proposed JSPS summer visit at **Osaka University**. The JSPS visit has not yet been accepted. Exact dates, meeting times, and participation arrangements remain to be confirmed.
 
-## Course overview
+# Course overview
 
 **ISAC 2.0** explores integrated sensing and communication through open platforms, connected devices, intelligent processing, emerging quantum concepts, and integrated hardware.
 
@@ -35,7 +35,7 @@ tags:
 
 The proposed format combines a weekly lecture with a guided discussion, notebook exercise, or demonstration. Activities may use simulations or recorded measurements; live hardware demonstrations will depend on host resources.
 
-## Learning goals
+# Learning goals
 
 By the end of the proposed mini-course, participants should be able to:
 
@@ -46,7 +46,7 @@ By the end of the proposed mini-course, participants should be able to:
 5. Connect RF and mixed-signal hardware choices to system performance, power, and implementation limits.
 6. Present a small, reproducible ISAC 2.0 study or system design that connects at least two of the four modules.
 
-## Proposed eight-week schedule
+# Proposed eight-week schedule
 
 Each topic receives two weeks. OpenISAC is the shared platform across all four modules.
 
@@ -61,7 +61,7 @@ Each topic receives two weeks. OpenISAC is the shared platform across all four m
 | 7    | Chips      | RF front ends, converters, timing, antennas, and mixed-signal integration            | Create an ISAC signal-chain diagram and a performance/power budget             |
 | 8    | Chips      | System–chip co-design; hardware constraints; integration and validation              | Present a final notebook or design study connecting the modules                |
 
-## Participation and proposed outputs
+# Participation and proposed outputs
 
 **Audience:** Graduate students, advanced undergraduates, and researchers interested in wireless systems, sensing, IoT, AI, or hardware.
 
@@ -71,7 +71,7 @@ Participants would develop one short notebook or design note per two-week module
 
 This is a proposed research mini-course. Formal enrollment, academic credit, and assessment arrangements have not been set.
 
-## OpenISAC resources
+# OpenISAC resources
 
 - [OpenISAC hub and experimental lab](https://openisac.github.io/#lab)
 - [OpenISAC-Edge repository](https://github.com/OpenISAC-Edge/OpenISAC-Edge)

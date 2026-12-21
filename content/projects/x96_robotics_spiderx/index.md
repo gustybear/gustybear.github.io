@@ -46,7 +46,7 @@ crn_semesters:
         crn: "56561"
 ---
 
-## Executive Summary
+# Executive Summary
 
 Build a walking robot with the Terasic SpiderX while learning **embedded robotics and FPGA–SoC hardware–software co-design**. In this advanced companion to the [Pico W project]({{< relref "/projects/x96_intro_ceng_pico" >}}), teams extend a working reference design, measure its behavior, and demonstrate a reproducible improvement.
 
@@ -54,7 +54,7 @@ Students can collaborate with AI throughout the design cycle: explore ideas, dev
 
 **Status:** Proposed x396–x496 project with eight lab workbooks, four kits, and a maximum of 10 students (target: 8). Spring 2027 registration CRNs are available below; the instructor must commission the hardware and toolchain before student actuation.
 
-## Logistics {#logistics}
+# Logistics {#logistics}
 
 | Item | Details |
 | --- | --- |
@@ -70,11 +70,11 @@ Students can collaborate with AI throughout the design cycle: explore ideas, dev
 
 Recommended preparation and workload are planning guidance, not formal catalog prerequisites or a finalized syllabus.
 
-### CRN
+## CRN
 
 {{< crn-access >}}
 
-## Learning Objectives
+# Learning Objectives
 
 By completing the proposed project, students will be able to:
 
@@ -86,9 +86,9 @@ By completing the proposed project, students will be able to:
 - Compare implementations using latency, repeatability, resource use, and task performance.
 - Collaborate with peers and AI, critically review proposed designs, and maintain reproducible code and test evidence.
 
-## Platform and Development Environment
+# Platform and Development Environment
 
-### Hardware platform
+## Hardware platform
 
 ![Terasic SpiderX six-legged robot with the DE10-Nano controller and servo motor card.](spiderx-platform.jpg)
 
@@ -98,7 +98,7 @@ SpiderX has six legs and 18 MG996R servos. Its DE10-Nano combines a **Cyclone V 
 
 Interfaces include Ethernet, USB, microSD, an accelerometer, and one available 2×20 GPIO expansion header. Bluetooth requires a compatible USB adapter. See the [official specifications](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=238&No=1334&PartNo=2#contents).
 
-### Development tools
+## Development tools
 
 | Layer | Tools and workflow | Role in the project |
 | --- | --- | --- |
@@ -115,7 +115,7 @@ The [Spider Programming Guide](https://www.terasic.com.tw/cgi-bin/page/archive_d
 
 **Tool compatibility:** Quartus Prime Lite supports Cyclone V without a license file; Questa Altera FPGA Starter requires a free license. Legacy SpiderX compatibility with newer releases is unverified: reproduce the original build before migrating. See [downloads](https://www.altera.com/downloads/fpga-development-tools/quartus-prime-lite-edition-design-software-version-25-1-linux), [OS support](https://www.altera.com/developers/software/os-support), and [licensing](https://docs.altera.com/r/docs/683472/26.1/altera-fpga-software-installation-and-licensing/licensing-altera-fpga-software).
 
-### First working milestone
+## First working milestone
 
 1. Obtain the SpiderX manuals, source package, and matching Linux image from the [Terasic resources page](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=238&No=1334&PartNo=4#contents).
 2. Record the board revision, tool versions, image checksum, and original configuration.
@@ -125,11 +125,11 @@ The [Spider Programming Guide](https://www.terasic.com.tw/cgi-bin/page/archive_d
 
 The resource page currently lists CD-ROM 1.0.1 and Linux Image 1.0. The guide contains some legacy board/folder names, so use the actual SpiderX package and DE10-Nano pin assignments when building.
 
-### Practical scope
+## Practical scope
 
 Start with the stock robot and reference design; ROS, vision, machine learning, and replacement boot images are optional extensions. A servo command is not a measured joint angle, and a PWM update is not proof of physical motion. Validate motion with measurements; accelerometer tilt is most reliable during static or slow motion.
 
-### Human–AI Collaboration
+## Human–AI Collaboration
 
 AI is a **collaborative engineering partner**, not merely a coding tool. Students can work with AI to discuss architectures, co-develop C++/RTL, create testbenches, analyze Quartus reports, and challenge design assumptions.
 
@@ -137,7 +137,7 @@ AI is a **collaborative engineering partner**, not merely a coding tool. Student
 
 Optional [VS Code agents](https://code.visualstudio.com/docs/agents/concepts/tools) can use validated [Quartus scripts](https://www.altera.com/developers/software/sof-qts-scripting). [QuartusIQ](https://www.altera.com/products/software-tools/quartusiq) targets Quartus Pro; compatibility with SpiderX's Lite/legacy baseline is unverified. AI subscriptions are separate from free FPGA tools and are not required.
 
-## Course Structure
+# Course Structure
 
 **Eight labs over 15 teaching weeks**, from guided bring-up to the integrated capstone (Lab 8). Human–AI collaboration is encouraged throughout, subject to available tools and independent verification.
 
@@ -150,7 +150,7 @@ Four kits support four teams of 2–3 students (8–10 total). Rotate operating,
 
 Teams maintain source, calibration, tests, raw data, and reproduction instructions; each student explains their contribution. See the [curriculum guide](../../courses/spiderx/SpiderX_Curriculum.html) for pacing, assessment, equipment, and commissioning.
 
-## Lab Schedule
+# Lab Schedule
 
 *Proposed 15-week sequence. Week numbers represent teaching weeks; the actual calendar will be announced with the course offering.*
 
@@ -165,7 +165,7 @@ Teams maintain source, calibration, tests, raw data, and reproduction instructio
 | [7. Teleoperation and timeouts](../../courses/spiderx/SpiderX_Lab_07_Teleoperation.html) | 11-12 | Implement explicit arming, command validation, communication-loss handling, and timing measurements. |
 | [8. Integrated capstone](../../courses/spiderx/SpiderX_Lab_08_Capstone.html) | 13-15 | Propose, prototype, and evaluate a focused improvement against a repeatable baseline. |
 
-## Lab Workbooks {#workbooks}
+# Lab Workbooks {#workbooks}
 
 Each workbook includes objectives, procedures, measurements, acceptance tests, checkoffs, submissions, and a 100-point rubric. Read online, print the PDF, or edit the Word version.
 
@@ -188,7 +188,7 @@ Proposed semester weights for Labs 1-8 are **8%, 8%, 12%, 12%, 15%, 12%, 13%, an
 
 **Hardware preparation:** The workbooks have not been tested on the local robot. The instructor must verify hardware, pulse limits, pins, register addresses, power connections, and procedures before student use.
 
-## Final Project Directions
+# Final Project Directions
 
 Choose a focused question that can be answered through a working implementation and repeatable measurements.
 
@@ -203,7 +203,7 @@ Choose a focused question that can be answered through a working implementation 
 
 Deliver source code, interface diagram, calibration, test evidence, quantitative results, a demonstration, and individual contributions. Energy and joint-position measurements require suitable instrumentation.
 
-## Required Lab Components
+# Required Lab Components
 
 Each team uses one SpiderX kit and shared laboratory equipment:
 
@@ -217,7 +217,7 @@ Each team uses one SpiderX kit and shared laboratory equipment:
 
 Initial tests use bounded joint commands with the robot supported and a reachable power disconnect. Preserve the servo card's current and battery protections, and check interface voltage before attaching external sensors.
 
-## Resources
+# Resources
 
 - [Terasic SpiderX overview](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=238&No=1334)
 - [SpiderX specifications](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=238&No=1334&PartNo=2#contents)

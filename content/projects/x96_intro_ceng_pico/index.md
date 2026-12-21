@@ -60,17 +60,17 @@ crn_semesters:
         crn: "56561"
 ---
 
-## Executive Summary
+# Executive Summary
 
 Explore computer engineering with the Raspberry Pi Pico W. Build prototypes that connect sensors, software, and wireless communication through hands-on experiments and teamwork, preparing for advanced VIP and capstone projects.
 
-### Human–AI Collaboration
+## Human–AI Collaboration
 
 Students learn to work with AI as a **collaborative engineering partner**: brainstorm designs, co-develop Python code, troubleshoot, and refine prototypes based on real measurements. Students explain their decisions, test their own systems, and verify AI-generated suggestions rather than accepting them automatically.
 
-## Logistics {#logistics}
+# Logistics {#logistics}
 
-### CRN
+## CRN
 
 {{< crn-access >}}
 

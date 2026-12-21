@@ -55,30 +55,30 @@ crn_semesters:
         crn: "56561"
 ---
 
-## Executive Summary
+# Executive Summary
 
 RASRE explores diverse architectures for large-aperture passive and active arrays with integrated under-array computation. The project investigates far-field beam steering, near-field beamforming and focusing, and programmable electromagnetic wave transformations as building blocks for wave-based computing, with applications in communication, sensing, and wireless energy transfer.
 
-## Logistics {#logistics}
+# Logistics {#logistics}
 
-### CRN
+## CRN
 
 {{< crn-access >}}
 
 
-### Personnel
+## Personnel
 
 | Advisor                                                                                                                          | Office Hours                |
 | ----                                                                                                                             | ---                         |
 | {{< spoiler text="Yao Zheng">}} Email yao.zheng@hawaii.edu with ''[VIP RASRE]'' in the subject line.{{< /spoiler >}} | See [here](https://calendly.com/yaozheng-hawaii/30min) |
 
-### Meeting
+## Meeting
 
 | Time | Location    |
 | ---- | ---         |
 | TBD  | HH488, Zoom |
 
-### Workload
+## Workload
 
 | ENGR196        | ENGR296        | ENGR396        | EE496[^1]          | Deliverables[^2]                                                                                            |
 | ---            | ---            | ---            | ---            | ---                                                                                                     |
@@ -87,9 +87,9 @@ RASRE explores diverse architectures for large-aperture passive and active array
 
 ---
 
-## Grading
+# Grading
 
-### General Breakdown
+## General Breakdown
 
 | Category                                                                                                                                                                                                                             | Portion of Grade |
 | ---                                                                                                                                                                                                                                  | ---              |
@@ -97,7 +97,7 @@ RASRE explores diverse architectures for large-aperture passive and active array
 | {{< spoiler text="2- Documentation and records">}} Design notebook, wiki documentation, presentations, Reports. {{< /spoiler >}}                                                                                                   | 35%                |
 | {{< spoiler text="3- Teamwork and interaction">}} Attendance to meetings, contributions to team, peer evaluations, team presentations and reports {{< /spoiler >}}                                                                 | 30%                |
 
-### Breakdown by Deliverable
+## Breakdown by Deliverable
 
 | Deliverable                            | ENGR 196/296/396 | EE496/499 | Applicable Categories |
 | ---                                    | ---              | ---       | ---                   |
@@ -110,7 +110,7 @@ RASRE explores diverse architectures for large-aperture passive and active array
 | Final report                           | 25%              | 15%       | 1,2,3                 |
 | Design notebook final check            | 10%              | 10%       | 1,2                   |
 
-### Cutoffs
+## Cutoffs
 
 | A-     | B-    | C-    |
 | ------ | ----- | ----- |
@@ -118,7 +118,7 @@ RASRE explores diverse architectures for large-aperture passive and active array
 
 ---
 
-## Iterations
+# Iterations
 
 | SEMESTER     | TOPICS                                                 | DOCUMENTS                    |
 | ---          | ---                                                    | ---                          |
