@@ -24,7 +24,7 @@ url_pdf: ""
 links: []
 ---
 
-## Citation
+# Citation
 
 Xiaochan Xue, Saurabh Parkar, Shucheng Yu, Yao Zheng, “AI-Assisted Composite ISAC for mmWave Respiration Pattern Recognition,” 2025 IEEE Annual Congress on Artificial Intelligence of Things (AIoT), 2025, pp. 357–364. doi: 10.1109/AIoT66900.2025.00059.
 

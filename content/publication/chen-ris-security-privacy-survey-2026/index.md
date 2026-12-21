@@ -34,7 +34,7 @@ links:
     url: "https://awesome-ris-security.github.io/"
 ---
 
-## Citation
+# Citation
 
 Ziyu Chen, Yitong Shen, Jingzhe Zhang, Yao Zheng, Yili Ren, Xuyu Wang, Shiwen Mao, Hanqing Guo, “A Survey on Reconfigurable Intelligent Surfaces Towards Practical Deployments: Security and Privacy Perspectives,” _IEEE Communications Surveys & Tutorials_, Early Access, 2026. doi: 10.1109/COMST.2026.3752421.
 

@@ -25,7 +25,7 @@ url_pdf: ""
 links: []
 ---
 
-## Citation
+# Citation
 
 Yao Zheng, Haofan Cai, Thomas Yang, Matthew S. Siderhurst, Daniel M. Jenkins, “5.8/11.6 GHz Nitinol Wire-Based Hollow Bowtie Harmonic Transponder with Parasitic Resonance for Unique Tag Identification via High-Order Signature,” 2026 IEEE Radar Conference (RadarConf), 2026, pp. 1–5. doi: 10.1109/RadarConf2663773.2026.11675473.
 

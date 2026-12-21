@@ -13,7 +13,7 @@ sections:
   - block: collection
     id: grant-pi
     content:
-      title: Grants (PI Role)
+      title: PI Role
       filters:
         folders:
           - grant
@@ -24,7 +24,7 @@ sections:
   - block: collection
     id: grant-copi
     content:
-      title: Grants (Co-PI Role)
+      title: Co-PI Role
       filters:
         folders:
           - grant

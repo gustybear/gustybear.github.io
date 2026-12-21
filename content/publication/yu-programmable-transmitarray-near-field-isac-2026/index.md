@@ -29,7 +29,7 @@ url_pdf: ""
 links: []
 ---
 
-## Citation
+# Citation
 
 Cho-Hao Yu, Thomas Yang, Saurabh Parkar, Haofan Cai, Yanjun Pan, Shuqiong Wu, Xiaochan Xue, Yao Zheng, “Programmable Transmitarray-Assisted Near-Field ISAC for In-Cabin Occupancy Sensing,” 2026 IEEE Annual Integrated Sensing and Communication Conference (ISAC), 2026 (accepted).
 

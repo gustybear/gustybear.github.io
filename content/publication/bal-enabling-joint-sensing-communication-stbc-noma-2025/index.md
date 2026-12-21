@@ -25,7 +25,7 @@ url_pdf: ""
 links: []
 ---
 
-## Citation
+# Citation
 
 Anindya Bal, Haofan Cai, Hanqing Guo, Yao Zheng, Xiaoxue Zhang, “Enabling Joint Sensing and Communication via STBC Assisted NOMA in ISAC Systems,” 2025 IEEE International Conference on Mobile Ad-Hoc and Smart Systems (MASS), 2025, pp. 407–414. doi: 10.1109/MASS66014.2025.00064.
 
