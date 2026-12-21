@@ -37,6 +37,10 @@ body {
 #main-content {
   min-width: 0;
 }
+/* Omit content dividers, including automatically generated footnote rules. */
+hr {
+  display: none;
+}
 img {
   max-width: 100%;
 }
