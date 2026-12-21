@@ -242,24 +242,21 @@ html.dark .page-footer {
 .page-update-footer:empty {
   display: none;
 }
-/* Publication archives share the article width and section-page title style. */
+/* Publication archives match the other section indexes. */
 .publication-list-page {
   width: 100%;
-  max-width: 1440px;
-  margin-inline: auto;
-  padding: var(--site-space) var(--site-gutter);
+  padding: var(--site-space) 0;
 }
 .publication-list-page .site-page-heading {
-  max-width: none;
-  margin: 0;
-  padding: 0;
+  padding-top: 0;
 }
 .publication-list-content {
   margin-top: 2.5rem;
+  padding-inline: var(--site-gutter);
 }
 .publication-list-content > .container {
   width: 100%;
-  max-width: none;
+  max-width: var(--site-width);
   margin-top: 0;
   padding-inline: 0;
 }
@@ -270,9 +267,7 @@ html.dark .page-footer {
 /* Team directory layout and cards. */
 .team-list-page {
   width: 100%;
-  max-width: 1440px;
-  margin-inline: auto;
-  padding: var(--site-space) var(--site-gutter);
+  padding: var(--site-space) 0;
   background: var(--site-bg);
 }
 .team-content-wrapper {
@@ -284,6 +279,16 @@ html.dark .page-footer {
   text-align: left;
   padding: 0;
   margin-bottom: 2.5rem;
+}
+.team-header {
+  max-width: var(--site-width);
+  margin-inline: auto;
+  padding-inline: var(--site-gutter);
+}
+.team-section {
+  width: calc(100% - 2 * var(--site-gutter));
+  max-width: var(--site-width);
+  margin-inline: auto;
 }
 .team-subtitle,
 .facility-subtitle {
@@ -544,7 +549,7 @@ section.blox-collection img.event-card-image-contained {
   transform: none;
 }
 
-/* Wider content layout for grant, project, teaching, and publication detail pages. */
+/* Wider content layout for grant, project, teaching, event, and publication detail pages. */
 .article-single-page.wide-academic-page {
   max-width: 1440px;
   gap: clamp(1rem, 2vw, 1.75rem);

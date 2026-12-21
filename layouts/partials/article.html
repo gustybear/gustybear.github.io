@@ -1,5 +1,5 @@
 <article
-  class="article-single-page{{ if and .IsPage (in (slice "projects" "teaching" "grant") .Section) }} wide-academic-page{{ end }}{{ with .File }}{{ if eq .Path "teaching/course_how_to_fix_everything/index.md" }} course-wide-tables{{ end }}{{ end }}"
+  class="article-single-page{{ if and .IsPage (in (slice "projects" "teaching" "grant" "event") .Section) }} wide-academic-page{{ end }}{{ with .File }}{{ if eq .Path "teaching/course_how_to_fix_everything/index.md" }} course-wide-tables{{ end }}{{ end }}"
 >
   <!-- Table of Contents -->
   {{ if .TableOfContents }}
@@ -15,7 +15,7 @@
     <header class="article-header">
       <h1 class="article-title">{{ .Title }}</h1>
       {{ with .Params.subtext }}
-        <p class="article-subtext">{{ . }}</p>
+        <p class="article-subtext{{ if eq $.Section "grant" }} no-math{{ end }}">{{ . }}</p>
       {{ end }}
       {{ partial "page-last-updated.html" . }}
     </header>
