@@ -98,11 +98,24 @@ The five categories above total 100%, matching Fall 2026. Each announced extra-c
 
 ## Cutoffs
 
-| A- | B- | C- |
-| --- | --- | --- |
-| 85% | 75% | 60% |
+The letter-grade scale matches [ECE 361, Fall 2026](https://gustybear.github.io/teaching/course_ece361_2026_fall/#grading). Each threshold is the minimum final course percentage required for that grade.
 
-**Proscribed Conduct:** Copying or otherwise cheating on homework, lab reports, or exams will result in a failing grade for the course. More details can be found in the student conduct code policies, [III.C.](http://studentaffairs.manoa.hawaii.edu/policies/conduct_code/proscribed_conduct.php).
+| Letter Grade | Minimum Final Course Percentage |
+| --- | --- |
+| A | 90% |
+| A- | 87% |
+| B+ | 83% |
+| B | 80% |
+| B- | 77% |
+| C+ | 73% |
+| C | 70% |
+| C- | 67% |
+| D+ | 63% |
+| D | 60% |
+| D- | 57% |
+| F | Below 57% |
+
+**Proscribed Conduct:** Copying or otherwise cheating on homework, lab reports, or exams will result in a failing grade for the course. More details can be found in the student conduct code policies, [III.C.](http://studentaffairs.manoa.hawaii.edu/policies/conduct_code/proscribed_conduct.php)
 
 # Schedule
 
