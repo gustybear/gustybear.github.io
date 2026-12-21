@@ -98,7 +98,7 @@ The five categories above total 100%, matching Fall 2026. Each announced extra-c
 
 ## Cutoffs
 
-The letter-grade scale matches [ECE 361, Fall 2026](https://gustybear.github.io/teaching/course_ece361_2026_fall/#grading). Each threshold is the minimum final course percentage required for that grade.
+Each threshold is the minimum final course percentage required for that grade.
 
 | Letter Grade | Minimum Final Course Percentage |
 | --- | --- |
