@@ -24,7 +24,7 @@ url_pdf: ""
 links: []
 ---
 
-## Citation
+# Citation
 
 Xiaochan Xue, Shucheng Yu, Saurabh Parkar, Yao Zheng, “ROISD: RIS and O-RAN Assisted Intelligent Sensing for UAV Detection,” 2025 IEEE Annual Congress on Artificial Intelligence of Things (AIoT), 2025, pp. 140–147. doi: 10.1109/AIoT66900.2025.00031.
 

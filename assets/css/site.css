@@ -242,12 +242,41 @@ html.dark .page-footer {
 .page-update-footer:empty {
   display: none;
 }
+/* Publication archives share the article width and section-page title style. */
+.publication-list-page {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding: var(--site-space) var(--site-gutter);
+}
+.publication-list-page .site-page-heading {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+.publication-list-content {
+  margin-top: 2.5rem;
+}
+.publication-list-content > .container {
+  width: 100%;
+  max-width: none;
+  margin-top: 0;
+  padding-inline: 0;
+}
+.publication-list-content .pub-list-item {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
 /* Team directory layout and cards. */
 .team-list-page {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
   padding: var(--site-space) var(--site-gutter);
   background: var(--site-bg);
 }
 .team-content-wrapper {
+  max-width: none;
   padding: 0;
 }
 .team-header,
@@ -515,7 +544,7 @@ section.blox-collection img.event-card-image-contained {
   transform: none;
 }
 
-/* Wider content layout for grant, project, and teaching detail pages. */
+/* Wider content layout for grant, project, teaching, and publication detail pages. */
 .article-single-page.wide-academic-page {
   max-width: 1440px;
   gap: clamp(1rem, 2vw, 1.75rem);

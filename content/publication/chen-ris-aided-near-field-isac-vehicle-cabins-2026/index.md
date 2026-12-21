@@ -27,7 +27,7 @@ url_pdf: ""
 links: []
 ---
 
-## Citation
+# Citation
 
 Ziyu Chen, Alvin Yang, Matthew T. Kouchi, Wayne A. Shiroma, Aaron T. Ohta, Yao Zheng, Hanqing Guo, “RIS-Aided Near-Field ISAC for Smart Vehicle Cabins,” 2026 United States National Committee of URSI National Radio Science Meeting (USNC-URSI NRSM), 2026, pp. 352–353. doi: 10.23919/NRSM68586.2026.11550943.
 

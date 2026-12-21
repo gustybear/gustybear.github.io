@@ -26,7 +26,7 @@ url_pdf: ""
 links: []
 ---
 
-## Citation
+# Citation
 
 Xiaochan Xue, Haofan Cai, Yanjun Pan, Shuqiong Wu, Yao Zheng, “SwimCoachAI: A Multimodal Wearable System for Swimming Rhythm Sensing and Coaching,” 2026 IEEE Annual Congress on Artificial Intelligence of Things (AIoT), 2026 (accepted).
 
