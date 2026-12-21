@@ -26,7 +26,7 @@ tags:
 
 **ISAC 2.0** explores integrated sensing and communication through open platforms, connected devices, intelligent processing, emerging quantum concepts, and integrated hardware.
 
-[OpenISAC](/openisac/) provides the common framework for the whole course. It is introduced in Week 1 and revisited throughout four two-week modules:
+[OpenISAC](https://openisac.github.io/) provides the common framework for the whole course. It is introduced in Week 1 and revisited throughout four two-week modules:
 
 - **Weeks 1–2: ISAC on the Edge** — edge computing, IoT, and open experimental platforms.
 - **Weeks 3–4: ISAC with AI** — learning from wireless measurements and adapting sensing and communication.
@@ -73,7 +73,7 @@ This is a proposed research mini-course. Formal enrollment, academic credit, and
 
 ## OpenISAC resources
 
-- [OpenISAC hub and experimental lab](/openisac/#lab)
+- [OpenISAC hub and experimental lab](https://openisac.github.io/#lab)
 - [OpenISAC-Edge repository](https://github.com/OpenISAC-Edge/OpenISAC-Edge)
 - [OpenISAC-AI and the ISAC² workshop](/isac2-2027/)
 - [OpenISAC-Quantum and the QEMI workshop](/qemi-2027/)

@@ -8,7 +8,7 @@ This is Yao Zheng's Hugo/Hugo Blox academic website. Read `README.md` for the di
 - `content/authors/` holds author records; `content/team/` holds team pages. Update the relevant record instead of assuming all profiles are shared.
 - Course pages belong in `content/teaching/`; exams and tutorials belong in `content/docs/`. Other sections have matching directories under `content/`.
 - `config/_default/` holds site settings and navigation. Templates are in `layouts/`; shared CSS and processed media are in `assets/`.
-- `static/` is copied directly to the output. `static/openisac/`, `static/isac2-2027/`, and `static/qemi-2027/` are standalone sites with their own HTML and CSS.
+- `static/` is copied directly to the output. `static/isac2-2027/` and `static/qemi-2027/` are standalone sites with their own HTML and CSS. `static/openisac/index.html` only redirects to the organization website at `https://openisac.github.io/`; the OpenISAC project entry uses `external_link` for that destination.
 - Edit source files, not generated `public/`, `resources/`, or dependencies in `node_modules/`.
 
 ## Preserve content behavior

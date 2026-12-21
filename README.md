@@ -38,7 +38,9 @@ The homepage Courses collection uses **OR** matching: it includes courses tagged
 
 The homepage biography uses the `admin` author profile. Other author records, including `content/authors/yao-zheng/`, serve their own pages and references; update the relevant records when changing shared profile information.
 
-The standalone sites live in `static/openisac/`, `static/isac2-2027/`, and `static/qemi-2027/`. Each owns its HTML, stylesheet, and assets. Where a content entry links to one of these sites, preserve its `url` and `build.render: link` settings so Hugo lists the entry without generating a competing page at that URL.
+The standalone workshop sites live in `static/isac2-2027/` and `static/qemi-2027/`. Each owns its HTML, stylesheet, and assets. Where a content entry links to one of these sites, preserve its `url` and `build.render: link` settings so Hugo lists the entry without generating a competing page at that URL.
+
+OpenISAC is maintained at [OpenISAC/openisac.github.io](https://github.com/OpenISAC/openisac.github.io) and published at <https://openisac.github.io/>. Its project entry uses `external_link` so cards open that website. `static/openisac/index.html` only redirects old bookmarks; do not restore a duplicate site there.
 
 ## Formatting and shared styles
 
