@@ -41,6 +41,23 @@ tags:
 links:
   - name: CRN
     url: /projects/x96_intro_ceng_pico/#logistics
+
+# CRN access note (source only): Spring 2027 passcode is Invent27.
+# To add a semester, copy the list entry below, change semester/passcode and its
+# course CRNs. Keep earlier entries to retain their separate semester passcodes.
+# These settings are public in GitHub; the prompt is a casual reveal gate.
+crn_semesters:
+  - semester: "Spring 2027"
+    passcode: "Invent27"
+    courses:
+      - course: "ECE 196"
+        crn: "56466"
+      - course: "ECE 296"
+        crn: "56494"
+      - course: "ECE 396"
+        crn: "56530"
+      - course: "ECE 496"
+        crn: "56561"
 ---
 
 ## Executive Summary
@@ -52,7 +69,13 @@ Explore computer engineering with the Raspberry Pi Pico W. Build prototypes that
 Students learn to work with AI as a **collaborative engineering partner**: brainstorm designs, co-develop Python code, troubleshoot, and refine prototypes based on real measurements. Students explain their decisions, test their own systems, and verify AI-generated suggestions rather than accepting them automatically.
 
 ## Logistics {#logistics}
-- **CRN**
+
+### CRN
+
+{{< crn-access >}}
+
+#### Previous semesters
+
 | Semester    | ECE 196   |  ECE 296 |
 | ---         | ---       |  ---     |
 | Spring 2026 | 86916     |  86945   |

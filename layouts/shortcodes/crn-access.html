@@ -1,0 +1,70 @@
+{{- $ordinal := .Ordinal -}}
+{{- range $index, $semester := .Page.Params.crn_semesters -}}
+  {{- if not (and $semester.semester $semester.passcode $semester.courses) -}}
+    {{- errorf "CRN semester entries require semester, passcode, and courses in %s" $.Page.File.Path -}}
+  {{- end -}}
+  {{- $id := printf "crn-access-%d-%d" $ordinal $index -}}
+  <section
+    class="crn-access"
+    data-semester="{{ $semester.semester }}"
+    data-passcode-hash="{{ crypto.SHA256 $semester.passcode }}"
+    aria-labelledby="{{ $id }}-title"
+  >
+    <h4 id="{{ $id }}-title">{{ $semester.semester }} registration</h4>
+    <p id="{{ $id }}-instructions" data-crn-instructions>
+      Enter the semester passcode to reveal the CRNs.
+    </p>
+    <form data-crn-form aria-describedby="{{ $id }}-instructions {{ $id }}-status">
+      <label for="{{ $id }}-passcode">Passcode</label>
+      <div class="crn-access-controls">
+        <input
+          id="{{ $id }}-passcode"
+          type="password"
+          autocomplete="off"
+          autocapitalize="none"
+          autocorrect="off"
+          spellcheck="false"
+          required
+        />
+        <button type="submit" disabled>Reveal CRNs</button>
+      </div>
+    </form>
+    <p
+      id="{{ $id }}-status"
+      class="crn-access-status"
+      data-crn-status
+      role="status"
+      aria-live="polite"
+    ></p>
+    <div data-crn-results hidden tabindex="-1" role="region" aria-labelledby="{{ $id }}-title">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Semester</th>
+            {{- range $semester.courses }}
+              <th scope="col">{{ .course }}</th>
+            {{- end }}
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">{{ $semester.semester }}</th>
+            {{- range $semester.courses }}
+              <td>{{ .crn }}</td>
+            {{- end }}
+          </tr>
+        </tbody>
+      </table>
+      <button type="button" data-crn-hide>Hide CRNs</button>
+    </div>
+    <noscript
+      ><p>Enable JavaScript to enter the semester passcode and reveal the CRNs.</p></noscript
+    >
+  </section>
+{{- end -}}
+{{- with resources.Get "css/crn-access.css" | minify -}}
+  <style>{{ .Content | safeCSS }}</style>
+{{- end -}}
+{{- with resources.Get "js/crn-access.js" | minify -}}
+  <script>{{ .Content | safeJS }}</script>
+{{- end -}}

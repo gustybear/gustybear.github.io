@@ -1,12 +1,67 @@
 // Exercise the production HTML at its deployment subpath, with real theme CSS.
 import { createServer } from "node:http";
-import { readFile, readdir, mkdir, stat } from "node:fs/promises";
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { readFile, readdir, mkdir, stat, mkdtemp, writeFile, copyFile, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
 import { resolve, join, extname, sep } from "node:path";
-import { pathToFileURL } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const { chromium } = await import(pathToFileURL(process.env.PLAYWRIGHT_MODULE).href);
 const root = resolve(process.argv[2] || "public");
 const prefix = "/~yaozheng/";
+const repositoryRoot = resolve(fileURLToPath(new URL("..", import.meta.url)));
+const fixtureRoute = "__crn_fixture__/";
+const fixtureRoot = await mkdtemp(join(tmpdir(), "site-crn-check-"));
+const fixturePublic = join(fixtureRoot, "public");
+// Exercise future semester configuration with the real shortcode in an isolated
+// Hugo site. Fixture credentials and CRNs never enter the published public/ tree.
+for (const path of [
+  "layouts/shortcodes/crn-access.html",
+  "assets/css/crn-access.css",
+  "assets/js/crn-access.js",
+]) {
+  const target = join(fixtureRoot, path);
+  await mkdir(resolve(target, ".."), { recursive: true });
+  await copyFile(join(repositoryRoot, path), target);
+}
+await mkdir(join(fixtureRoot, "content"), { recursive: true });
+await writeFile(
+  join(fixtureRoot, "hugo.yaml"),
+  `baseURL: https://example.org${prefix}${fixtureRoute}\n`,
+);
+await writeFile(
+  join(fixtureRoot, "layouts/index.html"),
+  '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head><body><main class="article-content">{{ .Content }}</main></body></html>',
+);
+await writeFile(
+  join(fixtureRoot, "content/_index.md"),
+  `---
+title: Semester access regression fixture
+crn_semesters:
+  - semester: "Fixture Spring"
+    passcode: "FixtureSpringA"
+    courses:
+      - course: "TEST 101"
+        crn: "11111"
+  - semester: "Fixture Fall"
+    passcode: "FixtureFallB"
+    courses:
+      - course: "TEST 202"
+        crn: "22222"
+---
+{{< crn-access >}}
+`,
+);
+try {
+  execFileSync("hugo", ["--source", fixtureRoot, "--destination", fixturePublic, "--minify"], {
+    cwd: fixtureRoot,
+    stdio: "pipe",
+  });
+} catch (error) {
+  await rm(fixtureRoot, { recursive: true, force: true });
+  throw new Error(`CRN fixture build failed: ${error.stderr?.toString() || error.message}`);
+}
 const mime = {
   ".html": "text/html",
   ".css": "text/css",
@@ -24,8 +79,14 @@ const server = createServer(async (req, res) => {
       res.writeHead(404).end();
       return;
     }
-    let file = resolve(root, "." + decodeURIComponent(url.pathname.slice(prefix.length - 1)));
-    if (file !== root && !file.startsWith(root + sep)) {
+    const fixture = url.pathname.startsWith(prefix + fixtureRoute);
+    const fileRoot = fixture ? fixturePublic : root;
+    const routePrefix = fixture ? prefix + fixtureRoute : prefix;
+    let file = resolve(
+      fileRoot,
+      "." + decodeURIComponent(url.pathname.slice(routePrefix.length - 1)),
+    );
+    if (file !== fileRoot && !file.startsWith(fileRoot + sep)) {
       res.writeHead(403).end();
       return;
     }
@@ -91,11 +152,142 @@ async function findTablePages(directory, relative = "") {
   }
 }
 await findTablePages(root);
+const vipCrns = { "ENGR 296": "55755", "ENGR 396": "55756", "ECE 496": "56561" };
+const x96Crns = {
+  "ECE 196": "56466",
+  "ECE 296": "56494",
+  "ECE 396": "56530",
+  "ECE 496": "56561",
+};
+const crnPages = new Map([
+  ["projects/vip_mmwave_comm_and_sensg_integtn/", vipCrns],
+  ["projects/vip_reflectarray_and_applications/", vipCrns],
+  ["projects/x96_intro_ceng_pico/", x96Crns],
+  ["projects/x96_robotics_spiderx/", x96Crns],
+]);
+for (const route of crnPages.keys()) routes.add(route);
+
+async function waitForCrnReady(page) {
+  await page.waitForFunction(() => {
+    const gates = [...document.querySelectorAll(".crn-access")];
+    return gates.length > 0 && gates.every((gate) => gate.dataset.crnReady === "true");
+  });
+}
+
+async function assertLocked(gate, semester, blankInput = false) {
+  assert.equal(
+    await gate.locator("[data-crn-results]").isVisible(),
+    false,
+    `${semester}: CRNs must be hidden`,
+  );
+  assert.equal(
+    await gate.locator("[data-crn-form]").isVisible(),
+    true,
+    `${semester}: prompt must be visible`,
+  );
+  if (blankInput) {
+    assert.equal(
+      await gate.locator('input[type="password"]').inputValue(),
+      "",
+      `${semester}: clear the passcode`,
+    );
+  }
+}
+
+async function rejectPasscode(gate, passcode, semester) {
+  await gate.locator('input[type="password"]').fill(passcode);
+  await gate.locator('button[type="submit"]').click();
+  await gate
+    .locator("[data-crn-status]")
+    .filter({ hasText: "Incorrect passcode" })
+    .waitFor({ state: "visible" });
+  await assertLocked(gate, semester);
+  assert.equal(await gate.locator('input[type="password"]').getAttribute("aria-invalid"), "true");
+}
+
+async function revealCrns(gate, passcode, semester, expected) {
+  const input = gate.locator('input[type="password"]');
+  await input.fill(passcode);
+  // Enter must submit without requiring a pointer or touch interaction.
+  await input.press("Enter");
+  await gate.locator("[data-crn-results]").waitFor({ state: "visible" });
+  assert.equal(await gate.locator("[data-crn-form]").isVisible(), false);
+  assert.equal(await input.inputValue(), "");
+  const headers = await gate.locator("thead th").allTextContents();
+  const values = await gate.locator("tbody tr").locator("th, td").allTextContents();
+  assert.deepEqual(
+    headers.map((text) => text.trim()),
+    ["Semester", ...Object.keys(expected)],
+  );
+  assert.deepEqual(
+    values.map((text) => text.trim()),
+    [semester, ...Object.values(expected)],
+  );
+}
+
+async function checkProjectCrns(page, route, response) {
+  assert.ok(
+    !(await response.text()).includes("Invent27"),
+    `${route}: passcode must not be emitted in HTML`,
+  );
+  await waitForCrnReady(page);
+  const gate = page.locator('.crn-access[data-semester="Spring 2027"]');
+  assert.equal(await gate.count(), 1, `${route}: one Spring 2027 registration gate`);
+  await assertLocked(gate, route, true);
+  await rejectPasscode(gate, "invent27", route);
+  await revealCrns(gate, "Invent27", "Spring 2027", crnPages.get(route));
+  await gate.locator("[data-crn-hide]").click();
+  await assertLocked(gate, route, true);
+  // Leave the table revealed so the existing mobile/table geometry checks see it.
+  await revealCrns(gate, "Invent27", "Spring 2027", crnPages.get(route));
+}
+
+async function checkIndependentSemesters() {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const page = await context.newPage();
+  try {
+    const response = await page.goto(origin + prefix + fixtureRoute, { waitUntil: "networkidle" });
+    assert.ok(response?.ok(), "Two-semester fixture must load");
+    const html = await response.text();
+    assert.ok(
+      !html.includes("FixtureSpringA") && !html.includes("FixtureFallB"),
+      "Fixture passcodes must not be emitted in HTML",
+    );
+    await waitForCrnReady(page);
+    const spring = page.locator('.crn-access[data-semester="Fixture Spring"]');
+    const fall = page.locator('.crn-access[data-semester="Fixture Fall"]');
+    assert.equal(await page.locator(".crn-access").count(), 2);
+    await assertLocked(spring, "Fixture Spring", true);
+    await assertLocked(fall, "Fixture Fall", true);
+    await rejectPasscode(fall, "FixtureSpringA", "Fixture Fall");
+    await revealCrns(spring, "FixtureSpringA", "Fixture Spring", { "TEST 101": "11111" });
+    await assertLocked(fall, "Fixture Fall");
+    await revealCrns(fall, "FixtureFallB", "Fixture Fall", { "TEST 202": "22222" });
+    await spring.locator("[data-crn-hide]").click();
+    await assertLocked(spring, "Fixture Spring", true);
+    assert.equal(
+      await fall.locator("[data-crn-results]").isVisible(),
+      true,
+      "Relocking one semester must not affect another",
+    );
+    await rejectPasscode(spring, "FixtureFallB", "Fixture Spring");
+    await revealCrns(spring, "FixtureSpringA", "Fixture Spring", { "TEST 101": "11111" });
+    await page.reload({ waitUntil: "networkidle" });
+    await waitForCrnReady(page);
+    await assertLocked(spring, "Fixture Spring", true);
+    await assertLocked(fall, "Fixture Fall", true);
+  } finally {
+    await context.close();
+  }
+}
+
 const errors = [];
 await mkdir("layout-screenshots", { recursive: true });
 let checked = 0;
 let tablesChecked = 0;
+let crnChecks = 0;
 try {
+  await checkIndependentSemesters();
   for (const viewport of [
     { width: 1440, height: 1000 },
     { width: 768, height: 1024 },
@@ -124,6 +316,10 @@ try {
           document.documentElement.classList.toggle("dark", theme === "dark");
         }, theme);
         await page.evaluate(() => document.fonts.ready);
+        if (crnPages.has(route)) {
+          await checkProjectCrns(page, route, response);
+          crnChecks++;
+        }
         const result = await page.evaluate(() => {
           const width = document.documentElement.clientWidth;
           const overflow = document.documentElement.scrollWidth - width;
@@ -233,6 +429,7 @@ try {
 } finally {
   await browser.close();
   server.close();
+  await rm(fixtureRoot, { recursive: true, force: true });
 }
 if (errors.length) {
   console.error(JSON.stringify(errors, null, 2));
@@ -240,5 +437,8 @@ if (errors.length) {
 } else {
   console.log(
     `Passed ${checked} page checks and ${tablesChecked} table checks across ${tableRoutes.size} table pages at 320, 390, 768, and 1440 pixels in light/dark themes, without page overflow or vertically stacked words.`,
+  );
+  console.log(
+    `Passed ${crnChecks} project CRN access checks and independent two-semester passcode checks.`,
   );
 }

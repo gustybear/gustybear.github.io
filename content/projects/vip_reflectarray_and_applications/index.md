@@ -38,6 +38,21 @@ image:
 links:
   - name: CRN
     url: /projects/vip_reflectarray_and_applications/#logistics
+
+# CRN access note (source only): Spring 2027 passcode is Invent27.
+# To add a semester, copy the list entry below, change semester/passcode and its
+# course CRNs. Keep earlier entries to retain their separate semester passcodes.
+# These settings are public in GitHub; the prompt is a casual reveal gate.
+crn_semesters:
+  - semester: "Spring 2027"
+    passcode: "Invent27"
+    courses:
+      - course: "ENGR 296"
+        crn: "55755"
+      - course: "ENGR 396"
+        crn: "55756"
+      - course: "ECE 496"
+        crn: "56561"
 ---
 
 ## Executive Summary
@@ -49,6 +64,10 @@ RASRE explores diverse architectures for large-aperture passive and active array
 ## Logistics {#logistics}
 
 ### CRN
+
+{{< crn-access >}}
+
+#### Previous semesters
 
 | Semester    | ENGR196 | ENGR296 | ENGR396 | ECE496 |
 | ---         | ---     | ---     | ---     | ---    |
