@@ -72,9 +72,12 @@ sections:
     id: courses
     content:
       title: Courses
+      count: 0
       filters:
         folders: [teaching]
-        tag: current semester
+        tags:
+          - current semester
+          - proposed course
         # featured_only: false
     design:
       view: article-grid
