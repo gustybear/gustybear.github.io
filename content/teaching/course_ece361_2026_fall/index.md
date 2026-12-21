@@ -23,7 +23,6 @@ tags:
   - systemverilog
   - fpga
   - offered course
-  - current semester
 
 categories: []
 
