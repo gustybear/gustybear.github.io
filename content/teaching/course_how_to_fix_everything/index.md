@@ -12,6 +12,7 @@ draft: false
 authors:
 - Yao Zheng
 tags:
+- proposed course
 - computer engineering
 - hardware-software co-design
 - computer architecture

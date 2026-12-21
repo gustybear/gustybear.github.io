@@ -12,7 +12,7 @@ image:
   filename_top: featured.jpg
   fit: cover
   focal_point: Center
-  alt: "Osaka Castle and skyline with ISAC 2.0, JSPS Mini-Course, Osaka University, Summer 2027, and a prominent Proposed label."
+  alt: "Osaka Castle and skyline with ISAC 2.0, JSPS Mini-Course, Osaka University, Summer 2027, in a minimalist green-and-ivory design."
 tags:
   - integrated sensing and communication
   - OpenISAC

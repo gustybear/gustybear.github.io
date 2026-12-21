@@ -4,7 +4,7 @@ summary: "Edge systems, quantum technologies, AI, and chips: explore the OpenISA
 date: 2026-12-20
 image:
   filename: featured.jpg
-  fit: contain
+  fit: cover
   alt: 'Minimalist OpenISAC design: edge computing and IoT, integrated chips, AI, and quantum technologies.'
 tags:
   - integrated sensing and communication
