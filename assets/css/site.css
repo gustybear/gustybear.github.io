@@ -265,3 +265,21 @@ section.blox-collection img.event-card-image-contained {
   width: 75%;
   min-width: 19rem;
 }
+
+/* Keep the JSPS schedule's week and module labels readable at every screen size. */
+.article-content #proposed-eight-week-schedule + p + table :is(th, td) {
+  vertical-align: top;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.article-content #proposed-eight-week-schedule + p + table :is(th, td):first-child {
+  min-width: 5rem;
+  white-space: nowrap;
+}
+.article-content #proposed-eight-week-schedule + p + table :is(th, td):nth-child(2) {
+  min-width: 8rem;
+  white-space: nowrap;
+}
+.article-content #proposed-eight-week-schedule + p + table :is(th, td):nth-child(n+3) {
+  min-width: 14rem;
+}
