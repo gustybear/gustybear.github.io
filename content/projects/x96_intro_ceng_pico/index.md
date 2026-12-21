@@ -1,8 +1,8 @@
 ---
-title: "Introduction to Computer Engineering with R-Pi Pico W"
-subtitle: "x96 Project, Spring 2026 - present"
+title: "Introduction to Computer Engineering Laboratories"
+subtitle: "Raspberry Pi Pico W project course, Spring 2026–present"
 
-summary: "Learn embedded and wireless systems through Pico W prototyping, teamwork, and human–AI collaboration."
+summary: "Build, test, and explain embedded systems through nine Pico W laboratories, human–AI collaboration, and a personal IoT project."
 
 image:
   filename: featured.png
@@ -62,7 +62,9 @@ crn_semesters:
 
 # Executive Summary
 
-Explore computer engineering with the Raspberry Pi Pico W. Build prototypes that connect sensors, software, and wireless communication through hands-on experiments and teamwork, preparing for advanced VIP and capstone projects.
+Build and test computer engineering systems with the **Raspberry Pi Pico W**. Nine laboratories connect Python programming, circuits, sensors, device interfaces, networking, and concurrent computing. A personal integrated IoT project brings these skills together through design, implementation, testing, and explanation of engineering choices.
+
+Students from other engineering majors can explore physical computing through applications such as environmental monitoring, instrumentation, and automation. Discuss preparation with the teaching team and degree credit with your program advisor. The skills developed here support later IoT, robotics, VIP, and capstone work.
 
 # Logistics {#logistics}
 
@@ -83,28 +85,35 @@ Explore computer engineering with the Raspberry Pi Pico W. Build prototypes that
 | R 12:00pm - 13:00pm  | HH389       |
 
 
-# Learning Objectives
-* Enhance their Python programming skills through practical applications.
-* Explore computer hardware concepts, including microcontrollers, with a focus on the Raspberry
-Pi Pico (RP2040).
-* Understand the interaction between hardware and software.
-* Design and implement engaging and practical engineering projects.
-* Build technical expertise and confidence to:
-  - Learn new skills and technologies independently.
-  - Develop personal projects.
-  - Seek internships, on-campus jobs, and professional opportunities.
-  - Participate in hackathons and engineering competitions.
-* Collaborate with peers and AI, critically evaluate suggestions, and independently verify solutions.
+# Preparation and Support
 
+Basic familiarity with Python variables, conditionals, loops, functions, and reading simple programs is helpful. Students with limited programming experience should discuss preparation with the teaching team before enrolling. The early laboratories introduce the board, development tools, prototyping, and debugging; later laboratories build on those skills.
+
+Use documentation and worked examples, ask for help early, and choose a final-project scope that can be built and tested with the available kit and semester time. Networking and multicore work begin with guided implementations and an explanation of their observable behavior.
+
+# Learning Objectives
+
+By the end of the project course, students should be able to:
+
+- Develop and test Python programs for practical microcontroller applications.
+- Assemble and debug circuits, sensors, digital I/O, and device interfaces.
+- Integrate and evaluate networked and concurrent functions in an embedded system.
+- Use version control and collaborative development practices, and explain individual contributions.
+- Critically evaluate AI-assisted work through independent tests and explanation of engineering decisions.
+- Design and demonstrate a personal integrated system, justify design choices, and explain test results and limitations.
 
 # Course Structure
 * Nine hands-on labs with related homework.
-* Final project: design, build, and demonstrate an integrated system.
+* Personal final project in weeks 12–15: design, build, test, and demonstrate an integrated IoT system.
+* Collaboration within the laboratories, with each student able to explain their work and engineering decisions.
+* Average commitment: **5–6 hours per week**. Plan time for the weekly meeting, laboratory work, homework, and project development.
 
 
 ## Human–AI Collaboration
 
-Students learn to work with AI as a **collaborative engineering partner**: brainstorm designs, co-develop Python code, troubleshoot, and refine prototypes based on real measurements. Students explain their decisions, test their own systems, and verify AI-generated suggestions rather than accepting them automatically.
+Students learn to work with AI as a **collaborative engineering partner**: brainstorm designs, co-develop Python code, troubleshoot, and refine prototypes based on real measurements. In lab explanations and project demonstrations, identify significant AI contributions, explain which suggestions were accepted or changed, and show how the result was independently tested. Students remain responsible for understanding their code, circuits, and design decisions.
+
+Lab 9 brings this practice together through co-design, critique, iterative debugging, and independent verification.
 
 # Lab Schedule
 
@@ -122,15 +131,40 @@ Students learn to work with AI as a **collaborative engineering partner**: brain
 | **Final Project: Integrated IoT System** | Weeks 12–15 | End-to-end embedded and networked system<br> |
 
 
+# Demonstrating What You Learn
+
+Use the existing laboratory work, homework, code, and demonstrations to show both a working result and an explanation of its behavior.
+
+| Laboratory group | Evidence to discuss or demonstrate |
+| --- | --- |
+| Labs 1–3: Computing, circuits, and sensing | A working program and circuit; explanation of I/O behavior; a fault identified and corrected. |
+| Labs 4–5: Interfaces and networking | A responsive device interface and a functioning networked application; explanation of the path from input to output. |
+| Labs 6–7: Performance and concurrency | Observations of latency, throughput, and concurrent-task behavior; explanation of a tradeoff or limitation. |
+| Lab 8: Collaborative development | Version history, a reviewed change, and an explanation of individual contributions. |
+| Lab 9: Human–AI collaboration | A significant AI suggestion, the student’s evaluation, and independent test evidence. |
+| Final project | Requirements, design choices, an integrated demonstration, test results, and limitations. |
+
+# Personal Final Project {#final-project}
+
+During **weeks 12–15**, design, develop, and demonstrate a small integrated IoT system. Choose a feasible problem using the kit—for example, a networked temperature monitor, an interactive sensing display, or a remote device-status indicator. Different implementations can meet the same requirements; explain why your choices suit the problem.
+
+Use the following criteria to guide the project and its demonstration:
+
+- **Purpose and requirements:** Explain the intended use and what successful operation means.
+- **Design choices:** Explain the hardware–software organization and the alternatives considered.
+- **System integration:** Demonstrate the embedded, interface, and networked functions working together.
+- **Test evidence:** Compare observed behavior with the requirements, including a relevant failure case or limitation.
+- **Explanation and reflection:** Describe debugging, revisions, individual work, and any AI assistance.
+
+Start with a small working system and add features after its core behavior is reliable. These criteria guide the existing project; grading weights and course policies are provided in the offering syllabus.
+
 # Required Lab Components
 
 ![Raspberry Pi Pico W board](./images/raspi-pico.png)
 
-Components will be  provided.
+Components will be provided.
 * [SunFounder Raspberry Pi Pico W kit](https://www.amazon.com/SunFounder-Raspberry-Kit-MicroPython-Compatible/dp/B0BDFVL6FX)
 * [OLED display](https://www.amazon.com/gp/product/B072Q2X2LL)
 
-
-Time Commitment: Average of 5-6 hours per week.
 
 ![Picture of two OLED screens, one of a surprised pikachu, another of a cat.](./images/oled-pika-cat.png)
