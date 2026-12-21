@@ -1,0 +1,228 @@
+---
+title: "ECE260: Introduction to Digital Design"
+
+subtitle: "Spring, 2027"
+
+summary: "ECE260 is the introductory course on digital circuit synthesis, focusing on the design and implementation of combinational logic, sequential logic, and basic central processor (van Neumann/Princeton architecture) through Verilog HDL and FPGA. Pre: 160 or 110 or ICS 111 or consent."
+
+date: 2026-12-21T00:00:00-10:00
+featured: false
+draft: false
+
+authors:
+  - Yao Zheng
+
+tags:
+  - digital circuit
+  - hardware synthesis
+  - verilog
+  - fpga
+  - xilinx
+  - combinational logic
+  - sequential logic
+  - finite state machine
+  - high level finite state machine
+  - van neumann architecture
+  - princeton architecture
+  - offered course
+  - current semester
+
+categories: []
+
+image:
+  filename: featured.png
+  caption: ""
+  focal_point: Center
+  preview_only: true
+
+projects: []
+
+links:
+  - name: CRN
+    url: "#logistics"
+  - name: Textbook
+    url: https://learn.zybooks.com/zybook/HAWAIIECE260ZhengSpring2027
+---
+
+# Executive Summary
+This course explores the foundation of digital circuit design, starting from Boolean algebra, through combinational and sequential logic, to finite state machines and basic central processing units (CPUs) under von Neumann architecture. The associated laboratory segment introduces modern digital design techniques, e.g., Verilog hardware description language (HDL) and field-programmable gate array (FPGA), to model, implement, and test the aforementioned digital circuits. Pre: 160 or 110 or ICS 111 or consent.
+
+# Logistics {#logistics}
+
+**CRN**
+
+| ECE260 001 | ECE260 002 |
+| --- | --- |
+| 56487 | 56488 |
+
+**Personnel**
+
+| Role / Personnel | Assigned Section | Office Hours / Notes |
+| --- | --- | --- |
+| Lecturer: [Yao Zheng](mailto:yao.zheng@hawaii.edu) | Both sections | [Office hours](https://calendly.com/yaozheng-hawaii/30min) |
+| TA: TBD | Section 001 | TBD |
+| TA: TBD | Section 002 | TBD |
+
+**Classroom**
+
+| Time | Location | Textbook/HW | HW/Exam Effort |
+| --- | --- | --- | --- |
+| MWF 9:30–10:20 a.m. | Kuykendall Hall 210 (KUY 210) | [ECE260: Introduction to Digital Design](https://learn.zybooks.com/zybook/HAWAIIECE260ZhengSpring2027) | Individual |
+
+**Laboratory**
+
+| Section | Time | Location | Report Effort |
+| --- | --- | --- | --- |
+| 001 | Tuesday 9:00–11:45 a.m. | Holmes Hall 451 (HOLM 451) | Group |
+| 002 | Tuesday 1:30–4:15 p.m. | Holmes Hall 451 (HOLM 451) | Group |
+
+All times are Hawaiʻi Standard Time (HST). Section assignments are listed in [UH Mānoa's Spring 2027 Class Availability](https://www.sis.hawaii.edu:9350/crseavail/202730/MAN/ECE).
+
+# Grading
+
+## Breakdown
+
+The course grade uses the following weights.[^grading-note]
+
+| Participation | Challenge Activities | Labs | Midterms (2) | Final Exam |
+| --- | --- | --- | --- | --- |
+| 5% | 15% | 25% | 30% (15% each) | 25% |
+
+**Participation** combines zyBooks participation and in-person quizzes with equal weight:
+
+**Participation percentage = (zyBooks participation percentage + average in-person quiz percentage) / 2.**
+
+Compute the quiz average from each quiz's percentage score. A missing quiz submission counts as zero; if there are multiple submissions for a quiz, use the highest score. Thus, zyBooks participation and in-person quizzes each contribute 2.5% of the final course grade.
+
+The five categories above total 100%, matching Fall 2026. Each announced extra-credit seminar adds **2.5 percentage points** to the final course grade, separate from this 100% breakdown.
+
+## Cutoffs
+
+The letter-grade scale matches [ECE 361, Fall 2026](https://gustybear.github.io/teaching/course_ece361_2026_fall/#grading). Each threshold is the minimum final course percentage required for that grade.
+
+| Letter Grade | Minimum Final Course Percentage |
+| --- | --- |
+| A | 90% |
+| A- | 87% |
+| B+ | 83% |
+| B | 80% |
+| B- | 77% |
+| C+ | 73% |
+| C | 70% |
+| C- | 67% |
+| D+ | 63% |
+| D | 60% |
+| D- | 57% |
+| F | Below 57% |
+
+**Proscribed Conduct:** Copying or otherwise cheating on homework, lab reports, or exams will result in a failing grade for the course. More details can be found in the student conduct code policies, [III.C.](http://studentaffairs.manoa.hawaii.edu/policies/conduct_code/proscribed_conduct.php)
+
+# Schedule
+
+The lecture sequence follows the Spring 2026 course plan, and the laboratory sequence follows Fall 2026, adjusted to the [Spring 2027 academic calendar](https://manoa.hawaii.edu/registrar/academic-calendar/spring-2027/). Instruction begins January 11 and ends May 5. There is no instruction on January 18, February 15, March 15–19 (spring recess), or March 26 (Kūhiō Day and Good Friday).
+
+Topics, assignment deadlines, and midterm dates below are tentative. Midterm format and submission instructions will be announced in class. All deadlines are in HST.
+
+## Lecture
+
+| TIME | TOPICS | READING/HW/EXAM | DEADLINE |
+| --- | --- | --- | --- |
+| Week 1 (1/11, 1/13, 1/15) | Course Logistics and Introduction | [Read/HW 01][read 01 url] | 1/17, 11:59 p.m. |
+| Week 2 (1/18) | **NO INSTRUCTION — Martin Luther King Jr. Day** | -- | -- |
+| Week 2 (1/20, 1/22) | Number Systems | [Read/HW 02][read 02 url] | 1/24, 11:59 p.m. |
+| Week 3 (1/25, 1/27, 1/29) | Combinational Logic: Switches, Transistors, Logic Gates | [Read/HW 03][read 03 url] | 1/31, 11:59 p.m. |
+| Week 4 (2/1, 2/3, 2/5) | Combinational Logic: Boolean Algebra | [Read/HW 04][read 04 url] | 2/7, 11:59 p.m. |
+| Week 5 (2/8, 2/10, 2/12) | Combinational Logic: Design Process, More Gates | [Read/HW 05][read 05 url] | 2/14, 11:59 p.m. |
+| Week 6 (2/15) | **NO INSTRUCTION — Presidents’ Day** | -- | -- |
+| Week 6 (2/17, 2/19) | Encoder, Priority Encoder, Decoder | [Read/HW 06][read 06 url] | 2/21, 11:59 p.m. |
+| Week 7 (2/22, 2/24) | Arithmetic Logic Unit; Midterm I Review | -- | -- |
+| Week 7 (2/26) | **Midterm I (tentative)** | Format and instructions TBD | TBD |
+| Week 8 (3/1, 3/3, 3/5) | Sequential Logic: Clocks, Latches, and Flip-Flops | [Read/HW 07][read 07 url] | 3/7, 11:59 p.m. |
+| Week 9 (3/8, 3/10, 3/12) | Sequential Logic: Finite State Machines | [Read/HW 08][read 08 url] | 3/14, 11:59 p.m. |
+| Week 10 (3/15–3/19) | **SPRING RECESS — No instruction** | -- | -- |
+| Week 11 (3/22, 3/24) | Sequential Logic: Registers, Counters, Shifters, Arithmetic | [Read/HW 09][read 09 url] | 3/28, 11:59 p.m. |
+| Week 11 (3/26) | **NO INSTRUCTION — Kūhiō Day and Good Friday** | -- | -- |
+| Week 12 (3/29, 3/31) | Sequential Datapath and Simple Processor Architecture; Midterm II Review | -- | -- |
+| Week 12 (4/2) | **Midterm II (tentative)** | Format and instructions TBD | TBD |
+| Week 13 (4/5, 4/7, 4/9) | Register-Transfer Level Design | [Read/HW 11][read 11 url] | 4/11, 11:59 p.m. |
+| Week 14 (4/12, 4/14, 4/16) | Register Memory Components and FIFO | [Read/HW 12][read 12 url] | 4/18, 11:59 p.m. |
+| Week 15 (4/19, 4/21, 4/23) | Optimizations and Tradeoffs | [Read/HW 13][read 13 url] | 4/25, 11:59 p.m. |
+| Week 16 (4/26, 4/28, 4/30) | Physical Implementation on ICs | [Read/HW 14][read 14 url] | 5/2, 11:59 p.m. |
+| Week 17 (5/3, 5/5) | Programmable Processors; Final Review | [Read/HW 15][read 15 url] | 5/9, 11:59 p.m. |
+| Study Period (5/6–5/7) | **Study Period — No instruction** | -- | -- |
+| Finals (5/14) | **Friday, 9:45–11:45 a.m. — Final Exam** | Room TBD | 5/14, 11:45 a.m. |
+
+The final exam time follows the [official Spring 2027 final examination schedule](https://manoa.hawaii.edu/undergrad/schedule/final-exams/spring/) for MWF classes beginning at 9:30 a.m.
+
+## Laboratory
+
+Both sections meet on Tuesdays and follow the same laboratory schedule. Labs begin in Week 1. Numbering Systems and Multi-Output Circuits each span two weeks, following the Fall 2026 pacing. Finite State Machines also has two lab meetings, with spring recess in between. Deadlines apply at the end of each lab's allotted period.
+
+| TIME | MATERIALS | VIRTUAL | DEADLINE |
+| --- | --- | --- | --- |
+| Week 1 (1/12) | [Vivado Tutorial][lab video 00 url] | [Vlab 00][vlab00 url] | 1/17, 11:59 p.m. |
+| Week 2 (1/19) | [Modeling Concepts][lab video 01 url] | [Vlab 01][vlab01 url] | 1/24, 11:59 p.m. |
+| Week 3 (1/26) | [Numbering Systems][lab video 02 url] | [Vlab 02][vlab02 url] | -- |
+| Week 4 (2/2) | [Numbering Systems][lab video 02 url] | [Vlab 02][vlab02 url] | 2/7, 11:59 p.m. |
+| Week 5 (2/9) | [Multi-Output Circuits][lab video 03 url] | [Vlab 03][vlab03 url] | -- |
+| Week 6 (2/16) | [Multi-Output Circuits][lab video 03 url] | [Vlab 03][vlab03 url] | 2/21, 11:59 p.m. |
+| Week 7 (2/23) | [Tasks, Functions, and Testbench][lab video 04 url] | [Vlab 04][vlab04 url] | 2/28, 11:59 p.m. |
+| Week 8 (3/2) | [Modeling Latches and Flip-Flops][lab video 05 url] | [Vlab 05][vlab05 url] | 3/7, 11:59 p.m. |
+| Week 9 (3/9) | [Finite State Machines][lab video 06 url] | [Vlab 06][vlab06 url] | -- |
+| Week 10 (3/16) | **SPRING RECESS — No laboratory** | -- | -- |
+| Week 11 (3/23) | [Finite State Machines][lab video 06 url] | [Vlab 06][vlab06 url] | 3/28, 11:59 p.m. |
+| Week 12 (3/30) | [Modeling Registers and Counters][lab video 07 url] | [Vlab 07][vlab07 url] | 4/4, 11:59 p.m. |
+| Week 13 (4/6) | [Behavioral Modeling and Timing Constraints][lab video 09 url] | [Vlab 09][vlab09 url] | 4/11, 11:59 p.m. |
+| Week 14 (4/13) | [Sequential System Design using ASM Charts][lab video 10 url] | [Vlab 10][vlab10 url] | -- |
+| Week 15 (4/20) | [Sequential System Design using ASM Charts][lab video 10 url] | [Vlab 10][vlab10 url] | 4/25, 11:59 p.m. |
+| Week 16 (4/27) | Lab Completion / Catch-up | -- | -- |
+| Week 17 (5/4) | Lab Completion / Catch-up | -- | 5/4, 11:59 p.m. |
+
+[^grading-note]: The grading breakdown is subject to change at the discretion of the instructor and in accordance with the University grading system and policies.
+
+[recording urls]: # (recording urls)
+
+[read urls]: # (reading urls)
+[read 01 url]: https://learn.zybooks.com/zybook/HAWAIIECE260ZhengSpring2027/chapter/1/section/1
+[read 02 url]: https://learn.zybooks.com/zybook/HAWAIIECE260ZhengSpring2027/chapter/2/section/1
+[read 03 url]: https://learn.zybooks.com/zybook/HAWAIIECE260ZhengSpring2027/chapter/3/section/1
+[read 04 url]: https://learn.zybooks.com/zybook/HAWAIIECE260ZhengSpring2027/chapter/4/section/1
+[read 05 url]: https://learn.zybooks.com/zybook/HAWAIIECE260ZhengSpring2027/chapter/5/section/1
+[read 06 url]: https://learn.zybooks.com/zybook/HAWAIIECE260ZhengSpring2027/chapter/6/section/1
+[read 07 url]: https://learn.zybooks.com/zybook/HAWAIIECE260ZhengSpring2027/chapter/7/section/1
+[read 08 url]: https://learn.zybooks.com/zybook/HAWAIIECE260ZhengSpring2027/chapter/8/section/1
+[read 09 url]: https://learn.zybooks.com/zybook/HAWAIIECE260ZhengSpring2027/chapter/9/section/1
+[read 10 url]: # (reading urls)
+[read 11 url]: https://learn.zybooks.com/zybook/HAWAIIECE260ZhengSpring2027/chapter/10/section/1
+[read 12 url]: https://learn.zybooks.com/zybook/HAWAIIECE260ZhengSpring2027/chapter/11/section/1
+[read 13 url]: https://learn.zybooks.com/zybook/HAWAIIECE260ZhengSpring2027/chapter/12/section/1
+[read 14 url]: https://learn.zybooks.com/zybook/HAWAIIECE260ZhengSpring2027/chapter/13/section/1
+[read 15 url]: https://learn.zybooks.com/zybook/HAWAIIECE260ZhengSpring2027/chapter/14/section/1
+
+
+[vlabs urls]: # (vlabs urls)
+[vlab00 url]: https://learn.zybooks.com/zybook/HAWAIIECE260ZhengSpring2027/chapter/15/section/1
+[vlab01 url]: https://learn.zybooks.com/zybook/HAWAIIECE260ZhengSpring2027/chapter/15/section/2
+[vlab02 url]: https://learn.zybooks.com/zybook/HAWAIIECE260ZhengSpring2027/chapter/15/section/3
+[vlab03 url]: https://learn.zybooks.com/zybook/HAWAIIECE260ZhengSpring2027/chapter/15/section/4
+[vlab04 url]: https://learn.zybooks.com/zybook/HAWAIIECE260ZhengSpring2027/chapter/15/section/5
+[vlab05 url]: https://learn.zybooks.com/zybook/HAWAIIECE260ZhengSpring2027/chapter/15/section/6
+[vlab06 url]: https://learn.zybooks.com/zybook/HAWAIIECE260ZhengSpring2027/chapter/15/section/7
+[vlab07 url]: https://learn.zybooks.com/zybook/HAWAIIECE260ZhengSpring2027/chapter/15/section/8
+[vlab08 url]: https://learn.zybooks.com/zybook/HAWAIIECE260ZhengSpring2027/chapter/15/section/9
+[vlab09 url]: https://learn.zybooks.com/zybook/HAWAIIECE260ZhengSpring2027/chapter/15/section/10
+[vlab10 url]: https://learn.zybooks.com/zybook/HAWAIIECE260ZhengSpring2027/chapter/15/section/11
+
+
+[lab video urls]: # (lab video urls)
+[lab video 00 url]: https://youtu.be/zd7QDoAOB5M
+[lab video 01 url]: https://youtu.be/zd7QDoAOB5M
+[lab video 02 url]: https://youtu.be/aKAWfHtch7E
+[lab video 03 url]: https://youtu.be/j1XKgbZsiyQ
+[lab video 04 url]: https://youtu.be/Iy2d9AWodQk
+[lab video 05 url]: https://youtu.be/anNbjOznNO8
+[lab video 06 url]: https://youtu.be/9vp-RKdkr5I
+[lab video 07 url]: https://youtu.be/J_4rpI6FpI0
+[lab video 08 url]: https://youtu.be/frvdQcka0x0
+[lab video 09 url]: https://youtu.be/xhgT7T8U130
+[lab video 10 url]: https://youtu.be/4Fg3OoCjEho

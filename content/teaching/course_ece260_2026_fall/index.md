@@ -7,7 +7,7 @@ summary: "ECE260 is the introductory course on digital circuit synthesis, focusi
 
 date: 2026-08-10T02:58:53+00:00
 featured: false
-draft: false
+draft: true
 
 authors:
   - Yao Zheng
@@ -25,7 +25,6 @@ tags:
   - van neumann architecture
   - princeton architecture
   - offered course
-  - current semester
 
 categories: []
 
