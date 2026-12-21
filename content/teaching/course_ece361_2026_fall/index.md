@@ -87,8 +87,6 @@ ECE 361 is an undergraduate-level course on computer organization and processor 
 
 ## Lecture
 
-## Lecture
-
 | TIME                                  | TOPICS                                                        | READING / HW / EXAM                                           | DEADLINE      |
 | ------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------- | ------------- |
 | Week 1 — Mon. 8/24/2026               | Introduction / Review Part 1: Data                           | Data representation, conversions, signed integers, arithmetic | --            |
