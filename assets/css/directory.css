@@ -17,13 +17,23 @@
 
 .decorative-bg-left {
   left: 0;
-  background: linear-gradient(135deg, var(--site-accent) 0%, var(--site-accent-hover) 50%, #3d9980 100%);
+  background: linear-gradient(
+    135deg,
+    var(--site-accent) 0%,
+    var(--site-accent-hover) 50%,
+    #3d9980 100%
+  );
   opacity: 0.95;
 }
 
 .decorative-bg-right {
   right: 0;
-  background: linear-gradient(225deg, var(--site-accent) 0%, var(--site-accent-hover) 50%, #3d9980 100%);
+  background: linear-gradient(
+    225deg,
+    var(--site-accent) 0%,
+    var(--site-accent-hover) 50%,
+    #3d9980 100%
+  );
   opacity: 0.95;
 }
 
@@ -226,17 +236,17 @@
   .decorative-bg {
     width: 60px;
   }
-  
+
   .facility-split-layout {
     grid-template-columns: 40% 60%;
     margin-left: 60px;
     margin-right: 60px;
   }
-  
+
   .facility-content-section {
     padding: 50px 60px 50px 40px;
   }
-  
+
   .facility-main-title {
     font-size: 3.5rem;
   }
@@ -246,22 +256,22 @@
   .decorative-bg {
     width: 40px;
   }
-  
+
   .facility-split-layout {
     grid-template-columns: 1fr;
     margin-left: 40px;
     margin-right: 40px;
   }
-  
+
   .facility-images-section {
     position: relative;
     height: 60vh;
   }
-  
+
   .facility-content-section {
     padding: 40px 30px;
   }
-  
+
   .facility-main-title {
     font-size: 3rem;
   }
@@ -271,37 +281,37 @@
   .decorative-bg {
     width: 30px;
   }
-  
+
   .facility-split-layout {
     margin-left: 30px;
     margin-right: 30px;
   }
-  
+
   .facility-images-section {
     height: 50vh;
   }
-  
+
   .facility-content-section {
     padding: 30px 20px;
   }
-  
+
   .facility-main-title {
     font-size: 2.5rem;
   }
-  
+
   .facility-subtitle {
     font-size: 1.2rem;
   }
-  
+
   .facility-item-title {
     font-size: 1.5rem;
   }
-  
+
   .facility-item-header {
     flex-direction: column;
     align-items: flex-start;
   }
-  
+
   .facility-sponsor {
     margin-left: 0;
     margin-top: 5px;
@@ -312,22 +322,21 @@
   .decorative-bg {
     width: 20px;
   }
-  
+
   .facility-split-layout {
     margin-left: 20px;
     margin-right: 20px;
   }
-  
+
   .facility-main-title {
     font-size: 2rem;
   }
-  
+
   .facility-subtitle {
     font-size: 1rem;
   }
-  
+
   .facility-item-title {
     font-size: 1.3rem;
   }
 }
-

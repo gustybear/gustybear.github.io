@@ -1,39 +1,29 @@
 ---
-# Documentation: https://wowchemy.com/docs/managing-content/
-
-title: 'PeerClean: Unveiling Peer-to-Peer Botnets through Dynamic Group Behavior Analysis'
-subtitle: ''
-summary: ''
+title: "PeerClean: Unveiling Peer-to-Peer Botnets through Dynamic Group Behavior Analysis"
+subtitle: ""
+summary: ""
 authors:
-- Qiben Yan
-- Yao Zheng
-- Tingting Jiang
-- Wenjing Lou
-- Y. Thomas Hou
+  - Qiben Yan
+  - Yao Zheng
+  - Tingting Jiang
+  - Wenjing Lou
+  - Y. Thomas Hou
 tags:
-- conference
+  - conference
 categories: []
-date: '2015-01-01'
+date: "2015-01-01"
 featured: false
 draft: false
 
-# Featured image
-# To use, add an image named `featured.jpg/png` to your page's folder.
-# Focal points: Smart, Center, TopLeft, Top, TopRight, Left, Right, BottomLeft, Bottom, BottomRight.
 image:
-  caption: ''
-  focal_point: ''
+  caption: ""
+  focal_point: ""
   preview_only: false
 
-# Projects (optional).
-#   Associate this post with one or more of your projects.
-#   Simply enter your project's folder or file name without extension.
-#   E.g. `projects = ["internal-project"]` references `content/project/deep-learning/index.md`.
-#   Otherwise, set `projects = []`.
 projects: []
-publishDate: '2024-12-08T00:28:00.618940Z'
+publishDate: "2024-12-08T00:28:00.618940Z"
 publication_types:
-- '1'
+  - "1"
 abstract: Advanced botnets adopt a peer-to-peer (P2P) infrastructure for more resilient
   command and control (C&C). Traditional detection techniques become less effective
   in identifying bots that communicate via a P2P structure. In this paper, we present
@@ -57,6 +47,6 @@ hugoblox:
   ids:
     doi: 10.1109/INFOCOM.2015.7218396
 links:
-- name: PDF
-  url: https://gustybear-websites.s3.us-west-2.amazonaws.com/publication-yan-peer-clean-unveiling-peertopeer-2015/Yan+et+al_2015_PeerClean.pdf
+  - name: PDF
+    url: https://gustybear-websites.s3.us-west-2.amazonaws.com/publication-yan-peer-clean-unveiling-peertopeer-2015/Yan+et+al_2015_PeerClean.pdf
 ---

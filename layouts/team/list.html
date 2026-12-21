@@ -1,126 +1,135 @@
 {{- define "main" -}}
+  <div class="team-list-page">
+    <!-- Decorative Background Elements -->
+    <div class="decorative-bg decorative-bg-left"></div>
+    <div class="decorative-bg decorative-bg-right"></div>
 
-<div class="team-list-page">
-  <!-- Decorative Background Elements -->
-  <div class="decorative-bg decorative-bg-left"></div>
-  <div class="decorative-bg decorative-bg-right"></div>
-  
-  <div class="team-content-wrapper">
-    <!-- Header Section -->
-    <div class="team-header">
-      <h1 class="team-main-title">Team</h1>
-      <p class="team-subtitle">We boldly go where no waveform has gone before — turning coffee into coherent beams, debugging at warp speed, and occasionally achieving “beamforming perfection” right before the deadline.</p>
-    </div>
-
-    <!-- Current Students Section -->
-    <div class="team-section">
-      <h2 class="section-title">Current Students</h2>
-      <div class="team-members-grid">
-        {{ range .Pages }}
-          {{ if eq .Params.status "student" }}
-          <div class="team-member-card">
-            <a href="{{ .RelPermalink }}" class="member-link">
-              <div class="member-image-container">
-                <div class="image-frame">
-                  {{ $page := . }}
-                  {{ $image := $page.Resources.GetMatch "avatar.*" }}
-                  {{ if $image }}
-                    {{ $processed := $image.Fill "300x300 Center" }}
-                    <img src="{{ $processed.RelPermalink }}" alt="{{ $page.Title }}" class="member-image">
-                  {{ else }}
-                    <div class="member-image-placeholder">
-                      <i class="fas fa-user fa-3x" style="color: #ccc;"></i>
-                    </div>
-                  {{ end }}
-                </div>
-              </div>
-              
-              <div class="member-info">
-                <h3 class="member-name">{{ .Title }}</h3>
-                {{ with .Params.role }}
-                <p class="member-role">{{ . }}</p>
-                {{ end }}
-                {{ with .Params.organization }}
-                <p class="member-org">{{ . }}</p>
-                {{ end }}
-                
-                <div class="member-contact">
-                  {{ with .Params.social }}
-                    {{ with .email }}
-                    <div class="contact-item">
-                      <i class="fas fa-envelope"></i>
-                      <span>{{ . }}</span>
-                    </div>
-                    {{ end }}
-                  {{ end }}
-                  
-                  <div class="see-more">
-                    See more <i class="fas fa-chevron-right"></i>
-                  </div>
-                </div>
-              </div>
-            </a>
-          </div>
-          {{ end }}
-        {{ end }}
+    <div class="team-content-wrapper">
+      <!-- Header Section -->
+      <div class="team-header">
+        <h1 class="team-main-title">Team</h1>
+        <p class="team-subtitle">
+          We boldly go where no waveform has gone before — turning coffee into coherent beams,
+          debugging at warp speed, and occasionally achieving “beamforming perfection” right before
+          the deadline.
+        </p>
       </div>
-    </div>
 
-    <!-- Alumni Section -->
-    <div class="team-section">
-      <h2 class="section-title">Alumni</h2>
-      <div class="team-members-grid">
-        {{ range .Pages }}
-          {{ if eq .Params.status "alumni" }}
-          <div class="team-member-card">
-            <a href="{{ .RelPermalink }}" class="member-link">
-              <div class="member-image-container">
-                <div class="image-frame">
-                  {{ $page := . }}
-                  {{ $image := $page.Resources.GetMatch "avatar.*" }}
-                  {{ if $image }}
-                    {{ $processed := $image.Fill "300x300 Center" }}
-                    <img src="{{ $processed.RelPermalink }}" alt="{{ $page.Title }}" class="member-image">
-                  {{ else }}
-                    <div class="member-image-placeholder">
-                      <i class="fas fa-user fa-3x" style="color: #ccc;"></i>
+      <!-- Current Students Section -->
+      <div class="team-section">
+        <h2 class="section-title">Current Students</h2>
+        <div class="team-members-grid">
+          {{ range .Pages }}
+            {{ if eq .Params.status "student" }}
+              <div class="team-member-card">
+                <a href="{{ .RelPermalink }}" class="member-link">
+                  <div class="member-image-container">
+                    <div class="image-frame">
+                      {{ $page := . }}
+                      {{ $image := $page.Resources.GetMatch "avatar.*" }}
+                      {{ if $image }}
+                        {{ $processed := $image.Fill "300x300 Center" }}
+                        <img
+                          src="{{ $processed.RelPermalink }}"
+                          alt="{{ $page.Title }}"
+                          class="member-image"
+                        />
+                      {{ else }}
+                        <div class="member-image-placeholder">
+                          <i class="fas fa-user fa-3x" style="color: #ccc;"></i>
+                        </div>
+                      {{ end }}
                     </div>
-                  {{ end }}
-                </div>
-              </div>
-              
-              <div class="member-info">
-                <h3 class="member-name">{{ .Title }}</h3>
-                {{ with .Params.role }}
-                <p class="member-role">{{ . }}</p>
-                {{ end }}
-                {{ with .Params.organization }}
-                <p class="member-org">{{ . }}</p>
-                {{ end }}
-                
-                <div class="member-contact">
-                  {{ with .Params.social }}
-                    {{ with .email }}
-                    <div class="contact-item">
-                      <i class="fas fa-envelope"></i>
-                      <span>{{ . }}</span>
-                    </div>
-                    {{ end }}
-                  {{ end }}
-                  
-                  <div class="see-more">
-                    See more <i class="fas fa-chevron-right"></i>
                   </div>
-                </div>
+
+                  <div class="member-info">
+                    <h3 class="member-name">{{ .Title }}</h3>
+                    {{ with .Params.role }}
+                      <p class="member-role">{{ . }}</p>
+                    {{ end }}
+                    {{ with .Params.organization }}
+                      <p class="member-org">{{ . }}</p>
+                    {{ end }}
+
+
+                    <div class="member-contact">
+                      {{ with .Params.social }}
+                        {{ with .email }}
+                          <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>{{ . }}</span>
+                          </div>
+                        {{ end }}
+                      {{ end }}
+
+
+                      <div class="see-more">See more <i class="fas fa-chevron-right"></i></div>
+                    </div>
+                  </div>
+                </a>
               </div>
-            </a>
-          </div>
+            {{ end }}
           {{ end }}
-        {{ end }}
+        </div>
+      </div>
+
+      <!-- Alumni Section -->
+      <div class="team-section">
+        <h2 class="section-title">Alumni</h2>
+        <div class="team-members-grid">
+          {{ range .Pages }}
+            {{ if eq .Params.status "alumni" }}
+              <div class="team-member-card">
+                <a href="{{ .RelPermalink }}" class="member-link">
+                  <div class="member-image-container">
+                    <div class="image-frame">
+                      {{ $page := . }}
+                      {{ $image := $page.Resources.GetMatch "avatar.*" }}
+                      {{ if $image }}
+                        {{ $processed := $image.Fill "300x300 Center" }}
+                        <img
+                          src="{{ $processed.RelPermalink }}"
+                          alt="{{ $page.Title }}"
+                          class="member-image"
+                        />
+                      {{ else }}
+                        <div class="member-image-placeholder">
+                          <i class="fas fa-user fa-3x" style="color: #ccc;"></i>
+                        </div>
+                      {{ end }}
+                    </div>
+                  </div>
+
+                  <div class="member-info">
+                    <h3 class="member-name">{{ .Title }}</h3>
+                    {{ with .Params.role }}
+                      <p class="member-role">{{ . }}</p>
+                    {{ end }}
+                    {{ with .Params.organization }}
+                      <p class="member-org">{{ . }}</p>
+                    {{ end }}
+
+
+                    <div class="member-contact">
+                      {{ with .Params.social }}
+                        {{ with .email }}
+                          <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>{{ . }}</span>
+                          </div>
+                        {{ end }}
+                      {{ end }}
+
+
+                      <div class="see-more">See more <i class="fas fa-chevron-right"></i></div>
+                    </div>
+                  </div>
+                </a>
+              </div>
+            {{ end }}
+          {{ end }}
+        </div>
       </div>
     </div>
   </div>
-</div>
-
 {{- end -}}
-

@@ -1,6 +1,4 @@
 ---
-# Documentation: https://wowchemy.com/docs/managing-content/
-
 title: "EE693e (Spec Topics): Wireless and Mobile Security"
 
 subtitle: "Fall, 2020"
@@ -12,71 +10,67 @@ featured: false
 draft: false
 
 authors:
-- Yao Zheng
+  - Yao Zheng
 
 tags:
-- wireless security
-- offered course
-# - current semester
+  - wireless security
+  - offered course
 
 categories: []
 
-# Featured image
-# To use, add an image named `featured.jpg/png` to your page's folder.
-# Focal points: Smart, Center, TopLeft, Top, TopRight, Left, Right, BottomLeft, Bottom, BottomRight.
 image:
   caption: ""
   focal_point: ""
   preview_only: true
 
-# Projects (optional).
-#   Associate this post with one or more of your projects.
-#   Simply enter your project's folder or file name without extension.
-#   E.g. `projects = ["internal-project"]` references `content/project/deep-learning/index.md`.
-#   Otherwise, set `projects = []`.
 projects: []
 
 links:
-#- icon: twitter
-#  icon_pack: fab
-#  name: Follow
-#  url: https://twitter.com/georgecushen
-- name: Sample Report
-  url: ./docs/reports/course_ee693e_2020_fall/week_02/01/
-- name: Sample Report
-  url: ./docs/reports/course_ee693e_2020_fall/week_02/02/
+  - name: Sample Report
+    url: ./docs/reports/course_ee693e_2020_fall/week_02/01/
+  - name: Sample Report
+    url: ./docs/reports/course_ee693e_2020_fall/week_02/02/
 ---
-***
-## Executive Summary
-this course focuses on selected research topics of current interest in wireless security and is intended for undergraduate, master, or doctoral students who are interested in wireless security. at the end of this course, students will have a in-depth knowledge of the state-of-the-art and open problems in wireless security, thus enhancing their potential to do research or pursue a career in this rapidly developing area. this course is structured as a research seminar and laboratory where research papers from leading conferences & journals will be presented by the instructor and students. main topics of interests include: pairing, authentication, access control, wireless sensing and localization, jamming and anti-jamming, security analysis of wireless applications, hardware/firmware, side-channel analysis, IoT privacy, wireless fingerprinting, location privacy, and security in future cellular networks.
 
 ***
+
+## Executive Summary
+
+this course focuses on selected research topics of current interest in wireless security and is intended for undergraduate, master, or doctoral students who are interested in wireless security. at the end of this course, students will have a in-depth knowledge of the state-of-the-art and open problems in wireless security, thus enhancing their potential to do research or pursue a career in this rapidly developing area. this course is structured as a research seminar and laboratory where research papers from leading conferences & journals will be presented by the instructor and students. main topics of interests include: pairing, authentication, access control, wireless sensing and localization, jamming and anti-jamming, security analysis of wireless applications, hardware/firmware, side-channel analysis, IoT privacy, wireless fingerprinting, location privacy, and security in future cellular networks.
+
+---
+
 ## Textbook
+
 - required: [wisec '20: proceedings of the 13th acm conference on security and
   privacy in wireless and mobile
   networks](https://dl.acm.org/doi/proceedings/10.1145/3395351), by acm. [online access](https://wisec2020.ins.jku.at/program/)
 
+---
 
-***
 ## Logistics
-- *lecturer*: [yao zheng](mailto:yao.zheng@hawaii.edu) et al.
-- *lecture*: mondays wednesday 9:00am-10:15am,
+
+- _lecturer_: [yao zheng](mailto:yao.zheng@hawaii.edu) et al.
+- _lecture_: mondays wednesday 9:00am-10:15am,
   virtual via [zoom](https://hawaii.zoom.us/j/5764842348).
 
-- *discussion*: virtual via [discord](https://discord.gg/x5qtzzs).
-- *office hours*: schedule it [here](../../#contact).
-- *laboratory hours*: schedule it [here](../../facility/#schedule).
+- _discussion_: virtual via [discord](https://discord.gg/x5qtzzs).
+- _office hours_: schedule it [here](../../#contact).
+- _laboratory hours_: schedule it [here](../../facility/#schedule).
 
-***
+---
 
 ## Policies
-- *presenter*: you may work in teams of two or three. each team will be assigned with two topics (four papers). each team needs to complete two tasks on each paper: (1) give a in-depth presentation (60 min) and answer all the questions during the q&a (15 min); (2) write a one-page (excluding citations) summary of the paper (in ieee conference format).
-- *audience*: you must work alone and complete the following tasks for each presentation: (1) watch the conference presentation that accompanies the paper; (2) prepare at least one relevent question for the presenter; (3) grade the presenter's presentation and report. 
-***
+
+- _presenter_: you may work in teams of two or three. each team will be assigned with two topics (four papers). each team needs to complete two tasks on each paper: (1) give a in-depth presentation (60 min) and answer all the questions during the q&a (15 min); (2) write a one-page (excluding citations) summary of the paper (in ieee conference format).
+- _audience_: you must work alone and complete the following tasks for each presentation: (1) watch the conference presentation that accompanies the paper; (2) prepare at least one relevent question for the presenter; (3) grade the presenter's presentation and report.
+
+---
 
 ## Schedule
+
 | time                     | lecture/presentations                | presenter                             | papers                                                                       | video/slides                                                                                 | report                    |
-| ---                      | ---                                  | ---                                   | ---                                                                          | ---                                                                                          | ---                       |
+| ------------------------ | ------------------------------------ | ------------------------------------- | ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | ------------------------- |
 | Week 01 (Aug 24, 26)     | Course logistic                      | Yao Zheng                             | ---                                                                          | ---                                                                                          | ---                       |
 | Week 02 (Aug 31, Sep 02) | Mobile payments and fraud            | Alvin Yang, Thomas Yang               | [Nagaraja et al.][nagaraja2019], [Ulqinaku et al.][ulqinaku2019]             | [Nagaraja et al.(SLD)][nagaraja2019sld], [Ulqinaku et al.(SLD)][ulqinaku2019sld]             | [Week 02(RPT)][week02rpt] |
 | Week 03 (Sep 09)         | NO CLASS                             |                                       |                                                                              |                                                                                              |                           |
@@ -93,15 +87,17 @@ this course focuses on selected research topics of current interest in wireless 
 | Week 14 (Nov 23, 25)     | Wireless sensing and authentication  | Yao Zheng                             | [Shrestha et al.][shrestha2020], [Wijewickrama et al.][wijewickrama2019]     | [Shrestha et al.(VID)][shrestha2020vid], [Wijewickrama et al.(SLD)][wijewickrama2019sld]     |                           |
 | Week 15 (Nov 30, Dec 02) | Security in 4G/LTE                   | Yao Zheng                             | [Kohls et al.][kohls2019], [Fang et al.][fang2020]                           | [Kohls et al.(SLD)][kohls2019sld], [Fang et al.(SLD)][fang2020vid]                           |                           |
 | Week 16 (Dec 07, 09)     | Security in 5G                       | Yao Zheng                             | [Yeh et al.][yeh2020], [Hessel et al.][hessel2020]                           | [Yeh et al.(VID)][yeh2020vid], [Hessel et al.(VID)][hessel2020vid]                           |                           |
-***
+
+---
+
 ## Acknowledgement
+
 This course is developed with the materials provided by ACM WiSec
 2020, and the supports of University of Hawaii at Manoa
-Coronavirus Aid, Relief and Economic Security (CARES) grant, 
+Coronavirus Aid, Relief and Economic Security (CARES) grant,
 NSF grants DGE-1662487, CNS-1948568.
 
-
-[paper urls]: # (paper urls)
+[paper urls]: # "paper urls"
 [putz2020]: https://wisec2020.ins.jku.at/proceedings/wisec20-73.pdf
 [sikder2020]: https://wisec2020.ins.jku.at/proceedings/wisec20-117.pdf
 [shrestha2020]: https://wisec2020.ins.jku.at/proceedings/wisec20-173.pdf
@@ -128,8 +124,7 @@ NSF grants DGE-1662487, CNS-1948568.
 [fang2020]: https://wisec2020.ins.jku.at/proceedings/wisec20-44.pdf
 [wijewickrama2019]: https://sprite.utsa.edu/publications/papers/wijewickramaWiSec19.pdf
 [moser2019]: https://lenders.ch/publications/conferences/wisec19_1.pdf
-
-[video urls]: # (video urls)
+[video urls]: # "video urls"
 [putz2020vid]: https://www.youtube.com/watch?v=OaRs1dJCo20&t=4800s
 [sikder2020vid]: https://www.youtube.com/watch?v=OaRs1dJCo20&t=1375s
 [shrestha2020vid]: https://www.youtube.com/watch?v=OaRs1dJCo20&t=2537s
@@ -152,13 +147,11 @@ NSF grants DGE-1662487, CNS-1948568.
 [hessel2020vid]: https://www.youtube.com/watch?v=0BEU7mPADSk&t=20557s
 [fang2020vid]: https://www.youtube.com/watch?v=0BEU7mPADSk&t=19480s
 [wijewickrama2019sld]: https://wisec19.fiu.edu/wp-content/uploads/WiSec2019-Slides-34.pdf
-
-[slides urls]: # (slides urls)
+[slides urls]: # "slides urls"
 [nagaraja2019sld]: https://wisec19.fiu.edu/wp-content/uploads/Clicktok.pdf
 [ulqinaku2019sld]: https://wisec19.fiu.edu/wp-content/uploads/wisec.pdf
 [kohls2019sld]: https://wisec19.fiu.edu/wp-content/uploads/wisec_19_kk.pdf
-
-[report urls]: # (report urls)
+[report urls]: # "report urls"
 [week02rpt]: ../../../docs/reports/course_ee693e_2020_fall/week_02/
 [week04rpt]: ../../../docs/reports/course_ee693e_2020_fall/week_04/
 [week05rpt]: ../../../docs/reports/course_ee693e_2020_fall/week_05/

@@ -1,37 +1,27 @@
 ---
-# Documentation: https://wowchemy.com/docs/managing-content/
-
 title: Privacy Preservation for Cloud-Based Data Sharing and Data Analytics
-subtitle: ''
-summary: ''
+subtitle: ""
+summary: ""
 authors:
-- Yao Zheng
+  - Yao Zheng
 tags:
-- cloud computing
-- data privacy
-- fine-grained access control
+  - cloud computing
+  - data privacy
+  - fine-grained access control
 categories: []
-date: '2016-01-01'
+date: "2016-01-01"
 featured: false
 draft: false
 
-# Featured image
-# To use, add an image named `featured.jpg/png` to your page's folder.
-# Focal points: Smart, Center, TopLeft, Top, TopRight, Left, Right, BottomLeft, Bottom, BottomRight.
 image:
-  caption: ''
-  focal_point: ''
+  caption: ""
+  focal_point: ""
   preview_only: false
 
-# Projects (optional).
-#   Associate this post with one or more of your projects.
-#   Simply enter your project's folder or file name without extension.
-#   E.g. `projects = ["internal-project"]` references `content/project/deep-learning/index.md`.
-#   Otherwise, set `projects = []`.
 projects: []
-publishDate: '2020-12-30T03:49:10.249355Z'
+publishDate: "2020-12-30T03:49:10.249355Z"
 publication_types:
-- '7'
+  - "7"
 abstract: "Data privacy is a globally recognized human right for individuals to control\
   \ the access to their personal information, and bar the negative consequences from\
   \ the use of this information. As communication technologies progress, the means\
@@ -80,14 +70,7 @@ abstract: "Data privacy is a globally recognized human right for individuals to 
 publication: "*Virginia Polytechnic Institute and State University*"
 publication_short: "Virginia Tech"
 
-
-# Custom links (uncomment lines below)
-# links:
-# - name: Custom Link
-#   url: http://example.org
-
 links:
-- name: PDF
-  url: https://gustybear-websites.s3.us-west-2.amazonaws.com/publication-zheng-privacy-preservation-cloud-based-2016/Zheng+-+2016+-+Privacy+Preservation+for+Cloud-Based+Data+Sharing+.pdf
-
+  - name: PDF
+    url: https://gustybear-websites.s3.us-west-2.amazonaws.com/publication-zheng-privacy-preservation-cloud-based-2016/Zheng+-+2016+-+Privacy+Preservation+for+Cloud-Based+Data+Sharing+.pdf
 ---

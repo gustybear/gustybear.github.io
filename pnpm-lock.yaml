@@ -20,6 +20,13 @@ importers:
       tailwindcss:
         specifier: ^4.1.12
         version: 4.1.12
+    devDependencies:
+      prettier:
+        specifier: 3.10.3
+        version: 3.10.3
+      prettier-plugin-go-template:
+        specifier: 0.0.15
+        version: 0.0.15(prettier@3.10.3)
 
 packages:
 
@@ -480,6 +487,17 @@ packages:
     resolution: {integrity: sha512-IQ7TZdoaqbT+LCpShg46jnZVlhWD2w6iQYAcYXfHARZ7X1t/UGhhceQDs5X0cGqKvYlHNOuv7Oa1xmb0oQuA3w==}
     engines: {node: '>=4'}
 
+  prettier-plugin-go-template@0.0.15:
+    resolution: {integrity: sha512-WqU92E1NokWYNZ9mLE6ijoRg6LtIGdLMePt2C7UBDjXeDH9okcRI3zRqtnWR4s5AloiqyvZ66jNBAa9tmRY5EQ==}
+    engines: {node: '>=14.0.0'}
+    peerDependencies:
+      prettier: ^3.0.0
+
+  prettier@3.10.3:
+    resolution: {integrity: sha512-BTnIlluKDaNehpeqxmLdnGWzqQymkp9A7bk0oPcKBeXaTGreVa0Kc/Wmu/T1baKNCbxvDPBVCaRP4ZGCfL16QA==}
+    engines: {node: '>=14'}
+    hasBin: true
+
   qs@0.6.6:
     resolution: {integrity: sha512-kN+yNdAf29Jgp+AYHUmC7X4QdJPR8czuMWLNLc0aRxkQ7tB3vJQEONKKT9ou/rW7EbqVec11srC9q9BiVbcnHA==}
 
@@ -514,6 +532,10 @@ packages:
 
   tunnel-agent@0.3.0:
     resolution: {integrity: sha512-jlGqHGoKzyyjhwv/c9omAgohntThMcGtw8RV/RDLlkbbc08kni/akVxO62N8HaXMVbVsK1NCnpSK3N2xCt22ww==}
+
+  ulid@2.4.0:
+    resolution: {integrity: sha512-fIRiVTJNcSRmXKPZtGzFQv9WRrZ3M9eoptl/teFJvjOzmpU+/K/JH6HZ8deBfb5vMEpicJcLn7JmvdknlMq7Zg==}
+    hasBin: true
 
   util-deprecate@1.0.2:
     resolution: {integrity: sha512-EPD5q1uXyFxJpCrLnCc1nHnq3gOa6DZBocAIiI2TaSCA7VCJ1UJDMagCzIkXNsUYfD1daK//LTEQ8xiIbrHtcw==}
@@ -887,6 +909,13 @@ snapshots:
       cssesc: 3.0.0
       util-deprecate: 1.0.2
 
+  prettier-plugin-go-template@0.0.15(prettier@3.10.3):
+    dependencies:
+      prettier: 3.10.3
+      ulid: 2.4.0
+
+  prettier@3.10.3: {}
+
   qs@0.6.6: {}
 
   request@2.27.0:
@@ -928,6 +957,8 @@ snapshots:
       is-number: 7.0.0
 
   tunnel-agent@0.3.0: {}
+
+  ulid@2.4.0: {}
 
   util-deprecate@1.0.2: {}
 

@@ -1,47 +1,37 @@
 ---
-# Documentation: https://wowchemy.com/docs/managing-content/
-
-title: 'Critical Element First: Enhance C-V2X Signal Coverage Using Power-Efficient
-  Liquid Metal-based Intelligent Reflective Surfaces'
-subtitle: ''
-summary: ''
+title: "Critical Element First: Enhance C-V2X Signal Coverage Using Power-Efficient
+  Liquid Metal-based Intelligent Reflective Surfaces"
+subtitle: ""
+summary: ""
 authors:
-- Saige Dacuycuy
-- Zachary Dela Cruz
-- Yanjun Pan
-- Yao Zheng
-- Aaron Ohta
-- Wayne A Shiroma
+  - Saige Dacuycuy
+  - Zachary Dela Cruz
+  - Yanjun Pan
+  - Yao Zheng
+  - Aaron Ohta
+  - Wayne A Shiroma
 tags:
-- Beam steering
-- Conferences
-- Energy consumption
-- Liquids
-- Metals
-- Reflection
-- Sodium
+  - Beam steering
+  - Conferences
+  - Energy consumption
+  - Liquids
+  - Metals
+  - Reflection
+  - Sodium
 categories: []
-date: '2023-01-01'
+date: "2023-01-01"
 featured: false
 draft: false
 
-# Featured image
-# To use, add an image named `featured.jpg/png` to your page's folder.
-# Focal points: Smart, Center, TopLeft, Top, TopRight, Left, Right, BottomLeft, Bottom, BottomRight.
 image:
-  caption: ''
-  focal_point: ''
+  caption: ""
+  focal_point: ""
   preview_only: false
 
-# Projects (optional).
-#   Associate this post with one or more of your projects.
-#   Simply enter your project's folder or file name without extension.
-#   E.g. `projects = ["internal-project"]` references `content/project/deep-learning/index.md`.
-#   Otherwise, set `projects = []`.
 projects: []
-publishDate: '2024-12-07T18:30:13.847124Z'
+publishDate: "2024-12-07T18:30:13.847124Z"
 publication_types:
-- '1'
+  - "1"
 abstract: This demonstration shows the beam steering capability of a new liquid metal-based
   intelligent reflective surface (IRS) that operates at the 5.9 GHz frequency band
   to enhance signal coverage of cellular vehicular-to-everything (C-V2X) communication.
@@ -60,6 +50,6 @@ hugoblox:
   ids:
     doi: 10.1109/INFOCOMWKSHPS57453.2023.10225972
 links:
-- name: PDF
-  url: https://gustybear-websites.s3.us-west-2.amazonaws.com/publication-dacuycuy-critical-element-first-2023/Dacuycuy+et+al_2023_Critical+Element+First.pdf
+  - name: PDF
+    url: https://gustybear-websites.s3.us-west-2.amazonaws.com/publication-dacuycuy-critical-element-first-2023/Dacuycuy+et+al_2023_Critical+Element+First.pdf
 ---

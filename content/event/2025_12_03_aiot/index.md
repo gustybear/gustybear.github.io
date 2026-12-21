@@ -20,18 +20,19 @@ At **IEEE AIoT**, we presented two works advancing **AI-native Integrated Sensin
 **Authors:** Xiaochan Xue, Shucheng Yu, Saurabh Parkar, and Yao Zheng
 
 ### Key Points
-- RIS-assisted sensing to enhance reflections/coverage for UAV detection  
-- O-RAN architecture integration for intelligent sensing workflows  
-- Detection pipeline considerations: sensing, fusion, and control/optimization  
+
+- RIS-assisted sensing to enhance reflections/coverage for UAV detection
+- O-RAN architecture integration for intelligent sensing workflows
+- Detection pipeline considerations: sensing, fusion, and control/optimization
 
 ## AI-Assisted Composite ISAC for mmWave Respiration Pattern Recognition
 
 **Authors:** Xiaochan Xue, Saurabh Parkar, Shucheng Yu, and Yao Zheng
 
 ### Key Points
-- Composite ISAC waveform design for simultaneous sensing + communication  
-- mmWave respiration signal extraction and feature representation  
-- AI/ML pipeline for respiration pattern classification and robustness  
+
+- Composite ISAC waveform design for simultaneous sensing + communication
+- mmWave respiration signal extraction and feature representation
+- AI/ML pipeline for respiration pattern classification and robustness
 
 ---
-

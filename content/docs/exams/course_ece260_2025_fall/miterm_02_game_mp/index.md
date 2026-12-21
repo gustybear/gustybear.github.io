@@ -8,12 +8,13 @@ commentable: true
 summary: "The makeup exam for midterm 02, EE260, fall, 2025."
 
 tags:
-- teaching
-- ee260
-- midterms
+  - teaching
+  - ee260
+  - midterms
 
 weight: 4
 ---
+
 **Scope:**  Sequential logic, finite state machines, registers, counters, with Verilog modeling  
 **Duration:** 48 hours  
 **Instructions**

@@ -1,45 +1,35 @@
 ---
-# Documentation: https://wowchemy.com/docs/managing-content/
-
 title: Highly Efficient Known-Plaintext Attacks Against Orthogonal Blinding Based
   Physical Layer Security
-subtitle: ''
-summary: ''
+subtitle: ""
+summary: ""
 authors:
-- Yao Zheng
-- Matthias Schulz
-- Wenjing Lou
-- Y. Thomas Hou
-- Matthias Hollick
+  - Yao Zheng
+  - Matthias Schulz
+  - Wenjing Lou
+  - Y. Thomas Hou
+  - Matthias Hollick
 tags:
-- wireless physical layer security
-- orthogonal blinding
-- secure communication
-- eavesdropper
-- noise injection
-- known plaintext attack
+  - wireless physical layer security
+  - orthogonal blinding
+  - secure communication
+  - eavesdropper
+  - noise injection
+  - known plaintext attack
 categories: []
-date: '2015-02-01'
+date: "2015-02-01"
 featured: false
 draft: false
 
-# Featured image
-# To use, add an image named `featured.jpg/png` to your page's folder.
-# Focal points: Smart, Center, TopLeft, Top, TopRight, Left, Right, BottomLeft, Bottom, BottomRight.
 image:
-  caption: ''
-  focal_point: ''
+  caption: ""
+  focal_point: ""
   preview_only: false
 
-# Projects (optional).
-#   Associate this post with one or more of your projects.
-#   Simply enter your project's folder or file name without extension.
-#   E.g. `projects = ["internal-project"]` references `content/project/deep-learning/index.md`.
-#   Otherwise, set `projects = []`.
 projects: []
-publishDate: '2020-12-30T06:12:27.147238Z'
+publishDate: "2020-12-30T06:12:27.147238Z"
 publication_types:
-- '2'
+  - "2"
 abstract: In this letter, we describe highly effective known-plaintext attacks against
   physical layer security schemes. We substantially reduce the amount of required
   known-plaintext symbols and lower the symbol error rate (SER) for the attacker.
@@ -58,12 +48,7 @@ hugoblox:
   ids:
     doi: 10.1109/LWC.2014.2363176
 
-# Custom links (uncomment lines below)
-# links:
-# - name: Custom Link
-#   url: http://example.org
-
 links:
-- name: PDF
-  url: https://gustybear-websites.s3.us-west-2.amazonaws.com/publication-zheng-highly-efficient-known-plaintext-2015/Zheng+et+al.+-+2015+-+Highly+Efficient+Known-Plaintext+Attacks+Against+O.pdf
+  - name: PDF
+    url: https://gustybear-websites.s3.us-west-2.amazonaws.com/publication-zheng-highly-efficient-known-plaintext-2015/Zheng+et+al.+-+2015+-+Highly+Efficient+Known-Plaintext+Attacks+Against+O.pdf
 ---

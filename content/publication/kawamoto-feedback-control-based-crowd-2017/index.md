@@ -1,40 +1,30 @@
 ---
-# Documentation: https://wowchemy.com/docs/managing-content/
-
 title: A Feedback Control-Based Crowd Dynamics Management in IoT System
-subtitle: ''
-summary: ''
+subtitle: ""
+summary: ""
 authors:
-- Yuichi Kawamoto
-- Naoto Yamada
-- Hiroki Nishiyama
-- Nei Kato
-- Yoshitaka Shimizu
-- Yao Zheng
+  - Yuichi Kawamoto
+  - Naoto Yamada
+  - Hiroki Nishiyama
+  - Nei Kato
+  - Yoshitaka Shimizu
+  - Yao Zheng
 tags: []
 
 categories: []
-date: '2017-07-11'
+date: "2017-07-11"
 featured: false
 draft: false
 
-# Featured image
-# To use, add an image named `featured.jpg/png` to your page's folder.
-# Focal points: Smart, Center, TopLeft, Top, TopRight, Left, Right, BottomLeft, Bottom, BottomRight.
 image:
-  caption: ''
-  focal_point: ''
+  caption: ""
+  focal_point: ""
   preview_only: false
 
-# Projects (optional).
-#   Associate this post with one or more of your projects.
-#   Simply enter your project's folder or file name without extension.
-#   E.g. `projects = ["internal-project"]` references `content/project/deep-learning/index.md`.
-#   Otherwise, set `projects = []`.
 projects: []
-publishDate: '2020-12-30T03:05:33.339908Z'
+publishDate: "2020-12-30T03:05:33.339908Z"
 publication_types:
-- 2
+  - 2
 abstract: The development of technologies related to the Internet of Things (IoT)
   provides a new perspective on applications pertaining to smart cities. Smart city
   applications focus on resolving issues facing people in everyday life, and have
@@ -59,12 +49,7 @@ hugoblox:
   ids:
     doi: 10.1109/JIOT.2017.2724642
 
-# Custom links (uncomment lines below)
-# links:
-# - name: Custom Link
-#   url: http://example.org
-
 links:
-- name: PDF
-  url: https://gustybear-websites.s3.us-west-2.amazonaws.com/publication-kawamoto-feedback-control-based-crowd-2017/Kawamoto+et+al.+-+2017+-+A+Feedback+Control-Based+Crowd+Dynamics+Management.pdf
+  - name: PDF
+    url: https://gustybear-websites.s3.us-west-2.amazonaws.com/publication-kawamoto-feedback-control-based-crowd-2017/Kawamoto+et+al.+-+2017+-+A+Feedback+Control-Based+Crowd+Dynamics+Management.pdf
 ---

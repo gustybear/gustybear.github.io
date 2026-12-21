@@ -383,33 +383,33 @@
   .article-single-page {
     padding: 40px 20px;
   }
-  
+
   .article-content-container {
     padding: 30px 20px;
   }
-  
+
   .article-title {
     font-size: 2rem;
   }
-  
+
   .article-subtext {
     font-size: 1.1rem;
   }
-  
+
   .article-content {
     font-size: 1rem;
   }
-  
+
   .author-card {
     flex-direction: column;
     text-align: center;
   }
-  
+
   .author-link {
     flex-direction: column;
     text-align: center;
   }
-  
+
   .author-social {
     justify-content: center;
   }

@@ -8,8 +8,8 @@ category: conference
 featured: true
 image:
   fit: contain
-  aspect_ratio: '3/2'
-  alt: 'ISAC² Workshop at IEEE INFOCOM 2027, Honolulu, Hawaiʻi, proposed for May 24, 2027, above an illustration of Waikīkī and Diamond Head with the ISAC² seal.'
+  aspect_ratio: "3/2"
+  alt: "ISAC² Workshop at IEEE INFOCOM 2027, Honolulu, Hawaiʻi, proposed for May 24, 2027, above an illustration of Waikīkī and Diamond Head with the ISAC² seal."
 url: /isac2-2027/
 # The workshop has its own design in static/isac2-2027. List it in Events without rendering a second page.
 build:
@@ -19,4 +19,3 @@ build:
 ---
 
 [Visit the workshop and read the call for papers](https://gustybear.github.io/isac2-2027/)
-

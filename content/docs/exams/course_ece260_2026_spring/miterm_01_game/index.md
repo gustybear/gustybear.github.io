@@ -8,12 +8,13 @@ commentable: true
 summary: "Midterm I, ECE260, Spring 2026 — In-depth combinational analysis and design."
 
 tags:
-- teaching
-- ece260
-- midterms
+  - teaching
+  - ece260
+  - midterms
 
 weight: 1
 ---
+
 **Scope:** Number systems, Boolean algebra, multi-level optimization, hazards, arithmetic circuits, encoder/decoder/PLA/ROM, scalable MUX structures, parameterized Verilog  
 **Duration:** 48 hours  
 

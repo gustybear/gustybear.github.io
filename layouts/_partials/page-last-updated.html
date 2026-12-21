@@ -1,4 +1,9 @@
 {{- if not .Lastmod.IsZero -}}
   {{- $updated := .Lastmod | time.In "Pacific/Honolulu" -}}
-  <p class="page-last-updated">Last updated: <time datetime="{{ $updated.Format "2006-01-02T15:04:05-07:00" }}">{{ $updated.Format "Jan 2, 2006 at 3:04 PM" }} HST</time></p>
+  <p class="page-last-updated">
+    Last updated:
+    <time datetime="{{ $updated.Format "2006-01-02T15:04:05-07:00" }}"
+      >{{ $updated.Format "Jan 2, 2006 at 3:04 PM" }} HST</time
+    >
+  </p>
 {{- end -}}

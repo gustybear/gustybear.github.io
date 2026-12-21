@@ -1,4 +1,6 @@
-<article class="article-single-page{{ if eq .RelPermalink "/teaching/course_how_to_fix_everything/" }} course-wide-tables{{ end }}">
+<article
+  class="article-single-page{{ if eq .RelPermalink "/teaching/course_how_to_fix_everything/" }} course-wide-tables{{ end }}"
+>
   <!-- Table of Contents -->
   {{ if .TableOfContents }}
     <aside class="article-toc">
@@ -6,6 +8,7 @@
       {{ .TableOfContents }}
     </aside>
   {{ end }}
+
 
   <div class="article-content-container">
     <!-- Page Header -->
@@ -26,10 +29,11 @@
         {{ end }}
         {{ with $image }}
           {{ $processed := .Resize "1200x" }}
-          <img src="{{ $processed.RelPermalink }}" alt="{{ $.Title }}" loading="lazy">
+          <img src="{{ $processed.RelPermalink }}" alt="{{ $.Title }}" loading="lazy" />
         {{ end }}
       </div>
     {{ end }}
+
 
     <!-- Main Content -->
     <div class="article-content">
@@ -45,10 +49,11 @@
         {{ end }}
         {{ with $image }}
           {{ $processed := .Resize "1200x" }}
-          <img src="{{ $processed.RelPermalink }}" alt="{{ $.Title }}" loading="lazy">
+          <img src="{{ $processed.RelPermalink }}" alt="{{ $.Title }}" loading="lazy" />
         {{ end }}
       </div>
     {{ end }}
+
 
     <!-- Author Section -->
     {{ with .Params.authors }}
@@ -69,7 +74,11 @@
                   {{ end }}
                   {{ if $avatar }}
                     {{ $processed := $avatar.Fill "80x80 Center" }}
-                    <img src="{{ $processed.RelPermalink }}" alt="{{ $.Title }}" class="author-avatar">
+                    <img
+                      src="{{ $processed.RelPermalink }}"
+                      alt="{{ $.Title }}"
+                      class="author-avatar"
+                    />
                   {{ else }}
                     <div class="author-avatar-placeholder">
                       <i class="fas fa-user"></i>
@@ -94,16 +103,24 @@
                         <a href="mailto:{{ . }}" title="Email"><i class="fas fa-envelope"></i></a>
                       {{ end }}
                       {{ with .website }}
-                        <a href="{{ . }}" target="_blank" title="Website"><i class="fas fa-globe"></i></a>
+                        <a href="{{ . }}" target="_blank" title="Website"
+                          ><i class="fas fa-globe"></i
+                        ></a>
                       {{ end }}
                       {{ with .linkedin }}
-                        <a href="{{ . }}" target="_blank" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="{{ . }}" target="_blank" title="LinkedIn"
+                          ><i class="fab fa-linkedin"></i
+                        ></a>
                       {{ end }}
                       {{ with .google_scholar }}
-                        <a href="{{ . }}" target="_blank" title="Google Scholar"><i class="fas fa-graduation-cap"></i></a>
+                        <a href="{{ . }}" target="_blank" title="Google Scholar"
+                          ><i class="fas fa-graduation-cap"></i
+                        ></a>
                       {{ end }}
                       {{ with .github }}
-                        <a href="{{ . }}" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="{{ . }}" target="_blank" title="GitHub"
+                          ><i class="fab fa-github"></i
+                        ></a>
                       {{ end }}
                     </div>
                   {{ end }}
@@ -116,4 +133,3 @@
     {{ end }}
   </div>
 </article>
-

@@ -1,138 +1,147 @@
 {{- define "main" -}}
-
-<div class="facility-list-page">
-  <div class="facility-split-layout">
-    <!-- Left Side - Image Display -->
-    <div class="facility-images-section">
-      <div class="image-container top-image">
-        <img id="topImage" alt="" class="facility-display-image" hidden>
-      </div>
-      <div class="image-container bottom-image">
-        <img id="bottomImage" alt="" class="facility-display-image" hidden>
-      </div>
-    </div>
-
-    <!-- Right Side - Content -->
-    <div class="facility-content-section">
-      <div class="facility-header">
-        <h1 class="facility-main-title">{{ .Title }}</h1>
-        <p class="facility-subtitle">A list of available projects offered by Professor Zheng</p>
-      </div>
-
-      <!-- VIP Projects Section -->
-      <div class="facility-section">
-        <h2 class="section-title">VIP Projects</h2>
-        <div class="facilities-list">
-          {{ $firstProject := true }}
-          {{ range .Pages.ByDate.Reverse }}
-            {{ if (eq .Params.project_type "VIP") }}
-              {{ $imageUrlTop := "" }}
-              {{ $imageUrlBottom := "" }}
-              {{ with .Params.image }}
-                {{ $topFilename := .filename_top | default .filename }}
-                {{ $bottomFilename := .filename_bottom | default .filename }}
-                {{ with $topFilename }}
-                  {{ $topResource := resources.Get (printf "media/%s" .) }}
-                  {{ if $topResource }}
-                    {{ $imageUrlTop = $topResource.RelPermalink }}
-                  {{ end }}
-                {{ end }}
-                {{ with $bottomFilename }}
-                  {{ $bottomResource := resources.Get (printf "media/%s" .) }}
-                  {{ if $bottomResource }}
-                    {{ $imageUrlBottom = $bottomResource.RelPermalink }}
-                  {{ end }}
-                {{ end }}
-              {{ end }}
-              
-              {{ $link := .RelPermalink }}
-              {{ if .Params.external_link }}
-                {{ $link = .Params.external_link }}
-              {{ end }}
-              <a href="{{ $link }}" class="facility-card-link" {{ if .Params.external_link }}target="_blank" rel="noopener noreferrer"{{ end }}>
-                <div class="facility-item" 
-                     data-image-top="{{ $imageUrlTop }}"
-                     data-image-bottom="{{ $imageUrlBottom }}"
-                     data-first="{{ $firstProject }}">
-                  <div class="facility-item-header">
-                    <h3 class="facility-item-title">{{ .Title }}</h3>
-                    {{ with .Params.subtext }}
-                    <div class="facility-sponsor">
-                      <span>{{ . }}</span>
-                    </div>
-                    {{ end }}
-                  </div>
-                  <div class="facility-item-description">
-                    {{ .Summary | plainify | truncate 200 }}
-                  </div>
-                  <span class="read-more-link">Read more →</span>
-                </div>
-              </a>
-              {{ $firstProject = false }}
-            {{ end }}
-          {{ end }}
+  <div class="facility-list-page">
+    <div class="facility-split-layout">
+      <!-- Left Side - Image Display -->
+      <div class="facility-images-section">
+        <div class="image-container top-image">
+          <img id="topImage" alt="" class="facility-display-image" hidden />
+        </div>
+        <div class="image-container bottom-image">
+          <img id="bottomImage" alt="" class="facility-display-image" hidden />
         </div>
       </div>
 
-      <!-- x96 Projects Section -->
-      <div class="facility-section">
-        <h2 class="section-title">x96 Projects</h2>
-        <div class="facilities-list">
-          {{ $firstX96Project := true }}
-          {{ range .Pages.ByDate.Reverse }}
-            {{ if (eq .Params.project_type "x96") }}
-              {{ $imageUrlTop := "" }}
-              {{ $imageUrlBottom := "" }}
-              {{ with .Params.image }}
-                {{ $topFilename := .filename_top | default .filename }}
-                {{ $bottomFilename := .filename_bottom | default .filename }}
-                {{ with $topFilename }}
-                  {{ $topResource := resources.Get (printf "media/%s" .) }}
-                  {{ if $topResource }}
-                    {{ $imageUrlTop = $topResource.RelPermalink }}
-                  {{ end }}
-                {{ end }}
-                {{ with $bottomFilename }}
-                  {{ $bottomResource := resources.Get (printf "media/%s" .) }}
-                  {{ if $bottomResource }}
-                    {{ $imageUrlBottom = $bottomResource.RelPermalink }}
-                  {{ end }}
-                {{ end }}
-              {{ end }}
-              
-              {{ $link := .RelPermalink }}
-              {{ if .Params.external_link }}
-                {{ $link = .Params.external_link }}
-              {{ end }}
-              <a href="{{ $link }}" class="facility-card-link" {{ if .Params.external_link }}target="_blank" rel="noopener noreferrer"{{ end }}>
-                <div class="facility-item" 
-                     data-image-top="{{ $imageUrlTop }}"
-                     data-image-bottom="{{ $imageUrlBottom }}"
-                     data-first="{{ if not $firstProject }}{{ $firstX96Project }}{{ end }}">
-                  <div class="facility-item-header">
-                    <h3 class="facility-item-title">{{ .Title }}</h3>
-                    {{ with .Params.subtext }}
-                    <div class="facility-sponsor">
-                      <span>{{ . }}</span>
-                    </div>
+      <!-- Right Side - Content -->
+      <div class="facility-content-section">
+        <div class="facility-header">
+          <h1 class="facility-main-title">{{ .Title }}</h1>
+          <p class="facility-subtitle">A list of available projects offered by Professor Zheng</p>
+        </div>
+
+        <!-- VIP Projects Section -->
+        <div class="facility-section">
+          <h2 class="section-title">VIP Projects</h2>
+          <div class="facilities-list">
+            {{ $firstProject := true }}
+            {{ range .Pages.ByDate.Reverse }}
+              {{ if (eq .Params.project_type "VIP") }}
+                {{ $imageUrlTop := "" }}
+                {{ $imageUrlBottom := "" }}
+                {{ with .Params.image }}
+                  {{ $topFilename := .filename_top | default .filename }}
+                  {{ $bottomFilename := .filename_bottom | default .filename }}
+                  {{ with $topFilename }}
+                    {{ $topResource := resources.Get (printf "media/%s" .) }}
+                    {{ if $topResource }}
+                      {{ $imageUrlTop = $topResource.RelPermalink }}
                     {{ end }}
+                  {{ end }}
+                  {{ with $bottomFilename }}
+                    {{ $bottomResource := resources.Get (printf "media/%s" .) }}
+                    {{ if $bottomResource }}
+                      {{ $imageUrlBottom = $bottomResource.RelPermalink }}
+                    {{ end }}
+                  {{ end }}
+                {{ end }}
+
+                {{ $link := .RelPermalink }}
+                {{ if .Params.external_link }}
+                  {{ $link = .Params.external_link }}
+                {{ end }}
+                <a
+                  href="{{ $link }}"
+                  class="facility-card-link"
+                  {{ if .Params.external_link }}target="_blank" rel="noopener noreferrer"{{ end }}
+                >
+                  <div
+                    class="facility-item"
+                    data-image-top="{{ $imageUrlTop }}"
+                    data-image-bottom="{{ $imageUrlBottom }}"
+                    data-first="{{ $firstProject }}"
+                  >
+                    <div class="facility-item-header">
+                      <h3 class="facility-item-title">{{ .Title }}</h3>
+                      {{ with .Params.subtext }}
+                        <div class="facility-sponsor">
+                          <span>{{ . }}</span>
+                        </div>
+                      {{ end }}
+                    </div>
+                    <div class="facility-item-description">
+                      {{ .Summary | plainify | truncate 200 }}
+                    </div>
+                    <span class="read-more-link">Read more →</span>
                   </div>
-                  <div class="facility-item-description">
-                    {{ .Summary | plainify | truncate 200 }}
-                  </div>
-                  <span class="read-more-link">Read more →</span>
-                </div>
-              </a>
-              {{ $firstX96Project = false }}
+                </a>
+                {{ $firstProject = false }}
+              {{ end }}
             {{ end }}
-          {{ end }}
+          </div>
+        </div>
+
+        <!-- x96 Projects Section -->
+        <div class="facility-section">
+          <h2 class="section-title">x96 Projects</h2>
+          <div class="facilities-list">
+            {{ $firstX96Project := true }}
+            {{ range .Pages.ByDate.Reverse }}
+              {{ if (eq .Params.project_type "x96") }}
+                {{ $imageUrlTop := "" }}
+                {{ $imageUrlBottom := "" }}
+                {{ with .Params.image }}
+                  {{ $topFilename := .filename_top | default .filename }}
+                  {{ $bottomFilename := .filename_bottom | default .filename }}
+                  {{ with $topFilename }}
+                    {{ $topResource := resources.Get (printf "media/%s" .) }}
+                    {{ if $topResource }}
+                      {{ $imageUrlTop = $topResource.RelPermalink }}
+                    {{ end }}
+                  {{ end }}
+                  {{ with $bottomFilename }}
+                    {{ $bottomResource := resources.Get (printf "media/%s" .) }}
+                    {{ if $bottomResource }}
+                      {{ $imageUrlBottom = $bottomResource.RelPermalink }}
+                    {{ end }}
+                  {{ end }}
+                {{ end }}
+
+                {{ $link := .RelPermalink }}
+                {{ if .Params.external_link }}
+                  {{ $link = .Params.external_link }}
+                {{ end }}
+                <a
+                  href="{{ $link }}"
+                  class="facility-card-link"
+                  {{ if .Params.external_link }}target="_blank" rel="noopener noreferrer"{{ end }}
+                >
+                  <div
+                    class="facility-item"
+                    data-image-top="{{ $imageUrlTop }}"
+                    data-image-bottom="{{ $imageUrlBottom }}"
+                    data-first="{{ if not $firstProject }}{{ $firstX96Project }}{{ end }}"
+                  >
+                    <div class="facility-item-header">
+                      <h3 class="facility-item-title">{{ .Title }}</h3>
+                      {{ with .Params.subtext }}
+                        <div class="facility-sponsor">
+                          <span>{{ . }}</span>
+                        </div>
+                      {{ end }}
+                    </div>
+                    <div class="facility-item-description">
+                      {{ .Summary | plainify | truncate 200 }}
+                    </div>
+                    <span class="read-more-link">Read more →</span>
+                  </div>
+                </a>
+                {{ $firstX96Project = false }}
+              {{ end }}
+            {{ end }}
+          </div>
         </div>
       </div>
     </div>
   </div>
-</div>
 
-{{ partial "directory-script.html" . }}
-
+  {{ partial "directory-script.html" . }}
 {{- end -}}
-

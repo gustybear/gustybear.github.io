@@ -3,25 +3,25 @@ title: "Wearable Sweat Sensors for Cattle Heat Resistance and Metabolomics"
 date: 2025-11-07T00:00:00-10:00
 
 tags:
-- grant
-- wearable sensors
-- cattle
-- sweat sensing
-- heat stress
-- metabolomics
-- climate resilience
-- precision livestock
-- ctahr
-- copi-role
+  - grant
+  - wearable sensors
+  - cattle
+  - sweat sensing
+  - heat stress
+  - metabolomics
+  - climate resilience
+  - precision livestock
+  - ctahr
+  - copi-role
 
 authors:
-- Yanghua He
-- Marla Fergerstrom
-- Tyler Ray
-- Yao Zheng
-- Jian Yang
-- Chee Lee
-- Kyle Caires
+  - Yanghua He
+  - Marla Fergerstrom
+  - Tyler Ray
+  - Yao Zheng
+  - Jian Yang
+  - Chee Lee
+  - Kyle Caires
 
 summary: "$70,000 | Co-PI"
 subtext: "$70,000 | Co-PI"
@@ -55,15 +55,15 @@ climate-resilient herd management and breeding strategies in Hawaiʻi and beyond
 Beef cattle in tropical and subtropical environments face increasingly frequent
 **heat-stress events** driven by climate change. Current evaluation methods:
 
-- Rely on **THI** and farm-level weather data  
-- Use **intermittent measurements** of body temperature and respiration  
-- Depend on **subjective observation** of panting, drooling, and behavior  
+- Rely on **THI** and farm-level weather data
+- Use **intermittent measurements** of body temperature and respiration
+- Depend on **subjective observation** of panting, drooling, and behavior
 
 However:
 
-- **Individual and breed variation** in heat tolerance is large  
-- Early, sub-clinical heat stress is often **missed**  
-- Invasive or sporadic measurements are **not scalable** for large herds  
+- **Individual and breed variation** in heat tolerance is large
+- Early, sub-clinical heat stress is often **missed**
+- Invasive or sporadic measurements are **not scalable** for large herds
 
 There is a critical need for **fast, accurate, and non-invasive tools** to
 determine when a specific cow is experiencing heat stress, and to identify
@@ -78,22 +78,22 @@ heat stress and heat resistance in cattle.
 ### Objective 1 – Characterize Heat Stress Physiology
 
 - Relate **sweating rate**, internal body temperature, and movement patterns to
-  **environmental conditions** (THI, day/night cycles, seasonal variation)  
+  **environmental conditions** (THI, day/night cycles, seasonal variation)
 - Capture how **apocrine sweat glands** in cattle respond under different levels
-  of heat load  
+  of heat load
 
 ### Objective 2 – Identify Molecular Biomarkers
 
 - Perform **sweat metabolomics** to identify compounds associated with heat
-  stress vs. heat resistance  
-- Analyze **gut microbiota** (from fecal samples) and **blood-based markers**  
+  stress vs. heat resistance
+- Analyze **gut microbiota** (from fecal samples) and **blood-based markers**
 - Measure **thyroid hormone** levels, **heat shock proteins (HSPs)**, and
   **mitochondrial ATP-related gene expression** as potential indicators of
-  chronic heat load  
+  chronic heat load
 
 ### Objective 3 – Enable Climate-Resilient Cattle Selection
 
 - Integrate physiological and molecular data to identify **candidate biomarkers
-  and genetic markers** of heat stress and heat resistance  
+  and genetic markers** of heat stress and heat resistance
 - Provide a foundation for **future selection and breeding programs** targeting
   climate-resilient cattle in Hawaiʻi’s diverse environments

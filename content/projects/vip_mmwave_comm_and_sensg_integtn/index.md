@@ -7,22 +7,22 @@ subtitle: "Vertically Integrated Project (VIP), Spring 2022 - present"
 summary: "Develop intelligent RF integrated sensing and communication (ISAC) systems combining wireless connectivity, sensing, edge computing, and machine intelligence."
 
 tags:
-- vip-project
-- integrated sensing and communication
-- edge computing
-- machine intelligence
-- drone detection
-- localization
-- environmental mapping
-- autonomous systems
-- industrial automation
-- recent-project
-- active-project
+  - vip-project
+  - integrated sensing and communication
+  - edge computing
+  - machine intelligence
+  - drone detection
+  - localization
+  - environmental mapping
+  - autonomous systems
+  - industrial automation
+  - recent-project
+  - active-project
 
 date: 2024-12-09T00:00:00-10:00
 
 authors:
-- Yao Zheng
+  - Yao Zheng
 
 image:
   filename: featured.png

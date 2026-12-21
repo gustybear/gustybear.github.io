@@ -7,27 +7,27 @@ subtitle: "Vertically Integrated Project (VIP), Spring 2025 - present"
 summary: "Explore large-aperture passive and active arrays with under-array computation for beamforming, wave-based computing, and intelligent electromagnetic applications."
 
 tags:
-- vip-project
-- RF arrays
-- reflectarray
-- transmitarray
-- phased array
-- embedded computing
-- electromagnetic computing
-- intelligent metasurfaces
-- passive arrays
-- active arrays
-- communication
-- sensing
-- 3D print
-- wireless charging
-- recent-project
-- active-project
+  - vip-project
+  - RF arrays
+  - reflectarray
+  - transmitarray
+  - phased array
+  - embedded computing
+  - electromagnetic computing
+  - intelligent metasurfaces
+  - passive arrays
+  - active arrays
+  - communication
+  - sensing
+  - 3D print
+  - wireless charging
+  - recent-project
+  - active-project
 
 date: 2024-12-10T00:00:00-10:00
 
 authors:
-- Yao Zheng
+  - Yao Zheng
 
 image:
   filename: featured.png

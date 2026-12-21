@@ -8,12 +8,13 @@ commentable: true
 summary: "Midterm I, ECE260, Fall 2025 — In-depth combinational analysis and design."
 
 tags:
-- teaching
-- ee260
-- midterms
+  - teaching
+  - ee260
+  - midterms
 
 weight: 1
 ---
+
 **Scope:** Number systems, Boolean algebra, combinational design, optimization, hazards, MUX/decoder/PLA, Verilog HDL  
 **Duration:** 48 hours  
 **Instructions**

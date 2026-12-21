@@ -1,48 +1,38 @@
 ---
-# Documentation: https://wowchemy.com/docs/managing-content/
-
-title: 'SHARP: Private Proximity Test and Secure Handshake with Cheat-Proof Location
-  Tags'
-subtitle: ''
-summary: ''
+title: "SHARP: Private Proximity Test and Secure Handshake with Cheat-Proof Location
+  Tags"
+subtitle: ""
+summary: ""
 authors:
-- Yao Zheng
-- Ming Li
-- Wenjing Lou
-- Y. Thomas Hou
+  - Yao Zheng
+  - Ming Li
+  - Wenjing Lou
+  - Y. Thomas Hou
 tags:
-- authentication
-- location-based service
-- proximity test
-- key establishment
-- spatial-temporal location tag
-- location cheating
-- location privacy
-- fuzzy extractor
-- fuzzy commitment
-- bloom filter
+  - authentication
+  - location-based service
+  - proximity test
+  - key establishment
+  - spatial-temporal location tag
+  - location cheating
+  - location privacy
+  - fuzzy extractor
+  - fuzzy commitment
+  - bloom filter
 categories: []
-date: '2012-09-01'
+date: "2012-09-01"
 featured: false
 draft: false
 
-# Featured image
-# To use, add an image named `featured.jpg/png` to your page's folder.
-# Focal points: Smart, Center, TopLeft, Top, TopRight, Left, Right, BottomLeft, Bottom, BottomRight.
 image:
-  caption: ''
-  focal_point: ''
+  caption: ""
+  focal_point: ""
   preview_only: false
 
-# Projects (optional).
-#   Associate this post with one or more of your projects.
-#   Simply enter your project's folder or file name without extension.
-#   E.g. `projects = ["internal-project"]` references `content/project/deep-learning/index.md`.
-#   Otherwise, set `projects = []`.
 projects: []
-publishDate: '2020-12-30T06:23:46.765625Z'
+publishDate: "2020-12-30T06:23:46.765625Z"
 publication_types:
-- '1'
+  - "1"
 abstract: A location proximity test service allows mobile users to determine whether
   they are in close proximity to each other, and has found numerous applications in
   mobile social networks. Unfortunately, existing solutions usually reveal much of
@@ -67,12 +57,7 @@ hugoblox:
   ids:
     doi: 10.1007/978-3-642-33167-1_21
 
-# Custom links (uncomment lines below)
-# links:
-# - name: Custom Link
-#   url: http://example.org
-
 links:
-- name: PDF
-  url: https://gustybear-websites.s3.us-west-2.amazonaws.com/publication-zheng-sharp-private-proximity-2012/Zheng+et+al.+-+2012+-+SHARP+Private+Proximity+Test+and+Secure+Handshake.pdf
+  - name: PDF
+    url: https://gustybear-websites.s3.us-west-2.amazonaws.com/publication-zheng-sharp-private-proximity-2012/Zheng+et+al.+-+2012+-+SHARP+Private+Proximity+Test+and+Secure+Handshake.pdf
 ---

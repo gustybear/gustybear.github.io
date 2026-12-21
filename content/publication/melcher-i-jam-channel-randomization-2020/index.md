@@ -1,55 +1,45 @@
 ---
-# Documentation: https://sourcethemes.com/academic/docs/managing-content/
-
 title: iJam with Channel Randomization
-subtitle: ''
-summary: ''
+subtitle: ""
+summary: ""
 authors:
-- Jordan L. Melcher
-- Yao Zheng
-- Dylan Anthony
-- Matthew Troglia
-- Thomas Yang
-- Alvin Yang
-- Samson Aggelopoulos
-- Yanjun Pan
-- Ming Li
+  - Jordan L. Melcher
+  - Yao Zheng
+  - Dylan Anthony
+  - Matthew Troglia
+  - Thomas Yang
+  - Alvin Yang
+  - Samson Aggelopoulos
+  - Yanjun Pan
+  - Ming Li
 tags:
-- key establishment
-- known-plaintext attack
-- channel randomization
-- wireless physical layer security
-- secure communication
-- eavesdropper
-- multiantenna eavesdroppers
-- noise injection
-- reconfigurable antenna
-- dialog coding
+  - key establishment
+  - known-plaintext attack
+  - channel randomization
+  - wireless physical layer security
+  - secure communication
+  - eavesdropper
+  - multiantenna eavesdroppers
+  - noise injection
+  - reconfigurable antenna
+  - dialog coding
 
 categories: []
-date: '2020-07-09'
+date: "2020-07-09"
 featured: false
 draft: false
 
-# Featured image
-# To use, add an image named `featured.jpg/png` to your page's folder.
-# Focal points: Smart, Center, TopLeft, Top, TopRight, Left, Right, BottomLeft, Bottom, BottomRight.
 image:
-  caption: ''
-  focal_point: ''
+  caption: ""
+  focal_point: ""
   preview_only: false
 
-# Projects (optional).
-#   Associate this post with one or more of your projects.
-#   Simply enter your project's folder or file name without extension.
-#   E.g. `projects = ["internal-project"]` references `content/project/deep-learning/index.md`.
-#   Otherwise, set `projects = []`.
-projects: 
-- "research/x96_physec_chan_ran_ijam"
+projects:
+  - "research/x96_physec_chan_ran_ijam"
 
-publishDate: '2020-09-10T22:51:47.839027Z'
+publishDate: "2020-09-10T22:51:47.839027Z"
 publication_types:
-- 1
+  - 1
 abstract: Physical-layer key generation methods utilize the variations of the communication
   channel to achieve a secure key agreement between two parties with no prior security
   association. Their secrecy rate (bit generation rate) depends heavily on the randomness
@@ -77,18 +67,13 @@ hugoblox:
   ids:
     doi: 10.1145/3395351.3401705
 
-# Custom links (uncomment lines below)
-# links:
-# - name: Custom Link
-#   url: http://example.org
-
 links:
-- name: PDF
-  url: https://gustybear-websites.s3.us-west-2.amazonaws.com/publication-melcher-i-jam-channel-randomization-2020/Melcher+et+al.+-+2020+-+iJam+with+Channel+Randomization.pdf
-- name: Dataset
-  url: https://github.com/gustybear-research/x96_physec_chan_ran
-- name: Video
-  url: https://www.youtube.com/watch?v=lMRiCmiHmb0
+  - name: PDF
+    url: https://gustybear-websites.s3.us-west-2.amazonaws.com/publication-melcher-i-jam-channel-randomization-2020/Melcher+et+al.+-+2020+-+iJam+with+Channel+Randomization.pdf
+  - name: Dataset
+    url: https://github.com/gustybear-research/x96_physec_chan_ran
+  - name: Video
+    url: https://www.youtube.com/watch?v=lMRiCmiHmb0
 
 awards: "3rd place in best demo competition"
 ---

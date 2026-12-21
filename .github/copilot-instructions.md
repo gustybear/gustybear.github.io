@@ -1,53 +1,33 @@
-## How to be productive in this repo
+# Repository instructions
 
-This repository is a Hugo site built from the HugoBlox "Academic CV" template. The guidance below focuses on the concrete, discoverable patterns, commands, and files that will let an AI coding agent be immediately useful.
+This is Yao Zheng's Hugo/Hugo Blox academic website. Read `README.md` for the directory map and build commands. Match CI with Node.js 20, pnpm 10.14.0, and Hugo 0.148.2 Extended; Python 3.9+ supports the date scripts. Use pnpm and the existing lockfile. Keep dependency or Hugo module upgrades separate from content and formatting changes.
 
-### Quick overview (the why)
-- Purpose: static academic website/CV built with Hugo + Hugo Blox templates. Content lives in `content/`; templates in `layouts/`; generated site in `public/`.
-- Deploy: Netlify (see `netlify.toml`) and historical rsync-style publish via the `Makefile`.
+## Choose the source
 
-### Key files and where to look
-- `Makefile` — developer convenience targets. Use `make build_webpages` to run `hugo` with module management and `make publish_webpages` to rsync to the configured server.
-- `package.json` — simple npm scripts: `pnpm run dev` → `hugo server --disableFastRender`, `pnpm run build` → `hugo --minify`.
-- `netlify.toml` — the CI/deploy command used on Netlify: `pnpm install && hugo --gc --minify -b $URL && pnpm dlx pagefind --source 'public'`. Also shows HUGO_VERSION.
-- `hugoblox.yaml` — template metadata and the intended Hugo version.
-- `config/_default/hugo.yaml` — canonical Hugo settings (permalinks, markup, build options).
-- Content examples: `content/authors/*/_index.md` and `authors/*/_index.md` — copy these front-matter patterns when adding new authors or people pages.
+- `content/_index.md` defines homepage sections and collection filters. Its biography selects `content/authors/admin/_index.md`.
+- `content/authors/` holds author records; `content/team/` holds team pages. Update the relevant record instead of assuming all profiles are shared.
+- Course pages belong in `content/teaching/`; exams and tutorials belong in `content/docs/`. Other sections have matching directories under `content/`.
+- `config/_default/` holds site settings and navigation. Templates are in `layouts/`; shared CSS and processed media are in `assets/`.
+- `static/` is copied directly to the output. `static/openisac/`, `static/isac2-2027/`, and `static/qemi-2027/` are standalone sites with their own HTML and CSS.
+- Edit source files, not generated `public/`, `resources/`, or dependencies in `node_modules/`.
 
-### Common workflows (concrete commands)
-- Local dev preview (fast):
-  - Ensure dependencies: `pnpm install` (repo uses pnpm)
-  - Run dev server: `pnpm run dev` (opens `hugo server` on localhost)
-- Produce a production build locally:
-  - `pnpm run build` or `make build_webpages` (Makefile runs `hugo mod clean`, `hugo mod get -u`, then `hugo`).
-- Netlify / CI parity:
-  - Netlify uses `pnpm install && hugo --gc --minify -b $URL && pnpm dlx pagefind --source 'public'` (see `netlify.toml`). Aim to reproduce that locally if debugging deploy issues.
+## Preserve content behavior
 
-### Project-specific conventions and patterns
-- Package manager: `pnpm` (see `package.json` and `netlify.toml`). Prefer `pnpm` over npm/yarn to match CI.
-- Hugo modules: the Makefile calls `hugo mod clean` and `hugo mod get -u` before building — update modules explicitly when changing theme/module versions.
-- Generated output: `public/` is the build artifact. Don't edit files in `public/` directly; rebuild instead.
-- Media and static assets:
-  - Source media: `assets/media/` and `static/uploads/`.
-  - Generated resources: `resources/_gen/` (Hugo image processing output).
-- Publications and imports: there are CLI hints (commented) in the Makefile for `@academic import --bibtex ./content/publication/*.bib` — use that pattern for BibTeX imports.
+- Preserve frontmatter values, URLs, dates, citation metadata, draft flags, tables, and research claims unless the requested change addresses them.
+- Homepage courses match `current semester` **or** `proposed course`; `count: 0` means all matches. Keep proposed status explicit. The card override in `layouts/_partials/views/card.html` reads these tags.
+- Preserve `url` and `build.render: link` on content entries that point to standalone sites, so a Hugo page does not compete with the static page at the same URL.
+- Keep shared custom CSS in `assets/css/`. The head hook at `layouts/_partials/hooks/head-end/site-styles.html` assembles and inlines it under `#site-styles`, keeping cached HTML usable when later deployments replace old assets. Preserve that delivery behavior.
 
-### Editing templates and debugging visual issues
-- When changing templates, run `pnpm run dev` and visit the local server. For issues that only appear in production, run `pnpm run build` and inspect `public/`.
-- Check `config/_default/hugo.yaml` for site-wide settings (permalinks, markup, image settings). Many layout behaviors are driven by these values.
+## Formatting
 
-### Quick examples to quote in PRs or commits
-- Add an author page: copy `authors/yao-zheng/_index.md`, update `title`, `slug`, and front-matter taxonomy fields.
-- Rebuild modules and site in Makefile style: `hugo mod clean && hugo mod get -u && hugo --minify` (or `make build_webpages`).
+Run `pnpm format` for supported source files and `pnpm format:check` to verify them. Follow `.prettierrc.json` and `.prettierignore`; the Go-template plugin handles Hugo layout files.
 
-### When to edit which files
-- Content changes → `content/` (markdown). No build files required locally beyond dev server.
-- Template/layout changes → `layouts/` and `assets/` (may require `pnpm run build` to see production output).
-- CI/deploy changes → `netlify.toml`, `hugoblox.yaml`, `package.json` scripts.
+`content/**/*.md` is deliberately excluded: automatic formatting can alter Hugo shortcodes, nested tables, and line breaks. Clean these files carefully and verify frontmatter values and rendered meaning. Leave BibTeX and exported course documents out of bulk formatting.
 
-### Where to look for answers in the repo
-- Theme/template patterns: `layouts/`, `partials/`, and `assets/`.
-- Example content and front-matter: `content/` and `authors/` folders.
-- Deployment rules and versions: `netlify.toml`, `hugoblox.yaml`, and `Makefile`.
+## Build and validation
 
-If anything above is unclear or you'd like more examples (for example, the exact front-matter fields used for publications or how a particular partial renders author bios), tell me which area to expand and I will iterate.
+- `pnpm dev` starts the local preview; `pnpm build` creates a minified Hugo build.
+- For production parity, use a disposable checkout with full Git history. Run `python3 scripts/test_page_dates.py`, then `python3 scripts/prepare_page_dates.py`, followed by the Hugo production build and `scripts/check_site.py public` and `scripts/check_page_dates.py public` with Python 3.
+- Date preparation mutates tracked Markdown and static HTML with temporary metadata. Never commit those prepared source files. Keep authored `date` and `publishDate` distinct from Git-derived update dates.
+- For layout changes, follow `.github/workflows/check-site.yml` to install Playwright/Chromium and run `scripts/check_layout.mjs` with `PLAYWRIGHT_MODULE`. Check desktop/mobile layouts and both themes.
+- GitHub Pages deploys from `.github/workflows/deploy.yml` on `main` pushes or manual runs. The workflow supplies the deployment base URL. `netlify.toml` and `Makefile` are alternative or older configuration, not the Pages CI reference.

@@ -30,21 +30,23 @@ By combining sensing and communication functions within the same mmWave infrastr
 📧 **Organizer Contact:** [grace_ho@tmytek.com](mailto:grace_ho@tmytek.com)
 
 # Workshop Overview
+
 **Title:** *FR2 OAI, ORAN, and Dynamic RIS for High-Frequency Networks*  
 **Key Themes:**
-- FR2 OAI with RIS for network enhancement  
-- MIMO for high-capacity networks  
-- Beam management & resource allocation  
+
+- FR2 OAI with RIS for network enhancement
+- MIMO for high-capacity networks
+- Beam management & resource allocation
 - Global and inclusive research perspectives (academia, industry, government)
 
-
 # Agenda Highlights
-| **Speaker** | **Topic** | **Duration** |
-|--------------|------------|---------------|
-| Ethan Lin (TMYTEK) | *Integrating FR2 OAI & Dynamic RIS for Network Optimization* | 40 min |
-| Neel Pandeya (Emerson/NI) | *5G SA FR2 Testbed Implementation with USRP* | 40 min |
-| **Yao Zheng (UHM)** | *ISAC for Physiological Motion Monitoring* | 40 min |
-| Panel & Live Demo | *Expert Discussion + Q&A* | 50 min |
+
+| **Speaker**               | **Topic**                                                    | **Duration** |
+| ------------------------- | ------------------------------------------------------------ | ------------ |
+| Ethan Lin (TMYTEK)        | _Integrating FR2 OAI & Dynamic RIS for Network Optimization_ | 40 min       |
+| Neel Pandeya (Emerson/NI) | _5G SA FR2 Testbed Implementation with USRP_                 | 40 min       |
+| **Yao Zheng (UHM)**       | _ISAC for Physiological Motion Monitoring_                   | 40 min       |
+| Panel & Live Demo         | _Expert Discussion + Q&A_                                    | 50 min       |
 
 ---
 
@@ -56,9 +58,7 @@ By combining sensing and communication functions within the same mmWave infrastr
 🔗 **Workshop Page:** [IMS 2025 Workshops](https://ims-ieee.org/technical-program/workshops?date=2025-06-15)
 📧 **Organizer Contact:** [grace_ho@tmytek.com](mailto:grace_ho@tmytek.com)
 
-
 ---
-
 
 **Dr. Yao Zheng**  
 Department of Electrical and Computer Engineering  

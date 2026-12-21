@@ -3,28 +3,28 @@ title: "DOE Genesis Mission: STRATOS: Security and Trust Runtime Architecture fo
 date: 2026-08-17T10:10:00-10:00
 
 tags:
-- trustworthy ai
-- ai security
-- adversarial machine learning
-- cyber-physical systems
-- smart grid
-- edge ai
-- real-time systems
-- scientific ai
-- critical infrastructure
-- grant
-- active grant
-- copi-role
+  - trustworthy ai
+  - ai security
+  - adversarial machine learning
+  - cyber-physical systems
+  - smart grid
+  - edge ai
+  - real-time systems
+  - scientific ai
+  - critical infrastructure
+  - grant
+  - active grant
+  - copi-role
 
 authors:
-- Liuwan Zhu
-- Narayana Santhanam
-- Yingfei Dong
-- Yao Zheng
-- Xiaochan Xue
-- Rui Ning
-- Benjamin Blakely
-- Sonam Kharade
+  - Liuwan Zhu
+  - Narayana Santhanam
+  - Yingfei Dong
+  - Yao Zheng
+  - Xiaochan Xue
+  - Rui Ning
+  - Benjamin Blakely
+  - Sonam Kharade
 
 summary: "DOE Phase I proposal | $750,000 | Co-PI"
 subtext: "DOE Phase I proposal | $750,000 | Co-PI"

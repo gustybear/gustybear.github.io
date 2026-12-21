@@ -56,6 +56,7 @@ Thomas is a graduate research assistant at the University of Hawaii at Manoa, wo
 Currently, he is working on developing physical layer security for wireless communication systems, creating innovative solutions for 5G/6G communications systems, with a particular focus on intelligent reflecting surfaces and beamforming optimization. Thomas has experience in both simulation and practical implementation of wireless communication systems.
 
 In his previous work, he contributed to several projects involving:
+
 - Software interfacing with high-speed chips & data collection
 - Data collection for a user's journey through a commercial website
 - Development of automated testing systems for RF components

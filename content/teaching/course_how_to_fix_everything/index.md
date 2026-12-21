@@ -10,22 +10,22 @@ image:
   focal_point: Center
 draft: false
 authors:
-- Yao Zheng
+  - Yao Zheng
 tags:
-- proposed course
-- computer engineering
-- hardware-software co-design
-- computer architecture
-- digital verification
-- electrical engineering
-- electronics
-- circuit troubleshooting
-- PCB repair
-- embedded systems
-- integrated circuits
-- semiconductor failure analysis
-- design for testability
-- human-AI collaboration
+  - proposed course
+  - computer engineering
+  - hardware-software co-design
+  - computer architecture
+  - digital verification
+  - electrical engineering
+  - electronics
+  - circuit troubleshooting
+  - PCB repair
+  - embedded systems
+  - integrated circuits
+  - semiconductor failure analysis
+  - design for testability
+  - human-AI collaboration
 categories: []
 projects: []
 ---
@@ -42,14 +42,14 @@ Instead of memorizing repair recipes, students collaborate with AI to investigat
 
 ## Six Levels of Repair: The Hardware–Software Stack
 
-| Level | System | Examples and diagnostic focus |
-| --- | --- | --- |
-| 1 | Electrical systems | Wiring, switches, protection, power supplies, motors and relays |
-| 2 | Electronic circuits | Passives, transistors, amplifiers, regulators and feedback |
-| 3 | Digital and embedded systems | RTL, clocks, processor and memory subsystems, buses, boot firmware, sensors, drivers and communication |
-| 4 | Printed circuit boards | Net tracing, schematics, power and signal integrity, solder joints, rework and board-level fault localization |
-| 5 | Chip packages and integrated circuits | Package interconnects, functional tests, boundary scan, scan chains and on-chip diagnostics |
-| 6 | Semiconductor devices | Device-level degradation, failure mechanisms, physical inspection and reliability |
+| Level | System                                | Examples and diagnostic focus                                                                                 |
+| ----- | ------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| 1     | Electrical systems                    | Wiring, switches, protection, power supplies, motors and relays                                               |
+| 2     | Electronic circuits                   | Passives, transistors, amplifiers, regulators and feedback                                                    |
+| 3     | Digital and embedded systems          | RTL, clocks, processor and memory subsystems, buses, boot firmware, sensors, drivers and communication        |
+| 4     | Printed circuit boards                | Net tracing, schematics, power and signal integrity, solder joints, rework and board-level fault localization |
+| 5     | Chip packages and integrated circuits | Package interconnects, functional tests, boundary scan, scan chains and on-chip diagnostics                   |
+| 6     | Semiconductor devices                 | Device-level degradation, failure mechanisms, physical inspection and reliability                             |
 
 At chip level, repair may mean replacement, error correction, redundancy, or reconfiguration—not physical restoration of fabricated transistors. Students learn when repair, analysis, or redesign is appropriate.
 
@@ -69,27 +69,27 @@ By the end of the course, students should be able to:
 
 ## Undergraduate and Graduate Expectations
 
-| ECE 491x — Undergraduate | ECE 693x — Graduate |
-| --- | --- |
-| Apply established diagnostic methods; locate and verify faults. | Develop and compare diagnostic strategies; quantify uncertainty and fault coverage. |
-| Complete guided laboratory challenges and a reproducible cross-layer repair project. | Complete extended analytical and experimental assignments, including quantitative tradeoff analysis. |
-| Demonstrate practical competency, sound reasoning, and safe engineering. | Critically evaluate relevant literature and defend a more rigorous, independent capstone investigation. |
+| ECE 491x — Undergraduate                                                             | ECE 693x — Graduate                                                                                     |
+| ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
+| Apply established diagnostic methods; locate and verify faults.                      | Develop and compare diagnostic strategies; quantify uncertainty and fault coverage.                     |
+| Complete guided laboratory challenges and a reproducible cross-layer repair project. | Complete extended analytical and experimental assignments, including quantitative tradeoff analysis.    |
+| Demonstrate practical competency, sound reasoning, and safe engineering.             | Critically evaluate relevant literature and defend a more rigorous, independent capstone investigation. |
 
 Both sections share instruction and laboratory activities, with separate syllabi and rubrics reflecting their respective academic levels.
 
 # Tentative Logistics
 
-| Item | Proposed arrangement |
-| --- | --- |
-| Department | Electrical and Computer Engineering, University of Hawaiʻi at Mānoa |
-| Course level | ECE 491x: juniors and seniors; ECE 693x: graduate students |
-| Credits | 3 per course (proposed) |
-| Format | Shared lectures and supervised labs; separate level-specific assignments and assessment expectations |
+| Item                    | Proposed arrangement                                                                                                                                                        |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Department              | Electrical and Computer Engineering, University of Hawaiʻi at Mānoa                                                                                                         |
+| Course level            | ECE 491x: juniors and seniors; ECE 693x: graduate students                                                                                                                  |
+| Credits                 | 3 per course (proposed)                                                                                                                                                     |
+| Format                  | Shared lectures and supervised labs; separate level-specific assignments and assessment expectations                                                                        |
 | Recommended preparation | Circuit analysis, basic electronics, digital design and computer organization (e.g., ECE 260 and ECE 361 or equivalent); programming experience helpful; instructor consent |
-| Course number / CRN | ECE 491x / ECE 693x; matching suffix and separate CRNs TBD |
-| Semester | Fall 2027 (proposed) |
-| Schedule and location | TBD |
-| Materials | Instructor-provided notes, component datasheets, device manuals and open technical documentation |
+| Course number / CRN     | ECE 491x / ECE 693x; matching suffix and separate CRNs TBD                                                                                                                  |
+| Semester                | Fall 2027 (proposed)                                                                                                                                                        |
+| Schedule and location   | TBD                                                                                                                                                                         |
+| Materials               | Instructor-provided notes, component datasheets, device manuals and open technical documentation                                                                            |
 
 # Schedule
 
@@ -97,38 +97,38 @@ Proposed 15-week schedule; calendar and equipment allocation TBD.
 
 ## Module I — Electrical and Electromechanical Systems
 
-| Week | Lecture topics | Laboratory challenge |
-| --- | --- | --- |
-| 1 | Safety, measurement, systems thinking, root-cause analysis | Characterize a low-voltage device; build a fault tree and test plan |
-| 2 | Wiring, connectors, switches, fuses, grounding and protective devices | Locate intermittent connections in an isolated low-voltage lamp or wiring trainer |
-| 3 | Power supplies, transformers, motors, relays and battery management | Diagnose a faulty low-voltage motor-driven device or regulated supply trainer |
+| Week | Lecture topics                                                        | Laboratory challenge                                                              |
+| ---- | --------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| 1    | Safety, measurement, systems thinking, root-cause analysis            | Characterize a low-voltage device; build a fault tree and test plan               |
+| 2    | Wiring, connectors, switches, fuses, grounding and protective devices | Locate intermittent connections in an isolated low-voltage lamp or wiring trainer |
+| 3    | Power supplies, transformers, motors, relays and battery management   | Diagnose a faulty low-voltage motor-driven device or regulated supply trainer     |
 
 ## Module II — Analog Electronics, Digital Systems and Embedded Computing
 
-| Week | Lecture topics | Laboratory challenge |
-| --- | --- | --- |
-| 4 | Passives, diodes, transistors, MOSFETs, amplifiers and interfaces | Identify a sensor or amplifier fault using a reference circuit |
-| 5 | Regulators, power management ICs, feedback, sequencing and power integrity | Diagnose a low-voltage, current-limited regulator fault and boot/brownout behavior |
-| 6 | Logic, FSMs, clock/reset, processor datapaths, memory and timing faults | Isolate a digital fault using SystemVerilog tests, assertions and waveforms |
-| 7 | MCUs/SoCs, boot, drivers, MMIO, sensors, actuators, UART/SPI/I2C | Restore an embedded controller across hardware/firmware and run regression tests |
-| 8 | RF, signal paths, antennas, wireless links and protocols | Diagnose a degraded receive link with authorized bench equipment |
+| Week | Lecture topics                                                             | Laboratory challenge                                                               |
+| ---- | -------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| 4    | Passives, diodes, transistors, MOSFETs, amplifiers and interfaces          | Identify a sensor or amplifier fault using a reference circuit                     |
+| 5    | Regulators, power management ICs, feedback, sequencing and power integrity | Diagnose a low-voltage, current-limited regulator fault and boot/brownout behavior |
+| 6    | Logic, FSMs, clock/reset, processor datapaths, memory and timing faults    | Isolate a digital fault using SystemVerilog tests, assertions and waveforms        |
+| 7    | MCUs/SoCs, boot, drivers, MMIO, sensors, actuators, UART/SPI/I2C           | Restore an embedded controller across hardware/firmware and run regression tests   |
+| 8    | RF, signal paths, antennas, wireless links and protocols                   | Diagnose a degraded receive link with authorized bench equipment                   |
 
 ## Module III — Board, Package and Chip Diagnostics
 
-| Week | Lecture topics | Laboratory challenge |
-| --- | --- | --- |
-| 9 | PCBs, schematics, interconnects, signal/power integrity, solder and thermal inspection | Trace an undocumented board; locate a fault and perform supervised low-voltage rework |
-| 10 | IC architecture, fabrication, QFN/BGA/flip-chip, SoCs, chiplets and packaging | Use package specimens and cross-sections to distinguish board/package/die faults |
-| 11 | DFT, scan chains, JTAG, BIST, test patterns and fault coverage | Implement scan/BIST in SystemVerilog; use authorized FPGA or boundary-scan tests |
-| 12 | Stuck-at/open/short/bridging/timing faults, memory errors, ESD, thermal cycling, electromigration and aging | Inject CPU or memory faults; measure accuracy, coverage and error propagation |
-| 13 | IC and package failure analysis; optical, thermal, X-ray and acoustic inspection; exploratory THz sensing | Compare defect images and non-destructive measurements; plan inspection |
+| Week | Lecture topics                                                                                              | Laboratory challenge                                                                  |
+| ---- | ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| 9    | PCBs, schematics, interconnects, signal/power integrity, solder and thermal inspection                      | Trace an undocumented board; locate a fault and perform supervised low-voltage rework |
+| 10   | IC architecture, fabrication, QFN/BGA/flip-chip, SoCs, chiplets and packaging                               | Use package specimens and cross-sections to distinguish board/package/die faults      |
+| 11   | DFT, scan chains, JTAG, BIST, test patterns and fault coverage                                              | Implement scan/BIST in SystemVerilog; use authorized FPGA or boundary-scan tests      |
+| 12   | Stuck-at/open/short/bridging/timing faults, memory errors, ESD, thermal cycling, electromigration and aging | Inject CPU or memory faults; measure accuracy, coverage and error propagation         |
+| 13   | IC and package failure analysis; optical, thermal, X-ray and acoustic inspection; exploratory THz sensing   | Compare defect images and non-destructive measurements; plan inspection               |
 
 ## Module IV — Intelligent Diagnosis and Repair
 
-| Week | Lecture topics | Laboratory challenge |
-| --- | --- | --- |
-| 14 | Human–AI collaborative diagnosis, evidence ranking, error correction, redundancy, firmware recovery and FPGA reconfiguration | Collaboratively diagnose an FPGA fault and verify hardware–software recovery |
-| 15 | Design for repairability, cost-risk tradeoffs, reliability and verification | Final challenge: cross-layer diagnosis, verified repair and redesign |
+| Week | Lecture topics                                                                                                               | Laboratory challenge                                                         |
+| ---- | ---------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| 14   | Human–AI collaborative diagnosis, evidence ranking, error correction, redundancy, firmware recovery and FPGA reconfiguration | Collaboratively diagnose an FPGA fault and verify hardware–software recovery |
+| 15   | Design for repairability, cost-risk tradeoffs, reliability and verification                                                  | Final challenge: cross-layer diagnosis, verified repair and redesign         |
 
 ## Chip Laboratory: FPGA as an Experimental IC
 
@@ -179,14 +179,14 @@ Use optical and thermal inspection where available; X-ray, acoustic microscopy, 
 
 The following breakdown is illustrative for both sections and subject to approval. ECE 693x uses graduate-level assignments, practical examination criteria, and capstone requirements.
 
-| Component | Weight |
-| --- | ---: |
-| Weekly repair laboratories | 30% |
-| Individual diagnostic and repair portfolio | 20% |
-| Mystery-system individual practical examination | 20% |
-| Final team repair project | 25% |
-| Safety and professional practice | 5% |
-| **Total** | **100%** |
+| Component                                       |   Weight |
+| ----------------------------------------------- | -------: |
+| Weekly repair laboratories                      |      30% |
+| Individual diagnostic and repair portfolio      |      20% |
+| Mystery-system individual practical examination |      20% |
+| Final team repair project                       |      25% |
+| Safety and professional practice                |       5% |
+| **Total**                                       | **100%** |
 
 The individual practical assesses diagnosis, measurements, root-cause reasoning, safe intervention, and verification on an unfamiliar screened device. Restoration alone is insufficient.
 

@@ -1,44 +1,34 @@
 ---
-# Documentation: https://wowchemy.com/docs/managing-content/
-
 title: Radar-Based Non-Contact Continuous Identity Authentication
-subtitle: ''
-summary: ''
+subtitle: ""
+summary: ""
 authors:
-- Shekh Md Mahmudul Islam
-- Olga Borić-Lubecke
-- Yao Zheng
-- Victor M Lubecke
+  - Shekh Md Mahmudul Islam
+  - Olga Borić-Lubecke
+  - Yao Zheng
+  - Victor M Lubecke
 tags:
-- doppler radar
-- non-contact measurement
-- respiration
-- heartbeat
-- sensor
-- authentication
+  - doppler radar
+  - non-contact measurement
+  - respiration
+  - heartbeat
+  - sensor
+  - authentication
 
 categories: []
-date: '2020-07-01'
+date: "2020-07-01"
 featured: false
 draft: false
 
-# Featured image
-# To use, add an image named `featured.jpg/png` to your page's folder.
-# Focal points: Smart, Center, TopLeft, Top, TopRight, Left, Right, BottomLeft, Bottom, BottomRight.
 image:
-  caption: ''
-  focal_point: ''
+  caption: ""
+  focal_point: ""
   preview_only: false
 
-# Projects (optional).
-#   Associate this post with one or more of your projects.
-#   Simply enter your project's folder or file name without extension.
-#   E.g. `projects = ["internal-project"]` references `content/project/deep-learning/index.md`.
-#   Otherwise, set `projects = []`.
 projects: []
-publishDate: '2020-12-28T02:02:53.433878Z'
+publishDate: "2020-12-28T02:02:53.433878Z"
 publication_types:
-- 2
+  - 2
 abstract: Non-contact vital signs monitoring using microwave Doppler radar has shown
   great promise in healthcare applications. Recently, this unobtrusive form of physiological
   sensing has also been gaining attention for its potential for continuous identity
@@ -60,12 +50,7 @@ hugoblox:
   ids:
     doi: 10.3390/rs12142279
 
-# Custom links (uncomment lines below)
-# links:
-# - name: Custom Link
-#   url: http://example.org
-
 links:
-- name: PDF
-  url: https://gustybear-websites.s3.us-west-2.amazonaws.com/publication-islam-radar-based-non-contact-continuous-2020/Islam+et+al_2020_Radar-Based+Non-Contact+Continuous+Identity+Authentication.pdf
+  - name: PDF
+    url: https://gustybear-websites.s3.us-west-2.amazonaws.com/publication-islam-radar-based-non-contact-continuous-2020/Islam+et+al_2020_Radar-Based+Non-Contact+Continuous+Identity+Authentication.pdf
 ---

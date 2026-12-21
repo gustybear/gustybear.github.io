@@ -4,21 +4,15 @@ subtitle = "Fall, 2019"
 date = 2019-04-12T16:31:53-10:00
 draft = true
 
-# Tags and categories
-# For example, use `tags = []` for no tags, or the form `tags = ["A Tag", "Another Tag"]` for one or more tags.
 tags = ["wireless security", "physical layer security"]
 categories = []
 
-# Featured image
-# To use, add an image named `featured.jpg/png` to your page's folder. 
 [image]
-  # Caption (optional)
   caption = ""
 
-  # Focal point (optional)
-  # Options: Smart, Center, TopLeft, Top, TopRight, Left, Right, BottomLeft, Bottom, BottomRight
   focal_point = ""
 +++
+
 This course focuses on selected research topics of current interest in wireless security and is intended for Undergraduate, Master, or Doctoral students who are interested in doing security research or pursuing a career related to wireless security. At the end of this course, students will have a in-depth knowledge of the state-of-the-art and open problems in wireless security, thus enhancing their potential to do research or pursue a career in this rapidly developing area. This course is structured as a research seminar and laboratory where research papers from leading conferences & journals will be presented by the instructor and implemented by students. Main topics of interests include:
 
 *Wireless Physical Layer Security*: physical layer security techniques promise information theoretic security for wireless communication. i.e., these techniques are designed to be provably secure against eavesdroppers. This segment discusses the theory and practice of physical layer security. The underlying theory is introduced and the application of these fundamentals towards practical solutions is discussed. Attacks against (practical) physical layer security techniques are presented. Theoretical and practical exercises as well as the presentation of selected recent research results by seminar talks of students further deepen the understanding of the subject matter

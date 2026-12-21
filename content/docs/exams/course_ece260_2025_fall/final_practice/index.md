@@ -8,12 +8,13 @@ commentable: true
 summary: "The practice exam for final, EE260, fall, 2025."
 
 tags:
-- teaching
-- ee260
-- final
+  - teaching
+  - ee260
+  - final
 
 weight: 5
 ---
+
 **Scope:**  Combinational Logic, Sequential logic, RTL Design  
 **Duration:** 2 hours  
 **Instructions**

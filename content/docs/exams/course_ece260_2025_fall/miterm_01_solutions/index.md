@@ -8,12 +8,13 @@ commentable: true
 summary: "The exam solution for midterm 01, EE260, fall, 2025."
 
 tags:
-- teaching
-- ee260
-- midterms
+  - teaching
+  - ee260
+  - midterms
 
 weight: 2
 ---
+
 **Scope:** Number systems, Boolean algebra, combinational design, optimization, hazards, MUX/decoder/PLA, Verilog HDL  
 **Duration:** 48 hours  
 **Instructions**

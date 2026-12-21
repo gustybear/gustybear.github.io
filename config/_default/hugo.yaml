@@ -1,25 +1,14 @@
-# Configuration of Hugo
-# Guide: https://docs.hugoblox.com/tutorial/
-# Hugo Documentation: https://gohugo.io/getting-started/configuration/#all-configuration-settings
-# This file is formatted using YAML syntax - learn more at https://learnxinyminutes.com/docs/yaml/
-
-# Website name
 title: Yao Zheng@UHM
-# Website URL
-baseURL: 'http://www2.hawaii.edu/~yaozheng/'
+baseURL: "http://www2.hawaii.edu/~yaozheng/"
 
-############################
-## LANGUAGE
-############################
+# Language
 
 defaultContentLanguage: en
 hasCJKLanguage: false
 defaultContentLanguageInSubdir: false
 removePathAccents: true
 
-############################
-## ADVANCED
-############################
+# Build and rendering
 
 build:
   writeStats: true
@@ -28,7 +17,7 @@ timeZone: Pacific/Honolulu
 # The build derives git_lastmod from each page's source and bundled assets.
 # Plain Hugo builds fall back to Git history, never to an event/publication date.
 frontmatter:
-  lastmod: [git_lastmod, ':git']
+  lastmod: [git_lastmod, ":git"]
 summaryLength: 30
 pagination:
   pagerSize: 10
@@ -37,7 +26,7 @@ enableRobotsTXT: true
 footnotereturnlinkcontents: <sup>^</sup>
 ignoreFiles: [\.ipynb$, .ipynb_checkpoints$, \.Rmd$, \.Rmarkdown$, _cache$]
 permalinks:
-  authors: '/author/:slug/'
+  authors: "/author/:slug/"
 disableAliases: true
 outputs:
   home: [HTML, RSS, headers, redirects, backlinks]

@@ -1,6 +1,4 @@
 ---
-# Documentation: https://wowchemy.com/docs/managing-content/
-
 title: "ECE669: Wireless and Mobile Security"
 
 subtitle: "Spring, 2025"
@@ -12,50 +10,42 @@ featured: false
 draft: true
 
 authors:
-- Yao Zheng
+  - Yao Zheng
 
 tags:
-- futureG
-- 6g
-- o-ran
-- open ran
-- isac
-- integrated sensing and communication
-- ris
-- reconfigurable intelligent surface
-- wireless security
-- mobile networks
-- mmwave
-- physical layer security
-- sdr
-- cyber-physical systems
-- edge intelligence
-- network privacy
-- secure beamforming
-- ai in wireless
-- offered course
-- current semester
+  - futureG
+  - 6g
+  - o-ran
+  - open ran
+  - isac
+  - integrated sensing and communication
+  - ris
+  - reconfigurable intelligent surface
+  - wireless security
+  - mobile networks
+  - mmwave
+  - physical layer security
+  - sdr
+  - cyber-physical systems
+  - edge intelligence
+  - network privacy
+  - secure beamforming
+  - ai in wireless
+  - offered course
+  - current semester
 
 categories: []
 
-# Featured image
-# To use, add an image named `featured.jpg/png` to your page's folder.
-# Focal points: Smart, Center, TopLeft, Top, TopRight, Left, Right, BottomLeft, Bottom, BottomRight.
 image:
   caption: ""
   focal_point: ""
   preview_only: true
 
-# Projects (optional).
-#   Associate this post with one or more of your projects.
-#   Simply enter your project's folder or file name without extension.
-#   E.g. `projects = ["internal-project"]` references `content/project/deep-learning/index.md`.
-#   Otherwise, set `projects = []`.
 projects: []
 
 links:
-- name: CRN
-  url: ./project/teaching/course_ece669_2025_fall/#logistics
+  - name: CRN
+    url: ./project/teaching/course_ece669_2025_fall/#logistics
 ---
 
 # Executive Summary

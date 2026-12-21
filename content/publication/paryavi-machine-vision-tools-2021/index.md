@@ -1,40 +1,30 @@
 ---
-# Documentation: https://wowchemy.com/docs/managing-content/
-
 title: Machine Vision Tools for Delimiting Distribution of Coconut Rhinoceros Beetle
   on the Island of Oahu
-subtitle: ''
-summary: ''
+subtitle: ""
+summary: ""
 authors:
-- Mohsen Paryavi
-- M. Daniel Jenkins
-- Michael Melzer
-- Reza Ghorbani
-- IL Yong Chun
-- Yao Zheng
+  - Mohsen Paryavi
+  - M. Daniel Jenkins
+  - Michael Melzer
+  - Reza Ghorbani
+  - IL Yong Chun
+  - Yao Zheng
 tags: []
 categories: []
-date: '2021-04-02'
+date: "2021-04-02"
 featured: false
 draft: false
 
-# Featured image
-# To use, add an image named `featured.jpg/png` to your page's folder.
-# Focal points: Smart, Center, TopLeft, Top, TopRight, Left, Right, BottomLeft, Bottom, BottomRight.
 image:
-  caption: ''
-  focal_point: ''
+  caption: ""
+  focal_point: ""
   preview_only: false
 
-# Projects (optional).
-#   Associate this post with one or more of your projects.
-#   Simply enter your project's folder or file name without extension.
-#   E.g. `projects = ["internal-project"]` references `content/project/deep-learning/index.md`.
-#   Otherwise, set `projects = []`.
 projects: []
-publishDate: '2021-05-03T22:56:16.896058Z'
+publishDate: "2021-05-03T22:56:16.896058Z"
 publication_types:
-- '1'
+  - "1"
 abstract: An incipient population of Coconut Rhinoceros Beetle (CRB; Oryctes rhinoceros)
   was discovered on the island of Oahu in late 2013, posing a significant threat to
   the iconic palm trees and on the verge of migrating onto the other Hawaiian Islands
@@ -57,6 +47,6 @@ publication: "*2021 Hawaiʻi Conservation Conference*"
 publication_short: "Hawaiʻi Conservation Conference 2021"
 
 links:
-- name: PDF
-  url: https://gustybear-websites.s3-us-west-2.amazonaws.com/publication_paryavi_machine_vision_tools_2021/Paryavi%20et%20al_2021_Machine%20Vision%20Tools%20for%20Delimiting%20Distribution%20of%20Coconut%20Rhinoceros%20Beetle.pdf
+  - name: PDF
+    url: https://gustybear-websites.s3-us-west-2.amazonaws.com/publication_paryavi_machine_vision_tools_2021/Paryavi%20et%20al_2021_Machine%20Vision%20Tools%20for%20Delimiting%20Distribution%20of%20Coconut%20Rhinoceros%20Beetle.pdf
 ---

@@ -16,8 +16,11 @@
     {{ $styleVariant = "-spiderx" }}
   {{ end }}
 {{ end }}
-{{ $css := $styles | resources.Concat (printf "css/site-%s-%s%s.css" (.Section | default "home") .Kind $styleVariant) | minify | fingerprint }}
-<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}" crossorigin="anonymous">
+{{ $css := $styles | resources.Concat (printf "css/site-%s-%s%s.css" (.Section | default "home") .Kind $styleVariant) | minify }}
+{{/* Keep shared styles with cached HTML when a later Pages deployment replaces old assets. */}}
+<style id="site-styles">{{ $css.Content | safeCSS }}</style>
 
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-
+<link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+/>

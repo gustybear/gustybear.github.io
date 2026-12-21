@@ -1,42 +1,32 @@
 ---
-# Documentation: https://wowchemy.com/docs/managing-content/
-
 title: Interface-Based Side Channel in TEE-Assisted Networked Services
-subtitle: ''
-summary: ''
+subtitle: ""
+summary: ""
 authors:
-- Xiaohan Zhang
-- Jinwen Wang
-- Yuejang Cheng
-- Qi Li
-- Kun Sun
-- Yao Zheng
-- Ning Zhang
-- Xinghua LI
+  - Xiaohan Zhang
+  - Jinwen Wang
+  - Yuejang Cheng
+  - Qi Li
+  - Kun Sun
+  - Yao Zheng
+  - Ning Zhang
+  - Xinghua LI
 tags:
-- journal
+  - journal
 categories: []
-date: '2022-04-01'
+date: "2022-04-01"
 featured: false
 draft: false
 
-# Featured image
-# To use, add an image named `featured.jpg/png` to your page's folder.
-# Focal points: Smart, Center, TopLeft, Top, TopRight, Left, Right, BottomLeft, Bottom, BottomRight.
 image:
-  caption: ''
-  focal_point: ''
+  caption: ""
+  focal_point: ""
   preview_only: false
 
-# Projects (optional).
-#   Associate this post with one or more of your projects.
-#   Simply enter your project's folder or file name without extension.
-#   E.g. `projects = ["internal-project"]` references `content/project/deep-learning/index.md`.
-#   Otherwise, set `projects = []`.
 projects: []
-publishDate: '2024-12-04T21:44:58.059627Z'
+publishDate: "2024-12-04T21:44:58.059627Z"
 publication_types:
-- '2'
+  - "2"
 abstract: With the accelerating adaption of Cloud and Edge computing, cloud-based
   networked deployment emerges to enable providers to deliver services in a cost-effective
   and elastic manner. However, security concern remains one of the major obstacles
@@ -62,12 +52,7 @@ hugoblox:
   ids:
     doi: 10.1109/TNET.2023.3294019
 
-# Custom links (uncomment lines below)
-# links:
-# - name: Custom Link
-#   url: http://example.org
-
 links:
-- name: PDF
-  url: https://gustybear-websites.s3.us-west-2.amazonaws.com/publication-zhang-interface-based-side-channel-2024/Zhang+et+al_2024_Interface-Based+Side+Channel+in+TEE-Assisted+Networked+Services.pdf
+  - name: PDF
+    url: https://gustybear-websites.s3.us-west-2.amazonaws.com/publication-zhang-interface-based-side-channel-2024/Zhang+et+al_2024_Interface-Based+Side+Channel+in+TEE-Assisted+Networked+Services.pdf
 ---

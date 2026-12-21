@@ -17,21 +17,23 @@ tags:
 ---
 
 ## Overview
+
 Our research is complemented by shared facilities, collaborative testbeds, and open-source platforms developed with research partners. Access to partner-managed resources depends on the collaboration and project.
 
 ## Equipment & platforms
 
 ### [OpenISAC-Edge](https://luna-xue.github.io/pages/open-source/openisac-edge/)
+
 An open experimental platform from the University of Hawaiʻi at Mānoa WINGS Lab for integrated sensing and communication over an operational 5G network.
 
 - **Network infrastructure:** OCUDU-based radio access network and free5GC core reference configuration.
 - **Data and computing:** Channel state information (CSI) streaming, sensing-model evaluation, and visualization tools, with modular interfaces to radios and edge computing devices.
 - **Access:** Open-source software, deployment documentation, and reference configurations.
 
-
 ## Research capabilities
+
 - Reproducible end-to-end wireless network and sensing experiments.
 - Integration of radio systems, edge computing, and experimental sensing algorithms.
 - Collaborative development, shared software infrastructure, and cross-platform benchmarking.
 
-*Illustrative equipment image; this is a collaborative platform, not a separately owned laboratory.*
+_Illustrative equipment image; this is a collaborative platform, not a separately owned laboratory._

@@ -8,12 +8,13 @@ commentable: true
 summary: "Online tools for Verilog simulation"
 
 tags:
-- teaching
-- ee260
-- tutorial
+  - teaching
+  - ee260
+  - tutorial
 
 weight: 1
 ---
+
 If you don’t have a local Verilog simulator (e.g., Icarus Verilog or Vivado XSim) installed, you can run this lab directly **in your web browser** using free online tools such as **EDA Playground** or **Makerchip**. These platforms allow you to paste your Verilog source and testbench, simulate, and view console outputs or waveforms.
 
 ## 🧩 Option 1 — Using EDA Playground (Recommended)
@@ -37,6 +38,7 @@ If you don’t have a local Verilog simulator (e.g., Icarus Verilog or Vivado XS
    - All “PASS” messages indicate correct behavior.
 
 ### Saving & Sharing
+
 - Click **Share → Save & Share Link**.
 - Include the generated link in your lab report or submission.
 
@@ -59,6 +61,7 @@ If you don’t have a local Verilog simulator (e.g., Icarus Verilog or Vivado XS
 ## ✅ Expected Output
 
 A successful run will produce console logs like:
+
 ```
 [PASS] LOAD: q=A5 @ t=10
 [PASS] SHL:  q=4A @ t=20
@@ -67,17 +70,20 @@ tb_reg_multifunc completed OK
 ```
 
 If something fails, you’ll see:
+
 ```
 [FAIL] SAR from 0x80: got 40 expected C0 @ t=70
 ```
+
 Fix your RTL code and re-run the simulation.
 
 ---
 
 ## 💡 Tips
+
 - Use **Ctrl + Enter** (EDA Playground) or **Ctrl + R** (Makerchip) to rerun quickly.
 - To view waveforms in EDA Playground:
-  - Check “Enable VCD dump” under *Run Options*, then open the waveform viewer.
+  - Check “Enable VCD dump” under _Run Options_, then open the waveform viewer.
 - Always verify reset behavior and edge timing (posedge clock updates).
 - Record your **simulation logs** and include screenshots in your report.
 

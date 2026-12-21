@@ -1,42 +1,32 @@
 ---
-# Documentation: https://wowchemy.com/docs/managing-content/
-
 title: Physiological Motion Sensing via mmWave Channel State Information in NextG
   Millimeter-Wave Communication Systems
-subtitle: ''
-summary: ''
+subtitle: ""
+summary: ""
 authors:
-- Khaldoon Ishmael
-- Yanjun Pan
-- Denny Landika
-- Yao Zheng
-- Victor Lubecke
-- Olga Borić-Lubecke
+  - Khaldoon Ishmael
+  - Yanjun Pan
+  - Denny Landika
+  - Yao Zheng
+  - Victor Lubecke
+  - Olga Borić-Lubecke
 tags:
-- journal
-- submit
+  - journal
+  - submit
 categories: []
-date: '2022-12-14'
+date: "2022-12-14"
 featured: false
 draft: false
 
-# Featured image
-# To use, add an image named `featured.jpg/png` to your page's folder.
-# Focal points: Smart, Center, TopLeft, Top, TopRight, Left, Right, BottomLeft, Bottom, BottomRight.
 image:
-  caption: ''
-  focal_point: ''
+  caption: ""
+  focal_point: ""
   preview_only: false
 
-# Projects (optional).
-#   Associate this post with one or more of your projects.
-#   Simply enter your project's folder or file name without extension.
-#   E.g. `projects = ["internal-project"]` references `content/project/deep-learning/index.md`.
-#   Otherwise, set `projects = []`.
 projects: []
-publishDate: '2024-12-04T22:56:19.301319Z'
+publishDate: "2024-12-04T22:56:19.301319Z"
 publication_types:
-- '2'
+  - "2"
 abstract: Wireless communications systems provide channel state information (CSI),
   which can be used to characterize the physical propagation environment. The small
   physiological motion of human subjects in that environment, such as that associated
@@ -61,12 +51,7 @@ hugoblox:
   ids:
     doi: 10.1109/JMW.2022.3224375
 
-# Custom links (uncomment lines below)
-# links:
-# - name: Custom Link
-#   url: http://example.org
-
 links:
-- name: PDF
-  url: https://gustybear-websites.s3.us-west-2.amazonaws.com/publication-ishmael-physiological-motion-sensing-2022/Ishmael+et+al_2022_Physiological+Motion+Sensing+via+mmWave+Channel+State+Information+in+NextG.pdf
+  - name: PDF
+    url: https://gustybear-websites.s3.us-west-2.amazonaws.com/publication-ishmael-physiological-motion-sensing-2022/Ishmael+et+al_2022_Physiological+Motion+Sensing+via+mmWave+Channel+State+Information+in+NextG.pdf
 ---

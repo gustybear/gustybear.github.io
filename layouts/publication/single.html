@@ -4,10 +4,12 @@
     {{ $abstract := printf "<h1 id=\"abstract\">Abstract</h1>\n%s\n\n" (.Params.abstract | markdownify) }}
     {{ $modifiedContent = printf "%s%s" $abstract .Content }}
   {{ end }}
-  
-  <!-- Store modified content in scratch for use in partial -->
+
+
+  <!-- Pass the abstract and body to the publication article partial. -->
   {{ .Scratch.Set "ModifiedContent" $modifiedContent }}
-  
-  <!-- Include all article.html styles and structure, but with modified content -->
+
+
+  <!-- Render the shared article layout with publication-specific content and navigation. -->
   {{ partial "publication_article.html" . }}
 {{ end }}

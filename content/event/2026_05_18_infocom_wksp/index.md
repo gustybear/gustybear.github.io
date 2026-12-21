@@ -18,41 +18,44 @@ This workshop aims to bring together leading researchers from academia, industry
 
 # Topics of Interest
 
-- Joint communication and sensing waveform design  
-- Beamforming and MIMO signal processing for ISAC  
-- Machine learning and AI-assisted sensing  
-- Monostatic, bistatic, and multistatic sensing systems  
-- Physical-layer security and privacy in ISAC  
-- Spectrum sharing and resource allocation  
-- RIS-assisted and holographic ISAC architectures  
-- Hardware design and testbed experimentation  
-- ISAC standardization and practical implementations  
+- Joint communication and sensing waveform design
+- Beamforming and MIMO signal processing for ISAC
+- Machine learning and AI-assisted sensing
+- Monostatic, bistatic, and multistatic sensing systems
+- Physical-layer security and privacy in ISAC
+- Spectrum sharing and resource allocation
+- RIS-assisted and holographic ISAC architectures
+- Hardware design and testbed experimentation
+- ISAC standardization and practical implementations
 
 # Organizing Committee
 
-**General Co-Chairs**  
-- Yao Zheng, University of Hawaiʻi at Mānoa, USA  
-- Kai Zeng, George Mason University, USA  
+**General Co-Chairs**
 
-**TPC Co-Chairs**  
-- Shucheng Yu, University of Houston, USA  
-- Huacheng Zeng, Michigan State University, USA  
+- Yao Zheng, University of Hawaiʻi at Mānoa, USA
+- Kai Zeng, George Mason University, USA
 
-**Steering Committee**  
-- Husheng Li, Purdue University, USA  
-- Loukas Lazos, University of Arizona, USA  
-- Ming Li, University of Arizona, USA  
+**TPC Co-Chairs**
+
+- Shucheng Yu, University of Houston, USA
+- Huacheng Zeng, Michigan State University, USA
+
+**Steering Committee**
+
+- Husheng Li, Purdue University, USA
+- Loukas Lazos, University of Arizona, USA
+- Ming Li, University of Arizona, USA
 
 ---
 
 # Important Dates
 
-| Event | Date |
-|:--|:--|
-| Paper submission deadline | **December 29, 2025** |
-| Notification of acceptance | **February 2, 2026** |
-| Camera-ready deadline | **February 16, 2026** |
-| Workshop date | **May 18, 2026** |
+| Event                      | Date                  |
+| :------------------------- | :-------------------- |
+| Paper submission deadline  | **December 29, 2025** |
+| Notification of acceptance | **February 2, 2026**  |
+| Camera-ready deadline      | **February 16, 2026** |
+| Workshop date              | **May 18, 2026**      |
 
 All accepted papers will be **included in IEEE Xplore** and indexed in major databases.
 
@@ -61,9 +64,8 @@ All accepted papers will be **included in IEEE Xplore** and indexed in major dat
 For questions, please contact the organizers at:  
 📧 [infocom2026isac@gmail.com](mailto:infocom2026isac@gmail.com)
 
-
 **Call for Papers:** [link](https://infocom2026.ieee-infocom.org/workshop-integrated-sensing-and-communication-futureg-wireless-technologies-isac-futureg-call)
 
 ---
 
-*Hosted in conjunction with [IEEE INFOCOM 2026](https://infocom2026.ieee-infocom.org/), Tokyo, Japan.*
+_Hosted in conjunction with [IEEE INFOCOM 2026](https://infocom2026.ieee-infocom.org/), Tokyo, Japan._

@@ -10,41 +10,26 @@ featured: false
 draft: false
 
 authors:
-- Yao Zheng
+  - Yao Zheng
 
 tags:
-- digital design
-- fpga
-- offered course
-#- current semester
+  - digital design
+  - fpga
+  - offered course
 
 categories: []
 
-# Featured image
-# To use, add an image named `featured.jpg/png` to your page's folder.
-# Focal points: Smart, Center, TopLeft, Top, TopRight, Left, Right, BottomLeft, Bottom, BottomRight.
 image:
   filename: featured.png
   caption: ""
   focal_point: Center
   preview_only: true
 
-# Projects (optional).
-#   Associate this post with one or more of your projects.
-#   Simply enter your project's folder or file name without extension.
-#   E.g. `projects = ["internal-project"]` references `content/project/deep-learning/index.md`.
-#   Otherwise, set `projects = []`.
 projects: []
 
 links:
-#- icon: twitter
-#  icon_pack: fab
-#  name: Follow
-#  url: https://twitter.com/georgecushen
-- name: CRN
-  url: ./project/teaching/course_ee660_2022_fall/#logistics
-#- name: Sample Assignment
-# url: ./docs/assignments/course_ee660_2021_fall/week_13/assignment/
+  - name: CRN
+    url: ./project/teaching/course_ee660_2022_fall/#logistics
 ---
 
 # Executive Summary

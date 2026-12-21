@@ -1,159 +1,173 @@
 {{ define "main" }}
-<div class="team-profile container-fluid" style="min-height: 100vh;">
-  <div class="row">
-    <!-- Left Column - Profile Card -->
-    <div class="col-lg-4 profile-sidebar">
-      <div class="profile-card text-center">
-        <!-- Avatar -->
-        <div class="avatar-container mb-4">
-          {{ $image := $.Resources.GetMatch "avatar.*" }}
-          {{ if $image }}
-            {{ $processed := $image.Fill "300x300 Center" }}
-            <img src="{{ $processed.RelPermalink }}" class="profile-avatar" alt="{{ $.Title }}">
-          {{ else }}
-            <div class="avatar-placeholder">
-              <i class="fas fa-user fa-5x"></i>
-            </div>
-          {{ end }}
-        </div>
+  <div class="team-profile container-fluid" style="min-height: 100vh;">
+    <div class="row">
+      <!-- Left Column - Profile Card -->
+      <div class="col-lg-4 profile-sidebar">
+        <div class="profile-card text-center">
+          <!-- Avatar -->
+          <div class="avatar-container mb-4">
+            {{ $image := $.Resources.GetMatch "avatar.*" }}
+            {{ if $image }}
+              {{ $processed := $image.Fill "300x300 Center" }}
+              <img src="{{ $processed.RelPermalink }}" class="profile-avatar" alt="{{ $.Title }}" />
+            {{ else }}
+              <div class="avatar-placeholder">
+                <i class="fas fa-user fa-5x"></i>
+              </div>
+            {{ end }}
+          </div>
 
-        <!-- Name and Title -->
-        <h2 class="profile-name">{{ .Title }}</h2>
-        {{ with .Params.role }}
-          <p class="profile-role">{{ . }}</p>
-        {{ end }}
-        
-        {{ with .Params.organization }}
-          <p class="profile-org">{{ . }}</p>
-        {{ end }}
-        
-        {{ with .Params.department }}
-          <p class="profile-dept">{{ . }}</p>
-        {{ end }}
-
-        <!-- Social Links -->
-        <div class="social-links mt-4">
-          {{ with .Params.social }}
-            {{ with .cv }}
-              <a href="{{ . }}" class="social-icon" title="CV" target="_blank"><i class="fas fa-calendar"></i></a>
-            {{ end }}
-            {{ with .linkedin }}
-              <a href="{{ . }}" class="social-icon" title="LinkedIn" target="_blank"><i class="fab fa-linkedin"></i></a>
-            {{ end }}
-            {{ with .google_scholar }}
-              <a href="{{ . }}" class="social-icon" title="Google Scholar" target="_blank"><i class="fas fa-graduation-cap"></i></a>
-            {{ end }}
-            {{ with .github }}
-              <a href="{{ . }}" class="social-icon" title="GitHub" target="_blank"><i class="fab fa-github"></i></a>
-            {{ end }}
-            {{ with .email }}
-              <a href="mailto:{{ . }}" class="social-icon" title="Email"><i class="fas fa-envelope"></i></a>
-            {{ end }}
+          <!-- Name and Title -->
+          <h2 class="profile-name">{{ .Title }}</h2>
+          {{ with .Params.role }}
+            <p class="profile-role">{{ . }}</p>
           {{ end }}
+
+          {{ with .Params.organization }}
+            <p class="profile-org">{{ . }}</p>
+          {{ end }}
+
+          {{ with .Params.department }}
+            <p class="profile-dept">{{ . }}</p>
+          {{ end }}
+
+
+          <!-- Social Links -->
+          <div class="social-links mt-4">
+            {{ with .Params.social }}
+              {{ with .cv }}
+                <a href="{{ . }}" class="social-icon" title="CV" target="_blank"
+                  ><i class="fas fa-calendar"></i
+                ></a>
+              {{ end }}
+              {{ with .linkedin }}
+                <a href="{{ . }}" class="social-icon" title="LinkedIn" target="_blank"
+                  ><i class="fab fa-linkedin"></i
+                ></a>
+              {{ end }}
+              {{ with .google_scholar }}
+                <a href="{{ . }}" class="social-icon" title="Google Scholar" target="_blank"
+                  ><i class="fas fa-graduation-cap"></i
+                ></a>
+              {{ end }}
+              {{ with .github }}
+                <a href="{{ . }}" class="social-icon" title="GitHub" target="_blank"
+                  ><i class="fab fa-github"></i
+                ></a>
+              {{ end }}
+              {{ with .email }}
+                <a href="mailto:{{ . }}" class="social-icon" title="Email"
+                  ><i class="fas fa-envelope"></i
+                ></a>
+              {{ end }}
+            {{ end }}
+          </div>
         </div>
       </div>
-    </div>
 
-    <!-- Right Column - Content -->
-    <div class="col-lg-8 content-area">
-      <div class="content-container">
-        <!-- CV Download Button -->
-        {{ with .Params.social }}
-          {{ with .cv }}
-            <div class="cv-download mb-5">
-              <a href="{{ . }}" class="btn btn-dark" target="_blank">
-                <i class="fas fa-download me-2"></i>Download CV
-              </a>
-            </div>
+      <!-- Right Column - Content -->
+      <div class="col-lg-8 content-area">
+        <div class="content-container">
+          <!-- CV Download Button -->
+          {{ with .Params.social }}
+            {{ with .cv }}
+              <div class="cv-download mb-5">
+                <a href="{{ . }}" class="btn btn-dark" target="_blank">
+                  <i class="fas fa-download me-2"></i>Download CV
+                </a>
+              </div>
+            {{ end }}
           {{ end }}
-        {{ end }}
 
-        <!-- Main Content -->
-        {{ with .Content }}
-          <div class="main-content mb-5">
-            <h2 class="section-title">Curriculum Vitae</h2>
-            <div class="content-text">
-              {{ . }}
-            </div>
-          </div>
-        {{ end }}
 
-        <div class="row">
-          <!-- Interests Column -->
-          {{ with .Params.interests }}
-            <div class="col-md-6 mb-4">
-              <h3 class="section-title">Interests</h3>
-              <ul class="interests-list">
-                {{ range . }}
-                  <li>{{ . }}</li>
-                {{ end }}
-              </ul>
+          <!-- Main Content -->
+          {{ with .Content }}
+            <div class="main-content mb-5">
+              <h2 class="section-title">Curriculum Vitae</h2>
+              <div class="content-text">
+                {{ . }}
+              </div>
             </div>
           {{ end }}
 
-          <!-- Education Column -->
-          {{ with .Params.education }}
-            <div class="col-md-6 mb-4">
-              <h3 class="section-title">Education</h3>
-              <div class="education-list">
-                {{ range . }}
-                  <div class="education-item mb-4">
-                    <i class="fas fa-graduation-cap me-2"></i>
-                    <div class="education-content">
-                      {{ with .degree }}
-                        <div class="degree">{{ . }}</div>
-                      {{ end }}
-                      {{ with .institution }}
-                        <div class="institution">{{ . }}</div>
-                      {{ end }}
-                      {{ with .year }}
-                        <div class="year text-muted">{{ . }}</div>
-                      {{ end }}
+
+          <div class="row">
+            <!-- Interests Column -->
+            {{ with .Params.interests }}
+              <div class="col-md-6 mb-4">
+                <h3 class="section-title">Interests</h3>
+                <ul class="interests-list">
+                  {{ range . }}
+                    <li>{{ . }}</li>
+                  {{ end }}
+                </ul>
+              </div>
+            {{ end }}
+
+
+            <!-- Education Column -->
+            {{ with .Params.education }}
+              <div class="col-md-6 mb-4">
+                <h3 class="section-title">Education</h3>
+                <div class="education-list">
+                  {{ range . }}
+                    <div class="education-item mb-4">
+                      <i class="fas fa-graduation-cap me-2"></i>
+                      <div class="education-content">
+                        {{ with .degree }}
+                          <div class="degree">{{ . }}</div>
+                        {{ end }}
+                        {{ with .institution }}
+                          <div class="institution">{{ . }}</div>
+                        {{ end }}
+                        {{ with .year }}
+                          <div class="year text-muted">{{ . }}</div>
+                        {{ end }}
+                      </div>
                     </div>
+                  {{ end }}
+                </div>
+              </div>
+            {{ end }}
+          </div>
+
+          <!-- Skills -->
+          {{ with .Params.skills }}
+            <div class="skills-section mb-5">
+              <h3 class="section-title">Skills</h3>
+              <div class="skills-list">
+                {{ range . }}
+                  <span class="skill-tag">{{ . }}</span>
+                {{ end }}
+              </div>
+            </div>
+          {{ end }}
+
+
+          <!-- Experience -->
+          {{ with .Params.experience }}
+            <div class="experience-section">
+              <h3 class="section-title">Experience</h3>
+              <div class="experience-list">
+                {{ range . }}
+                  <div class="experience-item mb-4">
+                    <h4 class="position">{{ .position }}</h4>
+                    {{ with .company }}
+                      <p class="company">{{ . }}</p>
+                    {{ end }}
+                    {{ with .duration }}
+                      <p class="duration text-muted">{{ . }}</p>
+                    {{ end }}
+                    {{ with .description }}
+                      <p class="description">{{ . }}</p>
+                    {{ end }}
                   </div>
                 {{ end }}
               </div>
             </div>
           {{ end }}
         </div>
-
-        <!-- Skills -->
-        {{ with .Params.skills }}
-          <div class="skills-section mb-5">
-            <h3 class="section-title">Skills</h3>
-            <div class="skills-list">
-              {{ range . }}
-                <span class="skill-tag">{{ . }}</span>
-              {{ end }}
-            </div>
-          </div>
-        {{ end }}
-
-        <!-- Experience -->
-        {{ with .Params.experience }}
-          <div class="experience-section">
-            <h3 class="section-title">Experience</h3>
-            <div class="experience-list">
-              {{ range . }}
-                <div class="experience-item mb-4">
-                  <h4 class="position">{{ .position }}</h4>
-                  {{ with .company }}
-                    <p class="company">{{ . }}</p>
-                  {{ end }}
-                  {{ with .duration }}
-                    <p class="duration text-muted">{{ . }}</p>
-                  {{ end }}
-                  {{ with .description }}
-                    <p class="description">{{ . }}</p>
-                  {{ end }}
-                </div>
-              {{ end }}
-            </div>
-          </div>
-        {{ end }}
       </div>
     </div>
   </div>
-</div>
-
 {{ end }}

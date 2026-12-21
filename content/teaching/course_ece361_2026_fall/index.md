@@ -1,6 +1,4 @@
 ---
-# Documentation: https://wowchemy.com/docs/managing-content/
-
 title: "ECE361: Digital Systems and Computer Design"
 
 subtitle: "Fall, 2026"
@@ -12,44 +10,34 @@ featured: false
 draft: false
 
 authors:
-- Yao Zheng
+  - Yao Zheng
 
 tags:
-- computer architecture
-- processor design
-- instruction set architecture
-- datapath
-- control unit
-- memory organization
-- input output
-- systemverilog
-- fpga
-- offered course
-- current semester
+  - computer architecture
+  - processor design
+  - instruction set architecture
+  - datapath
+  - control unit
+  - memory organization
+  - input output
+  - systemverilog
+  - fpga
+  - offered course
+  - current semester
 
 categories: []
 
-# Featured image
-# To use, add an image named `featured.jpg/png` to your page's folder.
-# Focal points: Smart, Center, TopLeft, Top, TopRight, Left, Right, BottomLeft, Bottom, BottomRight.
 image:
   filename: featured.png
   caption: ""
   focal_point: Center
   preview_only: true
 
-# Projects (optional).
-#   Associate this post with one or more of your projects.
-#   Simply enter your project's folder or file name without extension.
-#   E.g. `projects = ["internal-project"]` references `content/project/deep-learning/index.md`.
-#   Otherwise, set `projects = []`.
 projects: []
 
 links:
-- name: CRN
-  url: ./project/teaching/course_ece361_2026_fall/#logistics
-# - name: Textbook
-#   url: 
+  - name: CRN
+    url: ./project/teaching/course_ece361_2026_fall/#logistics
 ---
 
 # Executive Summary

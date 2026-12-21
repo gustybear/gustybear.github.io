@@ -1,40 +1,30 @@
 ---
-# Documentation: https://wowchemy.com/docs/managing-content/
-
 title: Privacy-Preserving Personal Health Record System Using Attribute-Based Encryption
-subtitle: ''
-summary: ''
+subtitle: ""
+summary: ""
 authors:
-- Yao Zheng
+  - Yao Zheng
 tags:
-- personal health records
-- cloud computing
-- data privacy
-- fine-grained access control
-- attribute-based encryption
-- authentication
+  - personal health records
+  - cloud computing
+  - data privacy
+  - fine-grained access control
+  - attribute-based encryption
+  - authentication
 categories: []
-date: '2011-01-01'
+date: "2011-01-01"
 featured: false
 draft: false
 
-# Featured image
-# To use, add an image named `featured.jpg/png` to your page's folder.
-# Focal points: Smart, Center, TopLeft, Top, TopRight, Left, Right, BottomLeft, Bottom, BottomRight.
 image:
-  caption: ''
-  focal_point: ''
+  caption: ""
+  focal_point: ""
   preview_only: false
 
-# Projects (optional).
-#   Associate this post with one or more of your projects.
-#   Simply enter your project's folder or file name without extension.
-#   E.g. `projects = ["internal-project"]` references `content/project/deep-learning/index.md`.
-#   Otherwise, set `projects = []`.
 projects: []
-publishDate: '2020-12-30T06:29:05.710627Z'
+publishDate: "2020-12-30T06:29:05.710627Z"
 publication_types:
-- '7'
+  - "7"
 abstract: Personal health record (PHR) service is an emerging model for health information
   exchange. It allows patients to create, manage, control and share their health information
   with other users as well as healthcare providers. In reality, a PHR service is likely
@@ -59,13 +49,7 @@ abstract: Personal health record (PHR) service is an emerging model for health i
 publication: "*Worcester Polytechnic Institute*"
 publication_short: "Worcester Polytechnic Institute"
 
-
-# Custom links (uncomment lines below)
-# links:
-# - name: Custom Link
-#   url: http://example.org
-
 links:
-- name: PDF
-  url: https://gustybear-websites.s3.us-west-2.amazonaws.com/publication-zheng-privacy-preserving-personal-health-2011/Zheng+-+2011+-+Privacy-Preserving+Personal+Health+Record+System+U.pdf
+  - name: PDF
+    url: https://gustybear-websites.s3.us-west-2.amazonaws.com/publication-zheng-privacy-preserving-personal-health-2011/Zheng+-+2011+-+Privacy-Preserving+Personal+Health+Record+System+U.pdf
 ---

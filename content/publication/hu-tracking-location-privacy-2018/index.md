@@ -1,43 +1,33 @@
 ---
-# Documentation: https://wowchemy.com/docs/managing-content/
-
 title: Tracking Location Privacy Leakage of Mobile Ad Networks at Scale
-subtitle: ''
-summary: ''
+subtitle: ""
+summary: ""
 authors:
-- Boyang Hu
-- Qiben Yan
-- Yao Zheng
+  - Boyang Hu
+  - Qiben Yan
+  - Yao Zheng
 tags:
-- botnet
-- mobile network
-- ad network
-- location based service
-- traffic analysis
-- behavior anaysis
-- tracking
+  - botnet
+  - mobile network
+  - ad network
+  - location based service
+  - traffic analysis
+  - behavior anaysis
+  - tracking
 categories: []
-date: '2018-04-15'
+date: "2018-04-15"
 featured: false
 draft: false
 
-# Featured image
-# To use, add an image named `featured.jpg/png` to your page's folder.
-# Focal points: Smart, Center, TopLeft, Top, TopRight, Left, Right, BottomLeft, Bottom, BottomRight.
 image:
-  caption: ''
-  focal_point: ''
+  caption: ""
+  focal_point: ""
   preview_only: false
 
-# Projects (optional).
-#   Associate this post with one or more of your projects.
-#   Simply enter your project's folder or file name without extension.
-#   E.g. `projects = ["internal-project"]` references `content/project/deep-learning/index.md`.
-#   Otherwise, set `projects = []`.
 projects: []
-publishDate: '2020-12-30T02:52:37.132408Z'
+publishDate: "2020-12-30T02:52:37.132408Z"
 publication_types:
-- 1
+  - 1
 abstract: The online advertising ecosystem is built upon the massive data collection
   of ad networks to learn the properties of users for targeted ad deliveries. Existing
   efforts have investigated the privacy leakage behaviors of mobile ad networks. However,
@@ -55,12 +45,7 @@ hugoblox:
   ids:
     doi: 10.1109/INFCOMW.2018.8406986
 
-# Custom links (uncomment lines below)
-# links:
-# - name: Custom Link
-#   url: http://example.org
-
 links:
-- name: PDF
-  url: https://gustybear-websites.s3.us-west-2.amazonaws.com/publication-hu-tracking-location-privacy-2018/Hu+et+al.+-+2018+-+Tracking+location+privacy+leakage+of+mobile+ad+net.pdf
+  - name: PDF
+    url: https://gustybear-websites.s3.us-west-2.amazonaws.com/publication-hu-tracking-location-privacy-2018/Hu+et+al.+-+2018+-+Tracking+location+privacy+leakage+of+mobile+ad+net.pdf
 ---

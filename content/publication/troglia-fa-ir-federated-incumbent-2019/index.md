@@ -1,47 +1,37 @@
 ---
-# Documentation: https://wowchemy.com/docs/managing-content/
-
-title: 'FaIR: Federated Incumbent Detection in CBRS Band'
-subtitle: ''
-summary: ''
+title: "FaIR: Federated Incumbent Detection in CBRS Band"
+subtitle: ""
+summary: ""
 authors:
-- Matthew Troglia
-- Jordan Melcher
-- Yao Zheng
-- Dylan Anthony
-- Alvin Yang
-- Thomas Yang
+  - Matthew Troglia
+  - Jordan Melcher
+  - Yao Zheng
+  - Dylan Anthony
+  - Alvin Yang
+  - Thomas Yang
 tags:
-- sensor
-- spectrum sensing
-- authentication
-- spectrum access
-- distributed sensing
-- machine learning
-- federated learning
+  - sensor
+  - spectrum sensing
+  - authentication
+  - spectrum access
+  - distributed sensing
+  - machine learning
+  - federated learning
 
 categories: []
-date: '2019-11-01'
+date: "2019-11-01"
 featured: false
 draft: false
 
-# Featured image
-# To use, add an image named `featured.jpg/png` to your page's folder.
-# Focal points: Smart, Center, TopLeft, Top, TopRight, Left, Right, BottomLeft, Bottom, BottomRight.
 image:
-  caption: ''
-  focal_point: ''
+  caption: ""
+  focal_point: ""
   preview_only: false
 
-# Projects (optional).
-#   Associate this post with one or more of your projects.
-#   Simply enter your project's folder or file name without extension.
-#   E.g. `projects = ["internal-project"]` references `content/project/deep-learning/index.md`.
-#   Otherwise, set `projects = []`.
 projects: []
-publishDate: '2020-12-28T02:09:52.911533Z'
+publishDate: "2020-12-28T02:09:52.911533Z"
 publication_types:
-- 1
+  - 1
 abstract: "The next-generation spectrum access system (SAS) for the Citizens Broadband\
   \ Radio Service band is equipped with environmental sensors (ESCs) to detect the\
   \ presence of non-informed incumbent users, which allows the SAS to dynamically\
@@ -68,14 +58,9 @@ hugoblox:
   ids:
     doi: 10.1109/DySPAN.2019.8935736
 
-# Custom links (uncomment lines below)
-# links:
-# - name: Custom Link
-#   url: http://example.org
-
 links:
-- name: PDF
-  url: https://gustybear-websites.s3.us-west-2.amazonaws.com/publication-troglia-fa-ir-federated-incumbent-2019/Troglia+et+al.+-+2019+-+FaIR+Federated+Incumbent+Detection+in+CBRS+Band.pdf
+  - name: PDF
+    url: https://gustybear-websites.s3.us-west-2.amazonaws.com/publication-troglia-fa-ir-federated-incumbent-2019/Troglia+et+al.+-+2019+-+FaIR+Federated+Incumbent+Detection+in+CBRS+Band.pdf
 
 workshop: "Workshop on Data-Driven Dynamic Spectrum Sharing"
 ---

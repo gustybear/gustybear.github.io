@@ -1,44 +1,34 @@
 ---
-# Documentation: https://wowchemy.com/docs/managing-content/
-
 title: Cross-Modality Continuous User Authentication and Device Pairing With Respiratory
   Patterns
-subtitle: ''
-summary: ''
+subtitle: ""
+summary: ""
 authors:
-- Shekh Md Mahmudul Islam
-- Yao Zheng
-- Yanjun Pan
-- Marionne Millan
-- Willy Chang
-- Ming Li
-- Olga Borić-Lubecke
-- Victor Lubecke
-- Wenhai Sun
+  - Shekh Md Mahmudul Islam
+  - Yao Zheng
+  - Yanjun Pan
+  - Marionne Millan
+  - Willy Chang
+  - Ming Li
+  - Olga Borić-Lubecke
+  - Victor Lubecke
+  - Wenhai Sun
 tags:
-- journal
+  - journal
 categories: []
-date: '2023-08-15'
+date: "2023-08-15"
 featured: false
 draft: false
 
-# Featured image
-# To use, add an image named `featured.jpg/png` to your page's folder.
-# Focal points: Smart, Center, TopLeft, Top, TopRight, Left, Right, BottomLeft, Bottom, BottomRight.
 image:
-  caption: ''
-  focal_point: ''
+  caption: ""
+  focal_point: ""
   preview_only: false
 
-# Projects (optional).
-#   Associate this post with one or more of your projects.
-#   Simply enter your project's folder or file name without extension.
-#   E.g. `projects = ["internal-project"]` references `content/project/deep-learning/index.md`.
-#   Otherwise, set `projects = []`.
 projects: []
-publishDate: '2024-12-04T21:43:14.148206Z'
+publishDate: "2024-12-04T21:43:14.148206Z"
 publication_types:
-- '2'
+  - "2"
 abstract: At-home screening systems for obstructive sleep apnea (OSA) can bring convenience
   to remote chronic disease management. However, the unsupervised home environment
   is subject to cheating from a non-compliant user, either by using another person
@@ -64,12 +54,7 @@ hugoblox:
   ids:
     doi: 10.1109/JIOT.2023.3275099
 
-# Custom links (uncomment lines below)
-# links:
-# - name: Custom Link
-#   url: http://example.org
-
 links:
-- name: PDF
-  url: https://gustybear-websites.s3.us-west-2.amazonaws.com/publication-islam-cross-modality-continuous-user-2023/Islam+et+al_2023_Cross-Modality+Continuous+User+Authentication+and+Device+Pairing+With.pdf
+  - name: PDF
+    url: https://gustybear-websites.s3.us-west-2.amazonaws.com/publication-islam-cross-modality-continuous-user-2023/Islam+et+al_2023_Cross-Modality+Continuous+User+Authentication+and+Device+Pairing+With.pdf
 ---

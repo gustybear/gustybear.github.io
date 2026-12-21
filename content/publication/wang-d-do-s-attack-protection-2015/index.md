@@ -1,43 +1,33 @@
 ---
-# Documentation: https://wowchemy.com/docs/managing-content/
-
 title: DDoS Attack Protection in the Era of Cloud Computing and Software-Defined Networking
-subtitle: ''
-summary: ''
+subtitle: ""
+summary: ""
 authors:
-- Bing Wang
-- Yao Zheng
-- Wenjing Lou
-- Y. Thomas Hou
+  - Bing Wang
+  - Yao Zheng
+  - Wenjing Lou
+  - Y. Thomas Hou
 tags:
-- botnet
-- ddos attack
-- software defined network
-- traffic analysis
-- anomaly detection
+  - botnet
+  - ddos attack
+  - software defined network
+  - traffic analysis
+  - anomaly detection
 
 categories: []
-date: '2015-04-01'
+date: "2015-04-01"
 featured: false
 draft: false
 
-# Featured image
-# To use, add an image named `featured.jpg/png` to your page's folder.
-# Focal points: Smart, Center, TopLeft, Top, TopRight, Left, Right, BottomLeft, Bottom, BottomRight.
 image:
-  caption: ''
-  focal_point: ''
+  caption: ""
+  focal_point: ""
   preview_only: false
 
-# Projects (optional).
-#   Associate this post with one or more of your projects.
-#   Simply enter your project's folder or file name without extension.
-#   E.g. `projects = ["internal-project"]` references `content/project/deep-learning/index.md`.
-#   Otherwise, set `projects = []`.
 projects: []
-publishDate: '2020-12-30T06:00:00.329517Z'
+publishDate: "2020-12-30T06:00:00.329517Z"
 publication_types:
-- '2'
+  - "2"
 abstract: Cloud computing has become the real trend of enterprise IT service model
   that offers cost-effective and scalable processing. Meanwhile, Software-Defined
   Networking (SDN) is gaining popularity in enterprise networks for flexibility in
@@ -63,13 +53,7 @@ hugoblox:
   ids:
     doi: 10.1016/j.comnet.2015.02.026
 
-
-# Custom links (uncomment lines below)
-# links:
-# - name: Custom Link
-#   url: http://example.org
-
 links:
-- name: PDF
-  url: https://gustybear-websites.s3.us-west-2.amazonaws.com/publication-wang-d-do-s-attack-protection-2015/Wang+et+al.+-+2015+-+DDoS+Attack+Protection+in+the+Era+of+Cloud+Computi.pdf
+  - name: PDF
+    url: https://gustybear-websites.s3.us-west-2.amazonaws.com/publication-wang-d-do-s-attack-protection-2015/Wang+et+al.+-+2015+-+DDoS+Attack+Protection+in+the+Era+of+Cloud+Computi.pdf
 ---

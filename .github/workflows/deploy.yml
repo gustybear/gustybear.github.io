@@ -1,13 +1,13 @@
 name: Deploy website to GitHub Pages
 
 env:
-  WC_HUGO_VERSION: '0.148.2'
-  NODE_VERSION: '20'
+  WC_HUGO_VERSION: "0.148.2"
+  NODE_VERSION: "20"
 
 on:
   # Trigger the workflow every time you push to the `main` branch
   push:
-    branches: ['main']
+    branches: ["main"]
   # Allows you to run this workflow manually from the Actions tab on GitHub
   workflow_dispatch:
 
@@ -18,7 +18,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: 'pages'
+  group: "pages"
   cancel-in-progress: false
 
 jobs:

@@ -50,16 +50,16 @@ By the end of the proposed mini-course, participants should be able to:
 
 Each topic receives two weeks. OpenISAC is the shared platform across all four modules.
 
-| Week | Module | Main topics | Guided activity or output |
-| --- | --- | --- | --- |
-| 1 | Edge & IoT | ISAC foundations; OpenISAC overview; IoT nodes, gateways, and edge processing | Map an end-to-end sensing–communication system and define an experiment |
-| 2 | Edge & IoT | Open wireless platforms; CSI acquisition; synchronization, calibration, and latency | Analyze a sample CSI dataset and document a reproducible edge workflow |
-| 3 | AI | Features and representations; supervised learning; data splits and evaluation | Build a simple sensing baseline and compare it with a learned model |
-| 4 | AI | AI-assisted sensing; adaptive measurement and feedback; robustness across conditions | Evaluate a feedback or adaptation strategy in simulation or recorded data |
-| 5 | Quantum | States, coherence, interference, and measurement; introductory quantum sensing | Explore a simple interference or measurement model in a notebook |
-| 6 | Quantum | Quantum-assisted sensing and communication concepts; noise and resource accounting | Compare a selected concept with a classical baseline and state its assumptions |
-| 7 | Chips | RF front ends, converters, timing, antennas, and mixed-signal integration | Create an ISAC signal-chain diagram and a performance/power budget |
-| 8 | Chips | System–chip co-design; hardware constraints; integration and validation | Present a final notebook or design study connecting the modules |
+| Week | Module     | Main topics                                                                          | Guided activity or output                                                      |
+| ---- | ---------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| 1    | Edge & IoT | ISAC foundations; OpenISAC overview; IoT nodes, gateways, and edge processing        | Map an end-to-end sensing–communication system and define an experiment        |
+| 2    | Edge & IoT | Open wireless platforms; CSI acquisition; synchronization, calibration, and latency  | Analyze a sample CSI dataset and document a reproducible edge workflow         |
+| 3    | AI         | Features and representations; supervised learning; data splits and evaluation        | Build a simple sensing baseline and compare it with a learned model            |
+| 4    | AI         | AI-assisted sensing; adaptive measurement and feedback; robustness across conditions | Evaluate a feedback or adaptation strategy in simulation or recorded data      |
+| 5    | Quantum    | States, coherence, interference, and measurement; introductory quantum sensing       | Explore a simple interference or measurement model in a notebook               |
+| 6    | Quantum    | Quantum-assisted sensing and communication concepts; noise and resource accounting   | Compare a selected concept with a classical baseline and state its assumptions |
+| 7    | Chips      | RF front ends, converters, timing, antennas, and mixed-signal integration            | Create an ISAC signal-chain diagram and a performance/power budget             |
+| 8    | Chips      | System–chip co-design; hardware constraints; integration and validation              | Present a final notebook or design study connecting the modules                |
 
 ## Participation and proposed outputs
 

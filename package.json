@@ -6,12 +6,18 @@
   "description": "Academic CV starter template for Hugo Blox with Tailwind CSS v4",
   "scripts": {
     "dev": "hugo server --disableFastRender",
-    "build": "hugo --minify"
+    "build": "hugo --minify",
+    "format": "prettier --write . --ignore-unknown",
+    "format:check": "prettier --check . --ignore-unknown"
   },
   "dependencies": {
     "@tailwindcss/cli": "^4.1.12",
     "@tailwindcss/typography": "^0.5.10",
     "hugo": "^0.0.3",
     "tailwindcss": "^4.1.12"
+  },
+  "devDependencies": {
+    "prettier": "3.10.3",
+    "prettier-plugin-go-template": "0.0.15"
   }
 }

@@ -73,7 +73,6 @@ awards:
   - "Valedictorian, National Open University (Sep 2022)"
   - "Academic Excellence Award, An Introduction to Data Science, National Open University (Feb 2021)"
   - "Conference Award, Mei-Chu Hackathon, National Chiao Tung University (Dec 2014)"
-
 ---
 
 Cho-Hao (Joe) Yu is a Ph.D. student in Electrical and Computer Engineering at the University of Hawaii at Manoa. He brings extensive professional experience in network engineering, cybersecurity, and information security from his previous roles at leading telecommunications and technology organizations.

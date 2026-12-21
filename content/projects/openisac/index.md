@@ -5,7 +5,7 @@ date: 2026-12-20
 image:
   filename: featured.jpg
   fit: cover
-  alt: 'Minimalist OpenISAC design: edge computing and IoT, integrated chips, AI, and quantum technologies.'
+  alt: "Minimalist OpenISAC design: edge computing and IoT, integrated chips, AI, and quantum technologies."
 tags:
   - integrated sensing and communication
   - open source

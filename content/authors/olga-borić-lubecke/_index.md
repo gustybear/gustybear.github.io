@@ -10,7 +10,6 @@ social:
   email: "olgabl@hawaii.edu"
   website: https://ee.hawaii.edu/faculty/profile?usr=4
 
-
 education:
   - degree: "PhD. in Electrical Engineering"
     institution: "University of California, Los Angeles"

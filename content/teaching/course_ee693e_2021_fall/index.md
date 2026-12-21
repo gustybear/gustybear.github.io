@@ -1,6 +1,4 @@
 ---
-# Documentation: https://wowchemy.com/docs/managing-content/
-
 title: "EE693e (Spec Topics): Wireless Communication and Sensing for Telemedicine"
 
 subtitle: "Fall, 2021"
@@ -12,43 +10,30 @@ featured: false
 draft: false
 
 authors:
-- Yao Zheng
+  - Yao Zheng
 
 tags:
-- wireless communication
-- wireless sensing
-- telemedicine
-- offered course
-#- current semester
+  - wireless communication
+  - wireless sensing
+  - telemedicine
+  - offered course
 
 categories: []
 
-# Featured image
-# To use, add an image named `featured.jpg/png` to your page's folder.
-# Focal points: Smart, Center, TopLeft, Top, TopRight, Left, Right, BottomLeft, Bottom, BottomRight.
 image:
   caption: ""
   focal_point: ""
   preview_only: true
 
-# Projects (optional).
-#   Associate this post with one or more of your projects.
-#   Simply enter your project's folder or file name without extension.
-#   E.g. `projects = ["internal-project"]` references `content/project/deep-learning/index.md`.
-#   Otherwise, set `projects = []`.
 projects: []
 
 links:
-#- icon: twitter
-#  icon_pack: fab
-#  name: Follow
-#  url: https://twitter.com/georgecushen
-- name: CRN
-  url: ./project/teaching/course_ee693e_2021_fall/#logistics
-- name: Sample Notes
-  url: https://gustybear-websites.s3.us-west-2.amazonaws.com/course_ee693e_2021_fall/ee693e_fall_2021_week_05b.pdf
-- name: Sample Report
-  url: ./docs/reports/course_ee693e_2021_fall/week_06/01_yue/
+  - name: CRN
+    url: ./project/teaching/course_ee693e_2021_fall/#logistics
+  - name: Sample Notes
+    url: https://gustybear-websites.s3.us-west-2.amazonaws.com/course_ee693e_2021_fall/ee693e_fall_2021_week_05b.pdf
+  - name: Sample Report
+    url: ./docs/reports/course_ee693e_2021_fall/week_06/01_yue/
 ---
 
 # Executive Summary

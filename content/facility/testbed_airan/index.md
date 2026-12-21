@@ -18,17 +18,20 @@ tags:
 ---
 
 ## Overview
+
 Our networking infrastructure supports the design, deployment, and evaluation of wireless and networked computing systems, from radio access and protocol development to edge intelligence and distributed applications.
 
 ## Equipment & platforms
+
 - **Software-defined radios:** NI USRP X410, X310, and B200-series transceivers for flexible waveform and wireless experimentation.
 - **Network testbeds:** OpenAirInterface (OAIBox) and NVIDIA Aerial RAN for radio access network development and programmable baseband processing.
 - **Computing:** GPU-accelerated processing and edge-computing platforms for network analytics, signal processing, and AI workloads.
 - **Simulation:** Remcom Wireless InSite and electromagnetic modeling tools for channel modeling and virtual-to-real system evaluation.
 
 ## Research capabilities
+
 - Network architecture, protocol development, traffic and performance evaluation.
 - Wireless PHY/MAC prototyping, channel characterization, and hardware–software co-design.
 - Edge intelligence, distributed computing, and network emulation.
 
-*Illustrative equipment image; platform configurations depend on the experiment.*
+_Illustrative equipment image; platform configurations depend on the experiment._

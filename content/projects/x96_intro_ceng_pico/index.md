@@ -1,6 +1,6 @@
 ---
 title: "Introduction to Computer Engineering with R-Pi Pico W"
-subtitle: "x96 Project, Spring 2026 - present"  
+subtitle: "x96 Project, Spring 2026 - present"
 
 summary: "Learn embedded and wireless systems through Pico W prototyping, teamwork, and human–AI collaboration."
 

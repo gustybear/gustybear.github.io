@@ -1,4 +1,4 @@
-"""Check Hugo-rendered pages use the shared shell and stylesheet."""
+"""Check Hugo-rendered pages use the shared shell and embedded site styles."""
 from html.parser import HTMLParser
 from pathlib import Path
 import sys
@@ -17,6 +17,8 @@ class Page(HTMLParser):
             self.heads += 1
         if tag == 'main' and attrs.get('id') == 'main-content':
             self.mains += 1
+        if tag == 'style' and attrs.get('id') == 'site-styles':
+            self.styles.append('inline:site-styles')
         if tag == 'link' and attrs.get('rel') == 'stylesheet':
             href = attrs.get('href', '')
             if '/css/site-' in href:

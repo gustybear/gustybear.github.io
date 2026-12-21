@@ -1,42 +1,32 @@
 ---
-# Documentation: https://wowchemy.com/docs/managing-content/
-
-title: 'Cognitive Security: Securing Burgeoning Landscape of Mobile Network'
-subtitle: ''
-summary: ''
+title: "Cognitive Security: Securing Burgeoning Landscape of Mobile Network"
+subtitle: ""
+summary: ""
 authors:
-- Yao Zheng
-- Assad Moini
-- Wenjing Lou
-- Y. Thomas Hou
-- Yuichi Kawamoto
+  - Yao Zheng
+  - Assad Moini
+  - Wenjing Lou
+  - Y. Thomas Hou
+  - Yuichi Kawamoto
 tags:
-- mobile network
-- behavior anaysis
-- authentication
-- machine learning
+  - mobile network
+  - behavior anaysis
+  - authentication
+  - machine learning
 categories: []
-date: '2016-07-01'
+date: "2016-07-01"
 featured: false
 draft: false
 
-# Featured image
-# To use, add an image named `featured.jpg/png` to your page's folder.
-# Focal points: Smart, Center, TopLeft, Top, TopRight, Left, Right, BottomLeft, Bottom, BottomRight.
 image:
-  caption: ''
-  focal_point: ''
+  caption: ""
+  focal_point: ""
   preview_only: false
 
-# Projects (optional).
-#   Associate this post with one or more of your projects.
-#   Simply enter your project's folder or file name without extension.
-#   E.g. `projects = ["internal-project"]` references `content/project/deep-learning/index.md`.
-#   Otherwise, set `projects = []`.
 projects: []
-publishDate: '2020-12-30T03:41:06.750161Z'
+publishDate: "2020-12-30T03:41:06.750161Z"
 publication_types:
-- '2'
+  - "2"
 abstract: The rapid proliferation of personal wearable as well as embedded devices
   point to the emergence of networks of unprecedented size and complexity in the near
   future. Unfortunately, traditional network security solutions fall short of addressing
@@ -66,13 +56,7 @@ hugoblox:
   ids:
     doi: 10.1109/MNET.2016.7513866
 
-
-# Custom links (uncomment lines below)
-# links:
-# - name: Custom Link
-#   url: http://example.org
-
 links:
-- name: PDF
-  url: https://gustybear-websites.s3.us-west-2.amazonaws.com/publication-zheng-cognitive-security-securing-2016/Zheng+et+al.+-+2016+-+Cognitive+Security+Securing+Burgeoning+Landscape+.pdf
+  - name: PDF
+    url: https://gustybear-websites.s3.us-west-2.amazonaws.com/publication-zheng-cognitive-security-securing-2016/Zheng+et+al.+-+2016+-+Cognitive+Security+Securing+Burgeoning+Landscape+.pdf
 ---

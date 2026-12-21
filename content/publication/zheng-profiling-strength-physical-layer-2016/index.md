@@ -1,46 +1,36 @@
 ---
-# Documentation: https://wowchemy.com/docs/managing-content/
-
-title: 'Profiling the Strength of Physical-Layer Security: A Study in Blinding'
-subtitle: ''
-summary: ''
+title: "Profiling the Strength of Physical-Layer Security: A Study in Blinding"
+subtitle: ""
+summary: ""
 authors:
-- Yao Zheng
-- Matthias Schulz
-- Wenjing Lou
-- Y. Thomas Hou
-- Matthias Hollick
+  - Yao Zheng
+  - Matthias Schulz
+  - Wenjing Lou
+  - Y. Thomas Hou
+  - Matthias Hollick
 tags:
-- wireless physical layer security
-- orthogonal blinding
-- secure communication
-- eavesdropper
-- noise injection
-- known plaintext attack
-- ciphertext only attack
+  - wireless physical layer security
+  - orthogonal blinding
+  - secure communication
+  - eavesdropper
+  - noise injection
+  - known plaintext attack
+  - ciphertext only attack
 
 categories: []
-date: '2016-07-01'
+date: "2016-07-01"
 featured: false
 draft: false
 
-# Featured image
-# To use, add an image named `featured.jpg/png` to your page's folder.
-# Focal points: Smart, Center, TopLeft, Top, TopRight, Left, Right, BottomLeft, Bottom, BottomRight.
 image:
-  caption: ''
-  focal_point: ''
+  caption: ""
+  focal_point: ""
   preview_only: false
 
-# Projects (optional).
-#   Associate this post with one or more of your projects.
-#   Simply enter your project's folder or file name without extension.
-#   E.g. `projects = ["internal-project"]` references `content/project/deep-learning/index.md`.
-#   Otherwise, set `projects = []`.
 projects: []
-publishDate: '2020-12-30T03:30:59.849076Z'
+publishDate: "2020-12-30T03:30:59.849076Z"
 publication_types:
-- '1'
+  - "1"
 abstract: Physical layer security for wireless communication is broadly considered
   as a promising approach to protect data confidentiality against eavesdroppers. However,
   despite its ample theoretical foundation, the transition to practical implementations
@@ -62,12 +52,7 @@ hugoblox:
   ids:
     doi: 10.1145/2939918.2939933
 
-# Custom links (uncomment lines below)
-# links:
-# - name: Custom Link
-#   url: http://example.org
-
 links:
-- name: PDF
-  url: https://gustybear-websites.s3.us-west-2.amazonaws.com/publication-zheng-profiling-strength-physical-layer-2016/Zheng+et+al.+-+2016+-+Profiling+the+Strength+of+Physical-Layer+Security.pdf
+  - name: PDF
+    url: https://gustybear-websites.s3.us-west-2.amazonaws.com/publication-zheng-profiling-strength-physical-layer-2016/Zheng+et+al.+-+2016+-+Profiling+the+Strength+of+Physical-Layer+Security.pdf
 ---

@@ -1,0 +1,21 @@
+# Generated output, dependencies, and lockfiles
+public/
+resources/
+node_modules/
+hugo_stats.json
+pnpm-lock.yaml
+go.sum
+
+# Media, legal text, bibliographic records, and exported course documents
+assets/media/
+static/**/assets/
+static/courses/
+content/**/*.bib
+# Preserve Hugo shortcodes, nested tables, and deliberate Markdown line breaks.
+content/**/*.md
+LICENSE.md
+
+# The Go-template formatter inserts literal whitespace inside conditional attributes.
+layouts/baseof.html
+layouts/partials/article.html
+layouts/_partials/views/card.html
