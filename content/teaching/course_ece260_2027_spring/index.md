@@ -80,22 +80,33 @@ All times are Hawaiʻi Standard Time (HST). Section assignments are listed in [U
 
 # Grading
 
-- **Breakdown**[^grading-note]
-| Participation | Challenge | Labs | Midterms (2) | Final |
-| ------------- | --------- | ---- | ------------ | ----- |
-| 5%            | 15%       | 25%  | 30%          | 25%   |
+## Breakdown
 
+The course grade uses the following weights.[^grading-note]
 
-- **Cutoffs**
-| A-  | B-  | C-  |
+| Participation | Challenge Activities | Labs | Midterms (2) | Final Exam |
+| --- | --- | --- | --- | --- |
+| 5% | 15% | 25% | 30% (15% each) | 25% |
+
+**Participation** combines zyBooks participation and in-person quizzes with equal weight:
+
+**Participation percentage = (zyBooks participation percentage + average in-person quiz percentage) / 2.**
+
+Compute the quiz average from each quiz's percentage score. A missing quiz submission counts as zero; if there are multiple submissions for a quiz, use the highest score. Thus, zyBooks participation and in-person quizzes each contribute 2.5% of the final course grade.
+
+The five categories above total 100%, matching Fall 2026. Each announced extra-credit seminar adds **2.5 percentage points** to the final course grade, separate from this 100% breakdown.
+
+## Cutoffs
+
+| A- | B- | C- |
 | --- | --- | --- |
 | 85% | 75% | 60% |
 
-- **Proscribed Conduct**: Copying or otherwise cheating on homework, lab reports, or exam will result in a failing grade for the course. More details can be found at student conduct code policies, [III.C.](http://studentaffairs.manoa.hawaii.edu/policies/conduct_code/proscribed_conduct.php)
+**Proscribed Conduct:** Copying or otherwise cheating on homework, lab reports, or exams will result in a failing grade for the course. More details can be found in the student conduct code policies, [III.C.](http://studentaffairs.manoa.hawaii.edu/policies/conduct_code/proscribed_conduct.php).
 
 # Schedule
 
-The lecture and laboratory sequence follows the Spring 2026 course plan, adjusted to the [Spring 2027 academic calendar](https://manoa.hawaii.edu/registrar/academic-calendar/spring-2027/). Instruction begins January 11 and ends May 5. There is no instruction on January 18, February 15, March 15–19 (spring recess), or March 26 (Kūhiō Day and Good Friday).
+The lecture sequence follows the Spring 2026 course plan, and the laboratory sequence follows Fall 2026, adjusted to the [Spring 2027 academic calendar](https://manoa.hawaii.edu/registrar/academic-calendar/spring-2027/). Instruction begins January 11 and ends May 5. There is no instruction on January 18, February 15, March 15–19 (spring recess), or March 26 (Kūhiō Day and Good Friday).
 
 Topics, assignment deadlines, and midterm dates below are tentative. Midterm format and submission instructions will be announced in class. All deadlines are in HST.
 
@@ -132,27 +143,27 @@ The final exam time follows the [official Spring 2027 final examination schedule
 
 ## Laboratory
 
-Both sections meet on Tuesdays and follow the same laboratory schedule.
+Both sections meet on Tuesdays and follow the same laboratory schedule. Labs begin in Week 1. Numbering Systems and Multi-Output Circuits each span two weeks, following the Fall 2026 pacing. Finite State Machines also has two lab meetings, with spring recess in between. Deadlines apply at the end of each lab's allotted period.
 
 | TIME | MATERIALS | VIRTUAL | DEADLINE |
 | --- | --- | --- | --- |
-| Week 1 (1/12) | -- | -- | -- |
-| Week 2 (1/19) | [Vivado Tutorial][lab video 00 url] | [Vlab 00][vlab00 url] | 1/24, 11:59 p.m. |
-| Week 3 (1/26) | [Modeling Concepts][lab video 01 url] | [Vlab 01][vlab01 url] | 1/31, 11:59 p.m. |
+| Week 1 (1/12) | [Vivado Tutorial][lab video 00 url] | [Vlab 00][vlab00 url] | 1/17, 11:59 p.m. |
+| Week 2 (1/19) | [Modeling Concepts][lab video 01 url] | [Vlab 01][vlab01 url] | 1/24, 11:59 p.m. |
+| Week 3 (1/26) | [Numbering Systems][lab video 02 url] | [Vlab 02][vlab02 url] | -- |
 | Week 4 (2/2) | [Numbering Systems][lab video 02 url] | [Vlab 02][vlab02 url] | 2/7, 11:59 p.m. |
-| Week 5 (2/9) | [Multi-Output Circuits][lab video 03 url] | [Vlab 03][vlab03 url] | 2/14, 11:59 p.m. |
-| Week 6 (2/16) | [Tasks, Functions, and Testbench][lab video 04 url] | [Vlab 04][vlab04 url] | 2/21, 11:59 p.m. |
-| Week 7 (2/23) | -- | -- | -- |
+| Week 5 (2/9) | [Multi-Output Circuits][lab video 03 url] | [Vlab 03][vlab03 url] | -- |
+| Week 6 (2/16) | [Multi-Output Circuits][lab video 03 url] | [Vlab 03][vlab03 url] | 2/21, 11:59 p.m. |
+| Week 7 (2/23) | [Tasks, Functions, and Testbench][lab video 04 url] | [Vlab 04][vlab04 url] | 2/28, 11:59 p.m. |
 | Week 8 (3/2) | [Modeling Latches and Flip-Flops][lab video 05 url] | [Vlab 05][vlab05 url] | 3/7, 11:59 p.m. |
-| Week 9 (3/9) | [Finite State Machines][lab video 06 url] | [Vlab 06][vlab06 url] | 3/14, 11:59 p.m. |
+| Week 9 (3/9) | [Finite State Machines][lab video 06 url] | [Vlab 06][vlab06 url] | -- |
 | Week 10 (3/16) | **SPRING RECESS — No laboratory** | -- | -- |
-| Week 11 (3/23) | -- | -- | -- |
+| Week 11 (3/23) | [Finite State Machines][lab video 06 url] | [Vlab 06][vlab06 url] | 3/28, 11:59 p.m. |
 | Week 12 (3/30) | [Modeling Registers and Counters][lab video 07 url] | [Vlab 07][vlab07 url] | 4/4, 11:59 p.m. |
-| Week 13 (4/6) | [Architectural Wizard and IP Catalog][lab video 08 url] | [Vlab 08][vlab08 url] | 4/11, 11:59 p.m. |
-| Week 14 (4/13) | [Behavioral Modeling and Timing Constraints][lab video 09 url] | [Vlab 09][vlab09 url] | 4/18, 11:59 p.m. |
-| Week 15 (4/20) | [Sequential System Design using ASM Charts][lab video 10 url] | [Vlab 10][vlab10 url] | 5/2, 11:59 p.m. |
-| Week 16 (4/27) | -- | -- | -- |
-| Week 17 (5/4) | -- | -- | -- |
+| Week 13 (4/6) | [Behavioral Modeling and Timing Constraints][lab video 09 url] | [Vlab 09][vlab09 url] | 4/11, 11:59 p.m. |
+| Week 14 (4/13) | [Sequential System Design using ASM Charts][lab video 10 url] | [Vlab 10][vlab10 url] | -- |
+| Week 15 (4/20) | [Sequential System Design using ASM Charts][lab video 10 url] | [Vlab 10][vlab10 url] | 4/25, 11:59 p.m. |
+| Week 16 (4/27) | Lab Completion / Catch-up | -- | -- |
+| Week 17 (5/4) | Lab Completion / Catch-up | -- | 5/4, 11:59 p.m. |
 
 [^grading-note]: The grading breakdown is subject to change at the discretion of the instructor and in accordance with the University grading system and policies.
 
