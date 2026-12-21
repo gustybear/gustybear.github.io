@@ -27,6 +27,23 @@ links:
     url: "#logistics"
   - name: SpiderX Platform
     url: "https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=238&No=1334"
+
+# CRN access note (source only): Spring 2027 passcode is Invent27.
+# To add a semester, copy the list entry below, change semester/passcode and its
+# course CRNs. Keep earlier entries to retain their separate semester passcodes.
+# These settings are public in GitHub; the prompt is a casual reveal gate.
+crn_semesters:
+  - semester: "Spring 2027"
+    passcode: "Invent27"
+    courses:
+      - course: "ECE 196"
+        crn: "56466"
+      - course: "ECE 296"
+        crn: "56494"
+      - course: "ECE 396"
+        crn: "56530"
+      - course: "ECE 496"
+        crn: "56561"
 ---
 
 ## Executive Summary
@@ -35,14 +52,14 @@ Build a walking robot with the Terasic SpiderX while learning **embedded robotic
 
 Students can collaborate with AI throughout the design cycle: explore ideas, develop code and tests, critique results, and refine the system. Students make engineering decisions and validate them on real hardware.
 
-**Status:** Proposed x396–x496 project with eight lab workbooks, four kits, and a maximum of 10 students (target: 8). Offering and registration are TBD; the instructor must commission the hardware and toolchain before student actuation.
+**Status:** Proposed x396–x496 project with eight lab workbooks, four kits, and a maximum of 10 students (target: 8). Spring 2027 registration CRNs are available below; the instructor must commission the hardware and toolchain before student actuation.
 
 ## Logistics {#logistics}
 
 | Item | Details |
 | --- | --- |
 | Intended course levels | ECE 396 and ECE 496 (x396–x496) |
-| Semester and CRNs | To be announced |
+| Semester and CRNs | Spring 2027 — enter the semester passcode below |
 | Enrollment limit | Maximum 10 students; target enrollment of 8 |
 | Hardware and teams | Four SpiderX kits; four teams of 2-3 students, with one kit per team |
 | Faculty contact | [Yao Zheng](mailto:yao.zheng@hawaii.edu?subject=SpiderX%20x396-x496%20Project) — use “[x396–x496 SpiderX]” in the subject line |
@@ -52,6 +69,10 @@ Students can collaborate with AI throughout the design cycle: explore ideas, dev
 | Planning workload | Approximately 6–8 hours per week, adjusted to the enrolled course and agreed project scope |
 
 Recommended preparation and workload are planning guidance, not formal catalog prerequisites or a finalized syllabus.
+
+### CRN
+
+{{< crn-access >}}
 
 ## Learning Objectives
 

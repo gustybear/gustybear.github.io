@@ -1,0 +1,68 @@
+.crn-access {
+  min-width: 0;
+  margin: 1.5rem 0;
+  padding: 1rem;
+  border: 1px solid var(--site-border);
+  border-radius: var(--site-radius);
+  background: var(--site-bg);
+}
+.crn-access [hidden] {
+  display: none !important;
+}
+.crn-access h4 {
+  margin: 0 0 0.5rem;
+  font-size: 1.125rem;
+}
+.crn-access label {
+  display: block;
+  margin-bottom: 0.375rem;
+  font-weight: 600;
+}
+.crn-access-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.75rem;
+}
+.crn-access input {
+  flex: 1 1 12rem;
+  min-width: 0;
+  width: 100%;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--site-border);
+  border-radius: 0.375rem;
+  background: var(--site-surface);
+  color: var(--site-text);
+  font: inherit;
+}
+.crn-access button {
+  max-width: 100%;
+  padding: 0.625rem 1rem;
+  border: 1px solid transparent;
+  border-radius: 0.375rem;
+  background: var(--site-accent);
+  color: var(--site-bg);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.crn-access button:hover {
+  background: var(--site-accent-hover);
+}
+.crn-access button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+.crn-access input:focus-visible {
+  outline: 3px solid var(--site-accent);
+  outline-offset: 3px;
+}
+.crn-access-status {
+  min-height: 1.5em;
+  margin: 0.5rem 0 0;
+  color: var(--site-muted);
+  font-size: 0.875rem;
+}
+.article-content .crn-access table {
+  margin: 1rem 0;
+}
