@@ -515,7 +515,7 @@ section.blox-collection img.event-card-image-contained {
   transform: none;
 }
 
-/* Wider content layout for project and teaching detail pages. */
+/* Wider content layout for grant, project, and teaching detail pages. */
 .article-single-page.wide-academic-page {
   max-width: 1440px;
   gap: clamp(1rem, 2vw, 1.75rem);

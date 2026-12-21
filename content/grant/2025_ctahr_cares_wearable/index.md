@@ -34,7 +34,7 @@ image:
   alt_text: ""
 ---
 
-## Executive Summary
+# Executive Summary
 
 This CTAHR CARES pilot project develops **non-invasive wearable sweat sensors** to
 monitor **heat stress in beef cattle** at the molecular level. By coupling
@@ -50,7 +50,7 @@ tolerance. This project will generate **continuous, individual-level data** on
 sweating, body temperature, movement, and molecular signatures to enable
 climate-resilient herd management and breeding strategies in Hawaiʻi and beyond.
 
-## Problem Statement
+# Problem Statement
 
 Beef cattle in tropical and subtropical environments face increasingly frequent
 **heat-stress events** driven by climate change. Current evaluation methods:
@@ -69,20 +69,20 @@ There is a critical need for **fast, accurate, and non-invasive tools** to
 determine when a specific cow is experiencing heat stress, and to identify
 animals that remain resilient under extreme conditions.
 
-## Research Objectives
+# Research Objectives
 
 **Overall Goal:** Develop an integrated framework that links **wearable sweat and
 temperature sensing** with **metabolomics** and **microbiome** data to quantify
 heat stress and heat resistance in cattle.
 
-### Objective 1 – Characterize Heat Stress Physiology
+## Objective 1 – Characterize Heat Stress Physiology
 
 - Relate **sweating rate**, internal body temperature, and movement patterns to
   **environmental conditions** (THI, day/night cycles, seasonal variation)
 - Capture how **apocrine sweat glands** in cattle respond under different levels
   of heat load
 
-### Objective 2 – Identify Molecular Biomarkers
+## Objective 2 – Identify Molecular Biomarkers
 
 - Perform **sweat metabolomics** to identify compounds associated with heat
   stress vs. heat resistance
@@ -91,7 +91,7 @@ heat stress and heat resistance in cattle.
   **mitochondrial ATP-related gene expression** as potential indicators of
   chronic heat load
 
-### Objective 3 – Enable Climate-Resilient Cattle Selection
+## Objective 3 – Enable Climate-Resilient Cattle Selection
 
 - Integrate physiological and molecular data to identify **candidate biomarkers
   and genetic markers** of heat stress and heat resistance

@@ -32,7 +32,7 @@ links:
     url: "../../projects/vip_reflectarray_and_applications/"
 ---
 
-## Executive Summary
+# Executive Summary
 
 The national spectrum strategy emphasizes spectrum infrastructure and workforce development in the full range of operational, technical, and policy roles to establish U.S. leadership in future-generation (FutureG) wireless techniques. However, achieving the strategic goal of spectrum workforce development involves non-trivial challenges, including limited capacity and availability of advanced wireless cyberinfrastructure (CI) and specialized tools, skills, and knowledge sets to develop, manage, and utilize wireless CI. This project responds to the national call for spectrum workforce development and trains the FutureG workforce by extending their research abilities through a novel ?immersed? approach to promote project-based hands-on learning. An open radio access network (O-RAN) wireless testbed will be utilized to allow trainees to practice the operation and programming of FutureG wireless instruments and develop wireless applications. Cloud-based access to the O-RAN testbed and a suite of template projects will be offered to address the technical barriers and complexities of wireless CI access. New course modules, vertical-integration projects, and summer courses will be offered to both student trainees and existing students at PIs? institutions. The training materials will be disseminated through public platforms including the ACCESS Knowledge Base to train a broader and diverse group of wireless professionals.
 

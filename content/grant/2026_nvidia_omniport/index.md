@@ -30,7 +30,7 @@ image:
   alt_text: ""
 ---
 
-## Executive Summary
+# Executive Summary
 
 OmniPort develops a real-time intelligent wireless and digital-twin platform for safer and more efficient autonomous operations in container ports. Ports are particularly challenging environments for robots because stacked metal containers obstruct GPS and line-of-sight sensors while producing strong wireless multipath. Instead of treating these reflections solely as interference, OmniPort uses integrated sensing and communication (ISAC) to extract information from routine robot uplink signals, enabling around-corner hazard detection and GPS-free robot localization. An AI-RAN then combines these sensing results with robot mobility and network telemetry to predict wireless conditions, dynamically allocate network resources, and maintain low-latency communication for safety-critical operations.
 
