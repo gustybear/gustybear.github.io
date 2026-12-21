@@ -20,7 +20,7 @@ from urllib.parse import unquote, urlsplit
 from zoneinfo import ZoneInfo
 
 
-STATIC_WORKSHOPS = ("isac2-2027", "qemi-2027")
+STATIC_WORKSHOPS = ("isac2-2027", "qemi-2027", "openisac")
 META_START = "<!-- page-dates:meta:start -->"
 META_END = "<!-- page-dates:meta:end -->"
 FOOTER_START = "<!-- page-dates:footer:start -->"
@@ -271,3 +271,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
