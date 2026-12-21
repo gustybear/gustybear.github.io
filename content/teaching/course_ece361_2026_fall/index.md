@@ -143,7 +143,7 @@ ECE 361 is an undergraduate-level course on computer organization and processor 
 > **Note:** Lecture topics are organized from the provided ECE361 slide set. Midterm placement follows the natural gaps and review material in that sequence; adjust the two midterm dates if the official Fall 2026 exam plan differs.
 
 ## Laboratory
-# Lab Schedule
+
 | TIME                         | LAB | TOPIC              | DEADLINE        |
 | ---------------------------- | --- | ------------------ | --------------- |
 | Week 1–2 — 8/25–9/8/2026     | 1   | Unix/Linux         | 9/8, 11:59 PM   |
