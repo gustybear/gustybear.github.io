@@ -172,6 +172,8 @@ html.dark .page-footer {
 }
 .article-content table {
   display: block;
+  /* Contain positioned math/accessibility spans inside the table scroller. */
+  position: relative;
   width: 100%;
   max-width: 100%;
   overflow-x: auto;
@@ -446,7 +448,16 @@ section.blox-collection article {
   .facility-images-section {
     position: static;
     height: 280px;
-    flex-direction: row;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+  .facility-images-section > .facility-item-description {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+  .facility-images-section > .top-image:has(+ .bottom-image[hidden]) {
+    grid-column: 1 / -1;
   }
   .facility-content-section {
     order: -1;
