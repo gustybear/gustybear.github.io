@@ -1,5 +1,5 @@
 <article
-  class="article-single-page{{ if eq .RelPermalink "/teaching/course_how_to_fix_everything/" }} course-wide-tables{{ end }}"
+  class="article-single-page{{ if and .IsPage (in (slice "projects" "teaching") .Section) }} wide-academic-page{{ end }}{{ with .File }}{{ if eq .Path "teaching/course_how_to_fix_everything/index.md" }} course-wide-tables{{ end }}{{ end }}"
 >
   <!-- Table of Contents -->
   {{ if .TableOfContents }}

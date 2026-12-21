@@ -41,7 +41,7 @@ links:
 
 # CRN access note (source only): Spring 2027 passcode is Invent27.
 # To add a semester, copy the list entry below, change semester/passcode and its
-# course CRNs. Keep earlier entries to retain their separate semester passcodes.
+# course CRNs. Each entry has its own passcode; remove obsolete semesters.
 # These settings are public in GitHub; the prompt is a casual reveal gate.
 crn_semesters:
   - semester: "Spring 2027"
@@ -59,19 +59,12 @@ crn_semesters:
 
 RASRE explores diverse architectures for large-aperture passive and active arrays with integrated under-array computation. The project investigates far-field beam steering, near-field beamforming and focusing, and programmable electromagnetic wave transformations as building blocks for wave-based computing, with applications in communication, sensing, and wireless energy transfer.
 
----
-
 ## Logistics {#logistics}
 
 ### CRN
 
 {{< crn-access >}}
 
-#### Previous semesters
-
-| Semester    | ENGR196 | ENGR296 | ENGR396 | ECE496 |
-| ---         | ---     | ---     | ---     | ---    |
-| Spring 2025 | TBD     | TBD     | TBD     | TBD    |
 
 ### Personnel
 
