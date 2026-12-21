@@ -49,8 +49,8 @@
   {{ $thumbnail_aspect = "3 / 2" }}
   {{ $contained_class = "event-card-image-contained" }}
 {{ end }}
-{{/* Event cards share one frame and padding, regardless of the artwork ratio. */}}
-{{ if eq $item.Section "event" }}
+{{/* Event, teaching, and project cards share the same uncropped image frame and padding. */}}
+{{ if in (slice "event" "teaching" "projects") $item.Section }}
   {{ $thumbnail_aspect = "16 / 9" }}
   {{ $fill_image = false }}
   {{ $contained_class = "event-card-image-contained" }}
