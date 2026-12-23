@@ -4,7 +4,7 @@ subtext: "Summer 2027 (proposed) · Osaka University · Eight weeks · Acceptanc
 summary: "Proposed for a summer 2027 JSPS visit at Osaka University: eight weeks on Edge & IoT, AI, Quantum, and Chips through OpenISAC. Acceptance pending."
 date: 2026-12-20
 featured: false
-draft: false
+draft: true
 authors:
   - Yao Zheng
 image:
