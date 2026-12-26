@@ -60,7 +60,7 @@ This course explores the foundation of digital circuit design, starting from Boo
 | Role / Personnel | Assigned Section | Office Hours / Notes |
 | --- | --- | --- |
 | Lecturer: [Yao Zheng](mailto:yao.zheng@hawaii.edu) | Both sections | [Office hours](https://calendly.com/yaozheng-hawaii/30min) |
-| TA: Cho-Hao Yu ([chyu@hawaii.edu](mailto:chyu@hawaii.edu)) | Sections 001 and 002 | TBD |
+| TA: Cho-Hao Yu ([chyu@hawaii.edu](mailto:chyu@hawaii.edu)) | Sections 001 and 002 | Mondays, 12:00–2:00 p.m., Holmes Hall 451 (HOLM 451) |
 
 **Classroom**
 
