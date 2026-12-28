@@ -1,0 +1,92 @@
+<svg width="887pt" height="267pt"
+ viewBox="0.00 0.00 886.92 266.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 253.96)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-12.96,12.96 -12.96,-253.96 873.96,-253.96 873.96,12.96 -12.96,12.96"/>
+<g id="clust1" class="cluster">
+<title>cluster_src</title>
+<polygon fill="white" stroke="black" points="8,-97 8,-233 437,-233 437,-97 8,-97"/>
+<text text-anchor="middle" x="222.5" y="-217.8" font-family="DejaVu Sans" font-size="14.00">Source clock</text>
+</g>
+<g id="clust2" class="cluster">
+<title>cluster_dst</title>
+<polygon fill="white" stroke="black" points="296,-8 296,-89 853,-89 853,-8 296,-8"/>
+<text text-anchor="middle" x="574.5" y="-73.8" font-family="DejaVu Sans" font-size="14.00">Destination clock</text>
+</g>
+<!-- data -->
+<g id="node1" class="node">
+<title>data</title>
+<path fill="#edf4f8" stroke="#365b72" d="M417,-144C417,-144 300,-144 300,-144 294,-144 288,-138 288,-132 288,-132 288,-120 288,-120 288,-114 294,-108 300,-108 300,-108 417,-108 417,-108 423,-108 429,-114 429,-120 429,-120 429,-132 429,-132 429,-138 423,-144 417,-144"/>
+<text text-anchor="middle" x="358.5" y="-122.6" font-family="DejaVu Sans" font-size="13.00">Held data register</text>
+</g>
+<!-- capture -->
+<g id="node5" class="node">
+<title>capture</title>
+<path fill="#edf4f8" stroke="#365b72" d="M701,-58C701,-58 554,-58 554,-58 548,-58 542,-52 542,-46 542,-46 542,-28 542,-28 542,-22 548,-16 554,-16 554,-16 701,-16 701,-16 707,-16 713,-22 713,-28 713,-28 713,-46 713,-46 713,-52 707,-58 701,-58"/>
+<text text-anchor="middle" x="627.5" y="-40.6" font-family="DejaVu Sans" font-size="13.00">Capture word</text>
+<text text-anchor="middle" x="627.5" y="-26.6" font-family="DejaVu Sans" font-size="13.00">after timing guarantee</text>
+</g>
+<!-- data&#45;&gt;capture -->
+<g id="edge3" class="edge">
+<title>data&#45;&gt;capture</title>
+<path fill="none" stroke="#365b72" d="M413.53,-107.99C454.69,-94.27 511.7,-75.27 556.38,-60.37"/>
+<polygon fill="#365b72" stroke="#365b72" points="557.3,-62.65 563.16,-58.11 555.75,-58 557.3,-62.65"/>
+<text text-anchor="middle" x="485.5" y="-97.2" font-family="DejaVu Sans" font-size="11.00">bundled data</text>
+</g>
+<!-- req -->
+<g id="node2" class="node">
+<title>req</title>
+<path fill="#edf4f8" stroke="#365b72" d="M130.5,-202C130.5,-202 34.5,-202 34.5,-202 28.5,-202 22.5,-196 22.5,-190 22.5,-190 22.5,-178 22.5,-178 22.5,-172 28.5,-166 34.5,-166 34.5,-166 130.5,-166 130.5,-166 136.5,-166 142.5,-172 142.5,-178 142.5,-178 142.5,-190 142.5,-190 142.5,-196 136.5,-202 130.5,-202"/>
+<text text-anchor="middle" x="82.5" y="-180.6" font-family="DejaVu Sans" font-size="13.00">Request toggle</text>
+</g>
+<!-- rs -->
+<g id="node4" class="node">
+<title>rs</title>
+<path fill="#edf4f8" stroke="#365b72" d="M401,-57C401,-57 316,-57 316,-57 310,-57 304,-51 304,-45 304,-45 304,-33 304,-33 304,-27 310,-21 316,-21 316,-21 401,-21 401,-21 407,-21 413,-27 413,-33 413,-33 413,-45 413,-45 413,-51 407,-57 401,-57"/>
+<text text-anchor="middle" x="358.5" y="-35.6" font-family="DejaVu Sans" font-size="13.00">2&#45;FF req sync</text>
+</g>
+<!-- req&#45;&gt;rs -->
+<g id="edge1" class="edge">
+<title>req&#45;&gt;rs</title>
+<path fill="none" stroke="#365b72" d="M123.11,-165.86C136.91,-159.54 149,-154 149,-154 149,-154 169,-117 169,-117 169,-117 251.27,-82.96 307.11,-59.85"/>
+<polygon fill="#365b72" stroke="#365b72" points="308.25,-62.03 313.78,-57.09 306.38,-57.5 308.25,-62.03"/>
+</g>
+<!-- as -->
+<g id="node3" class="node">
+<title>as</title>
+<path fill="#edf4f8" stroke="#365b72" d="M137,-141C137,-141 28,-141 28,-141 22,-141 16,-135 16,-129 16,-129 16,-117 16,-117 16,-111 22,-105 28,-105 28,-105 137,-105 137,-105 143,-105 149,-111 149,-117 149,-117 149,-129 149,-129 149,-135 143,-141 137,-141"/>
+<text text-anchor="middle" x="82.5" y="-119.6" font-family="DejaVu Sans" font-size="13.00">Ack synchronizer</text>
+</g>
+<!-- as&#45;&gt;data -->
+<g id="edge6" class="edge">
+<title>as&#45;&gt;data</title>
+<path fill="none" stroke="#365b72" d="M149.13,-123.72C188.64,-124.15 239.14,-124.7 280.53,-125.16"/>
+<polygon fill="#365b72" stroke="#365b72" points="280.59,-127.61 287.62,-125.23 280.64,-122.71 280.59,-127.61"/>
+<text text-anchor="middle" x="218.5" y="-127.2" font-family="DejaVu Sans" font-size="11.00">release permitted</text>
+</g>
+<!-- rs&#45;&gt;capture -->
+<g id="edge2" class="edge">
+<title>rs&#45;&gt;capture</title>
+<path fill="none" stroke="#365b72" d="M413.21,-38.6C447.98,-38.34 494.14,-37.99 534.63,-37.69"/>
+<polygon fill="#365b72" stroke="#365b72" points="534.88,-40.14 541.86,-37.63 534.84,-35.24 534.88,-40.14"/>
+</g>
+<!-- ack -->
+<g id="node6" class="node">
+<title>ack</title>
+<path fill="#edf4f8" stroke="#365b72" d="M833,-53C833,-53 766,-53 766,-53 760,-53 754,-47 754,-41 754,-41 754,-29 754,-29 754,-23 760,-17 766,-17 766,-17 833,-17 833,-17 839,-17 845,-23 845,-29 845,-29 845,-41 845,-41 845,-47 839,-53 833,-53"/>
+<text text-anchor="middle" x="799.5" y="-31.6" font-family="DejaVu Sans" font-size="13.00">Ack toggle</text>
+</g>
+<!-- capture&#45;&gt;ack -->
+<g id="edge4" class="edge">
+<title>capture&#45;&gt;ack</title>
+<path fill="none" stroke="#365b72" d="M713,-36.01C724.51,-35.87 736.03,-35.73 746.72,-35.61"/>
+<polygon fill="#365b72" stroke="#365b72" points="747.01,-38.06 753.98,-35.52 746.95,-33.16 747.01,-38.06"/>
+</g>
+<!-- ack&#45;&gt;as -->
+<g id="edge5" class="edge">
+<title>ack&#45;&gt;as</title>
+<path fill="none" stroke="#365b72" d="M754,-18.86C733.22,-11.33 713,-4 713,-4 713,-4 542,-4 542,-4 542,-4 288,-9 288,-9 288,-9 169,-72 169,-72 169,-72 143.26,-87.35 120.03,-101.21"/>
+<polygon fill="#365b72" stroke="#365b72" points="118.64,-99.19 113.88,-104.88 121.15,-103.39 118.64,-99.19"/>
+</g>
+</g>
+</svg>

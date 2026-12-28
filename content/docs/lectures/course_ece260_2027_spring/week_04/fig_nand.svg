@@ -1,0 +1,111 @@
+<svg width="574pt" height="196pt"
+ viewBox="0.00 0.00 573.92 195.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 182.96)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-12.96,12.96 -12.96,-182.96 560.96,-182.96 560.96,12.96 -12.96,12.96"/>
+<!-- a -->
+<g id="node1" class="node">
+<title>a</title>
+<path fill="#edf4f8" stroke="transparent" d="M42,-134C42,-134 12,-134 12,-134 6,-134 0,-128 0,-122 0,-122 0,-110 0,-110 0,-104 6,-98 12,-98 12,-98 42,-98 42,-98 48,-98 54,-104 54,-110 54,-110 54,-122 54,-122 54,-128 48,-134 42,-134"/>
+<text text-anchor="middle" x="27" y="-112.6" font-family="DejaVu Sans" font-size="13.00">A</text>
+</g>
+<!-- na -->
+<g id="node3" class="node">
+<title>na</title>
+<path fill="#edf4f8" stroke="#365b72" d="M184,-170C184,-170 106,-170 106,-170 100,-170 94,-164 94,-158 94,-158 94,-140 94,-140 94,-134 100,-128 106,-128 106,-128 184,-128 184,-128 190,-128 196,-134 196,-140 196,-140 196,-158 196,-158 196,-164 190,-170 184,-170"/>
+<text text-anchor="middle" x="145" y="-152.6" font-family="DejaVu Sans" font-size="13.00">NAND</text>
+<text text-anchor="middle" x="145" y="-138.6" font-family="DejaVu Sans" font-size="13.00">(tied inputs)</text>
+</g>
+<!-- a&#45;&gt;na -->
+<g id="edge1" class="edge">
+<title>a&#45;&gt;na</title>
+<path fill="none" stroke="#365b72" d="M54.03,-123.41C63.86,-126.2 75.47,-129.5 87.02,-132.79"/>
+<polygon fill="#365b72" stroke="#365b72" points="86.4,-135.16 93.81,-134.72 87.74,-130.45 86.4,-135.16"/>
+</g>
+<!-- q -->
+<g id="node6" class="node">
+<title>q</title>
+<path fill="#edf4f8" stroke="#365b72" d="M162.5,-103C162.5,-103 127.5,-103 127.5,-103 121.5,-103 115.5,-97 115.5,-91 115.5,-91 115.5,-79 115.5,-79 115.5,-73 121.5,-67 127.5,-67 127.5,-67 162.5,-67 162.5,-67 168.5,-67 174.5,-73 174.5,-79 174.5,-79 174.5,-91 174.5,-91 174.5,-97 168.5,-103 162.5,-103"/>
+<text text-anchor="middle" x="145" y="-81.6" font-family="DejaVu Sans" font-size="13.00">NAND</text>
+</g>
+<!-- a&#45;&gt;q -->
+<g id="edge5" class="edge">
+<title>a&#45;&gt;q</title>
+<path fill="none" stroke="#365b72" d="M54.03,-109.04C70.07,-104.76 90.86,-99.2 108.41,-94.51"/>
+<polygon fill="#365b72" stroke="#365b72" points="109.07,-96.87 115.2,-92.7 107.81,-92.14 109.07,-96.87"/>
+</g>
+<!-- c -->
+<g id="node2" class="node">
+<title>c</title>
+<path fill="#edf4f8" stroke="transparent" d="M42,-72C42,-72 12,-72 12,-72 6,-72 0,-66 0,-60 0,-60 0,-48 0,-48 0,-42 6,-36 12,-36 12,-36 42,-36 42,-36 48,-36 54,-42 54,-48 54,-48 54,-60 54,-60 54,-66 48,-72 42,-72"/>
+<text text-anchor="middle" x="27" y="-50.6" font-family="DejaVu Sans" font-size="13.00">C</text>
+</g>
+<!-- nc -->
+<g id="node4" class="node">
+<title>nc</title>
+<path fill="#edf4f8" stroke="#365b72" d="M184,-42C184,-42 106,-42 106,-42 100,-42 94,-36 94,-30 94,-30 94,-12 94,-12 94,-6 100,0 106,0 106,0 184,0 184,0 190,0 196,-6 196,-12 196,-12 196,-30 196,-30 196,-36 190,-42 184,-42"/>
+<text text-anchor="middle" x="145" y="-24.6" font-family="DejaVu Sans" font-size="13.00">NAND</text>
+<text text-anchor="middle" x="145" y="-10.6" font-family="DejaVu Sans" font-size="13.00">(tied inputs)</text>
+</g>
+<!-- c&#45;&gt;nc -->
+<g id="edge2" class="edge">
+<title>c&#45;&gt;nc</title>
+<path fill="none" stroke="#365b72" d="M54.03,-46.59C63.86,-43.8 75.47,-40.5 87.02,-37.21"/>
+<polygon fill="#365b72" stroke="#365b72" points="87.74,-39.55 93.81,-35.28 86.4,-34.84 87.74,-39.55"/>
+</g>
+<!-- c&#45;&gt;q -->
+<g id="edge6" class="edge">
+<title>c&#45;&gt;q</title>
+<path fill="none" stroke="#365b72" d="M54.03,-60.96C70.07,-65.24 90.86,-70.8 108.41,-75.49"/>
+<polygon fill="#365b72" stroke="#365b72" points="107.81,-77.86 115.2,-77.3 109.07,-73.13 107.81,-77.86"/>
+</g>
+<!-- p -->
+<g id="node5" class="node">
+<title>p</title>
+<path fill="#edf4f8" stroke="#365b72" d="M283,-47C283,-47 248,-47 248,-47 242,-47 236,-41 236,-35 236,-35 236,-23 236,-23 236,-17 242,-11 248,-11 248,-11 283,-11 283,-11 289,-11 295,-17 295,-23 295,-23 295,-35 295,-35 295,-41 289,-47 283,-47"/>
+<text text-anchor="middle" x="265.5" y="-25.6" font-family="DejaVu Sans" font-size="13.00">NAND</text>
+</g>
+<!-- na&#45;&gt;p -->
+<g id="edge3" class="edge">
+<title>na&#45;&gt;p</title>
+<path fill="none" stroke="#365b72" d="M177.95,-127.91C187.75,-121.45 196,-116 196,-116 196,-116 225.6,-78.41 245.88,-52.65"/>
+<polygon fill="#365b72" stroke="#365b72" points="247.9,-54.04 250.31,-47.03 244.05,-51.01 247.9,-54.04"/>
+</g>
+<!-- nc&#45;&gt;p -->
+<g id="edge4" class="edge">
+<title>nc&#45;&gt;p</title>
+<path fill="none" stroke="#365b72" d="M196.25,-24.39C207.12,-25.13 218.39,-25.89 228.58,-26.57"/>
+<polygon fill="#365b72" stroke="#365b72" points="228.63,-29.03 235.77,-27.06 228.96,-24.14 228.63,-29.03"/>
+</g>
+<!-- y -->
+<g id="node7" class="node">
+<title>y</title>
+<path fill="#edf4f8" stroke="#365b72" d="M382,-75C382,-75 347,-75 347,-75 341,-75 335,-69 335,-63 335,-63 335,-51 335,-51 335,-45 341,-39 347,-39 347,-39 382,-39 382,-39 388,-39 394,-45 394,-51 394,-51 394,-63 394,-63 394,-69 388,-75 382,-75"/>
+<text text-anchor="middle" x="364.5" y="-53.6" font-family="DejaVu Sans" font-size="13.00">NAND</text>
+</g>
+<!-- p&#45;&gt;y -->
+<g id="edge7" class="edge">
+<title>p&#45;&gt;y</title>
+<path fill="none" stroke="#365b72" d="M295.08,-37.25C305.35,-40.21 317.06,-43.59 327.85,-46.71"/>
+<polygon fill="#365b72" stroke="#365b72" points="327.39,-49.13 334.79,-48.71 328.74,-44.42 327.39,-49.13"/>
+</g>
+<!-- q&#45;&gt;y -->
+<g id="edge8" class="edge">
+<title>q&#45;&gt;y</title>
+<path fill="none" stroke="#365b72" d="M174.88,-81.28C214.32,-76.21 284.98,-67.11 327.72,-61.61"/>
+<polygon fill="#365b72" stroke="#365b72" points="328.21,-64.01 334.84,-60.69 327.59,-59.15 328.21,-64.01"/>
+</g>
+<!-- f -->
+<g id="node8" class="node">
+<title>f</title>
+<path fill="#edf4f8" stroke="transparent" d="M536,-75C536,-75 446,-75 446,-75 440,-75 434,-69 434,-63 434,-63 434,-51 434,-51 434,-45 440,-39 446,-39 446,-39 536,-39 536,-39 542,-39 548,-45 548,-51 548,-51 548,-63 548,-63 548,-69 542,-75 536,-75"/>
+<text text-anchor="middle" x="491" y="-53.6" font-family="DejaVu Sans" font-size="13.00">F = A XNOR C</text>
+</g>
+<!-- y&#45;&gt;f -->
+<g id="edge9" class="edge">
+<title>y&#45;&gt;f</title>
+<path fill="none" stroke="#365b72" d="M394.06,-57C403.87,-57 415.28,-57 426.73,-57"/>
+<polygon fill="#365b72" stroke="#365b72" points="426.85,-59.45 433.85,-57 426.85,-54.55 426.85,-59.45"/>
+</g>
+</g>
+</svg>

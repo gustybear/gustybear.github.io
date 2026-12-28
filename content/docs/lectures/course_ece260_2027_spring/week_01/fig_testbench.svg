@@ -1,0 +1,73 @@
+<svg width="812pt" height="135pt"
+ viewBox="0.00 0.00 811.92 134.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 121.96)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-12.96,12.96 -12.96,-121.96 798.96,-121.96 798.96,12.96 -12.96,12.96"/>
+<!-- stim -->
+<g id="node1" class="node">
+<title>stim</title>
+<path fill="#edf4f8" stroke="#365b72" d="M145,-75C145,-75 12,-75 12,-75 6,-75 0,-69 0,-63 0,-63 0,-45 0,-45 0,-39 6,-33 12,-33 12,-33 145,-33 145,-33 151,-33 157,-39 157,-45 157,-45 157,-63 157,-63 157,-69 151,-75 145,-75"/>
+<text text-anchor="middle" x="78.5" y="-57.6" font-family="DejaVu Sans" font-size="13.00">Stimulus</text>
+<text text-anchor="middle" x="78.5" y="-43.6" font-family="DejaVu Sans" font-size="13.00">8 input rows + clock</text>
+</g>
+<!-- dut -->
+<g id="node2" class="node">
+<title>dut</title>
+<path fill="#dcefe1" stroke="#365b72" d="M314,-109C314,-109 228,-109 228,-109 222,-109 216,-103 216,-97 216,-97 216,-79 216,-79 216,-73 222,-67 228,-67 228,-67 314,-67 314,-67 320,-67 326,-73 326,-79 326,-79 326,-97 326,-97 326,-103 320,-109 314,-109"/>
+<text text-anchor="middle" x="271" y="-91.6" font-family="DejaVu Sans" font-size="13.00">RTL DUT</text>
+<text text-anchor="middle" x="271" y="-77.6" font-family="DejaVu Sans" font-size="13.00">alert_monitor</text>
+</g>
+<!-- stim&#45;&gt;dut -->
+<g id="edge1" class="edge">
+<title>stim&#45;&gt;dut</title>
+<path fill="none" stroke="#365b72" d="M157.26,-67.88C174.45,-70.95 192.43,-74.16 208.86,-77.09"/>
+<polygon fill="#365b72" stroke="#365b72" points="208.47,-79.51 215.79,-78.33 209.33,-74.68 208.47,-79.51"/>
+</g>
+<!-- ref -->
+<g id="node3" class="node">
+<title>ref</title>
+<path fill="#edf4f8" stroke="#365b72" d="M332,-42C332,-42 210,-42 210,-42 204,-42 198,-36 198,-30 198,-30 198,-12 198,-12 198,-6 204,0 210,0 210,0 332,0 332,0 338,0 344,-6 344,-12 344,-12 344,-30 344,-30 344,-36 338,-42 332,-42"/>
+<text text-anchor="middle" x="271" y="-24.6" font-family="DejaVu Sans" font-size="13.00">Independent</text>
+<text text-anchor="middle" x="271" y="-10.6" font-family="DejaVu Sans" font-size="13.00">truth / state oracle</text>
+</g>
+<!-- stim&#45;&gt;ref -->
+<g id="edge2" class="edge">
+<title>stim&#45;&gt;ref</title>
+<path fill="none" stroke="#365b72" d="M157.26,-40.53C168.23,-38.63 179.52,-36.67 190.52,-34.77"/>
+<polygon fill="#365b72" stroke="#365b72" points="191.23,-37.13 197.71,-33.52 190.39,-32.3 191.23,-37.13"/>
+</g>
+<!-- cmp -->
+<g id="node4" class="node">
+<title>cmp</title>
+<path fill="#edf4f8" stroke="#365b72" d="M550,-75C550,-75 448,-75 448,-75 442,-75 436,-69 436,-63 436,-63 436,-45 436,-45 436,-39 442,-33 448,-33 448,-33 550,-33 550,-33 556,-33 562,-39 562,-45 562,-45 562,-63 562,-63 562,-69 556,-75 550,-75"/>
+<text text-anchor="middle" x="499" y="-57.6" font-family="DejaVu Sans" font-size="13.00">Compare actual</text>
+<text text-anchor="middle" x="499" y="-43.6" font-family="DejaVu Sans" font-size="13.00">with expected</text>
+</g>
+<!-- dut&#45;&gt;cmp -->
+<g id="edge3" class="edge">
+<title>dut&#45;&gt;cmp</title>
+<path fill="none" stroke="#365b72" d="M326.13,-79.86C356.98,-75.22 395.94,-69.35 428.97,-64.39"/>
+<polygon fill="#365b72" stroke="#365b72" points="429.36,-66.8 435.92,-63.34 428.63,-61.96 429.36,-66.8"/>
+<text text-anchor="middle" x="390" y="-77.2" font-family="DejaVu Sans" font-size="11.00">actual</text>
+</g>
+<!-- ref&#45;&gt;cmp -->
+<g id="edge4" class="edge">
+<title>ref&#45;&gt;cmp</title>
+<path fill="none" stroke="#365b72" d="M344.42,-29.55C380.28,-33.78 416,-38 416,-38 416,-38 421.14,-39 428.84,-40.5"/>
+<polygon fill="#365b72" stroke="#365b72" points="428.51,-42.94 435.85,-41.87 429.45,-38.13 428.51,-42.94"/>
+<text text-anchor="middle" x="390" y="-41.2" font-family="DejaVu Sans" font-size="11.00">expected</text>
+</g>
+<!-- result -->
+<g id="node5" class="node">
+<title>result</title>
+<path fill="#fff0ce" stroke="#365b72" d="M774,-72C774,-72 615,-72 615,-72 609,-72 603,-66 603,-60 603,-60 603,-48 603,-48 603,-42 609,-36 615,-36 615,-36 774,-36 774,-36 780,-36 786,-42 786,-48 786,-48 786,-60 786,-60 786,-66 780,-72 774,-72"/>
+<text text-anchor="middle" x="694.5" y="-50.6" font-family="DejaVu Sans" font-size="13.00">PASS or counterexample</text>
+</g>
+<!-- cmp&#45;&gt;result -->
+<g id="edge5" class="edge">
+<title>cmp&#45;&gt;result</title>
+<path fill="none" stroke="#365b72" d="M562.02,-54C572.83,-54 584.29,-54 595.78,-54"/>
+<polygon fill="#365b72" stroke="#365b72" points="595.93,-56.45 602.93,-54 595.93,-51.55 595.93,-56.45"/>
+</g>
+</g>
+</svg>

@@ -1,0 +1,116 @@
+<svg width="480pt" height="487pt"
+ viewBox="0.00 0.00 479.92 486.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 473.96)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-12.96,12.96 -12.96,-473.96 466.96,-473.96 466.96,12.96 -12.96,12.96"/>
+<!-- spec -->
+<g id="node1" class="node">
+<title>spec</title>
+<path fill="#fff0ce" stroke="#365b72" d="M225,-307C225,-307 77,-307 77,-307 71,-307 65,-301 65,-295 65,-295 65,-277 65,-277 65,-271 71,-265 77,-265 77,-265 225,-265 225,-265 231,-265 237,-271 237,-277 237,-277 237,-295 237,-295 237,-301 231,-307 225,-307"/>
+<text text-anchor="middle" x="151" y="-289.6" font-family="DejaVu Sans" font-size="13.00">Specification</text>
+<text text-anchor="middle" x="151" y="-275.6" font-family="DejaVu Sans" font-size="13.00">truth, timing, interface</text>
+</g>
+<!-- rtl -->
+<g id="node5" class="node">
+<title>rtl</title>
+<path fill="#edf4f8" stroke="#365b72" d="M244.5,-213C244.5,-213 121.5,-213 121.5,-213 115.5,-213 109.5,-207 109.5,-201 109.5,-201 109.5,-183 109.5,-183 109.5,-177 115.5,-171 121.5,-171 121.5,-171 244.5,-171 244.5,-171 250.5,-171 256.5,-177 256.5,-183 256.5,-183 256.5,-201 256.5,-201 256.5,-207 250.5,-213 244.5,-213"/>
+<text text-anchor="middle" x="183" y="-195.6" font-family="DejaVu Sans" font-size="13.00">RTL: datapath</text>
+<text text-anchor="middle" x="183" y="-181.6" font-family="DejaVu Sans" font-size="13.00">+ state / controller</text>
+</g>
+<!-- spec&#45;&gt;rtl -->
+<g id="edge6" class="edge">
+<title>spec&#45;&gt;rtl</title>
+<path fill="none" stroke="#365b72" d="M158.1,-264.58C162.69,-251.39 168.71,-234.08 173.68,-219.79"/>
+<polygon fill="#365b72" stroke="#365b72" points="176.04,-220.46 176.03,-213.04 171.41,-218.85 176.04,-220.46"/>
+<text text-anchor="middle" x="192" y="-236.2" font-family="DejaVu Sans" font-size="11.00">contract</text>
+</g>
+<!-- trans -->
+<g id="node2" class="node">
+<title>trans</title>
+<path fill="#edf4f8" stroke="#365b72" d="M368,-461C368,-461 274,-461 274,-461 268,-461 262,-455 262,-449 262,-449 262,-437 262,-437 262,-431 268,-425 274,-425 274,-425 368,-425 368,-425 374,-425 380,-431 380,-437 380,-437 380,-449 380,-449 380,-455 374,-461 368,-461"/>
+<text text-anchor="middle" x="321" y="-439.6" font-family="DejaVu Sans" font-size="13.00">MOS transistor</text>
+</g>
+<!-- gate -->
+<g id="node3" class="node">
+<title>gate</title>
+<path fill="#edf4f8" stroke="#365b72" d="M354,-384C354,-384 288,-384 288,-384 282,-384 276,-378 276,-372 276,-372 276,-360 276,-360 276,-354 282,-348 288,-348 288,-348 354,-348 354,-348 360,-348 366,-354 366,-360 366,-360 366,-372 366,-372 366,-378 360,-384 354,-384"/>
+<text text-anchor="middle" x="321" y="-362.6" font-family="DejaVu Sans" font-size="13.00">Logic gate</text>
+</g>
+<!-- trans&#45;&gt;gate -->
+<g id="edge1" class="edge">
+<title>trans&#45;&gt;gate</title>
+<path fill="none" stroke="#365b72" d="M321,-424.98C321,-415.08 321,-402.43 321,-391.47"/>
+<polygon fill="#365b72" stroke="#365b72" points="323.45,-391.21 321,-384.21 318.55,-391.21 323.45,-391.21"/>
+</g>
+<!-- logic -->
+<g id="node4" class="node">
+<title>logic</title>
+<path fill="#edf4f8" stroke="#365b72" d="M367.5,-307C367.5,-307 274.5,-307 274.5,-307 268.5,-307 262.5,-301 262.5,-295 262.5,-295 262.5,-277 262.5,-277 262.5,-271 268.5,-265 274.5,-265 274.5,-265 367.5,-265 367.5,-265 373.5,-265 379.5,-271 379.5,-277 379.5,-277 379.5,-295 379.5,-295 379.5,-301 373.5,-307 367.5,-307"/>
+<text text-anchor="middle" x="321" y="-289.6" font-family="DejaVu Sans" font-size="13.00">Combinational</text>
+<text text-anchor="middle" x="321" y="-275.6" font-family="DejaVu Sans" font-size="13.00">block</text>
+</g>
+<!-- gate&#45;&gt;logic -->
+<g id="edge2" class="edge">
+<title>gate&#45;&gt;logic</title>
+<path fill="none" stroke="#365b72" d="M321,-347.69C321,-337.82 321,-325.24 321,-314.09"/>
+<polygon fill="#365b72" stroke="#365b72" points="323.45,-314.02 321,-307.02 318.55,-314.02 323.45,-314.02"/>
+</g>
+<!-- logic&#45;&gt;rtl -->
+<g id="edge3" class="edge">
+<title>logic&#45;&gt;rtl</title>
+<path fill="none" stroke="#365b72" d="M290.72,-264.81C269.68,-250.79 241.56,-232.04 219.32,-217.21"/>
+<polygon fill="#365b72" stroke="#365b72" points="220.4,-214.99 213.21,-213.14 217.68,-219.06 220.4,-214.99"/>
+</g>
+<!-- cpu -->
+<g id="node6" class="node">
+<title>cpu</title>
+<path fill="#edf4f8" stroke="#365b72" d="M84,-119C84,-119 12,-119 12,-119 6,-119 0,-113 0,-107 0,-107 0,-89 0,-89 0,-83 6,-77 12,-77 12,-77 84,-77 84,-77 90,-77 96,-83 96,-89 96,-89 96,-107 96,-107 96,-113 90,-119 84,-119"/>
+<text text-anchor="middle" x="48" y="-101.6" font-family="DejaVu Sans" font-size="13.00">Processor /</text>
+<text text-anchor="middle" x="48" y="-87.6" font-family="DejaVu Sans" font-size="13.00">accelerator</text>
+</g>
+<!-- rtl&#45;&gt;cpu -->
+<g id="edge4" class="edge">
+<title>rtl&#45;&gt;cpu</title>
+<path fill="none" stroke="#365b72" d="M153.37,-170.81C132.8,-156.79 105.28,-138.04 83.53,-123.21"/>
+<polygon fill="#365b72" stroke="#365b72" points="84.72,-121.06 77.56,-119.14 81.96,-125.11 84.72,-121.06"/>
+</g>
+<!-- verify -->
+<g id="node8" class="node">
+<title>verify</title>
+<path fill="#dcefe1" stroke="#365b72" d="M233,-116C233,-116 133,-116 133,-116 127,-116 121,-110 121,-104 121,-104 121,-92 121,-92 121,-86 127,-80 133,-80 133,-80 233,-80 233,-80 239,-80 245,-86 245,-92 245,-92 245,-104 245,-104 245,-110 239,-116 233,-116"/>
+<text text-anchor="middle" x="183" y="-94.6" font-family="DejaVu Sans" font-size="13.00">Reference tests</text>
+</g>
+<!-- rtl&#45;&gt;verify -->
+<g id="edge7" class="edge">
+<title>rtl&#45;&gt;verify</title>
+<path fill="none" stroke="#365b72" d="M183,-170.58C183,-156.7 183,-138.25 183,-123.57"/>
+<polygon fill="#365b72" stroke="#365b72" points="185.45,-123.27 183,-116.27 180.55,-123.27 185.45,-123.27"/>
+<text text-anchor="middle" x="228.5" y="-142.2" font-family="DejaVu Sans" font-size="11.00">simulate / prove</text>
+</g>
+<!-- impl -->
+<g id="node9" class="node">
+<title>impl</title>
+<path fill="#dcefe1" stroke="#365b72" d="M442,-119C442,-119 282,-119 282,-119 276,-119 270,-113 270,-107 270,-107 270,-89 270,-89 270,-83 276,-77 282,-77 282,-77 442,-77 442,-77 448,-77 454,-83 454,-89 454,-89 454,-107 454,-107 454,-113 448,-119 442,-119"/>
+<text text-anchor="middle" x="362" y="-101.6" font-family="DejaVu Sans" font-size="13.00">FPGA / ASIC</text>
+<text text-anchor="middle" x="362" y="-87.6" font-family="DejaVu Sans" font-size="13.00">physical implementation</text>
+</g>
+<!-- rtl&#45;&gt;impl -->
+<g id="edge8" class="edge">
+<title>rtl&#45;&gt;impl</title>
+<path fill="none" stroke="#365b72" d="M231.5,-171C255.75,-161 280,-151 280,-151 280,-151 302.59,-136.67 324.06,-123.06"/>
+<polygon fill="#365b72" stroke="#365b72" points="325.46,-125.07 330.06,-119.25 322.84,-120.93 325.46,-125.07"/>
+</g>
+<!-- app -->
+<g id="node7" class="node">
+<title>app</title>
+<path fill="#edf4f8" stroke="#365b72" d="M83.5,-36C83.5,-36 12.5,-36 12.5,-36 6.5,-36 0.5,-30 0.5,-24 0.5,-24 0.5,-12 0.5,-12 0.5,-6 6.5,0 12.5,0 12.5,0 83.5,0 83.5,0 89.5,0 95.5,-6 95.5,-12 95.5,-12 95.5,-24 95.5,-24 95.5,-30 89.5,-36 83.5,-36"/>
+<text text-anchor="middle" x="48" y="-14.6" font-family="DejaVu Sans" font-size="13.00">Application</text>
+</g>
+<!-- cpu&#45;&gt;app -->
+<g id="edge5" class="edge">
+<title>cpu&#45;&gt;app</title>
+<path fill="none" stroke="#365b72" d="M48,-76.91C48,-66.64 48,-54.07 48,-43.26"/>
+<polygon fill="#365b72" stroke="#365b72" points="50.45,-43.11 48,-36.11 45.55,-43.11 50.45,-43.11"/>
+</g>
+</g>
+</svg>

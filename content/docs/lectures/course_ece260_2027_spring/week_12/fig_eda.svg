@@ -1,0 +1,159 @@
+<svg width="344pt" height="682pt"
+ viewBox="0.00 0.00 344.42 681.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 668.96)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-12.96,12.96 -12.96,-668.96 331.46,-668.96 331.46,12.96 -12.96,12.96"/>
+<!-- spec -->
+<g id="node1" class="node">
+<title>spec</title>
+<path fill="#edf4f8" stroke="#365b72" d="M196.5,-656C196.5,-656 123.5,-656 123.5,-656 117.5,-656 111.5,-650 111.5,-644 111.5,-644 111.5,-632 111.5,-632 111.5,-626 117.5,-620 123.5,-620 123.5,-620 196.5,-620 196.5,-620 202.5,-620 208.5,-626 208.5,-632 208.5,-632 208.5,-644 208.5,-644 208.5,-650 202.5,-656 196.5,-656"/>
+<text text-anchor="middle" x="160" y="-634.6" font-family="DejaVu Sans" font-size="13.00">Spec + RTL</text>
+</g>
+<!-- ver -->
+<g id="node2" class="node">
+<title>ver</title>
+<path fill="#edf4f8" stroke="#365b72" d="M221.5,-580C221.5,-580 98.5,-580 98.5,-580 92.5,-580 86.5,-574 86.5,-568 86.5,-568 86.5,-556 86.5,-556 86.5,-550 92.5,-544 98.5,-544 98.5,-544 221.5,-544 221.5,-544 227.5,-544 233.5,-550 233.5,-556 233.5,-556 233.5,-568 233.5,-568 233.5,-574 227.5,-580 221.5,-580"/>
+<text text-anchor="middle" x="160" y="-558.6" font-family="DejaVu Sans" font-size="13.00">Simulation / formal</text>
+</g>
+<!-- spec&#45;&gt;ver -->
+<g id="edge1" class="edge">
+<title>spec&#45;&gt;ver</title>
+<path fill="none" stroke="#365b72" d="M160,-619.84C160,-610.12 160,-597.82 160,-587.15"/>
+<polygon fill="#365b72" stroke="#365b72" points="162.45,-587.07 160,-580.07 157.55,-587.07 162.45,-587.07"/>
+</g>
+<!-- syn -->
+<g id="node3" class="node">
+<title>syn</title>
+<path fill="#edf4f8" stroke="#365b72" d="M194,-504C194,-504 126,-504 126,-504 120,-504 114,-498 114,-492 114,-492 114,-480 114,-480 114,-474 120,-468 126,-468 126,-468 194,-468 194,-468 200,-468 206,-474 206,-480 206,-480 206,-492 206,-492 206,-498 200,-504 194,-504"/>
+<text text-anchor="middle" x="160" y="-482.6" font-family="DejaVu Sans" font-size="13.00">Synthesize</text>
+</g>
+<!-- ver&#45;&gt;syn -->
+<g id="edge2" class="edge">
+<title>ver&#45;&gt;syn</title>
+<path fill="none" stroke="#365b72" d="M160,-543.84C160,-534.12 160,-521.82 160,-511.15"/>
+<polygon fill="#365b72" stroke="#365b72" points="162.45,-511.07 160,-504.07 157.55,-511.07 162.45,-511.07"/>
+</g>
+<!-- fpga -->
+<g id="node4" class="node">
+<title>fpga</title>
+<path fill="#edf4f8" stroke="#365b72" d="M144,-428C144,-428 12,-428 12,-428 6,-428 0,-422 0,-416 0,-416 0,-398 0,-398 0,-392 6,-386 12,-386 12,-386 144,-386 144,-386 150,-386 156,-392 156,-398 156,-398 156,-416 156,-416 156,-422 150,-428 144,-428"/>
+<text text-anchor="middle" x="78" y="-410.6" font-family="DejaVu Sans" font-size="13.00">FPGA LUT/DSP/BRAM</text>
+<text text-anchor="middle" x="78" y="-396.6" font-family="DejaVu Sans" font-size="13.00">mapping</text>
+</g>
+<!-- syn&#45;&gt;fpga -->
+<g id="edge3" class="edge">
+<title>syn&#45;&gt;fpga</title>
+<path fill="none" stroke="#365b72" d="M141.8,-467.91C130.92,-457.69 116.89,-444.52 104.76,-433.13"/>
+<polygon fill="#365b72" stroke="#365b72" points="106.12,-431.04 99.34,-428.04 102.77,-434.62 106.12,-431.04"/>
+</g>
+<!-- asic -->
+<g id="node8" class="node">
+<title>asic</title>
+<path fill="#edf4f8" stroke="#365b72" d="M293,-425C293,-425 193,-425 193,-425 187,-425 181,-419 181,-413 181,-413 181,-401 181,-401 181,-395 187,-389 193,-389 193,-389 293,-389 293,-389 299,-389 305,-395 305,-401 305,-401 305,-413 305,-413 305,-419 299,-425 293,-425"/>
+<text text-anchor="middle" x="243" y="-403.6" font-family="DejaVu Sans" font-size="13.00">ASIC cell netlist</text>
+</g>
+<!-- syn&#45;&gt;asic -->
+<g id="edge7" class="edge">
+<title>syn&#45;&gt;asic</title>
+<path fill="none" stroke="#365b72" d="M178.42,-467.91C190.46,-456.75 206.29,-442.06 219.26,-430.02"/>
+<polygon fill="#365b72" stroke="#365b72" points="221.17,-431.6 224.63,-425.04 217.83,-428.01 221.17,-431.6"/>
+</g>
+<!-- fpr -->
+<g id="node5" class="node">
+<title>fpr</title>
+<path fill="#edf4f8" stroke="#365b72" d="M121.5,-346C121.5,-346 34.5,-346 34.5,-346 28.5,-346 22.5,-340 22.5,-334 22.5,-334 22.5,-322 22.5,-322 22.5,-316 28.5,-310 34.5,-310 34.5,-310 121.5,-310 121.5,-310 127.5,-310 133.5,-316 133.5,-322 133.5,-322 133.5,-334 133.5,-334 133.5,-340 127.5,-346 121.5,-346"/>
+<text text-anchor="middle" x="78" y="-324.6" font-family="DejaVu Sans" font-size="13.00">Place &amp; route</text>
+</g>
+<!-- fpga&#45;&gt;fpr -->
+<g id="edge4" class="edge">
+<title>fpga&#45;&gt;fpr</title>
+<path fill="none" stroke="#365b72" d="M78,-385.77C78,-375.87 78,-363.88 78,-353.47"/>
+<polygon fill="#365b72" stroke="#365b72" points="80.45,-353.23 78,-346.23 75.55,-353.23 80.45,-353.23"/>
+</g>
+<!-- fcheck -->
+<g id="node6" class="node">
+<title>fcheck</title>
+<path fill="#edf4f8" stroke="#365b72" d="M118.5,-270C118.5,-270 37.5,-270 37.5,-270 31.5,-270 25.5,-264 25.5,-258 25.5,-258 25.5,-246 25.5,-246 25.5,-240 31.5,-234 37.5,-234 37.5,-234 118.5,-234 118.5,-234 124.5,-234 130.5,-240 130.5,-246 130.5,-246 130.5,-258 130.5,-258 130.5,-264 124.5,-270 118.5,-270"/>
+<text text-anchor="middle" x="78" y="-248.6" font-family="DejaVu Sans" font-size="13.00">Timing / DRC</text>
+</g>
+<!-- fpr&#45;&gt;fcheck -->
+<g id="edge5" class="edge">
+<title>fpr&#45;&gt;fcheck</title>
+<path fill="none" stroke="#365b72" d="M78,-309.84C78,-300.12 78,-287.82 78,-277.15"/>
+<polygon fill="#365b72" stroke="#365b72" points="80.45,-277.07 78,-270.07 75.55,-277.07 80.45,-277.07"/>
+</g>
+<!-- bits -->
+<g id="node7" class="node">
+<title>bits</title>
+<path fill="#dcefe1" stroke="#365b72" d="M108.5,-194C108.5,-194 47.5,-194 47.5,-194 41.5,-194 35.5,-188 35.5,-182 35.5,-182 35.5,-170 35.5,-170 35.5,-164 41.5,-158 47.5,-158 47.5,-158 108.5,-158 108.5,-158 114.5,-158 120.5,-164 120.5,-170 120.5,-170 120.5,-182 120.5,-182 120.5,-188 114.5,-194 108.5,-194"/>
+<text text-anchor="middle" x="78" y="-172.6" font-family="DejaVu Sans" font-size="13.00">Bitstream</text>
+</g>
+<!-- fcheck&#45;&gt;bits -->
+<g id="edge6" class="edge">
+<title>fcheck&#45;&gt;bits</title>
+<path fill="none" stroke="#365b72" d="M78,-233.84C78,-224.12 78,-211.82 78,-201.15"/>
+<polygon fill="#365b72" stroke="#365b72" points="80.45,-201.07 78,-194.07 75.55,-201.07 80.45,-201.07"/>
+</g>
+<!-- floor -->
+<g id="node9" class="node">
+<title>floor</title>
+<path fill="#edf4f8" stroke="#365b72" d="M302.5,-346C302.5,-346 183.5,-346 183.5,-346 177.5,-346 171.5,-340 171.5,-334 171.5,-334 171.5,-322 171.5,-322 171.5,-316 177.5,-310 183.5,-310 183.5,-310 302.5,-310 302.5,-310 308.5,-310 314.5,-316 314.5,-322 314.5,-322 314.5,-334 314.5,-334 314.5,-340 308.5,-346 302.5,-346"/>
+<text text-anchor="middle" x="243" y="-324.6" font-family="DejaVu Sans" font-size="13.00">Floorplan + power</text>
+</g>
+<!-- asic&#45;&gt;floor -->
+<g id="edge8" class="edge">
+<title>asic&#45;&gt;floor</title>
+<path fill="none" stroke="#365b72" d="M243,-388.91C243,-378.44 243,-364.88 243,-353.31"/>
+<polygon fill="#365b72" stroke="#365b72" points="245.45,-353.04 243,-346.04 240.55,-353.04 245.45,-353.04"/>
+</g>
+<!-- place -->
+<g id="node10" class="node">
+<title>place</title>
+<path fill="#edf4f8" stroke="#365b72" d="M299,-270C299,-270 187,-270 187,-270 181,-270 175,-264 175,-258 175,-258 175,-246 175,-246 175,-240 181,-234 187,-234 187,-234 299,-234 299,-234 305,-234 311,-240 311,-246 311,-246 311,-258 311,-258 311,-264 305,-270 299,-270"/>
+<text text-anchor="middle" x="243" y="-248.6" font-family="DejaVu Sans" font-size="13.00">Placement + CTS</text>
+</g>
+<!-- floor&#45;&gt;place -->
+<g id="edge9" class="edge">
+<title>floor&#45;&gt;place</title>
+<path fill="none" stroke="#365b72" d="M243,-309.84C243,-300.12 243,-287.82 243,-277.15"/>
+<polygon fill="#365b72" stroke="#365b72" points="245.45,-277.07 243,-270.07 240.55,-277.07 245.45,-277.07"/>
+</g>
+<!-- route -->
+<g id="node11" class="node">
+<title>route</title>
+<path fill="#edf4f8" stroke="#365b72" d="M306.5,-194C306.5,-194 179.5,-194 179.5,-194 173.5,-194 167.5,-188 167.5,-182 167.5,-182 167.5,-170 167.5,-170 167.5,-164 173.5,-158 179.5,-158 179.5,-158 306.5,-158 306.5,-158 312.5,-158 318.5,-164 318.5,-170 318.5,-170 318.5,-182 318.5,-182 318.5,-188 312.5,-194 306.5,-194"/>
+<text text-anchor="middle" x="243" y="-172.6" font-family="DejaVu Sans" font-size="13.00">Routing / extraction</text>
+</g>
+<!-- place&#45;&gt;route -->
+<g id="edge10" class="edge">
+<title>place&#45;&gt;route</title>
+<path fill="none" stroke="#365b72" d="M243,-233.84C243,-224.12 243,-211.82 243,-201.15"/>
+<polygon fill="#365b72" stroke="#365b72" points="245.45,-201.07 243,-194.07 240.55,-201.07 245.45,-201.07"/>
+</g>
+<!-- sign -->
+<g id="node12" class="node">
+<title>sign</title>
+<path fill="#edf4f8" stroke="#365b72" d="M305,-118C305,-118 181,-118 181,-118 175,-118 169,-112 169,-106 169,-106 169,-94 169,-94 169,-88 175,-82 181,-82 181,-82 305,-82 305,-82 311,-82 317,-88 317,-94 317,-94 317,-106 317,-106 317,-112 311,-118 305,-118"/>
+<text text-anchor="middle" x="243" y="-96.6" font-family="DejaVu Sans" font-size="13.00">STA / DRC / LVS / IR</text>
+</g>
+<!-- route&#45;&gt;sign -->
+<g id="edge11" class="edge">
+<title>route&#45;&gt;sign</title>
+<path fill="none" stroke="#365b72" d="M243,-157.84C243,-148.12 243,-135.82 243,-125.15"/>
+<polygon fill="#365b72" stroke="#365b72" points="245.45,-125.07 243,-118.07 240.55,-125.07 245.45,-125.07"/>
+</g>
+<!-- gds -->
+<g id="node13" class="node">
+<title>gds</title>
+<path fill="#dcefe1" stroke="#365b72" d="M277,-42C277,-42 209,-42 209,-42 203,-42 197,-36 197,-30 197,-30 197,-12 197,-12 197,-6 203,0 209,0 209,0 277,0 277,0 283,0 289,-6 289,-12 289,-12 289,-30 289,-30 289,-36 283,-42 277,-42"/>
+<text text-anchor="middle" x="243" y="-24.6" font-family="DejaVu Sans" font-size="13.00">GDS/OASIS</text>
+<text text-anchor="middle" x="243" y="-10.6" font-family="DejaVu Sans" font-size="13.00">fabrication</text>
+</g>
+<!-- sign&#45;&gt;gds -->
+<g id="edge12" class="edge">
+<title>sign&#45;&gt;gds</title>
+<path fill="none" stroke="#365b72" d="M243,-81.91C243,-72.34 243,-60.17 243,-49.3"/>
+<polygon fill="#365b72" stroke="#365b72" points="245.45,-49.04 243,-42.04 240.55,-49.04 245.45,-49.04"/>
+</g>
+</g>
+</svg>

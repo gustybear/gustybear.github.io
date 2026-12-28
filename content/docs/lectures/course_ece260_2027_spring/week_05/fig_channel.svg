@@ -1,0 +1,117 @@
+<svg width="835pt" height="235pt"
+ viewBox="0.00 0.00 834.92 234.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 221.96)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-12.96,12.96 -12.96,-221.96 821.96,-221.96 821.96,12.96 -12.96,12.96"/>
+<!-- req -->
+<g id="node1" class="node">
+<title>req</title>
+<path fill="#edf4f8" stroke="#365b72" d="M62,-153C62,-153 12,-153 12,-153 6,-153 0,-147 0,-141 0,-141 0,-129 0,-129 0,-123 6,-117 12,-117 12,-117 62,-117 62,-117 68,-117 74,-123 74,-129 74,-129 74,-141 74,-141 74,-147 68,-153 62,-153"/>
+<text text-anchor="middle" x="37" y="-131.6" font-family="DejaVu Sans" font-size="13.00">req[3:0]</text>
+</g>
+<!-- enc -->
+<g id="node3" class="node">
+<title>enc</title>
+<path fill="#edf4f8" stroke="#365b72" d="M229,-153C229,-153 127,-153 127,-153 121,-153 115,-147 115,-141 115,-141 115,-129 115,-129 115,-123 121,-117 127,-117 127,-117 229,-117 229,-117 235,-117 241,-123 241,-129 241,-129 241,-141 241,-141 241,-147 235,-153 229,-153"/>
+<text text-anchor="middle" x="178" y="-131.6" font-family="DejaVu Sans" font-size="13.00">Priority encoder</text>
+</g>
+<!-- req&#45;&gt;enc -->
+<g id="edge1" class="edge">
+<title>req&#45;&gt;enc</title>
+<path fill="none" stroke="#365b72" d="M74.16,-135C84.48,-135 96.09,-135 107.7,-135"/>
+<polygon fill="#365b72" stroke="#365b72" points="107.91,-137.45 114.91,-135 107.91,-132.55 107.91,-137.45"/>
+</g>
+<!-- data -->
+<g id="node2" class="node">
+<title>data</title>
+<path fill="#edf4f8" stroke="#365b72" d="M199,-80C199,-80 157,-80 157,-80 151,-80 145,-74 145,-68 145,-68 145,-56 145,-56 145,-50 151,-44 157,-44 157,-44 199,-44 199,-44 205,-44 211,-50 211,-56 211,-56 211,-68 211,-68 211,-74 205,-80 199,-80"/>
+<text text-anchor="middle" x="178" y="-58.6" font-family="DejaVu Sans" font-size="13.00">d0…d3</text>
+</g>
+<!-- mux -->
+<g id="node4" class="node">
+<title>mux</title>
+<path fill="#edf4f8" stroke="#365b72" d="M411,-97C411,-97 324,-97 324,-97 318,-97 312,-91 312,-85 312,-85 312,-73 312,-73 312,-67 318,-61 324,-61 324,-61 411,-61 411,-61 417,-61 423,-67 423,-73 423,-73 423,-85 423,-85 423,-91 417,-97 411,-97"/>
+<text text-anchor="middle" x="367.5" y="-75.6" font-family="DejaVu Sans" font-size="13.00">4:1 data MUX</text>
+</g>
+<!-- data&#45;&gt;mux -->
+<g id="edge3" class="edge">
+<title>data&#45;&gt;mux</title>
+<path fill="none" stroke="#365b72" d="M211.23,-64.92C236.93,-67.25 273.67,-70.58 304.96,-73.42"/>
+<polygon fill="#365b72" stroke="#365b72" points="304.77,-75.86 311.96,-74.06 305.21,-70.98 304.77,-75.86"/>
+</g>
+<!-- enc&#45;&gt;mux -->
+<g id="edge2" class="edge">
+<title>enc&#45;&gt;mux</title>
+<path fill="none" stroke="#365b72" d="M226.7,-116.97C244.74,-110.15 261,-104 261,-104 261,-104 281.84,-99.06 304.99,-93.58"/>
+<polygon fill="#365b72" stroke="#365b72" points="305.65,-95.94 311.9,-91.94 304.52,-91.17 305.65,-95.94"/>
+<text text-anchor="middle" x="276.5" y="-107.2" font-family="DejaVu Sans" font-size="11.00">index</text>
+</g>
+<!-- and -->
+<g id="node7" class="node">
+<title>and</title>
+<path fill="#edf4f8" stroke="#365b72" d="M702,-125C702,-125 641,-125 641,-125 635,-125 629,-119 629,-113 629,-113 629,-101 629,-101 629,-95 635,-89 641,-89 641,-89 702,-89 702,-89 708,-89 714,-95 714,-101 714,-101 714,-113 714,-113 714,-119 708,-125 702,-125"/>
+<text text-anchor="middle" x="671.5" y="-103.6" font-family="DejaVu Sans" font-size="13.00">AND valid</text>
+</g>
+<!-- enc&#45;&gt;and -->
+<g id="edge6" class="edge">
+<title>enc&#45;&gt;and</title>
+<path fill="none" stroke="#365b72" d="M241.07,-131.68C360.15,-125.31 609,-112 609,-112 609,-112 614.18,-111.58 621.52,-110.98"/>
+<polygon fill="#365b72" stroke="#365b72" points="622.02,-113.4 628.8,-110.39 621.62,-108.52 622.02,-113.4"/>
+<text text-anchor="middle" x="456.5" y="-123.2" font-family="DejaVu Sans" font-size="11.00">valid</text>
+</g>
+<!-- id -->
+<g id="node9" class="node">
+<title>id</title>
+<path fill="#edf4f8" stroke="#365b72" d="M403,-209C403,-209 332,-209 332,-209 326,-209 320,-203 320,-197 320,-197 320,-185 320,-185 320,-179 326,-173 332,-173 332,-173 403,-173 403,-173 409,-173 415,-179 415,-185 415,-185 415,-197 415,-197 415,-203 409,-209 403,-209"/>
+<text text-anchor="middle" x="367.5" y="-187.6" font-family="DejaVu Sans" font-size="13.00">selected ID</text>
+</g>
+<!-- enc&#45;&gt;id -->
+<g id="edge9" class="edge">
+<title>enc&#45;&gt;id</title>
+<path fill="none" stroke="#365b72" d="M239.36,-153.03C263.03,-160.1 289.97,-168.14 312.94,-175"/>
+<polygon fill="#365b72" stroke="#365b72" points="312.52,-177.44 319.93,-177.09 313.93,-172.74 312.52,-177.44"/>
+</g>
+<!-- cmp -->
+<g id="node5" class="node">
+<title>cmp</title>
+<path fill="#edf4f8" stroke="#365b72" d="M576,-97C576,-97 502,-97 502,-97 496,-97 490,-91 490,-85 490,-85 490,-73 490,-73 490,-67 496,-61 502,-61 502,-61 576,-61 576,-61 582,-61 588,-67 588,-73 588,-73 588,-85 588,-85 588,-91 582,-97 576,-97"/>
+<text text-anchor="middle" x="539" y="-75.6" font-family="DejaVu Sans" font-size="13.00">Unsigned &gt;</text>
+</g>
+<!-- mux&#45;&gt;cmp -->
+<g id="edge4" class="edge">
+<title>mux&#45;&gt;cmp</title>
+<path fill="none" stroke="#365b72" d="M423.06,-79C442.11,-79 463.51,-79 482.62,-79"/>
+<polygon fill="#365b72" stroke="#365b72" points="482.83,-81.45 489.83,-79 482.83,-76.55 482.83,-81.45"/>
+</g>
+<!-- cmp&#45;&gt;and -->
+<g id="edge7" class="edge">
+<title>cmp&#45;&gt;and</title>
+<path fill="none" stroke="#365b72" d="M588.22,-89.35C599.18,-91.7 610.83,-94.2 621.81,-96.55"/>
+<polygon fill="#365b72" stroke="#365b72" points="621.55,-99 628.91,-98.08 622.58,-94.21 621.55,-99"/>
+</g>
+<!-- thr -->
+<g id="node6" class="node">
+<title>thr</title>
+<path fill="#edf4f8" stroke="#365b72" d="M398.5,-36C398.5,-36 336.5,-36 336.5,-36 330.5,-36 324.5,-30 324.5,-24 324.5,-24 324.5,-12 324.5,-12 324.5,-6 330.5,0 336.5,0 336.5,0 398.5,0 398.5,0 404.5,0 410.5,-6 410.5,-12 410.5,-12 410.5,-24 410.5,-24 410.5,-30 404.5,-36 398.5,-36"/>
+<text text-anchor="middle" x="367.5" y="-14.6" font-family="DejaVu Sans" font-size="13.00">Threshold</text>
+</g>
+<!-- thr&#45;&gt;cmp -->
+<g id="edge5" class="edge">
+<title>thr&#45;&gt;cmp</title>
+<path fill="none" stroke="#365b72" d="M410.83,-33.24C432.7,-41.1 459.64,-50.8 483.09,-59.24"/>
+<polygon fill="#365b72" stroke="#365b72" points="482.51,-61.63 489.92,-61.7 484.16,-57.02 482.51,-61.63"/>
+</g>
+<!-- alert -->
+<g id="node8" class="node">
+<title>alert</title>
+<path fill="#edf4f8" stroke="#365b72" d="M797,-125C797,-125 767,-125 767,-125 761,-125 755,-119 755,-113 755,-113 755,-101 755,-101 755,-95 761,-89 767,-89 767,-89 797,-89 797,-89 803,-89 809,-95 809,-101 809,-101 809,-113 809,-113 809,-119 803,-125 797,-125"/>
+<text text-anchor="middle" x="782" y="-103.6" font-family="DejaVu Sans" font-size="13.00">alert</text>
+</g>
+<!-- and&#45;&gt;alert -->
+<g id="edge8" class="edge">
+<title>and&#45;&gt;alert</title>
+<path fill="none" stroke="#365b72" d="M714.14,-107C725.21,-107 737.02,-107 747.59,-107"/>
+<polygon fill="#365b72" stroke="#365b72" points="747.68,-109.45 754.68,-107 747.68,-104.55 747.68,-109.45"/>
+</g>
+</g>
+</svg>

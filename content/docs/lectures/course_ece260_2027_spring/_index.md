@@ -8,7 +8,7 @@ sidebar:
 
 [Spring 2027 course page](../../../teaching/course_ece260_2027_spring/)
 
-These Markdown lecture handouts follow the development of digital hardware from classical logic through RTL, physical implementation, processors and AI accelerators. They replace slide handouts. Suggested practice and modern extensions support learning; assigned zyBooks activities, labs, and assessment policies remain those announced for the course.
+These expanded, textbook-style Markdown handouts replace slide handouts. They reconstruct the Spring and Fall 2026 ECE260 teaching arc, from classical logic through RTL, physical implementation, processors and AI accelerators, with new explanatory figures, complete worked examples, circuit and waveform diagrams, SystemVerilog and independent testbench examples. Each teaching week is organized by the existing 2027 lecture dates. Figures are original instructional redraws, not calibrated measurements; numerical PPA examples are illustrative. Code is educational reference RTL; use the lab tool flow to check the target and constraints. Suggested practice and modern extensions support learning; assigned zyBooks activities, labs, and assessment policies remain those announced for the course.
 
 | Week | Dates | Lecture notes |
 | --- | --- | --- |
@@ -31,3 +31,10 @@ These Markdown lecture handouts follow the development of digital hardware from 
 | 17 | May 3–5 | [Capstone integration and cumulative review](week_17/) |
 
 Weeks 7 and 12 include supplementary reading for the tentative midterm days (February 26 and April 2); the exams remain scheduled as indicated on the course page.
+
+
+## How to use the notes
+
+Read the corresponding lecture section before class; follow the worked example and reproduce the circuit or waveform during class. After class, run the HDL examples and try the practice problems using an independent reference. The handouts deliberately distinguish the core undergraduate design contract from advanced architecture, foundry and AI-collaborative extensions.
+
+The 2026 course sequence and lecture materials informed the selection: classical combinational/sequential circuits, integrated devices, metastability and Llama training coordination, SPI diagnostic waveforms, ASM/datapath and FIFO, practical RTL optimization, physical design, RISC-V and pipeline hazards, cache and memory, OoO/renaming/ROB, multicore coherence, GPU and matrix engines. Modern vendor examples use public technical materials available by December 2026; illustrative classroom calculations are not vendor measurements.

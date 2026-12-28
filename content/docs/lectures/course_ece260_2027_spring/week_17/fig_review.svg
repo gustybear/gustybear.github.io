@@ -1,0 +1,109 @@
+<svg width="432pt" height="442pt"
+ viewBox="0.00 0.00 432.42 441.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 428.96)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-12.96,12.96 -12.96,-428.96 419.46,-428.96 419.46,12.96 -12.96,12.96"/>
+<!-- spec -->
+<g id="node1" class="node">
+<title>spec</title>
+<path fill="#edf4f8" stroke="#365b72" d="M363.5,-416C363.5,-416 281.5,-416 281.5,-416 275.5,-416 269.5,-410 269.5,-404 269.5,-404 269.5,-392 269.5,-392 269.5,-386 275.5,-380 281.5,-380 281.5,-380 363.5,-380 363.5,-380 369.5,-380 375.5,-386 375.5,-392 375.5,-392 375.5,-404 375.5,-404 375.5,-410 369.5,-416 363.5,-416"/>
+<text text-anchor="middle" x="322.5" y="-394.6" font-family="DejaVu Sans" font-size="13.00">Specification</text>
+</g>
+<!-- logic -->
+<g id="node2" class="node">
+<title>logic</title>
+<path fill="#edf4f8" stroke="#365b72" d="M327.5,-340C327.5,-340 209.5,-340 209.5,-340 203.5,-340 197.5,-334 197.5,-328 197.5,-328 197.5,-316 197.5,-316 197.5,-310 203.5,-304 209.5,-304 209.5,-304 327.5,-304 327.5,-304 333.5,-304 339.5,-310 339.5,-316 339.5,-316 339.5,-328 339.5,-328 339.5,-334 333.5,-340 327.5,-340"/>
+<text text-anchor="middle" x="268.5" y="-318.6" font-family="DejaVu Sans" font-size="13.00">Truth table / gates</text>
+</g>
+<!-- spec&#45;&gt;logic -->
+<g id="edge1" class="edge">
+<title>spec&#45;&gt;logic</title>
+<path fill="none" stroke="#365b72" d="M309.98,-379.84C302.61,-369.75 293.22,-356.87 285.23,-345.92"/>
+<polygon fill="#365b72" stroke="#365b72" points="287.06,-344.28 280.96,-340.07 283.1,-347.17 287.06,-344.28"/>
+</g>
+<!-- verify -->
+<g id="node6" class="node">
+<title>verify</title>
+<path fill="#dcefe1" stroke="#365b72" d="M394.5,-36C394.5,-36 206.5,-36 206.5,-36 200.5,-36 194.5,-30 194.5,-24 194.5,-24 194.5,-12 194.5,-12 194.5,-6 200.5,0 206.5,0 206.5,0 394.5,0 394.5,0 400.5,0 406.5,-6 406.5,-12 406.5,-12 406.5,-24 406.5,-24 406.5,-30 400.5,-36 394.5,-36"/>
+<text text-anchor="middle" x="300.5" y="-14.6" font-family="DejaVu Sans" font-size="13.00">Reference tests + assertions</text>
+</g>
+<!-- spec&#45;&gt;verify -->
+<g id="edge5" class="edge">
+<title>spec&#45;&gt;verify</title>
+<path fill="none" stroke="#365b72" d="M331.5,-379.9C340.34,-363.11 352.5,-340 352.5,-340 352.5,-340 377.5,-247 377.5,-247 377.5,-247 377.5,-247 377.5,-169 377.5,-169 334.3,-84.85 312.62,-42.61"/>
+<polygon fill="#365b72" stroke="#365b72" points="314.71,-41.32 309.33,-36.21 310.35,-43.55 314.71,-41.32"/>
+</g>
+<!-- rtl -->
+<g id="node3" class="node">
+<title>rtl</title>
+<path fill="#edf4f8" stroke="#365b72" d="M255,-264C255,-264 120,-264 120,-264 114,-264 108,-258 108,-252 108,-252 108,-240 108,-240 108,-234 114,-228 120,-228 120,-228 255,-228 255,-228 261,-228 267,-234 267,-240 267,-240 267,-252 267,-252 267,-258 261,-264 255,-264"/>
+<text text-anchor="middle" x="187.5" y="-242.6" font-family="DejaVu Sans" font-size="13.00">RTL: registers + FSM</text>
+</g>
+<!-- logic&#45;&gt;rtl -->
+<g id="edge2" class="edge">
+<title>logic&#45;&gt;rtl</title>
+<path fill="none" stroke="#365b72" d="M249.71,-303.84C238.37,-293.47 223.79,-280.15 211.6,-269.02"/>
+<polygon fill="#365b72" stroke="#365b72" points="213.01,-266.98 206.18,-264.07 209.7,-270.6 213.01,-266.98"/>
+</g>
+<!-- logic&#45;&gt;verify -->
+<g id="edge6" class="edge">
+<title>logic&#45;&gt;verify</title>
+<path fill="none" stroke="#365b72" d="M271.8,-303.9C275.04,-287.11 279.5,-264 279.5,-264 279.5,-264 296.5,-112 296.5,-112 296.5,-112 298.28,-70.63 299.46,-43.07"/>
+<polygon fill="#365b72" stroke="#365b72" points="301.91,-43.16 299.77,-36.06 297.02,-42.95 301.91,-43.16"/>
+</g>
+<!-- memory -->
+<g id="node4" class="node">
+<title>memory</title>
+<path fill="#edf4f8" stroke="#365b72" d="M225,-188C225,-188 104,-188 104,-188 98,-188 92,-182 92,-176 92,-176 92,-164 92,-164 92,-158 98,-152 104,-152 104,-152 225,-152 225,-152 231,-152 237,-158 237,-164 237,-164 237,-176 237,-176 237,-182 231,-188 225,-188"/>
+<text text-anchor="middle" x="164.5" y="-166.6" font-family="DejaVu Sans" font-size="13.00">FIFO / cache / RAM</text>
+</g>
+<!-- rtl&#45;&gt;memory -->
+<g id="edge3" class="edge">
+<title>rtl&#45;&gt;memory</title>
+<path fill="none" stroke="#365b72" d="M182.17,-227.84C179.12,-218.03 175.25,-205.58 171.91,-194.84"/>
+<polygon fill="#365b72" stroke="#365b72" points="174.22,-194.03 169.81,-188.07 169.54,-195.48 174.22,-194.03"/>
+</g>
+<!-- rtl&#45;&gt;verify -->
+<g id="edge7" class="edge">
+<title>rtl&#45;&gt;verify</title>
+<path fill="none" stroke="#365b72" d="M206.1,-227.9C224.36,-211.11 249.5,-188 249.5,-188 249.5,-188 279.23,-89.47 293.29,-42.88"/>
+<polygon fill="#365b72" stroke="#365b72" points="295.65,-43.54 295.33,-36.13 290.96,-42.13 295.65,-43.54"/>
+</g>
+<!-- phys -->
+<g id="node7" class="node">
+<title>phys</title>
+<path fill="#fff0ce" stroke="#365b72" d="M153,-36C153,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 153,0 153,0 159,0 165,-6 165,-12 165,-12 165,-24 165,-24 165,-30 159,-36 153,-36"/>
+<text text-anchor="middle" x="82.5" y="-14.6" font-family="DejaVu Sans" font-size="13.00">Synthesis + STA / PPA</text>
+</g>
+<!-- rtl&#45;&gt;phys -->
+<g id="edge9" class="edge">
+<title>rtl&#45;&gt;phys</title>
+<path fill="none" stroke="#365b72" d="M155.1,-227.9C123.28,-211.11 79.5,-188 79.5,-188 79.5,-188 79.5,-152 79.5,-152 79.5,-152 81.09,-81.72 81.95,-43.34"/>
+<polygon fill="#365b72" stroke="#365b72" points="84.41,-43.17 82.11,-36.12 79.51,-43.06 84.41,-43.17"/>
+</g>
+<!-- proc -->
+<g id="node5" class="node">
+<title>proc</title>
+<path fill="#edf4f8" stroke="#365b72" d="M220.5,-112C220.5,-112 108.5,-112 108.5,-112 102.5,-112 96.5,-106 96.5,-100 96.5,-100 96.5,-88 96.5,-88 96.5,-82 102.5,-76 108.5,-76 108.5,-76 220.5,-76 220.5,-76 226.5,-76 232.5,-82 232.5,-88 232.5,-88 232.5,-100 232.5,-100 232.5,-106 226.5,-112 220.5,-112"/>
+<text text-anchor="middle" x="164.5" y="-90.6" font-family="DejaVu Sans" font-size="13.00">CPU / accelerator</text>
+</g>
+<!-- memory&#45;&gt;proc -->
+<g id="edge4" class="edge">
+<title>memory&#45;&gt;proc</title>
+<path fill="none" stroke="#365b72" d="M164.5,-151.84C164.5,-142.12 164.5,-129.82 164.5,-119.15"/>
+<polygon fill="#365b72" stroke="#365b72" points="166.95,-119.07 164.5,-112.07 162.05,-119.07 166.95,-119.07"/>
+</g>
+<!-- proc&#45;&gt;verify -->
+<g id="edge8" class="edge">
+<title>proc&#45;&gt;verify</title>
+<path fill="none" stroke="#365b72" d="M196.04,-75.84C215.95,-65 241.79,-50.95 262.78,-39.52"/>
+<polygon fill="#365b72" stroke="#365b72" points="264.15,-41.57 269.13,-36.07 261.81,-37.26 264.15,-41.57"/>
+</g>
+<!-- proc&#45;&gt;phys -->
+<g id="edge10" class="edge">
+<title>proc&#45;&gt;phys</title>
+<path fill="none" stroke="#365b72" d="M145.48,-75.84C133.99,-65.47 119.24,-52.15 106.9,-41.02"/>
+<polygon fill="#365b72" stroke="#365b72" points="108.25,-38.94 101.42,-36.07 104.97,-42.58 108.25,-38.94"/>
+</g>
+</g>
+</svg>

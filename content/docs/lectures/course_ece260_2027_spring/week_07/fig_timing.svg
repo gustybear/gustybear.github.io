@@ -1,0 +1,60 @@
+<svg width="641pt" height="109pt"
+ viewBox="0.00 0.00 640.92 108.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 95.96)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-12.96,12.96 -12.96,-95.96 627.96,-95.96 627.96,12.96 -12.96,12.96"/>
+<!-- clk -->
+<g id="node1" class="node">
+<title>clk</title>
+<path fill="#edf4f8" stroke="transparent" d="M107,-36C107,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 107,0 107,0 113,0 119,-6 119,-12 119,-12 119,-24 119,-24 119,-30 113,-36 107,-36"/>
+<text text-anchor="middle" x="59.5" y="-14.6" font-family="DejaVu Sans" font-size="13.00">Common clock</text>
+</g>
+<!-- f1 -->
+<g id="node2" class="node">
+<title>f1</title>
+<path fill="#edf4f8" stroke="#365b72" d="M246,-83C246,-83 172,-83 172,-83 166,-83 160,-77 160,-71 160,-71 160,-53 160,-53 160,-47 166,-41 172,-41 172,-41 246,-41 246,-41 252,-41 258,-47 258,-53 258,-53 258,-71 258,-71 258,-77 252,-83 246,-83"/>
+<text text-anchor="middle" x="209" y="-65.6" font-family="DejaVu Sans" font-size="13.00">Launch DFF</text>
+<text text-anchor="middle" x="209" y="-51.6" font-family="DejaVu Sans" font-size="13.00">clock&#45;to&#45;Q</text>
+</g>
+<!-- clk&#45;&gt;f1 -->
+<g id="edge3" class="edge">
+<title>clk&#45;&gt;f1</title>
+<path fill="none" stroke="#365b72" d="M119.22,-35.52C130.4,-38.85 142.05,-42.33 153.11,-45.63"/>
+<polygon fill="#365b72" stroke="#365b72" points="152.49,-48 159.9,-47.65 153.89,-43.3 152.49,-48"/>
+</g>
+<!-- f2 -->
+<g id="node4" class="node">
+<title>f2</title>
+<path fill="#edf4f8" stroke="#365b72" d="M603,-45C603,-45 522,-45 522,-45 516,-45 510,-39 510,-33 510,-33 510,-15 510,-15 510,-9 516,-3 522,-3 522,-3 603,-3 603,-3 609,-3 615,-9 615,-15 615,-15 615,-33 615,-33 615,-39 609,-45 603,-45"/>
+<text text-anchor="middle" x="562.5" y="-27.6" font-family="DejaVu Sans" font-size="13.00">Capture DFF</text>
+<text text-anchor="middle" x="562.5" y="-13.6" font-family="DejaVu Sans" font-size="13.00">setup &amp; hold</text>
+</g>
+<!-- clk&#45;&gt;f2 -->
+<g id="edge4" class="edge">
+<title>clk&#45;&gt;f2</title>
+<path fill="none" stroke="#365b72" d="M119.44,-18.71C215.97,-19.86 406.61,-22.15 502.91,-23.3"/>
+<polygon fill="#365b72" stroke="#365b72" points="502.93,-25.75 509.95,-23.38 502.98,-20.85 502.93,-25.75"/>
+</g>
+<!-- logic -->
+<g id="node3" class="node">
+<title>logic</title>
+<path fill="#edf4f8" stroke="#365b72" d="M449,-83C449,-83 320,-83 320,-83 314,-83 308,-77 308,-71 308,-71 308,-53 308,-53 308,-47 314,-41 320,-41 320,-41 449,-41 449,-41 455,-41 461,-47 461,-53 461,-53 461,-71 461,-71 461,-77 455,-83 449,-83"/>
+<text text-anchor="middle" x="384.5" y="-65.6" font-family="DejaVu Sans" font-size="13.00">Logic + routing</text>
+<text text-anchor="middle" x="384.5" y="-51.6" font-family="DejaVu Sans" font-size="13.00">min/max path delay</text>
+</g>
+<!-- f1&#45;&gt;logic -->
+<g id="edge1" class="edge">
+<title>f1&#45;&gt;logic</title>
+<path fill="none" stroke="#365b72" d="M258.33,-62C271.51,-62 286.18,-62 300.7,-62"/>
+<polygon fill="#365b72" stroke="#365b72" points="300.81,-64.45 307.81,-62 300.81,-59.55 300.81,-64.45"/>
+<text text-anchor="middle" x="283" y="-65.2" font-family="DejaVu Sans" font-size="11.00">Q</text>
+</g>
+<!-- logic&#45;&gt;f2 -->
+<g id="edge2" class="edge">
+<title>logic&#45;&gt;f2</title>
+<path fill="none" stroke="#365b72" d="M461.16,-45.66C475.12,-42.65 489.51,-39.54 502.88,-36.66"/>
+<polygon fill="#365b72" stroke="#365b72" points="503.44,-39.04 509.76,-35.17 502.41,-34.25 503.44,-39.04"/>
+<text text-anchor="middle" x="485.5" y="-43.2" font-family="DejaVu Sans" font-size="11.00">D</text>
+</g>
+</g>
+</svg>

@@ -1,0 +1,123 @@
+<svg width="790pt" height="269pt"
+ viewBox="0.00 0.00 789.92 268.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 255.96)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-12.96,12.96 -12.96,-255.96 776.96,-255.96 776.96,12.96 -12.96,12.96"/>
+<g id="clust1" class="cluster">
+<title>cluster_cpu</title>
+<polygon fill="white" stroke="black" points="8,-84 8,-235 198,-235 198,-84 8,-84"/>
+<text text-anchor="middle" x="103" y="-219.8" font-family="DejaVu Sans" font-size="14.00">CPU core</text>
+</g>
+<g id="clust2" class="cluster">
+<title>cluster_mc</title>
+<polygon fill="white" stroke="black" points="207,-84 207,-235 376,-235 376,-84 207,-84"/>
+<text text-anchor="middle" x="291.5" y="-219.8" font-family="DejaVu Sans" font-size="14.00">Multicore</text>
+</g>
+<g id="clust3" class="cluster">
+<title>cluster_gpu</title>
+<polygon fill="white" stroke="black" points="384,-84 384,-235 566,-235 566,-84 384,-84"/>
+<text text-anchor="middle" x="475" y="-219.8" font-family="DejaVu Sans" font-size="14.00">SIMT GPU</text>
+</g>
+<g id="clust4" class="cluster">
+<title>cluster_pe</title>
+<polygon fill="white" stroke="black" points="574,-8 574,-235 756,-235 756,-8 574,-8"/>
+<text text-anchor="middle" x="665" y="-219.8" font-family="DejaVu Sans" font-size="14.00">Matrix engine</text>
+</g>
+<!-- ctrl -->
+<g id="node1" class="node">
+<title>ctrl</title>
+<path fill="#edf4f8" stroke="#365b72" d="M178,-204C178,-204 28,-204 28,-204 22,-204 16,-198 16,-192 16,-192 16,-180 16,-180 16,-174 22,-168 28,-168 28,-168 178,-168 178,-168 184,-168 190,-174 190,-180 190,-180 190,-192 190,-192 190,-198 184,-204 178,-204"/>
+<text text-anchor="middle" x="103" y="-182.6" font-family="DejaVu Sans" font-size="13.00">Decode / OoO / control</text>
+</g>
+<!-- alu -->
+<g id="node2" class="node">
+<title>alu</title>
+<path fill="#edf4f8" stroke="#365b72" d="M160,-128C160,-128 46,-128 46,-128 40,-128 34,-122 34,-116 34,-116 34,-104 34,-104 34,-98 40,-92 46,-92 46,-92 160,-92 160,-92 166,-92 172,-98 172,-104 172,-104 172,-116 172,-116 172,-122 166,-128 160,-128"/>
+<text text-anchor="middle" x="103" y="-106.6" font-family="DejaVu Sans" font-size="13.00">Few general ALUs</text>
+</g>
+<!-- ctrl&#45;&gt;alu -->
+<g id="edge1" class="edge">
+<title>ctrl&#45;&gt;alu</title>
+<path fill="none" stroke="#365b72" d="M103,-167.84C103,-158.12 103,-145.82 103,-135.15"/>
+<polygon fill="#365b72" stroke="#365b72" points="105.45,-135.07 103,-128.07 100.55,-135.07 105.45,-135.07"/>
+</g>
+<!-- c0 -->
+<g id="node3" class="node">
+<title>c0</title>
+<path fill="#edf4f8" stroke="#365b72" d="M356,-204C356,-204 316,-204 316,-204 310,-204 304,-198 304,-192 304,-192 304,-180 304,-180 304,-174 310,-168 316,-168 316,-168 356,-168 356,-168 362,-168 368,-174 368,-180 368,-180 368,-192 368,-192 368,-198 362,-204 356,-204"/>
+<text text-anchor="middle" x="336" y="-182.6" font-family="DejaVu Sans" font-size="13.00">Core 0</text>
+</g>
+<!-- cc -->
+<g id="node5" class="node">
+<title>cc</title>
+<path fill="#edf4f8" stroke="#365b72" d="M327,-128C327,-128 255,-128 255,-128 249,-128 243,-122 243,-116 243,-116 243,-104 243,-104 243,-98 249,-92 255,-92 255,-92 327,-92 327,-92 333,-92 339,-98 339,-104 339,-104 339,-116 339,-116 339,-122 333,-128 327,-128"/>
+<text text-anchor="middle" x="291" y="-106.6" font-family="DejaVu Sans" font-size="13.00">Shared LLC</text>
+</g>
+<!-- c0&#45;&gt;cc -->
+<g id="edge2" class="edge">
+<title>c0&#45;&gt;cc</title>
+<path fill="none" stroke="#365b72" d="M325.56,-167.84C319.49,-157.84 311.74,-145.11 305.12,-134.23"/>
+<polygon fill="#365b72" stroke="#365b72" points="307.11,-132.78 301.38,-128.07 302.92,-135.32 307.11,-132.78"/>
+</g>
+<!-- c1 -->
+<g id="node4" class="node">
+<title>c1</title>
+<path fill="#edf4f8" stroke="#365b72" d="M267,-204C267,-204 227,-204 227,-204 221,-204 215,-198 215,-192 215,-192 215,-180 215,-180 215,-174 221,-168 227,-168 227,-168 267,-168 267,-168 273,-168 279,-174 279,-180 279,-180 279,-192 279,-192 279,-198 273,-204 267,-204"/>
+<text text-anchor="middle" x="247" y="-182.6" font-family="DejaVu Sans" font-size="13.00">Core 1</text>
+</g>
+<!-- c1&#45;&gt;cc -->
+<g id="edge3" class="edge">
+<title>c1&#45;&gt;cc</title>
+<path fill="none" stroke="#365b72" d="M257.21,-167.84C263.15,-157.84 270.72,-145.11 277.19,-134.23"/>
+<polygon fill="#365b72" stroke="#365b72" points="279.38,-135.34 280.85,-128.07 275.17,-132.83 279.38,-135.34"/>
+</g>
+<!-- warp -->
+<g id="node6" class="node">
+<title>warp</title>
+<path fill="#edf4f8" stroke="#365b72" d="M524.5,-204C524.5,-204 425.5,-204 425.5,-204 419.5,-204 413.5,-198 413.5,-192 413.5,-192 413.5,-180 413.5,-180 413.5,-174 419.5,-168 425.5,-168 425.5,-168 524.5,-168 524.5,-168 530.5,-168 536.5,-174 536.5,-180 536.5,-180 536.5,-192 536.5,-192 536.5,-198 530.5,-204 524.5,-204"/>
+<text text-anchor="middle" x="475" y="-182.6" font-family="DejaVu Sans" font-size="13.00">Warp scheduler</text>
+</g>
+<!-- lane -->
+<g id="node7" class="node">
+<title>lane</title>
+<path fill="#edf4f8" stroke="#365b72" d="M545.5,-128C545.5,-128 404.5,-128 404.5,-128 398.5,-128 392.5,-122 392.5,-116 392.5,-116 392.5,-104 392.5,-104 392.5,-98 398.5,-92 404.5,-92 404.5,-92 545.5,-92 545.5,-92 551.5,-92 557.5,-98 557.5,-104 557.5,-104 557.5,-116 557.5,-116 557.5,-122 551.5,-128 545.5,-128"/>
+<text text-anchor="middle" x="475" y="-106.6" font-family="DejaVu Sans" font-size="13.00">Many execution lanes</text>
+</g>
+<!-- warp&#45;&gt;lane -->
+<g id="edge4" class="edge">
+<title>warp&#45;&gt;lane</title>
+<path fill="none" stroke="#365b72" d="M475,-167.84C475,-158.12 475,-145.82 475,-135.15"/>
+<polygon fill="#365b72" stroke="#365b72" points="477.45,-135.07 475,-128.07 472.55,-135.07 477.45,-135.07"/>
+</g>
+<!-- input -->
+<g id="node8" class="node">
+<title>input</title>
+<path fill="#edf4f8" stroke="#365b72" d="M708,-204C708,-204 622,-204 622,-204 616,-204 610,-198 610,-192 610,-192 610,-180 610,-180 610,-174 616,-168 622,-168 622,-168 708,-168 708,-168 714,-168 720,-174 720,-180 720,-180 720,-192 720,-192 720,-198 714,-204 708,-204"/>
+<text text-anchor="middle" x="665" y="-182.6" font-family="DejaVu Sans" font-size="13.00">Operand tiles</text>
+</g>
+<!-- pe -->
+<g id="node9" class="node">
+<title>pe</title>
+<path fill="#edf4f8" stroke="#365b72" d="M707.5,-128C707.5,-128 622.5,-128 622.5,-128 616.5,-128 610.5,-122 610.5,-116 610.5,-116 610.5,-104 610.5,-104 610.5,-98 616.5,-92 622.5,-92 622.5,-92 707.5,-92 707.5,-92 713.5,-92 719.5,-98 719.5,-104 719.5,-104 719.5,-116 719.5,-116 719.5,-122 713.5,-128 707.5,-128"/>
+<text text-anchor="middle" x="665" y="-106.6" font-family="DejaVu Sans" font-size="13.00">MAC PE array</text>
+</g>
+<!-- input&#45;&gt;pe -->
+<g id="edge5" class="edge">
+<title>input&#45;&gt;pe</title>
+<path fill="none" stroke="#365b72" d="M665,-167.84C665,-158.12 665,-145.82 665,-135.15"/>
+<polygon fill="#365b72" stroke="#365b72" points="667.45,-135.07 665,-128.07 662.55,-135.07 667.45,-135.07"/>
+</g>
+<!-- output -->
+<g id="node10" class="node">
+<title>output</title>
+<path fill="#edf4f8" stroke="#365b72" d="M735.5,-52C735.5,-52 594.5,-52 594.5,-52 588.5,-52 582.5,-46 582.5,-40 582.5,-40 582.5,-28 582.5,-28 582.5,-22 588.5,-16 594.5,-16 594.5,-16 735.5,-16 735.5,-16 741.5,-16 747.5,-22 747.5,-28 747.5,-28 747.5,-40 747.5,-40 747.5,-46 741.5,-52 735.5,-52"/>
+<text text-anchor="middle" x="665" y="-30.6" font-family="DejaVu Sans" font-size="13.00">Partial sums / outputs</text>
+</g>
+<!-- pe&#45;&gt;output -->
+<g id="edge6" class="edge">
+<title>pe&#45;&gt;output</title>
+<path fill="none" stroke="#365b72" d="M665,-91.84C665,-82.12 665,-69.82 665,-59.15"/>
+<polygon fill="#365b72" stroke="#365b72" points="667.45,-59.07 665,-52.07 662.55,-59.07 667.45,-59.07"/>
+</g>
+</g>
+</svg>

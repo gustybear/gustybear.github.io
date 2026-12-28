@@ -1,0 +1,144 @@
+<svg width="510pt" height="421pt"
+ viewBox="0.00 0.00 509.92 420.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 407.96)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-12.96,12.96 -12.96,-407.96 496.96,-407.96 496.96,12.96 -12.96,12.96"/>
+<g id="clust1" class="cluster">
+<title>cluster_s</title>
+<polygon fill="white" stroke="black" points="8,-8 8,-387 284,-387 284,-8 8,-8"/>
+<text text-anchor="middle" x="146" y="-371.8" font-family="DejaVu Sans" font-size="14.00">Serial one&#45;MAC</text>
+</g>
+<g id="clust2" class="cluster">
+<title>cluster_p</title>
+<polygon fill="white" stroke="black" points="292,-8 292,-387 476,-387 476,-8 292,-8"/>
+<text text-anchor="middle" x="384" y="-371.8" font-family="DejaVu Sans" font-size="14.00">Parallel balanced</text>
+</g>
+<!-- i -->
+<g id="node1" class="node">
+<title>i</title>
+<path fill="#edf4f8" stroke="#365b72" d="M263.5,-356C263.5,-356 156.5,-356 156.5,-356 150.5,-356 144.5,-350 144.5,-344 144.5,-344 144.5,-332 144.5,-332 144.5,-326 150.5,-320 156.5,-320 156.5,-320 263.5,-320 263.5,-320 269.5,-320 275.5,-326 275.5,-332 275.5,-332 275.5,-344 275.5,-344 275.5,-350 269.5,-356 263.5,-356"/>
+<text text-anchor="middle" x="210" y="-334.6" font-family="DejaVu Sans" font-size="13.00">Captured 4 pairs</text>
+</g>
+<!-- mux -->
+<g id="node2" class="node">
+<title>mux</title>
+<path fill="#edf4f8" stroke="#365b72" d="M176,-280C176,-280 106,-280 106,-280 100,-280 94,-274 94,-268 94,-268 94,-256 94,-256 94,-250 100,-244 106,-244 106,-244 176,-244 176,-244 182,-244 188,-250 188,-256 188,-256 188,-268 188,-268 188,-274 182,-280 176,-280"/>
+<text text-anchor="middle" x="141" y="-258.6" font-family="DejaVu Sans" font-size="13.00">Pair MUXes</text>
+</g>
+<!-- i&#45;&gt;mux -->
+<g id="edge1" class="edge">
+<title>i&#45;&gt;mux</title>
+<path fill="none" stroke="#365b72" d="M194,-319.84C184.42,-309.56 172.14,-296.39 161.81,-285.32"/>
+<polygon fill="#365b72" stroke="#365b72" points="163.48,-283.52 156.92,-280.07 159.9,-286.86 163.48,-283.52"/>
+</g>
+<!-- m -->
+<g id="node3" class="node">
+<title>m</title>
+<path fill="#edf4f8" stroke="#365b72" d="M170.5,-204C170.5,-204 107.5,-204 107.5,-204 101.5,-204 95.5,-198 95.5,-192 95.5,-192 95.5,-180 95.5,-180 95.5,-174 101.5,-168 107.5,-168 107.5,-168 170.5,-168 170.5,-168 176.5,-168 182.5,-174 182.5,-180 182.5,-180 182.5,-192 182.5,-192 182.5,-198 176.5,-204 170.5,-204"/>
+<text text-anchor="middle" x="139" y="-182.6" font-family="DejaVu Sans" font-size="13.00">1 multiply</text>
+</g>
+<!-- mux&#45;&gt;m -->
+<g id="edge2" class="edge">
+<title>mux&#45;&gt;m</title>
+<path fill="none" stroke="#365b72" d="M140.54,-243.84C140.27,-234.12 139.94,-221.82 139.65,-211.15"/>
+<polygon fill="#365b72" stroke="#365b72" points="142.1,-211 139.46,-204.07 137.2,-211.13 142.1,-211"/>
+</g>
+<!-- acc -->
+<g id="node4" class="node">
+<title>acc</title>
+<path fill="#edf4f8" stroke="#365b72" d="M179.5,-128C179.5,-128 98.5,-128 98.5,-128 92.5,-128 86.5,-122 86.5,-116 86.5,-116 86.5,-104 86.5,-104 86.5,-98 92.5,-92 98.5,-92 98.5,-92 179.5,-92 179.5,-92 185.5,-92 191.5,-98 191.5,-104 191.5,-104 191.5,-116 191.5,-116 191.5,-122 185.5,-128 179.5,-128"/>
+<text text-anchor="middle" x="139" y="-106.6" font-family="DejaVu Sans" font-size="13.00">Accumulator</text>
+</g>
+<!-- m&#45;&gt;acc -->
+<g id="edge3" class="edge">
+<title>m&#45;&gt;acc</title>
+<path fill="none" stroke="#365b72" d="M131.27,-167.84C129.89,-158.12 129.64,-145.82 130.5,-135.15"/>
+<polygon fill="#365b72" stroke="#365b72" points="132.95,-135.3 131.28,-128.07 128.08,-134.76 132.95,-135.3"/>
+</g>
+<!-- acc&#45;&gt;m -->
+<!-- y -->
+<g id="node5" class="node">
+<title>y</title>
+<path fill="#edf4f8" stroke="#365b72" d="M180,-52C180,-52 98,-52 98,-52 92,-52 86,-46 86,-40 86,-40 86,-28 86,-28 86,-22 92,-16 98,-16 98,-16 180,-16 180,-16 186,-16 192,-22 192,-28 192,-28 192,-40 192,-40 192,-46 186,-52 180,-52"/>
+<text text-anchor="middle" x="139" y="-30.6" font-family="DejaVu Sans" font-size="13.00">Result / valid</text>
+</g>
+<!-- acc&#45;&gt;y -->
+<g id="edge4" class="edge">
+<title>acc&#45;&gt;y</title>
+<path fill="none" stroke="#365b72" d="M139,-91.84C139,-82.12 139,-69.82 139,-59.15"/>
+<polygon fill="#365b72" stroke="#365b72" points="141.45,-59.07 139,-52.07 136.55,-59.07 141.45,-59.07"/>
+</g>
+<!-- ctl -->
+<g id="node6" class="node">
+<title>ctl</title>
+<path fill="#edf4f8" stroke="#365b72" d="M107.5,-356C107.5,-356 28.5,-356 28.5,-356 22.5,-356 16.5,-350 16.5,-344 16.5,-344 16.5,-332 16.5,-332 16.5,-326 22.5,-320 28.5,-320 28.5,-320 107.5,-320 107.5,-320 113.5,-320 119.5,-326 119.5,-332 119.5,-332 119.5,-344 119.5,-344 119.5,-350 113.5,-356 107.5,-356"/>
+<text text-anchor="middle" x="68" y="-334.6" font-family="DejaVu Sans" font-size="13.00">FSM + index</text>
+</g>
+<!-- ctl&#45;&gt;mux -->
+<g id="edge6" class="edge">
+<title>ctl&#45;&gt;mux</title>
+<path fill="none" stroke="#365b72" stroke-dasharray="5,2" d="M84.93,-319.84C95.07,-309.56 108.06,-296.39 118.98,-285.32"/>
+<polygon fill="#365b72" stroke="#365b72" points="120.99,-286.77 124.16,-280.07 117.5,-283.33 120.99,-286.77"/>
+</g>
+<!-- ctl&#45;&gt;acc -->
+<g id="edge7" class="edge">
+<title>ctl&#45;&gt;acc</title>
+<path fill="none" stroke="#365b72" stroke-dasharray="5,2" d="M69.52,-319.87C73.33,-276.9 83,-168 83,-168 83,-168 101.33,-149.35 117.01,-133.38"/>
+<polygon fill="#365b72" stroke="#365b72" points="119.04,-134.81 122.2,-128.1 115.54,-131.38 119.04,-134.81"/>
+</g>
+<!-- input -->
+<g id="node7" class="node">
+<title>input</title>
+<path fill="#edf4f8" stroke="#365b72" d="M405,-356C405,-356 363,-356 363,-356 357,-356 351,-350 351,-344 351,-344 351,-332 351,-332 351,-326 357,-320 363,-320 363,-320 405,-320 405,-320 411,-320 417,-326 417,-332 417,-332 417,-344 417,-344 417,-350 411,-356 405,-356"/>
+<text text-anchor="middle" x="384" y="-334.6" font-family="DejaVu Sans" font-size="13.00">4 pairs</text>
+</g>
+<!-- products -->
+<g id="node8" class="node">
+<title>products</title>
+<path fill="#edf4f8" stroke="#365b72" d="M423.5,-280C423.5,-280 344.5,-280 344.5,-280 338.5,-280 332.5,-274 332.5,-268 332.5,-268 332.5,-256 332.5,-256 332.5,-250 338.5,-244 344.5,-244 344.5,-244 423.5,-244 423.5,-244 429.5,-244 435.5,-250 435.5,-256 435.5,-256 435.5,-268 435.5,-268 435.5,-274 429.5,-280 423.5,-280"/>
+<text text-anchor="middle" x="384" y="-258.6" font-family="DejaVu Sans" font-size="13.00">4 multipliers</text>
+</g>
+<!-- input&#45;&gt;products -->
+<g id="edge8" class="edge">
+<title>input&#45;&gt;products</title>
+<path fill="none" stroke="#365b72" d="M384,-319.84C384,-310.12 384,-297.82 384,-287.15"/>
+<polygon fill="#365b72" stroke="#365b72" points="386.45,-287.07 384,-280.07 381.55,-287.07 386.45,-287.07"/>
+</g>
+<!-- pairs -->
+<g id="node9" class="node">
+<title>pairs</title>
+<path fill="#edf4f8" stroke="#365b72" d="M456,-204C456,-204 312,-204 312,-204 306,-204 300,-198 300,-192 300,-192 300,-180 300,-180 300,-174 306,-168 312,-168 312,-168 456,-168 456,-168 462,-168 468,-174 468,-180 468,-180 468,-192 468,-192 468,-198 462,-204 456,-204"/>
+<text text-anchor="middle" x="384" y="-182.6" font-family="DejaVu Sans" font-size="13.00">2 widened pair adders</text>
+</g>
+<!-- products&#45;&gt;pairs -->
+<g id="edge9" class="edge">
+<title>products&#45;&gt;pairs</title>
+<path fill="none" stroke="#365b72" d="M384,-243.84C384,-234.12 384,-221.82 384,-211.15"/>
+<polygon fill="#365b72" stroke="#365b72" points="386.45,-211.07 384,-204.07 381.55,-211.07 386.45,-211.07"/>
+</g>
+<!-- sum -->
+<g id="node10" class="node">
+<title>sum</title>
+<path fill="#edf4f8" stroke="#365b72" d="M449,-128C449,-128 319,-128 319,-128 313,-128 307,-122 307,-116 307,-116 307,-104 307,-104 307,-98 313,-92 319,-92 319,-92 449,-92 449,-92 455,-92 461,-98 461,-104 461,-104 461,-116 461,-116 461,-122 455,-128 449,-128"/>
+<text text-anchor="middle" x="384" y="-106.6" font-family="DejaVu Sans" font-size="13.00">Final widened adder</text>
+</g>
+<!-- pairs&#45;&gt;sum -->
+<g id="edge10" class="edge">
+<title>pairs&#45;&gt;sum</title>
+<path fill="none" stroke="#365b72" d="M384,-167.84C384,-158.12 384,-145.82 384,-135.15"/>
+<polygon fill="#365b72" stroke="#365b72" points="386.45,-135.07 384,-128.07 381.55,-135.07 386.45,-135.07"/>
+</g>
+<!-- reg -->
+<g id="node11" class="node">
+<title>reg</title>
+<path fill="#edf4f8" stroke="#365b72" d="M441,-52C441,-52 327,-52 327,-52 321,-52 315,-46 315,-40 315,-40 315,-28 315,-28 315,-22 321,-16 327,-16 327,-16 441,-16 441,-16 447,-16 453,-22 453,-28 453,-28 453,-40 453,-40 453,-46 447,-52 441,-52"/>
+<text text-anchor="middle" x="384" y="-30.6" font-family="DejaVu Sans" font-size="13.00">Output reg / valid</text>
+</g>
+<!-- sum&#45;&gt;reg -->
+<g id="edge11" class="edge">
+<title>sum&#45;&gt;reg</title>
+<path fill="none" stroke="#365b72" d="M384,-91.84C384,-82.12 384,-69.82 384,-59.15"/>
+<polygon fill="#365b72" stroke="#365b72" points="386.45,-59.07 384,-52.07 381.55,-59.07 386.45,-59.07"/>
+</g>
+</g>
+</svg>

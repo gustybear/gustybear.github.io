@@ -1,0 +1,121 @@
+<svg width="353pt" height="509pt"
+ viewBox="0.00 0.00 352.92 508.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 495.96)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-12.96,12.96 -12.96,-495.96 339.96,-495.96 339.96,12.96 -12.96,12.96"/>
+<g id="clust1" class="cluster">
+<title>cluster_r</title>
+<polygon fill="white" stroke="black" points="8,-8 8,-472 108,-472 108,-8 8,-8"/>
+<text text-anchor="middle" x="58" y="-456.8" font-family="DejaVu Sans" font-size="14.00">Ripple carry</text>
+</g>
+<g id="clust2" class="cluster">
+<title>cluster_l</title>
+<polygon fill="white" stroke="black" points="116,-236 116,-475 319,-475 319,-236 116,-236"/>
+<text text-anchor="middle" x="217.5" y="-459.8" font-family="DejaVu Sans" font-size="14.00">Lookahead</text>
+</g>
+<!-- f0 -->
+<g id="node1" class="node">
+<title>f0</title>
+<path fill="#edf4f8" stroke="#365b72" d="M72,-359C72,-359 42,-359 42,-359 36,-359 30,-353 30,-347 30,-347 30,-335 30,-335 30,-329 36,-323 42,-323 42,-323 72,-323 72,-323 78,-323 84,-329 84,-335 84,-335 84,-347 84,-347 84,-353 78,-359 72,-359"/>
+<text text-anchor="middle" x="57" y="-337.6" font-family="DejaVu Sans" font-size="13.00">FA0</text>
+</g>
+<!-- f1 -->
+<g id="node2" class="node">
+<title>f1</title>
+<path fill="#edf4f8" stroke="#365b72" d="M72,-280C72,-280 42,-280 42,-280 36,-280 30,-274 30,-268 30,-268 30,-256 30,-256 30,-250 36,-244 42,-244 42,-244 72,-244 72,-244 78,-244 84,-250 84,-256 84,-256 84,-268 84,-268 84,-274 78,-280 72,-280"/>
+<text text-anchor="middle" x="57" y="-258.6" font-family="DejaVu Sans" font-size="13.00">FA1</text>
+</g>
+<!-- f0&#45;&gt;f1 -->
+<g id="edge2" class="edge">
+<title>f0&#45;&gt;f1</title>
+<path fill="none" stroke="#365b72" d="M57,-322.91C57,-312.44 57,-298.88 57,-287.31"/>
+<polygon fill="#365b72" stroke="#365b72" points="59.45,-287.04 57,-280.04 54.55,-287.04 59.45,-287.04"/>
+</g>
+<!-- f2 -->
+<g id="node3" class="node">
+<title>f2</title>
+<path fill="#edf4f8" stroke="#365b72" d="M72,-204C72,-204 42,-204 42,-204 36,-204 30,-198 30,-192 30,-192 30,-180 30,-180 30,-174 36,-168 42,-168 42,-168 72,-168 72,-168 78,-168 84,-174 84,-180 84,-180 84,-192 84,-192 84,-198 78,-204 72,-204"/>
+<text text-anchor="middle" x="57" y="-182.6" font-family="DejaVu Sans" font-size="13.00">FA2</text>
+</g>
+<!-- f1&#45;&gt;f2 -->
+<g id="edge3" class="edge">
+<title>f1&#45;&gt;f2</title>
+<path fill="none" stroke="#365b72" d="M57,-243.84C57,-234.12 57,-221.82 57,-211.15"/>
+<polygon fill="#365b72" stroke="#365b72" points="59.45,-211.07 57,-204.07 54.55,-211.07 59.45,-211.07"/>
+</g>
+<!-- f3 -->
+<g id="node4" class="node">
+<title>f3</title>
+<path fill="#edf4f8" stroke="#365b72" d="M72,-128C72,-128 42,-128 42,-128 36,-128 30,-122 30,-116 30,-116 30,-104 30,-104 30,-98 36,-92 42,-92 42,-92 72,-92 72,-92 78,-92 84,-98 84,-104 84,-104 84,-116 84,-116 84,-122 78,-128 72,-128"/>
+<text text-anchor="middle" x="57" y="-106.6" font-family="DejaVu Sans" font-size="13.00">FA3</text>
+</g>
+<!-- f2&#45;&gt;f3 -->
+<g id="edge4" class="edge">
+<title>f2&#45;&gt;f3</title>
+<path fill="none" stroke="#365b72" d="M57,-167.84C57,-158.12 57,-145.82 57,-135.15"/>
+<polygon fill="#365b72" stroke="#365b72" points="59.45,-135.07 57,-128.07 54.55,-135.07 59.45,-135.07"/>
+</g>
+<!-- co -->
+<g id="node6" class="node">
+<title>co</title>
+<path fill="#edf4f8" stroke="transparent" d="M72,-52C72,-52 42,-52 42,-52 36,-52 30,-46 30,-40 30,-40 30,-28 30,-28 30,-22 36,-16 42,-16 42,-16 72,-16 72,-16 78,-16 84,-22 84,-28 84,-28 84,-40 84,-40 84,-46 78,-52 72,-52"/>
+<text text-anchor="middle" x="57" y="-30.6" font-family="DejaVu Sans" font-size="13.00">cout</text>
+</g>
+<!-- f3&#45;&gt;co -->
+<g id="edge5" class="edge">
+<title>f3&#45;&gt;co</title>
+<path fill="none" stroke="#365b72" d="M57,-91.84C57,-82.12 57,-69.82 57,-59.15"/>
+<polygon fill="#365b72" stroke="#365b72" points="59.45,-59.07 57,-52.07 54.55,-59.07 59.45,-59.07"/>
+</g>
+<!-- c -->
+<g id="node5" class="node">
+<title>c</title>
+<path fill="#edf4f8" stroke="transparent" d="M72,-441C72,-441 42,-441 42,-441 36,-441 30,-435 30,-429 30,-429 30,-417 30,-417 30,-411 36,-405 42,-405 42,-405 72,-405 72,-405 78,-405 84,-411 84,-417 84,-417 84,-429 84,-429 84,-435 78,-441 72,-441"/>
+<text text-anchor="middle" x="57" y="-419.6" font-family="DejaVu Sans" font-size="13.00">cin</text>
+</g>
+<!-- c&#45;&gt;f0 -->
+<g id="edge1" class="edge">
+<title>c&#45;&gt;f0</title>
+<path fill="none" stroke="#365b72" d="M57,-404.64C57,-393.45 57,-378.74 57,-366.39"/>
+<polygon fill="#365b72" stroke="#365b72" points="59.45,-366.05 57,-359.05 54.55,-366.05 59.45,-366.05"/>
+</g>
+<!-- gp -->
+<g id="node7" class="node">
+<title>gp</title>
+<path fill="#edf4f8" stroke="#365b72" d="M274.5,-444C274.5,-444 179.5,-444 179.5,-444 173.5,-444 167.5,-438 167.5,-432 167.5,-432 167.5,-414 167.5,-414 167.5,-408 173.5,-402 179.5,-402 179.5,-402 274.5,-402 274.5,-402 280.5,-402 286.5,-408 286.5,-414 286.5,-414 286.5,-432 286.5,-432 286.5,-438 280.5,-444 274.5,-444"/>
+<text text-anchor="middle" x="227" y="-426.6" font-family="DejaVu Sans" font-size="13.00">Compute Gi, Pi</text>
+<text text-anchor="middle" x="227" y="-412.6" font-family="DejaVu Sans" font-size="13.00">for all bits</text>
+</g>
+<!-- la -->
+<g id="node8" class="node">
+<title>la</title>
+<path fill="#edf4f8" stroke="#365b72" d="M272,-362C272,-362 136,-362 136,-362 130,-362 124,-356 124,-350 124,-350 124,-332 124,-332 124,-326 130,-320 136,-320 136,-320 272,-320 272,-320 278,-320 284,-326 284,-332 284,-332 284,-350 284,-350 284,-356 278,-362 272,-362"/>
+<text text-anchor="middle" x="204" y="-344.6" font-family="DejaVu Sans" font-size="13.00">Expanded carry logic</text>
+<text text-anchor="middle" x="204" y="-330.6" font-family="DejaVu Sans" font-size="13.00">c1,c2,c3,c4</text>
+</g>
+<!-- gp&#45;&gt;la -->
+<g id="edge6" class="edge">
+<title>gp&#45;&gt;la</title>
+<path fill="none" stroke="#365b72" d="M221.2,-401.81C218.34,-391.86 214.85,-379.73 211.76,-368.99"/>
+<polygon fill="#365b72" stroke="#365b72" points="214.09,-368.23 209.8,-362.18 209.38,-369.59 214.09,-368.23"/>
+</g>
+<!-- sum -->
+<g id="node9" class="node">
+<title>sum</title>
+<path fill="#edf4f8" stroke="#365b72" d="M282.5,-280C282.5,-280 157.5,-280 157.5,-280 151.5,-280 145.5,-274 145.5,-268 145.5,-268 145.5,-256 145.5,-256 145.5,-250 151.5,-244 157.5,-244 157.5,-244 282.5,-244 282.5,-244 288.5,-244 294.5,-250 294.5,-256 294.5,-256 294.5,-268 294.5,-268 294.5,-274 288.5,-280 282.5,-280"/>
+<text text-anchor="middle" x="220" y="-258.6" font-family="DejaVu Sans" font-size="13.00">XOR each Pi with ci</text>
+</g>
+<!-- gp&#45;&gt;sum -->
+<g id="edge8" class="edge">
+<title>gp&#45;&gt;sum</title>
+<path fill="none" stroke="#365b72" d="M250.7,-401.69C271.01,-384.28 297,-362 297,-362 297,-362 297,-320 297,-320 297,-320 270.69,-300.53 248.83,-284.35"/>
+<polygon fill="#365b72" stroke="#365b72" points="250.19,-282.3 243.1,-280.1 247.27,-286.24 250.19,-282.3"/>
+</g>
+<!-- la&#45;&gt;sum -->
+<g id="edge7" class="edge">
+<title>la&#45;&gt;sum</title>
+<path fill="none" stroke="#365b72" d="M208.2,-319.77C210.28,-309.78 212.8,-297.65 214.98,-287.17"/>
+<polygon fill="#365b72" stroke="#365b72" points="217.4,-287.58 216.42,-280.23 212.6,-286.58 217.4,-287.58"/>
+</g>
+</g>
+</svg>

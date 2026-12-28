@@ -1,0 +1,120 @@
+<svg width="474pt" height="351pt"
+ viewBox="0.00 0.00 473.92 350.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 337.96)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-12.96,12.96 -12.96,-337.96 460.96,-337.96 460.96,12.96 -12.96,12.96"/>
+<g id="clust1" class="cluster">
+<title>cluster_s</title>
+<polygon fill="white" stroke="black" points="8,-8 8,-317 195,-317 195,-8 8,-8"/>
+<text text-anchor="middle" x="101.5" y="-301.8" font-family="DejaVu Sans" font-size="14.00">CDC — destination clock</text>
+</g>
+<g id="clust2" class="cluster">
+<title>cluster_b</title>
+<polygon fill="white" stroke="black" points="203,-8 203,-317 440,-317 440,-8 203,-8"/>
+<text text-anchor="middle" x="321.5" y="-301.8" font-family="DejaVu Sans" font-size="14.00">Same&#45;domain worker barrier</text>
+</g>
+<!-- in -->
+<g id="node1" class="node">
+<title>in</title>
+<path fill="#edf4f8" stroke="#365b72" d="M136.5,-286C136.5,-286 65.5,-286 65.5,-286 59.5,-286 53.5,-280 53.5,-274 53.5,-274 53.5,-262 53.5,-262 53.5,-256 59.5,-250 65.5,-250 65.5,-250 136.5,-250 136.5,-250 142.5,-250 148.5,-256 148.5,-262 148.5,-262 148.5,-274 148.5,-274 148.5,-280 142.5,-286 136.5,-286"/>
+<text text-anchor="middle" x="101" y="-264.6" font-family="DejaVu Sans" font-size="13.00">async level</text>
+</g>
+<!-- q1 -->
+<g id="node2" class="node">
+<title>q1</title>
+<path fill="#edf4f8" stroke="#365b72" d="M160.5,-210C160.5,-210 41.5,-210 41.5,-210 35.5,-210 29.5,-204 29.5,-198 29.5,-198 29.5,-180 29.5,-180 29.5,-174 35.5,-168 41.5,-168 41.5,-168 160.5,-168 160.5,-168 166.5,-168 172.5,-174 172.5,-180 172.5,-180 172.5,-198 172.5,-198 172.5,-204 166.5,-210 160.5,-210"/>
+<text text-anchor="middle" x="101" y="-192.6" font-family="DejaVu Sans" font-size="13.00">FF1</text>
+<text text-anchor="middle" x="101" y="-178.6" font-family="DejaVu Sans" font-size="13.00">may metastabilize</text>
+</g>
+<!-- in&#45;&gt;q1 -->
+<g id="edge1" class="edge">
+<title>in&#45;&gt;q1</title>
+<path fill="none" stroke="#365b72" d="M101,-249.91C101,-240.34 101,-228.17 101,-217.3"/>
+<polygon fill="#365b72" stroke="#365b72" points="103.45,-217.04 101,-210.04 98.55,-217.04 103.45,-217.04"/>
+</g>
+<!-- q2 -->
+<g id="node3" class="node">
+<title>q2</title>
+<path fill="#edf4f8" stroke="#365b72" d="M116,-128C116,-128 86,-128 86,-128 80,-128 74,-122 74,-116 74,-116 74,-104 74,-104 74,-98 80,-92 86,-92 86,-92 116,-92 116,-92 122,-92 128,-98 128,-104 128,-104 128,-116 128,-116 128,-122 122,-128 116,-128"/>
+<text text-anchor="middle" x="101" y="-106.6" font-family="DejaVu Sans" font-size="13.00">FF2</text>
+</g>
+<!-- q1&#45;&gt;q2 -->
+<g id="edge2" class="edge">
+<title>q1&#45;&gt;q2</title>
+<path fill="none" stroke="#365b72" d="M101,-167.77C101,-157.87 101,-145.88 101,-135.47"/>
+<polygon fill="#365b72" stroke="#365b72" points="103.45,-135.23 101,-128.23 98.55,-135.23 103.45,-135.23"/>
+</g>
+<!-- out -->
+<g id="node4" class="node">
+<title>out</title>
+<path fill="#edf4f8" stroke="#365b72" d="M154.5,-52C154.5,-52 47.5,-52 47.5,-52 41.5,-52 35.5,-46 35.5,-40 35.5,-40 35.5,-28 35.5,-28 35.5,-22 41.5,-16 47.5,-16 47.5,-16 154.5,-16 154.5,-16 160.5,-16 166.5,-22 166.5,-28 166.5,-28 166.5,-40 166.5,-40 166.5,-46 160.5,-52 154.5,-52"/>
+<text text-anchor="middle" x="101" y="-30.6" font-family="DejaVu Sans" font-size="13.00">destination logic</text>
+</g>
+<!-- q2&#45;&gt;out -->
+<g id="edge3" class="edge">
+<title>q2&#45;&gt;out</title>
+<path fill="none" stroke="#365b72" d="M101,-91.84C101,-82.12 101,-69.82 101,-59.15"/>
+<polygon fill="#365b72" stroke="#365b72" points="103.45,-59.07 101,-52.07 98.55,-59.07 103.45,-59.07"/>
+</g>
+<!-- done -->
+<g id="node5" class="node">
+<title>done</title>
+<path fill="#edf4f8" stroke="#365b72" d="M284.5,-286C284.5,-286 223.5,-286 223.5,-286 217.5,-286 211.5,-280 211.5,-274 211.5,-274 211.5,-262 211.5,-262 211.5,-256 217.5,-250 223.5,-250 223.5,-250 284.5,-250 284.5,-250 290.5,-250 296.5,-256 296.5,-262 296.5,-262 296.5,-274 296.5,-274 296.5,-280 290.5,-286 284.5,-286"/>
+<text text-anchor="middle" x="254" y="-264.6" font-family="DejaVu Sans" font-size="13.00">done[3:0]</text>
+</g>
+<!-- orr -->
+<g id="node6" class="node">
+<title>orr</title>
+<path fill="#edf4f8" stroke="#365b72" d="M267,-207C267,-207 237,-207 237,-207 231,-207 225,-201 225,-195 225,-195 225,-183 225,-183 225,-177 231,-171 237,-171 237,-171 267,-171 267,-171 273,-171 279,-177 279,-183 279,-183 279,-195 279,-195 279,-201 273,-207 267,-207"/>
+<text text-anchor="middle" x="252" y="-185.6" font-family="DejaVu Sans" font-size="13.00">OR</text>
+</g>
+<!-- done&#45;&gt;orr -->
+<g id="edge4" class="edge">
+<title>done&#45;&gt;orr</title>
+<path fill="none" stroke="#365b72" d="M253.56,-249.91C253.28,-239.44 252.93,-225.88 252.63,-214.31"/>
+<polygon fill="#365b72" stroke="#365b72" points="255.07,-213.98 252.44,-207.04 250.18,-214.1 255.07,-213.98"/>
+</g>
+<!-- seen -->
+<g id="node7" class="node">
+<title>seen</title>
+<path fill="#edf4f8" stroke="#365b72" d="M277,-128C277,-128 223,-128 223,-128 217,-128 211,-122 211,-116 211,-116 211,-104 211,-104 211,-98 217,-92 223,-92 223,-92 277,-92 277,-92 283,-92 289,-98 289,-104 289,-104 289,-116 289,-116 289,-122 283,-128 277,-128"/>
+<text text-anchor="middle" x="250" y="-106.6" font-family="DejaVu Sans" font-size="13.00">seen FFs</text>
+</g>
+<!-- orr&#45;&gt;seen -->
+<g id="edge6" class="edge">
+<title>orr&#45;&gt;seen</title>
+<path fill="none" stroke="#365b72" d="M243.93,-170.91C242.15,-160.44 241.53,-146.88 242.2,-135.31"/>
+<polygon fill="#365b72" stroke="#365b72" points="244.66,-135.23 242.82,-128.04 239.78,-134.81 244.66,-135.23"/>
+</g>
+<!-- all -->
+<g id="node8" class="node">
+<title>all</title>
+<path fill="#edf4f8" stroke="#365b72" d="M419.5,-128C419.5,-128 326.5,-128 326.5,-128 320.5,-128 314.5,-122 314.5,-116 314.5,-116 314.5,-104 314.5,-104 314.5,-98 320.5,-92 326.5,-92 326.5,-92 419.5,-92 419.5,-92 425.5,-92 431.5,-98 431.5,-104 431.5,-104 431.5,-116 431.5,-116 431.5,-122 425.5,-128 419.5,-128"/>
+<text text-anchor="middle" x="373" y="-106.6" font-family="DejaVu Sans" font-size="13.00">AND reduction</text>
+</g>
+<!-- orr&#45;&gt;all -->
+<g id="edge7" class="edge">
+<title>orr&#45;&gt;all</title>
+<path fill="none" stroke="#365b72" d="M278.85,-170.91C296.95,-159.4 320.93,-144.14 340.16,-131.9"/>
+<polygon fill="#365b72" stroke="#365b72" points="341.63,-133.87 346.22,-128.04 339,-129.73 341.63,-133.87"/>
+</g>
+<!-- seen&#45;&gt;orr -->
+<g id="edge5" class="edge">
+<title>seen&#45;&gt;orr</title>
+<path fill="none" stroke="#365b72" d="M258.7,-128.04C260.6,-138.5 261.25,-152.06 260.51,-163.64"/>
+<polygon fill="#365b72" stroke="#365b72" points="258.04,-163.71 259.82,-170.91 262.92,-164.17 258.04,-163.71"/>
+</g>
+<!-- commit -->
+<g id="node9" class="node">
+<title>commit</title>
+<path fill="#edf4f8" stroke="#365b72" d="M412,-52C412,-52 334,-52 334,-52 328,-52 322,-46 322,-40 322,-40 322,-28 322,-28 322,-22 328,-16 334,-16 334,-16 412,-16 412,-16 418,-16 424,-22 424,-28 424,-28 424,-40 424,-40 424,-46 418,-52 412,-52"/>
+<text text-anchor="middle" x="373" y="-30.6" font-family="DejaVu Sans" font-size="13.00">commit FSM</text>
+</g>
+<!-- all&#45;&gt;commit -->
+<g id="edge8" class="edge">
+<title>all&#45;&gt;commit</title>
+<path fill="none" stroke="#365b72" d="M373,-91.84C373,-82.12 373,-69.82 373,-59.15"/>
+<polygon fill="#365b72" stroke="#365b72" points="375.45,-59.07 373,-52.07 370.55,-59.07 375.45,-59.07"/>
+</g>
+</g>
+</svg>
