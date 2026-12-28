@@ -8,7 +8,26 @@
       class="prose prose-slate lg:prose-xl dark:prose-invert w-full min-w-0 max-w-6xl px-6 pt-4 md:px-12"
     >
       {{ if (.Params.show_breadcrumb | default true) }}
-        <div class="mb-1">
+        {{ $breadcrumbClass := "mb-1" }}
+        {{ if .IsSection }}
+          {{ with .File }}
+            {{ if strings.HasPrefix .Path "docs/lectures/" }}
+              {{ $breadcrumbClass = "mb-1 lecture-index-breadcrumb" }}
+              <style>
+                .lecture-index-breadcrumb > div {
+                  flex-wrap: wrap;
+                }
+                .lecture-index-breadcrumb > div > div:last-child {
+                  min-width: 0;
+                  max-width: 100%;
+                  white-space: normal;
+                  overflow-wrap: anywhere;
+                }
+              </style>
+            {{ end }}
+          {{ end }}
+        {{ end }}
+        <div class="{{ $breadcrumbClass }}">
           {{ partial "components/breadcrumb.html" . }}
         </div>
       {{ end }}

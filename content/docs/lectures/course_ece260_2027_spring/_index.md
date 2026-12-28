@@ -46,16 +46,53 @@ The full code listings are study references as well as demonstration material; t
 
 ## How the whole course connects
 
-| Stage | What students bring forward | What this stage establishes | Bridge to the next stage |
-| --- | --- | --- | --- |
-| Weeks 1–2: specification, HDL and numbers | Basic programming and arithmetic | A specification defines behavior; bit patterns need a width and interpretation; HDL describes concurrent hardware. | A Boolean function needs physical switches and a circuit implementation. |
-| Weeks 3–4: devices and Boolean logic | Bits, truth tables and simple HDL | Gates implement functions with electrical and timing limits; algebra and minimization produce equivalent implementations. | Reusable gates become selection, comparison and arithmetic blocks. |
-| Weeks 5–6: combinational datapaths | Gates, Boolean equations and bit widths | Encoders, muxes, comparators, adders and ALUs compute a result from current inputs. | A computation that spans time must store values and coordinate updates. |
-| Weeks 7–9: state and interfaces | Combinational datapaths and propagation delay | Registers store values; clocks constrain updates; FSMs control sequences; counters and shifters implement serial interfaces. | Combine control with an explicit datapath and a transaction protocol. |
-| Weeks 11–12: complete RTL systems | FSMs, registers, arithmetic and timing | Schedule operations, buffer data in FIFOs, verify acceptance/completion, and optimize a design under physical constraints. | A processor is a reusable datapath whose controller interprets instructions. |
-| Weeks 13–14: programmable and pipelined processors | Controller/datapath separation and RTL scheduling | RISC-V and Arm AArch64 illustrate ISA-visible behavior; single-cycle, multicycle and pipelined machines preserve it with different schedules. | Memory latency and bandwidth limit the pipeline's useful throughput. |
-| Weeks 15–16: memory and advanced architecture | Pipeline dependencies and latency/throughput | Caches exploit locality; dynamic scheduling and parallel machines exploit independent work; coherence coordinates shared data. | An accelerator must satisfy both an arithmetic contract and a system data-movement contract. |
-| Week 17: integration and synthesis | Every earlier design layer | Compare serial and parallel dot-product engines, verify their interfaces, and explain end-to-end trade-offs. | Defend a design from its bit widths through its timing, verification and system behavior. |
+### Weeks 1–2: specification, HDL and numbers
+
+- **Bring forward:** Basic programming and arithmetic.
+- **Develop:** A specification defines behavior; bit patterns need a width and interpretation; HDL describes concurrent hardware.
+- **Connect next:** A Boolean function needs physical switches and a circuit implementation.
+
+### Weeks 3–4: devices and Boolean logic
+
+- **Bring forward:** Bits, truth tables and simple HDL.
+- **Develop:** Gates implement functions with electrical and timing limits; algebra and minimization produce equivalent implementations.
+- **Connect next:** Reusable gates become selection, comparison and arithmetic blocks.
+
+### Weeks 5–6: combinational datapaths
+
+- **Bring forward:** Gates, Boolean equations and bit widths.
+- **Develop:** Encoders, muxes, comparators, adders and ALUs compute a result from current inputs.
+- **Connect next:** A computation that spans time must store values and coordinate updates.
+
+### Weeks 7–9: state and interfaces
+
+- **Bring forward:** Combinational datapaths and propagation delay.
+- **Develop:** Registers store values; clocks constrain updates; FSMs control sequences; counters and shifters implement serial interfaces.
+- **Connect next:** Combine control with an explicit datapath and a transaction protocol.
+
+### Weeks 11–12: complete RTL systems
+
+- **Bring forward:** FSMs, registers, arithmetic and timing.
+- **Develop:** Schedule operations, buffer data in FIFOs, verify acceptance/completion, and optimize a design under physical constraints.
+- **Connect next:** A processor is a reusable datapath whose controller interprets instructions.
+
+### Weeks 13–14: programmable and pipelined processors
+
+- **Bring forward:** Controller/datapath separation and RTL scheduling.
+- **Develop:** RISC-V and Arm AArch64 illustrate ISA-visible behavior; single-cycle, multicycle and pipelined machines preserve it with different schedules.
+- **Connect next:** Memory latency and bandwidth limit the pipeline's useful throughput.
+
+### Weeks 15–16: memory and advanced architecture
+
+- **Bring forward:** Pipeline dependencies and latency/throughput.
+- **Develop:** Caches exploit locality; dynamic scheduling and parallel machines exploit independent work; coherence coordinates shared data.
+- **Connect next:** An accelerator must satisfy both an arithmetic contract and a system data-movement contract.
+
+### Week 17: integration and synthesis
+
+- **Bring forward:** Every earlier design layer.
+- **Develop:** Compare serial and parallel dot-product engines, verify their interfaces, and explain end-to-end trade-offs.
+- **Connect next:** Defend a design from its bit widths through its timing, verification and system behavior.
 
 Week 13 introduces Arm AArch64 immediately after the RISC-V datapath, so students can compare two ISAs before studying their implementation techniques. Weeks 16–17 revisit the comparison in multicore and cumulative-review questions.
 
