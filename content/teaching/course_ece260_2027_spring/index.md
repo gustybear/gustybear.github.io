@@ -155,7 +155,7 @@ Topics, assignment deadlines, and midterm dates below are tentative. Midterm for
 
 **Lecture handouts:** The linked weekly [lecture notes][lecture notes index] replace slide handouts. They contain worked examples, HDL, suggested practice, and modern extensions. zyBooks reading/homework and laboratory deadlines are unchanged; textbook assignments may revisit material introduced in an earlier lecture.
 
-| TIME | TOPICS | READING/HW/EXAM | DEADLINE |
+| TIME | TOPIC AND NOTES | READING/HW/EXAM | DEADLINE |
 | --- | --- | --- | --- |
 | Week 1 (1/11, 1/13, 1/15) | [Digital Design and AI-Collaborative Engineering][handout 01 url] | [Read/HW 01][read 01 url] | 1/17, 11:59 p.m. |
 | Week 2 (1/18) | **NO INSTRUCTION — Martin Luther King Jr. Day** | -- | -- |
