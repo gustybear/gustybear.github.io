@@ -1,6 +1,7 @@
 ---
 draft: false
 title: 'Week 16: Out-of-order, multicore and AI accelerators'
+subtitle: 'ECE 260: Introduction to Digital Design · Spring 2027'
 date: 2026-12-27
 type: book
 commentable: false
@@ -12,40 +13,56 @@ tags:
 weight: 16
 ---
 
-**ECE260: Introduction to Digital Design · Spring 2027**  
-These lecture notes are the primary handout. Worked examples and optional practice supplement the official zyBooks readings and lab assignments; follow the course page for graded work, deadlines, and exam instructions. This expanded reader incorporates material developed for the 2026 offerings. Figures are original teaching schematics and timing diagrams; HDL examples are instructional and timing estimates are illustrative unless stated otherwise.
+Follow the dated sections during lecture; use the complete RTL and verification examples for demonstrations and study. See the [course-wide guide](../#how-to-use-the-notes) for conventions and the course page for graded work, deadlines and exam scope.
 
 **Apr 26, 28, 30 | Theme:** Find parallel work, preserve correctness and reduce movement.
 
-**Outcomes:** Identify RAW/WAR/WAW; explain issue queue, scoreboard, physical register renaming and ROB; distinguish issue/execute/retire order; compare multicore/SIMD/SIMT/tensor dataflow; calculate compute and bandwidth limits. Detailed OoO design is extension/preview for ECE 361 rather than required complete implementation.
+## Connection to the course
+
+**Prerequisite:** Week 14 introduced pipeline hazards; Week 15 showed why memory latency and bandwidth vary. Review RAW dependencies, valid bits, FIFO head/tail state and cache valid/tag/dirty metadata.
+
+**This week:** Allow ready work to proceed around delays, preserve architectural order, and distribute work across cores or arithmetic units.
+
+**Next:** Week 17 integrates these ideas in EdgeDot-4, with explicit arithmetic widths, transaction timing, backpressure and independent verification. The architectural concepts here are part of the course flow; a complete commercial out-of-order processor is beyond the implementation examples.
+
+### Learning goals
+
+- Distinguish true dependencies from register-name dependencies and trace scheduling, renaming and retirement.
+- Explain scoreboards, issue queues and reorder buffers using concrete instruction sequences.
+- Compare multicore, SMT, SIMD/SIMT and accelerator dataflow, including coherence and synchronization.
+- Derive systolic-array arithmetic and calculate compute, bandwidth and initiation-interval limits.
 
 ## Monday Apr 26 — From in-order issue to dynamic scheduling
 
+### Start with a stalled load and independent work
 
-Use explicit order definitions: fetch/decode/dispatch places instructions into tracking structures in program order in this teaching model. Issue selects ready operands and free functional units. Execution/completion can have unequal latency. Retire (commit) updates architectural state in program order to support precise exceptions. Distinguish instruction dependency from functional unit/resource hazard. A basic in-order machine may wait behind a load even while independent instructions could run. Scoreboard tracks functional-unit availability and producer/operand readiness; traditional scoreboard may delay reads/writes to prevent WAR/WAW.
+A long-latency load can block an in-order pipeline while unrelated arithmetic is ready. Dynamic scheduling tries to use available functional units during that wait. It must preserve true dependencies and the program's architectural behavior.
+
+Use these order definitions consistently:
+
+| Event | Meaning in the teaching model |
+|---|---|
+| Fetch/decode/dispatch | Admit instructions to tracking structures in program order |
+| Issue | Select a ready operation and available functional unit |
+| Execute/complete | Produce a result; different operations may take different times |
+| Retire/commit | Make the oldest completed instruction's effects architectural |
+
+“Ready” means operands are available **and** the required resource can accept work. Completion and retirement are different events.
+
+### True dependencies and register-name dependencies
+
+RAW is a true producer-consumer dependence. WAR and WAW are name dependencies: instructions share an architectural register name even when they need different values. Fixed-order register reads and writes avoid WAR/WAW hazards in the simple five-stage pipeline; varying the order or latency can expose them.
+
 | Instruction | Description |
 |---|---|
 | I1: LW x5,0(x1) | long latency |
 | I2: ADD x6,x5,x2 | RAW on I1 |
 | I3: ADD x7,x3,x4 | independent |
 | I4: ADD x5,x8,x9 | WAW with I1; WAR vs I2's read |
-A scheduler may issue I3 while I2 waits. WAW/WAR are name dependencies; renaming allocates new physical destination. Assume initial x5=P5, new I1 dst=P20; I2 uses P20; I3 dst=P22; I4 allocates P23 and subsequent readers use P23. I4 may execute before I1/I2; I2 still gets P20. RAW persists because it is the actual required value.
 
-```text
-dispatch/rename → ROB (program order tags, completed bits, exceptions)
-               → issue queue (op, source tags/ready, dst)
-               → ALU / load-store / multiply → writeback + wakeup
-head done? → retire oldest → next; flush younger on redirect/exception
-```
-ROB circular queue allocates at tail before issue, retires at head in order; completion marks corresponding entry. It does not identify oldest by instruction opcode or arbitrary completion order. Physical register file may hold results; ROB holds metadata (other designs store results in ROB). Rename map and recovery state must restore correct mapping on misprediction. Old physical destination freed at safe retirement, not simply when a producer writes back. Memory ordering requires load/store queue and careful store commitment; not just register renaming.
+I3 can execute while I2 waits for I1's loaded value. I4 creates WAW with I1 and WAR against I2's read. A scheduler cannot simply ignore those names without preserving which version of x5 each instruction uses.
 
-**Board timing simplified:** dispatch I1–I4 by cycles 1–4. I1 issues c2, completes end c6; I3 issues c4, completes c4; I4 issues c5, completes c5; I2 issues c7, completes c7. Assume one retirement per cycle starting after completion: retire I1 c7, I2 c8, I3 c9, I4 c10. Completion order I3,I4,I1,I2; retirement in original order. True dependence and retire head can bottleneck.
-
-### Dependencies, scheduling models and the scoreboard
-
-A data hazard is a timing/resource problem induced by dependencies in the chosen pipeline. RAW (read after write) is a true producer-consumer dependence. WAR (write after read) and WAW (write after write) are name dependencies that can appear when instructions read/write out of order; in a simple five-stage in-order pipeline reads and writes occur in fixed order so WAR/WAW do not generally manifest. With variable latencies and out-of-order completion they can.
-
-Use these four scheduling models with explicit definitions, rather than relying on potentially ambiguous shorthand from the 2026 board notation:
+### Compare scheduling mechanisms
 
 | Model | Issue order | Completion order | Architectural retirement |
 |---|---|---|---|
@@ -54,7 +71,11 @@ Use these four scheduling models with explicit definitions, rather than relying 
 | Out-of-order issue / out-of-order finish | Ready instructions may bypass blocked older ones | May vary | Precise state requires an ordering mechanism |
 | Out-of-order execution / in-order retire | Ready instructions issue | May vary | ROB retires program order |
 
-Traditional scoreboard: tracks resource busy status, destination register producer, readiness of source operands, and whether an older consumer has read a register. An instruction waits for a free unit and absence of WAW at issue, waits for RAW at operand read, and may wait to write if older instructions still need that architectural name (WAR). Tomasulo-style distributed reservation stations use tags and operand readiness; modern renamed machines can remove register-name hazards by allocating physical destinations. Actual implementations vary.
+A traditional scoreboard tracks functional-unit availability, each destination's producer, source readiness and whether older consumers have read a register. It can wait for a free unit and no WAW at issue, wait for RAW at operand read, and delay a write to prevent WAR.
+
+Tomasulo-style reservation stations use source tags and readiness. Modern renamed machines allocate physical destinations to remove register-name dependencies. Implementations differ; the table separates the ordering properties rather than prescribing one circuit.
+
+### Worked renaming trace
 
 ![Issue queue, register renaming and reorder buffer](fig_ooo.svg)
 
@@ -69,7 +90,11 @@ Use this illustrative sequence (initial physical mapping x5→P5):
 | I3 ADD x7,x3,x4 | P3,P4 | P22 | independent |
 | I4 ADD x5,x8,x9 | P8,P9 | P23 | WAW I1 / WAR I2 removed by renaming |
 
-I2's source tag stays P20 even after I4 changes the speculative mapping of x5 to P23. The issue queue wakes source operands when producers broadcast tag and data/ready. A physical register should not be reused merely because the producing instruction finished; old mapping release is coordinated with safe retirement and recovery.
+I2 keeps source tag P20 even after I4 changes the speculative x5 mapping to P23. Thus I4 may execute before I1 or I2 without changing the value I2 consumes. **RAW remains:** I2 must still wait for P20.
+
+The issue queue stores operation, source tags/readiness and destination information. A completed producer writes its physical result and wakes matching consumers. Old physical registers are released only when retirement and recovery rules make reuse safe, not immediately on producer completion.
+
+### Worked execution and retirement timeline
 
 ![Execution and retirement order timeline](fig_ooo_timing.svg)
 
@@ -88,7 +113,11 @@ I2's source tag stays P20 even after I4 changes the speculative mapping of x5 to
 | 9 | — | I3 |
 | 10 | — | I4 |
 
-Assume completion at end of cycle and one commit per cycle, eligible the following cycle. I3 and I4 are done but cannot retire ahead of I1 and I2. ROB is a circular FIFO allocated at tail *before issue*; oldest means current head, not smallest physical register or completion tag. A head fault can trigger precise recovery before younger effects become architectural. Stores, memory speculation, load-store ordering, branch recovery and exceptions require more machinery than this register-only example.
+Assume completion at the end of a cycle and one retirement per cycle, eligible the following cycle. I1 issues in cycle 2 and finishes at the end of cycle 6. I3 and I4 finish earlier, but cannot retire ahead of I1 and I2. Completion order is I3,I4,I1,I2; retirement order remains I1,I2,I3,I4.
+
+A reorder buffer (ROB) allocates at its tail in program order **before issue** and retires at its head. Completion marks the corresponding entry done. A design may hold results in physical registers and metadata in the ROB, or use a different arrangement. A fault at the head supports precise recovery before younger effects become architectural.
+
+### RTL reference: ready-operation selection
 
 ```systemverilog
 // Simplified ready-select excerpt: lowest slot index wins.
@@ -104,62 +133,84 @@ always_comb begin
 end
 ```
 
-This is a priority encoder applied to instruction eligibility. A physical circular queue does not automatically order indices by age; real age tracking, selection fairness, multiple ports, wakeup timing and resource allocation are separate design problems.
+This is the priority-encoder idea applied to eligible instructions. Its slots are assumed arranged in age order; a physical circular queue does not automatically put the oldest entry at the smallest index. Real age tracking, fairness, multiple issue ports, wakeup timing and resource allocation need additional design.
 
-### ROB board exercise
+### Checkpoint: ROB wrap and recovery
 
-Four slots head=2, tail=1, three occupied entries at 2,3,0 in age order. Slot 3 and 0 are done, slot 2 unfinished. No retirement. Once 2 finishes, retire 2 next eligible edge, advance head to 3; next retire 3, then 0. Wrap does not change age. Squash younger entries on redirect according to program-order tags, restore rename state. Verify against a sequential reference instruction trace only at retirement.
+For four ROB slots, let head=2 and tail=1, with occupied entries 2,3,0 in age order. Slots 3 and 0 are done, but slot 2 is unfinished. Nothing retires. After 2 completes, retire 2 at the next eligible edge, then 3, then 0. Wrap does not change age.
+
+A redirect squashes younger entries and restores rename state using program-order tracking. Stores, exceptions, memory speculation and load/store ordering require more than register renaming; a load/store queue and controlled store commitment are part of the full mechanism. Compare with an independent sequential instruction trace at retirement.
 
 ## Wednesday Apr 28 — Multiplexing hardware, multicore and coherence
 
-
-Compare pipelining (different phases simultaneously), superscalar (multiple instructions per cycle), hardware multithreading/SMT (different threads share core resources), multicore (multiple cores), SIMD (same operation across data lanes), SIMT (threads grouped on GPU execution hardware; divergence can reduce active lanes) and accelerators (specialized dataflow). Many-core doesn't necessarily mean a particular number. Threads can hide latency but contend for resources; parallelizing requires enough independent work.
-
-Amdahl example: fraction .9 parallelizable, 8 equal cores ideal speedup=1/(.1+.9/8)=4.71, ignoring overhead. Synchronization and communication reduce achievable speedup. Consider synchronization in distributed AI training: collective communication and barriers wait for peer progress and consume interconnect bandwidth; unlike same-clock FF metastability, this is protocol/system scheduling.
-
-Cache coherence ensures consistent discipline for copies of a shared location; consistency model defines ordering of observed memory operations more generally. Simplified write-invalidate protocol: both cores hold shared clean X=0; core0 requests exclusive write ownership, core1's copy invalidated; core0 writes X=1; later core1 reads, fetches updated data via coherence protocol. MESI names Modified, Exclusive, Shared, Invalid; transitions depend on protocol implementation. False sharing occurs when different variables in same line repeatedly trigger coherence traffic. Cache coherence does not remove data races; locks/atomics and memory-order rules still matter.
-**Board:** core0 and core1 increment shared x=0 without atomic read-modify-write. Both read0, both write1 → lost update even if cache coherent. Atomic operation or correct synchronization needed.
-**Extension:** NoC topology, chiplet packaging and HBM demand system-level data movement and thermal/power constraints.
-
-### Hardware multiplexing, multicore and cache coherence
-
-Parallelism can be temporal (pipeline), instruction-level (superscalar), thread-level (SMT or multiple cores), data-level (SIMD/SIMT) or spatial (dedicated accelerator PE array). Hardware multithreading can schedule a different thread when one waits, multiplexing execution units. An SMT core may issue multiple threads' operations in the same cycle, but shared caches and execution ports limit gains. Multicore creates more independent hardware but incurs synchronization/communication. A GPU uses many execution lanes organized into groups; if threads diverge on different branches, execution may mask lanes and reduce effective utilization.
+### Compare the forms of parallel work
 
 ![Compare CPU, multicore, SIMT and matrix hardware](fig_parallel.svg)
 
 *Figure 3. Conceptual resources, not transistor-count comparisons. CPUs emphasize general control and low latency; GPUs emphasize many thread contexts and lanes; matrix engines emphasize multiply-accumulate dataflow and reuse.*
 
-For p=90% parallelizable and N=8, Amdahl speedup 1/(.1+.9/8)=4.71, ignoring overhead. If synchronization adds .03 of original runtime, speedup drops to 1/(.1+.1125+.03)=4.12. The serial part and coordination limit scale.
+| Organization | Work that overlaps or shares resources |
+|---|---|
+| Pipeline | Different phases of different operations |
+| Superscalar | Multiple instructions issued in a cycle |
+| Hardware multithreading | Different threads share core resources |
+| SMT | Operations from multiple threads may issue in the same cycle |
+| Multicore | Multiple independent cores |
+| SIMD | One operation applied across data lanes |
+| SIMT | Threads grouped onto GPU execution hardware |
+| Accelerator array | Specialized spatial/dataflow computation |
+
+Threads can hide latency but contend for caches and execution units. SIMT divergence can mask lanes and reduce utilization. “Many-core” does not imply one fixed core count. More hardware helps only when the workload exposes sufficient independent work.
+
+### Arm connection: ISA support does not choose the core
+
+Return to the [Week 13 A64 comparison](../week_13/#arm-aarch64-comparison-the-same-task-a-different-isa). AArch64 identifies an execution state, not an issue width or cache size. Cortex-A and Neoverse identify processor/product families; consult the particular core's implementation details [18,19].
+
+**Two-minute checkpoint:** Suppose two hypothetical cores support the same A64 subset, but one issues in order and another uses renaming and out-of-order execution. Must their register/memory results agree for the Week 13 single-thread trace? Yes. Must their cycles, cache-miss costs or energy agree? No. Apply the scheduling and memory reasoning already developed; the ISA name alone supplies no performance comparison.
+
+### Worked Amdahl example
+
+If 90% of runtime is parallelizable across eight equal cores, ideal speedup is:
+
+**1/(0.10+0.90/8)=4.71.**
+
+If synchronization adds 0.03 of the original runtime, speedup falls to **1/(0.10+0.1125+0.03)=4.12**. Serial work, communication and synchronization limit scaling.
+
+Collective communication and barriers in distributed AI training wait for peer progress and consume bandwidth. This is system/protocol coordination, distinct from flip-flop metastability when an asynchronous signal crosses clock domains.
+
+### Bridge from a private cache to shared copies
+
+Week 15's cache held a valid tagged copy of a memory block, with a dirty bit for local changes. With several cores, multiple caches may hold the **same** block. A write now needs rules for which copies remain usable and where the latest value resides.
+
+Coherence governs copies of a shared location. A memory-consistency model governs the allowed ordering of memory operations more generally. Neither automatically makes an incorrect concurrent program safe.
+
+### Worked write-invalidate sequence
 
 ![MESI-style shared line write-invalidate sequence](fig_coherence.svg)
 
 *Figure 4. Initially two caches hold Shared X=0. Core 0 obtains exclusive write ownership, invalidates core 1, then writes Modified X=1. A later core 1 read must obtain the current value according to the protocol.*
 
-MESI describes line states M (modified, dirty exclusive), E (clean exclusive), S (shared clean), I (invalid). Protocol is line-granular; if two threads update different words in same cache line, false sharing may create unnecessary invalidation traffic. Coherence governs one location's copies; memory consistency governs allowed global ordering of accesses; atomics/locks prevent lost updates and races. Hardware alone cannot fix a logically incorrect concurrent program.
+MESI names four line states: Modified (dirty and exclusive), Exclusive (clean and exclusive), Shared (clean and potentially copied), and Invalid. In this simplified sequence, both caches initially share X=0. Core 0 obtains write ownership, invalidates core 1's copy, and writes X=1. Core 1's later read must obtain the current value through the protocol. Exact transitions depend on the implementation.
 
-Trace: two threads each read x=0, increment then store x=1. Coherence may serialize ownership changes, but final x=1 (lost update) because both computations used old value. Atomic fetch-add would produce x=2. This is analogous to the completion controller requiring a well-defined transfer, not automatically safe merely because clocks or caches exist.
+Coherence works at line granularity. Two threads updating different variables in one line may repeatedly invalidate each other's copies: **false sharing**. This wastes traffic even though the variables differ.
+
+### Checkpoint: coherence is not an atomic increment
+
+Two threads read x=0, each computes x+1, and both store 1. Coherence may serialize their ownership changes, yet the result is still x=1 because both calculations used the old value. Atomic fetch-add or correct synchronization is needed to obtain x=2.
+
+Explain why consistent copies do not replace atomics, locks or memory-order rules. NoC topology, chiplet packaging and HBM add further data-movement, power and thermal constraints to a parallel system.
 
 ## Friday Apr 30 — AI processors and matrix/dataflow accelerators
 
+### Connect arithmetic throughput to data supply
 
-Dense layer Y=XW; y_j=sum_i x_i·w_ij. One MAC multiplies and accumulates. CPU scalar ALU, SIMD/vector lanes, GPU tensor/matrix units and specialized systolic dataflows implement arithmetic at different scales. NVIDIA Blackwell provides tensor-oriented matrix operations and reduced-precision formats including FP4 [12]; vendor case, not assumption of any specific 2027 product. The July 2026 Rubin technical description continues the trend with tensor-oriented NVFP4, HBM4 and higher-bandwidth scale-up interconnect [17]; discuss arithmetic, memory and synchronization as an interdependent system rather than treating peak TOPS as end-to-end performance. Precision, accumulation width, rounding, sparsity and model quality determine useful result.
-```text
-            B col0   B col1
-               ↓        ↓
-A row0 →     PE00  →  PE01
-               ↓        ↓
-A row1 →     PE10  →  PE11
-A flows east; B flows south; each PE accumulates locally.
-```
-For conceptual 2×2 output-stationary systolic array, A elements propagate east, B south with staggered injection. Each PE accumulates c_ij=A_i0*B_0j + A_i1*B_1j. If A=[[1,2],[3,4]], B=[[5,6],[7,8]], C=[[19,22],[43,50]]. Time chart: t0 PE00 k0, t1 PE00 k1 and PE01/PE10 k0, t2 PE01/PE10 k1 and PE11 k0, t3 PE11 k1 (ideal unit-cycle MAC and skewed streams). Fill/drain matter; each PE needs correct alignment and local accumulation. Not the same as simply wiring a 2×2 combinational adder matrix.
+Dense computation such as Y=XW uses dot products: y_j=Σ_i x_i×w_ij. CPU scalar units, SIMD lanes, GPU tensor/matrix units and systolic arrays implement these operations with different resource arrangements.
 
-**Capstone EdgeDot-4:** input 4 signed 8-bit pairs accepted together, output signed exact 18-bit dot. Serial option 1 multiplier/accumulator with capture plus four steps; parallel 4 multipliers + balanced tree. For ideal II=1 at 100MHz, parallel completes 100M vectors/s and 400M MAC/s (=800M ops/s under 2 ops/MAC convention). Serial with II=5 (assuming a separate output buffer and next acceptance at E5) completes 20M vectors/s at same clock, 80M MAC/s. A simpler controller may have II=6; Week 17 makes the exact edge schedule explicit. If interface bandwidth limits acceptance, realized throughput lower. Evaluate actual tool reports, not invented PPA; include queue stall and data transfer.
-**AI design activity:** collaborate on one candidate RTL, run independent signed-reference tests and backpressure/latency tests; inspect inferred DSPs and signed extension. No claim that an assistant can generate signoff-ready accelerators unattended.
-**Suggested practice:** prepare serial or parallel EdgeDot-4 plus test/report for Week 17.
+Before comparing designs, distinguish **latency** (acceptance to result availability), **initiation interval** (cycles between accepted operations under stated conditions), and **bandwidth** (bytes transferred per second). Peak arithmetic is useful only when operands arrive and results can leave. Precision, accumulation width, rounding, sparsity and model quality also affect useful performance.
 
-### AI accelerator arithmetic and dataflow in detail
+### Worked 2×2 output-stationary systolic array
 
-A neural matrix multiply computes C_ij=Σ_k A_ik·B_kj. MAC hardware combines multiplication and accumulation. A systolic array streams operands between processing elements (PEs), minimizing repeated transfers from external memory. A conceptual 2×2 output-stationary array accumulates each output locally while A flows right and B flows down with staggered injection.
+A flows east, B flows south, and each processing element (PE) accumulates its output locally. Stagger the injected streams so operands with the same k index meet. Each PE computes C_ij=A_i0×B_0j+A_i1×B_1j.
 
 ![Two-by-two systolic array and matrix values](fig_systolic.svg)
 
@@ -172,6 +223,10 @@ A neural matrix multiply computes C_ij=Σ_k A_ik·B_kj. MAC hardware combines mu
 | t2 | — | +2×8=22 | +4×7=43 | 3×6=18 |
 | t3 | — | — | — | +4×8=50 |
 
+Assume a unit-cycle MAC and the shown skewed input arrival. Fill/drain and operand alignment determine this schedule; the array is not merely a combinational matrix of adders.
+
+### RTL reference: one local MAC accumulator
+
 ```systemverilog
 module mac_pe(input logic clk,rst,clear,valid,
     input logic signed [7:0] a,b,
@@ -180,19 +235,37 @@ module mac_pe(input logic clk,rst,clear,valid,
     assign product=a*b;
     always_ff @(posedge clk) begin
         if(rst || clear) acc<=0;
-        else if(valid) acc<=acc+{{4{product[15]}},product};
+        else if(valid) acc<=acc+$signed({{4{product[15]}},product});
     end
 endmodule
 ```
 
-This PE demonstrates local accumulation only; a real array also forwards operands, valid, tile-boundary and identity signals. The chosen accumulator supports up to 16 full-range signed 8-bit products without overflow; larger dot lengths need re-sizing or saturation. Sign-extension must occur before summation. Clear has priority, so do not assert valid for the first product simultaneously with clear in this interface. A product result of (−128)×(−128)=16384 requires signed 16 bits.
+This PE shows local accumulation. A complete array also forwards operands, valid, tile-boundary and identity signals. Clear has priority: do not assert valid for the first product on the same edge as clear.
 
-A 64-PE accelerator at 250 MHz performing one MAC per PE per cycle peaks at 16 GMAC/s or 32 GOP/s with 2 operations per MAC. If each MAC streams two independent 8-bit operands from off chip, demand=32 GB/s ignoring outputs; reuse each operand across four PEs reduces ideal operand traffic, but real tiling/bandwidth constraints matter. Performance under fill/drain, sparsity, memory stalls and workload shape is below or equal to the ideal bound.
+The 20-bit accumulator is sufficient for a tile of sixteen full-range signed 8-bit products with margin. Larger dot lengths require a fresh range calculation or defined saturation. Sign-extend before summation; (−128)×(−128)=16384 already requires a signed 16-bit product.
 
-Published TPU, GPU Tensor Core and NPU designs combine low precision, wide accumulation, SRAM/HBM and dataflow/control. Read [Google AlphaChip/TPU](https://deepmind.google/blog/how-alphachip-transformed-computer-chip-design/) and [NVIDIA Rubin architecture](https://developer.nvidia.com/blog/inside-nvidia-rubin-gpu-architecture-powering-the-era-of-agentic-ai/) as vendor case studies; do not infer a guaranteed speedup or use a reported peak without its precision and conditions.
+### Worked compute and bandwidth bounds
+
+A 64-PE array at 250 MHz with one MAC per PE per cycle peaks at **16 GMAC/s**, or **32 GOP/s** under the two-operations-per-MAC convention. Streaming two independent 8-bit operands for every MAC requires 32 GB/s, ignoring outputs. Reuse across four PEs reduces ideal operand traffic, but fill/drain, memory stalls, sparsity and workload shape reduce achieved throughput.
+
+NVIDIA Blackwell's tensor-oriented operations and reduced-precision formats, including FP4 [12], are a vendor case study. The July 2026 Rubin description adds NVFP4 computation, HBM4 and higher-bandwidth scale-up interconnect [17]. Compare arithmetic, memory and synchronization together; peak TOPS is not end-to-end application performance.
+
+### EdgeDot-4 design comparison
+
+Accept four signed 8-bit operand pairs as one vector and return their exact signed 18-bit dot product. Compare one shared multiplier/accumulator against four multipliers and a balanced adder tree.
+
+At 100 MHz and II=1, the parallel design can accept 100 million vectors/s, equivalent to 400 million MAC/s or 800 million operations/s by the stated convention. A serial design with II=5 and an output buffer can accept 20 million vectors/s, or 80 million MAC/s. A simpler HOLD-state design has II=6. Week 17 fixes the precise edge schedule for each implementation.
+
+### Checkpoint and preparation for integration
+
+Trace both architectures' arithmetic and acceptance/result edges. Prepare independent signed-reference tests, stalls, reset during an operation and continuous input traffic. Inspect inferred DSPs, sign extension and actual resource/timing reports. Keep unavailable PPA measurements as N/A rather than inventing them; AI-proposed RTL needs the same evidence.
+
+Read [Google AlphaChip/TPU](https://deepmind.google/blog/how-alphachip-transformed-computer-chip-design/) and [NVIDIA Rubin architecture](https://developer.nvidia.com/blog/inside-nvidia-rubin-gpu-architecture-powering-the-era-of-agentic-ai/) as case studies. Published TPU, GPU Tensor Core and NPU systems combine low precision, wide accumulation, local storage and dataflow control. State precision and measurement conditions before making a speedup claim.
 
 ## References and further reading
 
+- [18] Arm, [A64 Instruction Set Architecture Guide](https://documentation-service.arm.com/static/656f49c7130be919349bb533), section on simple sequential execution.
+- [19] Arm, [A-profile architectures](https://www.arm.com/architecture/cpu/a-profile), including Cortex-A and Neoverse product context.
 - [12] NVIDIA, [Blackwell architecture technical overview](https://resources.nvidia.com/en-us-blackwell-architecture/blackwell-architecture-technical-brief?ncid=no-ncid); [Tensor Cores](https://www.nvidia.com/en-us/data-center/tensor-cores/). Use as a real product case study without requiring hardware or relying on unverified 2027 specifications.
 - [17] NVIDIA, [Inside NVIDIA Rubin GPU Architecture, July 21, 2026](https://developer.nvidia.com/blog/inside-nvidia-rubin-gpu-architecture-powering-the-era-of-agentic-ai/). Vendor-reported architecture and peak specifications.
 
@@ -202,4 +275,3 @@ Published TPU, GPU Tensor Core and NPU designs combine low precision, wide accum
 ---
 
 [All lecture notes](../) · [Spring 2027 course page](../../../../teaching/course_ece260_2027_spring/)
-

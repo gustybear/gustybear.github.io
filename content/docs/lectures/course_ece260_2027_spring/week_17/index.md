@@ -1,6 +1,7 @@
 ---
 draft: false
 title: 'Week 17: Capstone integration and cumulative review'
+subtitle: 'ECE 260: Introduction to Digital Design · Spring 2027'
 date: 2026-12-27
 type: book
 commentable: false
@@ -12,30 +13,46 @@ tags:
 weight: 17
 ---
 
-**ECE260: Introduction to Digital Design · Spring 2027**  
-These lecture notes are the primary handout. Worked examples and optional practice supplement the official zyBooks readings and lab assignments; follow the course page for graded work, deadlines, and exam instructions. This expanded reader incorporates material developed for the 2026 offerings. Figures are original teaching schematics and timing diagrams; HDL examples are instructional and timing estimates are illustrative unless stated otherwise.
+Follow the dated sections during lecture; use the complete RTL and verification examples for demonstrations and study. See the [course-wide guide](../#how-to-use-the-notes) for conventions and the course page for graded work, deadlines and exam scope.
 
 **May 3, 5 (last day of instruction May 5) | Theme:** From Boolean equations to a validated computing machine.
 
-**Outcomes:** Defend design contracts and quantitative tradeoffs; integrate combinational logic, state, timing and memory; rehearse cumulative exam problem solving; explain what AI can and cannot establish.
+## Connection to the course
+
+**Prerequisite:** Signed arithmetic, registers/FSMs, ready/valid transfers, timing analysis, processor control and memory bandwidth all appear in this design. Week 16 supplied the serial-versus-parallel architectural comparison.
+
+**This week:** Follow one specification through a block diagram, edge schedule, executable reference RTL and independent checks. The class trace and complete reference listings describe the same designs.
+
+**After the final lecture:** Use the cumulative checkpoints to identify gaps and revisit the relevant weekly worked examples. The study period introduces no new required topic; consult the course page for assessment instructions.
+
+### Learning goals
+
+- Derive and compare complete serial and parallel RTL implementations under one transaction contract.
+- Verify signed widths, acceptance, latency, backpressure, reset and ordered completion.
+- Connect accelerator compute rates to memory traffic and implementation evidence.
+- Solve cumulative problems across logic, state, timing, processors, caches and parallel execution.
 
 ## Monday May 3 — EdgeDot-4: specification-to-silicon design review
 
+### Freeze one contract before comparing architectures
 
-Freeze the contract: all signals same clock domain; synchronous active-high reset discards any unfinished transaction and deasserts out_valid. Producer presents four signed INT8 pairs with input valid; acceptance on input valid && input ready. Output represents exact integer dot product (18 signed bits). On out_valid && !out_ready held output must stay valid/stable until accepted. Results appear in accepted-input order, one per accepted vector, no wrap/saturation. No assumption of accepting each cycle when stalled; define architecture-specific II with always-ready consumer. 
-```text
-input valid/ready → operand regs → MAC/tree → output reg → output valid/ready
-                         ↑             ↑
-                         └── controller (or pipeline-valid logic)
-```
-Reference Python:
+All signals use one clock domain. A synchronous active-high reset cancels unfinished transactions and clears output validity. Acceptance occurs at a rising edge when **!rst && in_valid && in_ready**. The accepted vector contains four signed INT8 operand pairs. One ordered signed 18-bit result must be produced per accepted vector, with no wrap or saturation.
+
+When out_valid is high and out_ready is low, valid and data remain stable until an acceptance edge or reset. Output transfer occurs at **!rst && out_valid && out_ready**. Define latency from input acceptance to output becoming valid; a stalled consumer may accept the result later. State initiation interval with an always-ready consumer rather than assuming acceptance every cycle.
+
+### Derive arithmetic widths and an independent reference
+
+Each signed 8×8 product needs sixteen bits. Four maximum products give 4×16384=65536; the minimum sum is 4×(−128×127)=−65024. Signed seventeen bits cover −65536…65535 and therefore cannot represent the positive maximum. **Eighteen signed result bits are required.**
+
 ```python
 def dot4(a, b):
     assert len(a) == len(b) == 4
     assert all(-128 <= x <= 127 for x in a + b)
     return sum(x*y for x, y in zip(a, b))
 ```
-Lists assumed. Example directed tests:
+
+The Python function assumes lists. It calculates the mathematical result independently of the hardware reduction order.
+
 | a | b | result |
 |---|---|---:|
 | [0,0,0,0] | [127,-128,1,0] | 0 |
@@ -44,49 +61,31 @@ Lists assumed. Example directed tests:
 | [2,-4,1,3] | [-3,5,1,2] | -19 |
 | [1,2,3,4] | [1,1,1,1] | 10 |
 
-Serial schedule assume no downstream stall: E0 input accepted, operands captured and accumulator reset. E1/E2/E3 accumulate products 0/1/2. E4 compute final sum, write result reg, assert out_valid. E5 accepts output; a simple implementation returning to IDLE after E5 accepts next input E6 (II=6). An optimized implementation with separate output buffer may accept new tuple at E5 (II=5, as illustrative Week 16 model). Always label architecture and convention. Example 100MHz with basic II=6→16.67M vectors/s; E0 to output available after E4=40ns; transfer at E5 if ready. In stall, result must be held. Parallel tree computes signed products and sign-extends before sum, possibly registers product and partial levels; valid pipeline must either stall coherently or use elastic buffering.
+Also check a=[1,−2,3,−4], b=[5,6,−7,−8], which gives 4. A vector with only its fourth pair nonzero catches an implementation that accidentally omits the final product.
 
-For a one-stage parallel elastic implementation (illustrative complete module):
-```systemverilog
-module edgedot4(
-  input logic clk, rst, in_valid, out_ready,
-  input logic signed [7:0] a0,a1,a2,a3,b0,b1,b2,b3,
-  output logic in_ready, out_valid,
-  output logic signed [17:0] y
-);
-  logic signed [15:0] p0,p1,p2,p3;
-  logic signed [17:0] s0,s1,s2,s3;
-  assign p0=a0*b0; assign p1=a1*b1;
-  assign p2=a2*b2; assign p3=a3*b3;
-  assign s0={{2{p0[15]}},p0}; assign s1={{2{p1[15]}},p1};
-  assign s2={{2{p2[15]}},p2}; assign s3={{2{p3[15]}},p3};
-  assign in_ready = !out_valid || out_ready;
-  always_ff @(posedge clk) begin
-    if (rst) begin out_valid <= 1'b0; y <= '0; end
-    else if (in_ready) begin
-      out_valid <= in_valid;
-      if (in_valid) y <= (s0+s1)+(s2+s3);
-    end
-  end
-endmodule
-```
-On a ready edge with in_valid low, previous output (if any) is consumed and valid clears. If downstream stalls and output valid, in_ready low and register holds. If result consumed and new input accepted on same edge, replace result; II=1 when ready. Contract defines reset as canceling transfers at reset edge; drivers can gate acceptance with !rst. Products and children declared signed, and widths explicit. This baseline has long multiply-plus-adder critical path; pipeline or DSP mapping may improve. Logic-only simulation cannot certify timing. 
-
-**Design review:** For each candidate ask: How wide is each product/partial/result? When is input actually accepted? What happens on stall for five cycles? Can reset during busy leak a stale response? Is claimed Fmax derived from correctly constrained post-route timing? What if the input is a continuous stream? Show one actual waveform, one independent test trace, one resource/timing report. A comparison table with N/A is preferable to invention. MLPerf illustrates why workload, accuracy, latency and power measurement protocols matter [13]; our small exercise is not an MLPerf submission.
-
-**Optional design exercise:** RTL + testbench/reference, block diagram, cycle schedule, reset protocol, directed/random results, actual implementation report, concise AI audit log, 3-minute explanation. Optional open-PDK instructor demo of tiny design; not a requirement to fabricate.
-
-### Capstone: connect ISA, memory and accelerator using RTL
-
-Consider an edge inference or RF-sensor processing accelerator that computes four signed 8-bit products and their exact sum. Require signed 18-bit result, reset behavior, input acceptance on ready&valid, output stable until out_ready, and ordered completion. This is an original teaching interface rather than a particular commercial IP block. Compare serial one-MAC scheduling, parallel four multipliers/adder tree, and optional pipeline. The user-facing architecture can remain unchanged as microarchitecture changes, provided agreed latency/throughput constraints are satisfied.
+### In-class trace: serial versus parallel
 
 ![EdgeDot-4 serial and parallel alternatives](fig_dot.svg)
 
 *Figure 1. Serial microarchitecture captures operands and selects one pair per cycle. Parallel alternative uses four multipliers and a balanced widened sum; its result can be pipelined. Controller and interface define when values are accepted.*
 
-### Complete serial reference implementation
+The serial design captures all operands and computes one product per cycle. The parallel design computes four products and combines them through widened pair sums and a final sum. Both implement the same ordered transaction semantics; their acceptance cycles and critical paths differ.
 
-A simple one-MAC design with an explicit HOLD state has initiation interval six when the consumer is ready. The operand arrays are captured at E0; ACCUM executes four cycles. The last product is included in next_acc rather than using the previous register value.
+| Edge/event | Serial HOLD-state reference | One-stage parallel reference |
+|---|---|---|
+| E0 | Accept operands; clear accumulator | Accept vector and capture its result |
+| E1–E3 | Accumulate products 0–2 | Prior result can transfer at E1; a replacement input can be accepted |
+| E4 | Include product 3; result becomes valid after edge | New vectors can continue when the consumer is ready |
+| E5 | Transfer result if ready; leave HOLD | Continue according to ready/valid |
+| E6 | Next input may be accepted | Continue according to ready/valid |
+
+For the serial reference, acceptance at E0 to result validity after E4 is four clock periods; at 100 MHz, this is **40 ns**, followed by transfer at E5 if ready. Its II is six periods, giving about 16.67 million vectors/s. An optimized serial design with a separate output buffer could accept at E5 for II=5 and 20 million vectors/s, as discussed in Week 16.
+
+The parallel reference captures the combinational sum at its accepting edge E0, so output becomes valid after that edge; the earliest transfer is E1. It has II=1 when ready. This acceptance convention places arithmetic before the accepting edge, so the source must meet the full combinational input-to-register timing requirement. Adding input or internal pipeline registers changes latency and requires corresponding valid/backpressure logic.
+
+### RTL reference: complete serial implementation
+
+Trace this listing against the E0–E6 table. ACCUM executes exactly four cycles, and `next_acc` includes the final product before the result is captured.
 
 ```systemverilog
 module edgedot_serial(
@@ -124,9 +123,11 @@ module edgedot_serial(
 endmodule
 ```
 
-The output is stable during HOLD, and reset discards in-flight data. Check all four products exactly once, including a frame with only the fourth pair nonzero. The parallel and serial interfaces have the same transaction semantics, but the acceptance cycles differ.
+The result remains stable in HOLD; reset discards unfinished data. Operand registers do not require reset because the design captures them before use. The final product must be included through `next_acc`, rather than reading the previous accumulator value.
 
-A parallel combinational datapath should explicitly widen each product before sum. To use ready/valid with a one-entry result register, allow acceptance when empty or simultaneously consuming previous result. Throughput one vector per cycle when consumer ready. In a target with insufficient timing, additional stages or DSP registers can be added but must obey backpressure.
+### RTL reference: complete parallel implementation
+
+Widen each product before addition. A one-entry result register accepts when empty or when its previous result is being consumed. If blocked, the result and valid bit hold together.
 
 ```systemverilog
 module edgedot_parallel(
@@ -155,73 +156,200 @@ module edgedot_parallel(
 endmodule
 ```
 
-This uses SystemVerilog unpacked array ports; some flows require flattening them or separate files. A signed product sum maximum 4×16384=65536, and minimum 4×(−128×127)=−65024. Signed 17 bits have range −65536…65535, so max cannot fit; 18 bits is correct. A serial accumulator captured at E0, four MACs at E1…E4, output at E4 requires explicit next-state inclusion of product4. Depending on HOLD protocol, next acceptance could occur E5 or E6. At 100 MHz and II=5, throughput 20 M vectors/s; at II=6, 16.67 M vectors/s. Parallel design II=1 can accept 100 M vectors/s; timing and bandwidth may reduce these numbers.
+These are SystemVerilog unpacked array ports. The pair sums are seventeen signed bits and the total is eighteen. The same ready/valid rule supports replacing a consumed result on the same edge, giving II=1 when ready. A longer multiplier-plus-adder path may require DSP registers or additional stages; every added stage must preserve stall and reset behavior.
 
-### Reference checking: independent transaction scoreboard
+#### Equivalent scalar-port reference for tools without array ports
+
+This listing implements the same parallel architecture with individual ports. Use it to compare interface syntax and explicit sign extension; it is not a third scheduling model.
 
 ```systemverilog
-// Testbench-only monitor, assumes reset synchronous to clk.
-// Input/output sampled before edge; monitor after applying stable stimulus.
-longint signed expected[$];
-longint signed refsum, got;
-always @(posedge clk) begin
-    if(rst) expected.delete();
-    else begin
-        if(out_valid && out_ready) begin
-            if(expected.size()==0) $fatal(1,"spurious result");
-            got=expected.pop_front();
-            if($signed(result)!==got) $fatal(1,"unexpected dot result");
-        end
-        if(in_valid && in_ready) begin
-            refsum=0;
-            for(int i=0;i<4;i++)
-                refsum += longint'(a[i])*longint'(b[i]);
-            expected.push_back(refsum);
-        end
+module edgedot4(
+  input logic clk, rst, in_valid, out_ready,
+  input logic signed [7:0] a0,a1,a2,a3,b0,b1,b2,b3,
+  output logic in_ready, out_valid,
+  output logic signed [17:0] y
+);
+  logic signed [15:0] p0,p1,p2,p3;
+  logic signed [17:0] s0,s1,s2,s3;
+  assign p0=a0*b0; assign p1=a1*b1;
+  assign p2=a2*b2; assign p3=a3*b3;
+  assign s0={{2{p0[15]}},p0}; assign s1={{2{p1[15]}},p1};
+  assign s2={{2{p2[15]}},p2}; assign s3={{2{p3[15]}},p3};
+  assign in_ready = !out_valid || out_ready;
+  always_ff @(posedge clk) begin
+    if (rst) begin out_valid <= 1'b0; y <= '0; end
+    else if (in_ready) begin
+      out_valid <= in_valid;
+      if (in_valid) y <= (s0+s1)+(s2+s3);
     end
-end
+  end
+endmodule
 ```
 
-Directed test vectors: all zeros; four pairs all (−128,−128)→65,536; four (−128,127)→−65,024; mixed signs (a=[1,−2,3,−4], b=[5,6,−7,−8])→4; independent random pairs; continuous requests; bubbles and reset mid-operation; prolonged output stalls. Check signed comparison, data stability, no duplication/drop and response ordering. The reference does wide signed software-style arithmetic rather than mimicking a particular hardware reduction tree.
+When ready with in_valid low, a previous output can be consumed and valid clears. When valid output is stalled, in_ready becomes low and the register holds. Reset has priority over all apparent handshakes. Logic simulation establishes functional behavior, not implementation timing.
 
-**Integration:** map input/output registers to MMIO, or send vectors over FIFO DMA streams. Processor initializes and controls accelerator; memory layout/stride and cache coherency determine data movement. At 100M vectors/s, eight input bytes/vector and three packed output bytes would need at least 1.1 GB/s of data transfer (ignoring alignment and overhead). A compute accelerator is only useful when its system can feed and consume it. Document the actual interface packing/alignment, not an assumed three-byte bus write.
+### Testbench reference: ordering, stalls and completion
+
+Drive stimulus on falling edges and hold it stable through the next rising edge. While an input is valid but not ready, keep its operands and valid unchanged. Assert reset for at least one rising edge before transactions. The monitor samples pre-update DUT signals at rising edges; DUT sequential logic uses nonblocking assignments.
+
+```systemverilog
+// Testbench-only observer for either reference implementation above.
+// Drive every DUT input and end_test on negedge; sample here at posedge.
+// MAX_CYCLES bounds the whole test, including planned reset/stall intervals.
+module edgedot_monitor #(parameter int MAX_CYCLES=10000)(
+    input logic clk,rst,in_valid,in_ready,out_valid,out_ready,end_test,
+    input logic signed [7:0] a[0:3],b[0:3],
+    input logic signed [17:0] result
+);
+    longint signed expected[$];
+    longint signed refsum, wanted;
+    logic was_stalled=0;
+    logic signed [17:0] held_result;
+    int cycles=0;
+
+    always @(posedge clk) begin
+        cycles++;
+        if(cycles>MAX_CYCLES)
+            $fatal(1,"test timeout: output or driver made no progress");
+
+        if(rst) begin
+            expected.delete();       // reset cancels unfinished transactions
+            was_stalled=0;
+        end else begin
+            if(was_stalled &&
+               (out_valid!==1'b1 || result!==held_result))
+                $fatal(1,"output changed or valid dropped while stalled");
+
+            // Pop first: a same-edge input cannot justify a spurious output.
+            if(out_valid && out_ready) begin
+                if(expected.size()==0) $fatal(1,"spurious result");
+                wanted=expected.pop_front();
+                if($signed(result)!==wanted)
+                    $fatal(1,"unexpected dot result");
+            end
+            if(in_valid && in_ready) begin
+                refsum=0;
+                for(int i=0;i<4;i++)
+                    refsum += longint'(a[i])*longint'(b[i]);
+                expected.push_back(refsum);
+            end
+
+            was_stalled=(out_valid===1'b1 && out_ready===1'b0);
+            held_result=result;
+
+            if(end_test) begin
+                if(in_valid!==1'b0 || out_ready!==1'b1)
+                    $fatal(1,"end_test requires stopped input and ready output");
+                if(expected.size()!=0)
+                    $fatal(1,"missing response at end of test");
+                $display("PASS: all accepted transactions checked");
+                $finish;
+            end
+        end
+    end
+endmodule
+```
+
+The queue checks each accepted result against wide signed arithmetic. The stall check verifies validity and data across stalled cycles, except when reset cancels the transaction. The final empty-queue check detects missing responses; the total-cycle watchdog also catches a test or DUT that never finishes. Set MAX_CYCLES above the planned test duration—arbitrary permanent downstream stalls do not imply a finite response-time guarantee.
+
+After the last input, stop offering inputs and set out_ready high. For these two references, sixteen clocks is a conservative drain window because each holds at most one transaction. Then assert end_test. A deeper implementation needs a drain bound derived from its maximum outstanding work and latency.
+
+```systemverilog
+// End-of-stimulus sequence inside the testbench driver:
+@(negedge clk);
+in_valid=0;
+out_ready=1;
+repeat(16) @(negedge clk);
+end_test=1;  // Monitor checks that all accepted work completed.
+```
+
+### Checkpoint: exercise the complete transaction contract
+
+Test zeros, signed extrema, mixed signs, random pairs, fourth-product-only vectors, continuous requests, input bubbles, prolonged output stalls and reset during an operation. Check no duplication, loss or reordering. During reset, both the DUT and reference discard unfinished work.
+
+Compare serial and parallel results for the same accepted vectors, allowing different acceptance and completion cycles. A test that merely compares outputs when they happen is insufficient: also verify that all required outputs happen.
+
+### Integration and implementation evidence
+
+Connect operand/result registers through MMIO or transfer vectors through FIFO/DMA streams. The processor configures and controls the accelerator; memory layout, stride, packing, alignment and cache coherence govern data movement.
+
+At 100 million vectors/s, eight input bytes and three packed output bytes require at least 1.1 GB/s, ignoring overhead. A four-byte output slot instead requires 1.2 GB/s. Document the actual bus packing rather than assuming a three-byte write. Timing or bandwidth can reduce the ideal arithmetic rate.
+
+For each design, show one waveform, an independent test trace and an actual resource/timing report. State bit widths, acceptance edges, reset behavior, II, latency and the critical path. Fmax claims require correctly constrained implementation timing; a table with N/A is better than invented PPA. MLPerf illustrates why workload, accuracy, latency and power protocols matter [13]; this exercise is not an MLPerf submission.
+
+A fuller design-review submission can combine RTL, testbench, block diagram, cycle schedule, directed/random results, implementation report, AI audit log and a three-minute explanation. An instructor open-PDK demonstration is an additional implementation illustration; fabrication is not required.
 
 ## Wednesday May 5 — Final cumulative synthesis
 
+Use the following new practice examples to connect levels of design. They are not actual examination items or predictions of the 2027 test. Explain each result and draw the associated circuit or timing trace before consulting the worked answer.
 
-Board review problems (new examples, not an actual exam):
-1. **Bits and arithmetic:** interpret 8'h9C as unsigned 156 and signed −100. For unsigned 8-bit x+y, output needs 9 bits for exact result. Signed 8-bit −128×−128=16384; four such products exceed 17-bit signed max →18 signed bits.
-2. **Logic/device:** F=Σm(1,3,5,7) over A,B,C reduces to C. NAND2 CMOS has series NMOS, parallel PMOS. NAND-only NOT ties inputs together. High-Z means driver disconnected, not logic high. 16:1 MUX balanced tree 15 cells, 4 levels.
-3. **Timing:** C-Q max .6ns, comb+wire max 5.4ns, setup .5ns→T≥6.5ns, max≈153.85MHz. At 100MHz setup slack3.5ns. Min path .1+.1=.2ns, hold=.3ns→−.1ns; lowering clock won't solve hold in ideal same-edge model.
-4. **FSM/RTL:** overlapping 101 over 10101 produces two hits. If in_valid gaps occur, state advances only on accepted inputs, pulse clears otherwise. FIFO full/empty require count or other unambiguous pointer scheme. Draw an enabled register as mux(q,d)→D FF.
-5. **CPU:** LW x1,0(x2); ADD x3,x1,x4 adjacent → one load-use stall under five-stage model; then bypass. If BEQ taken with not-taken prediction, invalidate only younger wrong-path instructions, prevent writes. Ideal N=10 five-stage cycles14; 1 bubble+2 wrong-path slots →17 under simplified no-overlap assumption.
-6. **Cache:** 1KiB, 16B line, 2-way, 32-bit byte address→5 index bits, 4 offset, 23 tag. Trace alternating 0x10,0x410 conflicts in direct and fits 2-way. AMAT 1ns+.05×20ns=2ns if 20ns is additional miss penalty.
-7. **Modern architecture:** RAW true; renaming addresses WAR/WAW names. ROB retires oldest completed instruction in program order, not first execution completion. GPU tensor MACs are not fundamentally different Boolean logic but arranged to improve arithmetic reuse; bandwidth matters. 
-8. **Design challenge:** choose between clocked serial and parallel implementations. A shared operator II=4 at 120MHz→30M transactions/s; parallel II=1 at 80MHz→80M/s. Requirement 40M/s favors parallel under those capacities (assuming input and output sustain it); timing, area, energy and contract still need evidence.
+### 1. Numbers, signedness and arithmetic width
 
-Final framing: the classical Boolean model allows reasoning; CMOS/timing makes it physically realizable; sequential state coordinates time; architecture organizes reusable computation; AI may propose designs or search configurations, but evidence remains the engineer's responsibility. Students should be ready to explain a diagram and derive small circuits without relying on a generator.
+Interpret 8'h9C as unsigned 156 and signed −100. Exact addition of two unsigned eight-bit numbers requires nine bits. Re-derive why four signed INT8 products require an eighteen-bit exact result.
 
-**Exam period reminder:** UH study period May 6–7; final examination period May 10–14 [1]. The course page lists the ECE 260 final exam on Friday, May 14, 9:45–11:45 a.m. HST (room TBD); refer to the course page for updates and to the instructor’s announcements for permitted materials and scope. No new required topic during study period.
+For a=0x90 and b=0xB0, unsigned addition is 144+176=320=0x140: the eight-bit result is 0x40 with carry=1. Signed addition is −112+(−80)=−192, which cannot fit; overflow=1. Carry and signed overflow answer different questions.
 
-### Detailed cumulative practice: follow design through all levels
+### 2. Logic, devices, muxes and comparators
 
-The 2026 final-review lectures emphasized RTL design rather than only gate equations. Use these new practice problems (not past actual exam items or a prediction of the 2027 test).
+For A,B,C, F=Σm(1,3,5,7) reduces to C. A majority function is AB+AC+BC; implement it with NAND product terms followed by a three-input NAND. A NAND2 CMOS gate uses series NMOS and parallel PMOS; tie NAND inputs together to make NOT. High-Z means a disconnected driver, not logic high.
 
-**1. Number/logic.** Given 8-bit a=0x90 and b=0xB0, unsigned a+b=320 (0x140), 8-bit result 0x40 carry=1. Signed −112 + −80 = −192 cannot be represented, overflow=1. State signedness explicitly. For a three-bit majority gate derive AB+AC+BC; implement using NANDs by NANDing each pair and NANDing product complements (using a three-input NAND). Compare mapped area to original.
+A balanced 16:1 mux tree uses fifteen 2:1 cells and four levels. Selecting one of eight 16-bit words uses seven word-wide 2:1 muxes and three levels. Add an unsigned threshold comparison, derive GT from the highest unequal bit or a declared-unsigned RTL comparison, and specify how an independent valid signal masks an alert. All three-bit selections are valid for eight entries.
 
-**2. MUX/comparator.** Design 8-word 16-bit selection and alert above unsigned threshold. MUX tree has 7 word-level 2:1 muxes, 3 stages. Comparator GT can derive from highest unequal bit or use synthesizable comparison with declared unsigned inputs. Define output when selection invalid (all 3-bit selections valid for 8 entries). If valid separate, mask the alert.
+### 3. Sequential timing and physical constraints
 
-**3. Sequential timing.** Given launch max .5 ns, path max 6 ns, setup .8 ns, uncertainty .2 ns, capture skew +.3 ns, min clock period=7.2 ns, max≈138.9 MHz. Given launch min .12 ns, path min .08 ns, hold .20 ns, hold uncertainty .05, same skew +.3, hold slack=.20−.55=−.35 ns. Faster/slower clock doesn't repair same-edge hold; analyze and fix min delay or skew.
+With C-Q max 0.6 ns, combinational/wire max 5.4 ns and setup 0.5 ns, T≥6.5 ns and Fmax≈153.85 MHz. At 100 MHz, setup slack is 3.5 ns. A minimum path of 0.1+0.1=0.2 ns against 0.3 ns hold has −0.1 ns slack; reducing frequency does not fix same-edge hold.
 
-**4. RTL control.** For a frame of 32 unsigned 10-bit samples, max sum=32736 (15 bits). Implement IDLE→RUN→HOLD with count 0…31 and output mean=next_sum[14:5] on final accepted input. If final sample arrives after a long bubble, count only accepts; while HOLD keep mean stable. Draw enables and write an assertion for out_valid && !out_ready implies stable data and valid on next cycle. Reset flushes in-flight frames according to contract.
+For a second case, launch max 0.5 ns, path max 6 ns, setup 0.8 ns, uncertainty 0.2 ns and positive capture skew 0.3 ns give T≥7.2 ns, or about 138.9 MHz. With launch min 0.12 ns, path min 0.08 ns, hold 0.20 ns and hold uncertainty 0.05 ns, hold slack is 0.20−(0.20+0.05+0.30)=−0.35 ns. Fix minimum delay or skew under the stated model.
 
-**5. FIFO and memory.** In a depth-8 FIFO occupancy is 0…8 requiring 4 bits; address pointers 3 bits. If count=8, rd=wr, conservative design cannot push until next cycle after a pop; if count=0 similarly cannot pop while first push occurs. Explain why reset count/pointers not every memory word. Architect synchronous RAM version with output register or prefetch and explicit show-ahead semantics.
+### 4. FSMs, accepted samples and stable results
 
-**6. Processor and pipeline.** Trace load x4,0(x8); add x5,x4,x9; store x5,4(x8). If memory=40, x9=2, x8=128, final x5=42, Mem32[132]=42. Five-stage forwarding pipeline needs immediate load-use stall (unless memory timing differs), forwards WB loaded data to ADD and ALU value to store forwarding path. If taken branch resolves in EX with two younger instructions, flush their valid bits. No wrong-path store may write memory.
+An overlapping 101 detector sees two hits in 10101. If inputs have valid gaps, advance state only on accepted bits and clear a one-cycle pulse otherwise. Draw an enabled register as a mux selecting q or d before the D flip-flop.
 
-**7. Cache.** Capacity 2KiB, 32 B blocks, 2-way → 32 sets, 5 offset and 5 index, 22 tag bits for 32-bit address. Addresses 0x20 and 0x420 choose same set, distinct tags. Cache with both ways free has misses on first touches then hits under simple repetition. Three blocks mapping same set may conflict with LRU. Distinguish capacity, compulsory, conflict correctly.
+For a frame of 32 unsigned ten-bit samples, maximum sum is 32736, requiring fifteen bits. Design IDLE→RUN→HOLD; count only accepted samples and output mean=`next_sum[14:5]` on the final acceptance. Include that final sample, even after a long bubble. HOLD must keep mean/valid stable until acceptance; reset cancels the frame.
 
-**8. OoO and parallel design.** A long load writes architectural x3, a consumer reads x3, a younger independent add overwrites x3. Rename load to P20, consumer uses P20, younger add to P21. WAW/WAR no longer bind the execution order, RAW consumer still waits. ROB dispatch order must retire load, consumer, then younger add. A GPU or systolic accelerator is not "just a faster single CPU"; explain compute/resource layout, traffic, reuse and synchronization.
+### 5. FIFO occupancy and memory timing
+
+A depth-eight FIFO has occupancy 0…8, requiring four count bits; address pointers need three. Equal read/write pointers alone do not distinguish full from empty.
+
+In a conservative FIFO, a full queue cannot push on the same edge as the pop that frees space; an empty queue cannot pop on the first push edge. Other contracts can allow simultaneous operations but require different logic. Explain why resetting pointers/count can suffice without clearing every memory word. For synchronous RAM, add an output register or prefetch and define show-ahead behavior.
+
+### 6. Processor semantics, forwarding and flush
+
+Trace `LW x4,0(x8); ADD x5,x4,x9; SW x5,4(x8)` with x8=128, Mem32[128]=40 and x9=2. The final values are x5=42 and Mem32[132]=42. Under the Week 14 model, insert one immediate load-use stall, forward loaded data to ADD, and forward the ADD result along the store-data path.
+
+A taken branch resolved in EX invalidates its two younger wrong-path instructions; older work remains valid and no wrong-path store writes. Ten independent five-stage instructions take fourteen cycles. One additional bubble and two wrong-path slots give seventeen under the simplified no-overlap assumption.
+
+#### A64 transfer checkpoint
+
+Use the same initial values in A64: X8=128, W9=2 and Mem32[128]=40.
+
+```assembly
+LDR W4, [X8]
+ADD W5, W4, W9
+STR W5, [X8, #4]
+CMP W5, #42
+B.EQ matched
+MOV W5, #0
+matched:
+```
+
+The final stored word is 42, W5 remains 42, and Z=1 makes the branch taken. Explain the W/X relationship, why X0 is not the zero register, and which operation writes condition flags [18]. Identify the load-to-add RAW dependence and the CMP-to-branch flag dependence. Do not assign a stall count until the particular pipeline and forwarding rules are stated.
+
+### 7. Cache fields, conflict traces and AMAT
+
+For 1 KiB data, 16-byte lines, two ways and 32-bit byte addresses, derive 32 sets, five index bits, four offset bits and 23 tag bits. Alternating 0x10 and 0x410 conflicts in the direct-mapped counterpart but fits in the two-way cache.
+
+For 2 KiB data, 32-byte lines and two ways, derive 32 sets, five offset bits, five index bits and 22 tag bits. Addresses 0x20 and 0x420 select the same set with different tags; their first touches miss, then repetition hits if both ways remain available. Three competing blocks can cause conflict misses. Explain compulsory, capacity and conflict using the stated reference model.
+
+If hit time is 1 ns, miss rate 5% and **additional** miss penalty 20 ns, AMAT=1+0.05×20=2 ns. State which time is already included before summing penalties.
+
+### 8. Renaming, parallelism and design tradeoffs
+
+A long load writes x3, a consumer reads x3, and a younger independent ADD overwrites x3. Rename the load's destination P20; its consumer keeps P20; the younger ADD gets P21. Renaming removes WAR/WAW name constraints, while the RAW consumer still waits. The ROB retires load, consumer and younger ADD in that order, regardless of completion order.
+
+GPU tensor/MAC arrays use digital arithmetic arranged for parallelism and reuse; they are not simply a faster scalar CPU. Explain the compute layout, memory traffic, precision and synchronization.
+
+Compare a shared operator with II=4 at 120 MHz (30 million transactions/s) against a parallel design with II=1 at 80 MHz (80 million/s). A 40-million/s requirement favors the parallel design under those capacities, provided input and output can sustain it. Area, energy, timing and contract correctness still need evidence.
 
 ![Cumulative system overview](fig_review.svg)
 
@@ -236,12 +364,17 @@ The 2026 final-review lectures emphasized RTL design rather than only gate equat
 - Implementation: constraints, setup and hold, utilization, approximate versus measured results, technology-specific assumptions.
 - System: memory traffic, instruction semantics, cache behavior, control hazards, parallelism and precision.
 
-The aim is not memorization of slides: given a new specification, be able to derive a reproducible, verifiable design from first principles. Review the weekly worked examples, draw your own diagrams and run the examples in the course's simulation workflow. Check the course website for official assessment scope and instructions.
+The Boolean model supports derivation; CMOS and timing make it physically realizable; state coordinates events; architecture organizes reusable computation. AI can propose RTL or search choices, but independent checks and implementation evidence remain the engineer's responsibility.
+
+Review the weekly examples, draw diagrams, run the reference designs in the course simulation workflow, and explain the results in your own words. Be ready to derive a small design from a new specification.
+
+**Exam period reminder:** UH study period May 6–7; final examination period May 10–14 [1]. The course page lists the ECE 260 final exam on Friday, May 14, 9:45–11:45 a.m. HST (room TBD); refer to the course page for updates and to the instructor’s announcements for permitted materials and scope. No new required topic during study period.
 
 ## References and further reading
 
 - [1] UH Mānoa Registrar, [Spring 2027 Academic Calendar](https://manoa.hawaii.edu/registrar/academic-calendar/spring-2027/).
 - [13] MLCommons, [MLPerf Inference: Edge](https://mlcommons.org/benchmarks/inference-edge/). Compare metrics only within appropriate workload, accuracy and measurement conditions.
+- [18] Arm, [A64 Instruction Set Architecture Guide](https://documentation-service.arm.com/static/656f49c7130be919349bb533); see the [Week 13 comparison](../week_13/#arm-aarch64-comparison-the-same-task-a-different-isa) for the register and branch conventions used here.
 
 
 *2026 teaching emphasis: Cumulative review and RTL-centered assessment outcomes. All practice problems here are instructional, not the actual 2027 exam.*
@@ -249,4 +382,3 @@ The aim is not memorization of slides: given a new specification, be able to der
 ---
 
 [All lecture notes](../) · [Spring 2027 course page](../../../../teaching/course_ece260_2027_spring/)
-

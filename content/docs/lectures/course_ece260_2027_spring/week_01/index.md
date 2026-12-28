@@ -1,6 +1,7 @@
 ---
 draft: false
 title: 'Week 01: From a specification to hardware'
+subtitle: 'ECE 260: Introduction to Digital Design · Spring 2027'
 date: 2026-12-27
 type: book
 commentable: false
@@ -12,29 +13,69 @@ tags:
 weight: 1
 ---
 
-**ECE260: Introduction to Digital Design · Spring 2027**  
-These lecture notes are the primary handout. Worked examples and optional practice supplement the official zyBooks readings and lab assignments; follow the course page for graded work, deadlines, and exam instructions. This expanded reader incorporates material developed for the 2026 offerings. Figures are original teaching schematics and timing diagrams; HDL examples are instructional and timing estimates are illustrative unless stated otherwise.
+Follow the dated sections during lecture; use the complete RTL and verification examples for demonstrations and study. See the [course-wide guide](../#how-to-use-the-notes) for conventions and the course page for graded work, deadlines and exam scope.
 
 **Jan 11, 13, 15 | Theme:** A computer is a physical system implementing a digital contract.
 
-**Outcomes:** Explain levels of abstraction; distinguish combinational from sequential behavior; read a simple HDL module; describe the verification/implementation pipeline; evaluate AI-generated candidates. 
+## Connection to the course
+
+- **Bring forward:** No HDL experience is assumed. Read a binary input as one of two allowed logic values; the first lecture defines the gates and truth tables we will use.
+- **This week:** Move from a verbal specification to a truth table, hardware blocks, RTL and independent checks.
+- **Next connection:** [Week 2](../week_02/) explains the bit widths, representations and arithmetic previewed here; [Week 3](../week_03/) explains the physical gates.
+
+### Learning goals
+
+- Explain the abstraction from voltage and gates to processors, and distinguish combinational behavior from state.
+- Read a small SystemVerilog module and connect its behavior to a specification and waveform.
+- Distinguish simulation, synthesis and physical implementation; evaluate an AI-generated candidate against independent tests.
 
 ## Monday Jan 11 — What is digital design?
 
-
 Consider an RF sensor that raises an alert only if a sample exceeds a threshold and the sensor is enabled. What must exist physically between the sensor and an LED?
 
-```text
-physical signal → ADC → binary word → comparator → AND → register → output
-                                 ↑                    ↑
-                              threshold              clock
-```
+### From a sensor requirement to hardware
 
-The ADC is outside our digital-design scope. The comparator, logic and register are not software executed in order; they are circuits. Introduce voltage → transistor → gate → Boolean function → RTL → processor/accelerator → application. A 0/1 is an abstraction over voltage ranges, not literally always 0 V/1 V. The abstraction succeeds only when timing and noise margins are satisfied. A processor uses many interconnected combinational and state elements to execute instructions; a dedicated accelerator uses similar elements arranged for a narrower workload.
+The signal path is **physical signal → ADC → binary word → comparator → logic → register → output**. The threshold is an input to the comparator; the clock controls when the register captures a value.
 
-**Board:** Define valid as V, threshold exceeded as H, fault as F. Alert = V·H·¬F. Write the full truth table. Only (V,H,F)=(1,1,0) alerts; all other seven entries are zero. A sticky alert, unlike that simple equation, needs one bit of state: q_next = (q OR alert) AND NOT clear, with clear having priority. Equal inputs can produce different q depending on old state.
+The ADC is outside our digital-design scope. The comparator, logic and register are circuits that coexist. They are not software instructions executed in listing order.
 
-Close with the difference between **function** (what is computed), **microarchitecture** (which blocks, storage and timing implement it), and **technology** (how those blocks are physically realized). An FPGA is reconfigurable; an ASIC has fixed fabricated circuitry, although programmability may be built into its architecture.
+A 0/1 is an abstraction over voltage ranges, not literally always 0 V/1 V. The abstraction succeeds only when timing and noise margins are satisfied. We will build upward from voltage to transistor, gate, Boolean function, RTL, and finally a processor or accelerator.
+
+### Read gates and truth tables
+
+A **truth table** lists the output for every allowed input combination. Two binary inputs have four combinations. Read AND as “both,” OR as “at least one,” NOT as “invert,” and XOR as “different.” In equations, · means AND, + means OR, and ¬ means NOT.
+
+| A | B | A AND B | A OR B | A XOR B | NOT A |
+|---:|---:|---:|---:|---:|---:|
+| 0 | 0 | 0 | 0 | 0 | 1 |
+| 0 | 1 | 0 | 1 | 1 | 1 |
+| 1 | 0 | 0 | 1 | 1 | 0 |
+| 1 | 1 | 1 | 1 | 0 | 0 |
+
+A gate symbol's input wires enter the function and its output wire carries the result. A small circle, or **bubble**, means inversion: NAND is NOT-AND and NOR is NOT-OR. Wire connections describe signal paths, not the order of program statements. A gate's output changes only after its physical propagation delay.
+
+### Worked example: alert truth table and sticky state
+
+An alert should be high only when input data are valid, the threshold flag is high, and no fault is present. A second output remembers past alerts until a synchronous reset. Define V, H, F and A.
+
+| V | H | F | A |
+|---:|---:|---:|---:|
+| 0 | 0 | 0 | 0 |
+| 0 | 0 | 1 | 0 |
+| 0 | 1 | 0 | 0 |
+| 0 | 1 | 1 | 0 |
+| 1 | 0 | 0 | 0 |
+| 1 | 0 | 1 | 0 |
+| 1 | 1 | 0 | 1 |
+| 1 | 1 | 1 | 0 |
+
+The immediate alert is `A=V· H·¬ F`, written `V & H & ~F` in HDL. Only input row 110 alerts; the other seven rows produce zero.
+
+The sticky output remembers an alert even after H becomes 0. At a clock edge, clear=1 sets it to 0; otherwise its next value is its old value OR A:
+
+`q_next = (q OR A) AND NOT clear`
+
+Clear has priority. The same current inputs can therefore produce different sticky outputs depending on the old state. This is the difference between **combinational** logic and **sequential** logic. The comparator output is not registered and has propagation delay; the sticky output changes at the active clock edge.
 
 ### The abstraction ladder, from a transistor to a processor
 
@@ -54,29 +95,19 @@ Consider an electronic door lock with four input switches and a green LED. A sof
 | Processor | Programmable sensor processing | What instructions and resources are needed? |
 | Physical chip | Standard cells or FPGA LUTs | Does the design meet area, power and timing? |
 
-#### Worked example: specification, table and state
+A processor uses interconnected combinational and state elements to execute instructions. A dedicated accelerator uses similar elements arranged for a narrower workload.
 
-An alert should be high only when input data are valid, the threshold flag is high, and no fault is present. A second output remembers past alerts until a synchronous reset. Define V, H, F and A.
-
-| V | H | F | A |
-|---:|---:|---:|---:|
-| 0 | 0 | 0 | 0 |
-| 0 | 0 | 1 | 0 |
-| 0 | 1 | 0 | 0 |
-| 0 | 1 | 1 | 0 |
-| 1 | 0 | 0 | 0 |
-| 1 | 0 | 1 | 0 |
-| 1 | 1 | 0 | 1 |
-| 1 | 1 | 1 | 0 |
-
-The first output is computed as `V & H & ~F`. The sticky output is different: after an alert, it stays high even if H becomes 0. At an edge, if clear=1 then sticky=0; otherwise sticky becomes its previous value OR A. At reset the memory is initialized. Distinguish the asynchronous comparator output (subject to propagation delay) from the registered sticky output.
+Distinguish **function** (what is computed), **microarchitecture** (which blocks, storage and timing implement it), and **technology** (how those blocks are physically realized). An FPGA is reconfigurable; an ASIC has fixed fabricated circuitry, although programmability may be built into its architecture.
 
 A chip designer specifies not only truth, but also width, signedness, valid data, latency, reset, throughput, and the operating environment. In later weeks we use this same process for ALUs, SPI, memory, processors and matrix engines.
 
+**Check:** Which part of the alert system needs history? The sticky output; the immediate alert depends only on the current inputs.
+
 ## Wednesday Jan 13 — HDL is a description of concurrent hardware
 
+### A module describes concurrent hardware
 
-Translate yesterday's contract into a small module. HDL continuous assignments coexist; order in the listing is not an execution sequence.
+Translate Monday’s alert contract into a small module. Continuous assignments coexist; their listing order is not an execution sequence.
 
 ```systemverilog
 module alert_logic(input logic valid, high, fault,
@@ -84,14 +115,6 @@ module alert_logic(input logic valid, high, fault,
   assign alert = valid & high & ~fault;
 endmodule
 ```
-
-Show a waveform with valid=1, high=0 initially, then high=1; alert becomes 1 after the modeled delay (zero-delay RTL updates in simulation scheduling, unlike a real gate). Fault set to 1 makes alert 0. Distinguish bitwise & from logical && for vectors: 4'b1010 & 4'b1100 = 4'b1000, whereas both nonzero operands of && yield 1. Explain testbench-only constructs: stimuli, clock generator and display/checks do not describe the DUT hardware.
-
-**Board challenge:** Two implementations of a multiplexer: y=(~s&a)|(s&b) or y=s?b:a. Test all eight combinations and compare. For a=0,b=1, s=0→0 and s=1→1. A simple reference expression and exhaustive test make the comparison independent of code style.
-
-**Demo:** In Vivado or another approved simulator, add a module and testbench, elaborate the hierarchy, change inputs, inspect waveform. Next open synthesized schematic. Show that simulation tests behavior; synthesis maps realizable RTL onto gates or LUTs, implementation places/routes them. Bitstream is for FPGA configuration; GDSII is a layout deliverable, not a bitstream.
-
-### SystemVerilog foundations: write hardware, not a C program
 
 The 2026 lectures introduced the SystemVerilog vocabulary used throughout this course. A module declares a reusable hardware component, its interface and implementation. A module instance creates hardware, not a function call; multiple instances coexist. A packed vector represents bits laid out in a defined order. A slice does not copy data sequentially; it selects wires.
 
@@ -107,7 +130,17 @@ The 2026 lectures introduced the SystemVerilog vocabulary used throughout this c
 
 Legacy Verilog uses `wire`, `reg`, `always @(*)` and `always @(posedge clk)`. In SystemVerilog, use `logic` for a single driver as appropriate; ordinary nets are still necessary for multi-driver resolution. `reg` in legacy code does not automatically create a physical register.
 
-#### Complete implementation and exhaustive testbench
+### Predict the waveform and test a second implementation
+
+Start with valid=1 and high=0, then set high=1. Alert becomes 1 after propagation delay in hardware; zero-delay RTL updates according to simulation scheduling. Setting fault=1 makes alert=0.
+
+For vectors, bitwise `&` and logical `&&` differ: `4'b1010 & 4'b1100` is `4'b1000`, while `&&` returns one bit and is 1 because both operands are nonzero. Stimulus, clock generation and display/check tasks belong to the testbench, not to the DUT hardware.
+
+**Board challenge:** Two implementations of a multiplexer: y=(~s&a)|(s&b) or y=s?b:a. Test all eight combinations and compare. For a=0,b=1, s=0→0 and s=1→1. A simple reference expression and exhaustive test make the comparison independent of code style.
+
+### Runnable reference: alert module and exhaustive testbench
+
+The earlier one-line alert module is the first live example. The complete reference below adds the sticky register and verification machinery. Read the circuit first, then trace one test iteration; the testbench is a reusable starting point for the lab.
 
 Save these in separate SystemVerilog files. Set `tb_alert` as the simulation top and `alert_monitor` as the synthesis top. The testbench drives inputs away from the sampling edge, predicts outputs independently, and fails on mismatch. Simulation delays and system tasks belong in the testbench, not in the circuit.
 
@@ -157,7 +190,9 @@ endmodule
 
 *Figure 2. The testbench drives and observes the DUT, then independently predicts the intended output. Only the DUT represents synthesizable hardware.*
 
-#### First tool workflow
+### From simulation to an FPGA implementation
+
+Simulation tests behavior. Synthesis maps realizable RTL onto gates or LUTs; implementation places and routes those resources. An FPGA bitstream configures a device. GDSII describes an ASIC layout and is not a bitstream.
 
 1. Open the course's Vivado tutorial; choose the FPGA board or part specified by the lab.
 2. Add the DUT as a design source, and the testbench as a simulation source. Check the top module and file type.
@@ -169,10 +204,13 @@ endmodule
 
 ## Friday Jan 15 — Engineering with AI, not trusting AI
 
+### Establish the expected result before asking for a candidate
 
 Present spec: a 3-input majority voter returns 1 iff at least two inputs are 1. First humans produce expected values (000→0, 001→0, 010→0, 011→1, 100→0, 101→1, 110→1, 111→1). Derive y=ab+ac+bc. An AI may propose y=a&b|c, which passes the other seven binary inputs but fails 001; test all eight rows. Do not ask the same model for both the oracle and solution.
 
 Prompt for a candidate: “Implement a synthesizable one-bit majority voter, combinational only. Use 3 input bits, one output, no inferred latches; include a description of assumptions and no testbench.” Students examine any generated candidate; write the independent table, run test, document failures, and compare schematic. Discuss VerilogEval as a research example of evaluating generated HDL through independent behavioral checks [10]. A high benchmark pass rate does not establish reliability for a new design.
+
+### Use a counterexample to guide the next iteration
 
 **Live demo:** Show a real lint warning or an instructor-prepared example (missing signal assignment). Ask AI to explain possible causes, then manually inspect HDL and waveform. Do not suppress a warning merely to pass a check. Show the iteration loop:
 
@@ -184,11 +222,9 @@ requirements → reference tests → candidate RTL → lint/simulate
                                      synthesize / time / measure
 ```
 
-**Suggested practice:** Create and simulate a majority voter, submit truth table, waveform, artifact/tool version and one failure case. Optional AI log or manual peer comparison. 
-**Exit answers:** A combinational block has no history; a register captures state; simulation does not ensure timing closure. 
-**Extension:** Compare a fixed-function accelerator with a software loop; both implement the same mathematical mapping, but throughput and energy differ.
+### Arithmetic preview: an eight-bit saturating adder
 
-### AI-collaborative engineering: a specification is the authority
+This second example keeps the same workflow but introduces a width issue developed fully in [Week 2](../week_02/). Eight unsigned bits represent 0 through 255. An exact sum may need a ninth bit. **Wraparound** drops that bit; **saturation** clamps the result to 255. For now, follow this input/output contract without assuming prior knowledge of hexadecimal or arithmetic-circuit design.
 
 A strong prompt includes the required bit widths, reset and interface, and explicitly excludes timing delays/initial stimulus in synthesizable code. For example: "Generate an eight-bit unsigned saturating adder; output the exact sum if it fits, otherwise 255; no sequential state; independent verification required." Do not ask for a performance estimate without a target and measured synthesis or implementation reports.
 
@@ -214,6 +250,14 @@ for (int ia=0; ia<256; ia++)
 
 This exhaustive test has 65,536 combinations. It is practical for this small circuit but would be infeasible for a large stateful design. Later we use invariants and test sequences, formal verification, and an independent reference model.
 
+### Practice, reflection and next lecture
+
+**Suggested practice:** Create and simulate a majority voter, submit truth table, waveform, artifact/tool version and one failure case. Optional AI log or manual peer comparison.
+
+**Exit answers:** A combinational block has no history; a register captures state; simulation does not ensure timing closure.
+
+**Extension:** Compare a fixed-function accelerator with a software loop; both implement the same mathematical mapping, but throughput and energy differ.
+
 **Design notebook.** Save specification, candidate, counterexample, correction, test result, and mapped resource report. Distinguish AI suggestions from your verified conclusions. A passing generated test does not prove correctness if it repeats the design's bug.
 
 **Further hands-on resources used in 2026:** [Code: The Hidden Language of Computer Hardware and Software](https://www.codehiddenlanguage.com/), [Nand2Tetris](https://www.nand2tetris.org/), and the [first-week lecture recording](https://www.youtube.com/watch?v=RtppPuw2Thw). The recording is a historical resource; follow the 2027 syllabus for logistics.
@@ -222,10 +266,8 @@ This exhaustive test has 65,536 combinations. It is practical for this small cir
 
 - [10] Liu et al., [VerilogEval (2023)](https://arxiv.org/abs/2309.07544); Pinckney et al., [Revisiting VerilogEval (2025)](https://www.csl.cornell.edu/~cbatten/pdfs/pinckney-revisiting-verilogeval-todaes2025.pdf). Use as case studies of test-based HDL evaluation, not a model leaderboard.
 
-
 *2026 teaching emphasis: Introductory lecture, first FPGA modeling and self-checking testbench, SystemVerilog lecture detour and recommended hands-on resources.*
 
 ---
 
 [All lecture notes](../) · [Spring 2027 course page](../../../../teaching/course_ece260_2027_spring/)
-

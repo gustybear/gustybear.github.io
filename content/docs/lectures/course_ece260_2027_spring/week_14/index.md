@@ -1,6 +1,7 @@
 ---
 draft: false
 title: 'Week 14: Pipelined RISC and hazards'
+subtitle: 'ECE 260: Introduction to Digital Design · Spring 2027'
 date: 2026-12-27
 type: book
 commentable: false
@@ -12,29 +13,42 @@ tags:
 weight: 14
 ---
 
-**ECE260: Introduction to Digital Design · Spring 2027**  
-These lecture notes are the primary handout. Worked examples and optional practice supplement the official zyBooks readings and lab assignments; follow the course page for graded work, deadlines, and exam instructions. This expanded reader incorporates material developed for the 2026 offerings. Figures are original teaching schematics and timing diagrams; HDL examples are instructional and timing estimates are illustrative unless stated otherwise.
+Follow the dated sections during lecture; use the complete RTL and verification examples for demonstrations and study. See the [course-wide guide](../#how-to-use-the-notes) for conventions and the course page for graded work, deadlines and exam scope.
 
 **Apr 12, 14, 16 | Theme:** Overlap work without changing architectural behavior.
 
-**Outcomes:** Draw a five-stage pipeline and cycle chart; distinguish structural/data/control hazards; design forwarding/stall/flush control; compute CPI and branch prediction costs.
+## Connection to the course
+
+**Prerequisite:** Week 13 established instruction semantics, register-file behavior and single-cycle/multicycle datapaths. Each instruction must still produce that same architectural result.
+
+**This week:** Overlap different instructions while carrying their operands, destination IDs, controls and validity through stage registers.
+
+**Next:** Week 15 replaces the simple memory-latency assumption with caches and a hierarchy. Memory stalls will connect processor timing to data movement.
+
+### Learning goals
+
+- Draw a five-stage pipeline and distinguish instruction latency from throughput.
+- Diagnose structural, data and control hazards in a cycle-by-cycle trace.
+- Derive forwarding, load-use stall and branch-flush control.
+- Calculate execution time and CPI under stated memory and branch assumptions.
 
 ## Monday Apr 12 — The five-stage pipeline
 
+### Establish the timing model first
 
-Split instruction into IF(fetch), ID(decode/register reads), EX(ALU/branch in model), MEM(data access), WB(register write). Pipeline registers IF/ID, ID/EX, EX/MEM, MEM/WB hold data, destination register, PC and relevant control/valid. Registers advance simultaneously at clock edges. Even SW and branch flow through a pipeline (many stages unused); valid bits and write controls prevent unintended updates.
-```text
-         1  2  3  4  5  6  7
-ADD      IF ID EX ME WB
-SUB         IF ID EX ME WB
-AND            IF ID EX ME WB
-```
-For N independent instructions and K=5 stages ideal cycles N+4; steady CPI→1, not latency 1 cycle. If unpipelined clock is 10ns and balanced stages 2ns+0.4ns overhead, pipeline period 2.4ns, latency 12ns vs 10ns, throughput ~416.7M instructions/s vs 100M/s. For N=20, 24×2.4=57.6ns vs 200ns, speedup ~3.47. Different memory delays, branch/hazards change results. CPU execution time=instruction count×CPI×clock period; do not optimize one metric at expense of others blindly.
+Use a single-issue, in-order, five-stage teaching machine with one instruction admitted per cycle when unstalled. Instruction and data access use separate ports. Register reads occur in ID; register writes occur in WB. Assume each memory access finishes within its assigned stage and use a defined register-file write/read or WB-to-ID bypass convention when both occur in one cycle.
 
-Structural hazards arise when simultaneous operations need a resource (single instruction/data memory port). Separate ports or caches, or stall arbitration. A pipelined multiply may have latency 3 cycles but II=1. Distinguish latency (waiting for a result) from capacity. 
-**Board:** If data memory stalls 2 extra cycles on 10% of instructions without overlap, additional CPI=.2. Real caches and OoO overlap alter arithmetic.
+An ALU result is available after EX; a loaded value is available after MEM. A conditional branch resolves in EX. These assumptions determine the forwarding, stall and flush counts below. Variable-latency memory or different stage boundaries require different control.
 
-### Pipeline datapath: latency versus throughput
+### Follow the instruction through stages
+
+| Stage | Work |
+|---|---|
+| IF | Fetch the instruction using PC |
+| ID | Decode and read source registers |
+| EX | Perform ALU operation, calculate address or resolve branch |
+| MEM | Access data memory when needed |
+| WB | Select and write the register result when enabled |
 
 ![Five-stage RISC-V pipeline datapath with registers](fig_pipeline.svg)
 
@@ -47,44 +61,49 @@ Structural hazards arise when simultaneous operations need a resource (single in
 | EX/MEM | ALU result/address, store data, rd, memory/WB controls, valid |
 | MEM/WB | ALU result, memory data, rd, WB selection, RegWrite, valid |
 
-Without hazards, a k-stage pipeline processing n instructions takes n+k−1 cycles in the ideal single-issue model. The 2026 example stage delays were 200/150/180/200/120 ps. Sum=850 ps unpipelined; assume 28 ps register overhead per pipelined stage, period=228 ps. Ideal long-stream throughput speedup 850/228=3.73; single instruction latency=5×228=1140 ps, slower than 850 ps. For 10 instructions, 14×228=3192 ps versus 8500 ps, speedup≈2.66. Throughput, not necessarily latency, improves.
+Stage registers advance together at clock edges. Stores and branches can pass through later stages without using them; their valid bits and write controls prevent unintended updates. A bubble is not an instruction that may accidentally write state.
+
+### Worked cycle chart: fill, overlap and drain
 
 ![No-hazard five-stage timing diagram](fig_pipeline_timing.svg)
 
 *Figure 2. Four independent instructions fill, overlap and drain; one finishes each cycle once full. For four instructions, eight cycles total.*
 
-Structural hazard: two instructions need the same limited resource simultaneously, e.g. one single-port memory used for IF and MEM. Use separate instruction/data ports, dual-port memory, or arbitration/stall. A pipeline is not parallel execution of all operations with no dependencies.
+For n independent instructions in a k-stage pipeline, ideal completion takes **n+k−1 cycles**. With k=5, steady-state CPI approaches one, but each instruction still spans five stages.
+
+Using stage delays 200/150/180/200/120 ps and 28 ps register overhead, the pipeline period is max(stage delay)+overhead = **228 ps**. The unpipelined sum is 850 ps. Long-stream throughput improves by 850/228≈3.73, while one instruction's latency becomes 5×228=1140 ps rather than 850 ps. For ten instructions, 14×228=3192 ps versus 8500 ps gives speedup≈2.66.
+
+### Checkpoint: calculate a second configuration
+
+An unpipelined design takes 10 ns/instruction. Balanced pipeline stages take 2 ns plus 0.4 ns overhead, so period=2.4 ns and instruction latency=12 ns. For 20 independent instructions, 24×2.4=57.6 ns versus 200 ns gives speedup≈3.47. Steady throughput is about 416.7 million instructions/s versus 100 million/s.
+
+Use **execution time = instruction count × CPI × clock period**. Improving one factor while worsening another need not improve execution time.
+
+### Structural hazards and resource capacity
+
+A structural hazard occurs when simultaneous operations require the same limited resource, such as a single memory port for both IF and MEM. Separate ports, dual-port memory, or arbitration/stalling can resolve the conflict.
+
+A pipelined multiplier may have three-cycle latency but initiation interval II=1: one result takes three cycles, while new work can start each cycle. If data memory adds two nonoverlapped stall cycles on 10% of instructions, it adds 0.2 to CPI. Real caches and out-of-order execution may overlap delays, so state the model before adding penalties.
 
 ## Wednesday Apr 14 — RAW hazards, bypass and stall logic
 
+### Identify the value each consumer needs
 
-RAW (read-after-write) true dependence: ADD x5,x1,x2 then SUB x6,x5,x3. Without forwarding SUB's reg read may be old. Bypass from EX/MEM result to ALU input if destination matches rs and RegWrite=1 and rd≠0, or MEM/WB result; prioritize latest matching producer (EX/MEM) when valid and data available. Include store-data and branch operand cases in a real design. Forwarding doesn't change program order, just where value is obtained.
-```text
-ADD x5     IF ID EX ME WB
-SUB x6,x5     IF ID EX ME WB
-                       ↑ prior ADD result forwarded into SUB EX
-```
-Load produces data at end of MEM in conventional model; next EX needs it during same cycle, too soon. Insert bubble: freeze PC and IF/ID; inject invalid into ID/EX; older load proceeds. 
-| Instr / cycle | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
-|---|---|---|---|---|---|---|---|
-| LW x5,0(x1) | IF | ID | EX | MEM | WB | | |
-| ADD x6,x5,x2 | | IF | ID | ID(stall) | EX | MEM | WB |
-| Independent following | | | IF* | IF* | ID | EX | MEM |
-| Injected bubble | | | | EX | MEM | WB | |
-IF* indicates fetch/hold or retry in a simple fetch design, not multiple accepted copies. At cycle 5 forward LW data from MEM/WB to ADD EX. Detect loaduse = ID/EX.MemRead && ID/EX.rd≠0 && (source_used_rs1 && rd==IF/ID.rs1 OR source_used_rs2 && rd==IF/ID.rs2). Decode source usage; otherwise immediate bits resembling a source cause unnecessary stalls. Flush priority over stall must be specified for older redirect; hold instructions, clear side effects on bubbles.
+A RAW (read-after-write) dependence means an instruction needs a previous instruction's result. For `ADD x5,x1,x2` followed by `SUB x6,x5,x3`, SUB needs the new x5 in EX before ADD reaches WB. Forward the completed ALU result from EX/MEM instead of using the stale register value saved in ID/EX.
 
-**Exercise:** ADD x4,x1,x2; ADD x4,x4,x3; ADD x5,x4,x0. Last instruction needs most recent x4. If both EX/MEM and MEM/WB match, newer EX/MEM wins (unless result not available, requiring stall).
-WAR and WAW name dependencies generally do not cause hazard in ordinary in-order five-stage with register reads in ID and writes in WB in order; introduced in Week 16 for varied completion/order.
-
-### RAW hazards: forwarding, load-use stall, and store data
-
-For instructions I1 ADD x5,x1,x2 and I2 SUB x6,x5,x3, the consumer needs x5 in EX before I1 reaches WB. Because I1 has already produced the ALU result at the previous EX stage, forward from EX/MEM instead of stale ID/EX operand. A result from an older instruction in MEM/WB is eligible when register matches; if both match, the younger EX/MEM producer takes priority. x0 must never be treated as a producer. For load, EX/MEM contains the effective address, not yet the loaded data: do not forward a load's address as its result.
+An older result in MEM/WB is another source. If both match, EX/MEM is the younger producer and takes priority. Require valid, RegWrite and rd≠0; x0 never supplies a produced value. An EX/MEM load contains an **address**, not loaded data, so that address must not be forwarded as the register result.
 
 ![Bypass paths and load-use interlock](fig_forward.svg)
 
 *Figure 3. Forward result from EX/MEM if it is an available ALU result or from MEM/WB after result selection. Load-use detection freezes PC and IF/ID and inserts an invalid ID/EX bubble; older stages advance.*
 
-Assume 2'b00 selects original register operand, 10 selects EX/MEM ALU result, 01 selects MEM/WB writeback data. "MEM and WB mode 2" refers to control selection, not two architectural instructions. Forwarded B for arithmetic may also be required for store data before the ALUSrc MUX selects immediate; if store data is forwarded in MEM, explicit additional path and hazard rule are needed.
+### RTL reference: forwarding selection
+
+| Select | Source |
+|---|---|
+| 00 | Original ID/EX register operand |
+| 10 | Available EX/MEM ALU result |
+| 01 | MEM/WB selected writeback result |
 
 ```systemverilog
 module fwd_unit(input logic [4:0] ex_rs1,ex_rs2,
@@ -105,7 +124,31 @@ module fwd_unit(input logic [4:0] ex_rs1,ex_rs2,
 endmodule
 ```
 
-The load match deliberately does not select an older MEM/WB producer; a correct interlock prevents this unavailable younger dependency from reaching EX. In a five-stage pipeline with one-cycle data memory, immediate load-use requires one stall. Detect true sources of consumer (ADDI uses rs1, not rs2 bits; SW uses both).
+A matching EX/MEM load deliberately prevents selection of an older MEM/WB value for the same destination. The interlock must keep this unavailable younger dependency from reaching EX. Forwarding changes where a value comes from; it does not change the program's required dependence.
+
+Forwarded B may supply **store data before** the ALUSrc mux selects an immediate for address calculation. Branch comparisons also need current operands. If store data is instead forwarded in MEM, include that additional path and its hazard rule explicitly.
+
+### Worked load-use trace
+
+In the stated timing model, a load produces data at the end of MEM. The immediately following dependent instruction would need it during EX in that same cycle. Insert one bubble: hold PC and IF/ID, invalidate the next ID/EX entry, and let older stages advance.
+
+| Instr / cycle | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|
+| LW x5,0(x1) | IF | ID | EX | MEM | WB | | |
+| ADD x6,x5,x2 | | IF | ID | ID(stall) | EX | MEM | WB |
+| Independent following | | | IF* | IF* | ID | EX | MEM |
+| Injected bubble | | | | EX | MEM | WB | |
+IF* indicates fetch/hold or retry in a simple fetch design, not multiple accepted copies. At cycle 5 forward LW data from MEM/WB to ADD EX. Detect loaduse = ID/EX.MemRead && ID/EX.rd≠0 && (source_used_rs1 && rd==IF/ID.rs1 OR source_used_rs2 && rd==IF/ID.rs2). Decode source usage; otherwise immediate bits resembling a source cause unnecessary stalls. Flush priority over stall must be specified for older redirect; hold instructions, clear side effects on bubbles.
+
+![Load-use timing and dependent store](fig_load_timing.svg)
+
+*Figure 4. LW x5,0(x10) → ADD x6,x5,x7 → SW x6,4(x10). ADD remains in ID while LW finishes MEM; a bubble occupies EX. Forward loaded value from MEM/WB, then ADD result to the store (as supported by the data-path contract).*
+
+With Mem32[100]=8, x7=5 and x10=100, the load produces x5=8, ADD produces x6=13, and SW writes 13 to address 104. Forwarding address 100 as the load result would incorrectly make x6=105. Use this as a concrete failing test.
+
+### RTL reference: load-use interlock and redirect priority
+
+Decode which source fields an instruction actually uses. ADDI uses rs1 but not rs2; immediate bits that resemble rs2 must not cause a false stall. SW uses both a base and store data under this forwarding contract.
 
 ```systemverilog
 assign load_use =
@@ -128,39 +171,60 @@ always_ff @(posedge clk) begin
 end
 ```
 
-This is front-end control excerpt, not a complete CPU; older stage registers advance normally in the simplified model unless another downstream stall changes priority. A valid bit gates side effects. Real memory can take variable latency and must backpressure the whole affected chain.
+This excerpt controls the front end; it is not a complete CPU. Older stage registers advance in the stated one-cycle-memory model. Valid bits gate side effects. A real memory response may take longer, requiring downstream backpressure and an explicit priority between redirects, exceptions and stalls.
 
-![Load-use timing and dependent store](fig_load_timing.svg)
+### Checkpoint: newest producer wins
 
-*Figure 4. LW x5,0(x10) → ADD x6,x5,x7 → SW x6,4(x10). ADD remains in ID while LW finishes MEM; a bubble occupies EX. Forward loaded value from MEM/WB, then ADD result to the store (as supported by the data-path contract).*
+Trace `ADD x4,x1,x2; ADD x4,x4,x3; ADD x5,x4,x0`. Explain which x4 the last instruction needs and why EX/MEM wins a double match unless its result is unavailable.
 
-Trace with Mem32[100]=8, x7=5, x10=100: load result x5=8; ADD sees 8+5=13; store computes 104 and writes 13. If the pipeline mistakenly forwards the effective address 100 as x5, x6 becomes 105, a detectable counterexample. Test same source and destination, double matches, x0, load-to-store, store address dependency, and bubble side effects.
+Test x0, unused source fields, load-to-store data, store-address dependence, branch operands and bubble side effects. WAR and WAW are name dependencies; they do not normally create hazards in this fixed-order five-stage model. Week 16 examines the timing/order changes that make them relevant.
 
 ## Friday Apr 16 — Control hazards, branch prediction and verification
 
+### Redirect and flush only younger work
 
-Assume branch resolved in EX. If predict-not-taken but actual taken, younger IF/ID and ID/EX candidates on wrong path must be invalidated, target PC selected. Do not kill branch or older valid results; wrong-path stores must not write memory. Approx penalty two fetch slots in this simplified 5-stage; depends on design. Branch delay slot is an historical ISA technique, not an architectural delay slot in RV32I [9].
-
-Predictor: static not-taken; 1-bit last outcome; 2-bit saturating counter states SN/WN/WT/ST predict N in first two, T in latter two; increment taken, decrement not-taken, saturate. Starting WT, actual T,T,N,T,N,N gives predictions T,T,T,T,T,T; states ST,ST,WT,ST,WT,WN. There are three correct predictions at positions 1,2,4 →3/6; position 3,5,6 mispredict. Loop branch behavior often benefits hysteresis; aliasing and recovery matter. Branch target buffer stores predicted target, separate from direction logic.
-
-**Performance board:** branch fraction .20, misprediction .08, penalty 2 cycles, nonoverlapping extra CPI=.032; base 1→1.032. Add load-use stalls averaging .10/instruction →1.132 under additive no-overlap assumption. Distinguish branch accuracy from total CPI.
-**AI verification:** give candidate forwarding logic and ask for tests. Humans independently trace dependencies including double match, x0, load-use where a source field is unused, branch flush while younger load/stall exists. Scoreboard compares architectural commits, not internal speculative values; ensure wrong-path store not applied.
-**Suggested practice:** cycle diagrams and a hazard-controller truth table, optionally small provided RTL; score against reference program and report performance counters. 
-**Extension:** deeper pipelines may increase branch penalty and clock/power overhead; superscalar and OoO seek instruction level parallelism.
-
-### Control hazards and branch prediction
-
-A branch changes the next PC. If conditional direction/target is resolved in EX, two younger instructions may already occupy ID and IF. On taken branch (when predicted not-taken), redirect PC and clear both younger valid bits. Older operations remain valid. The branch itself may advance with no memory or register effect. Redirect wins over a stall involving only younger wrong-path instructions. If memory responses or exceptions complicate control, define an explicit priority system.
+When a branch predicted not-taken resolves taken in EX, two younger instructions can occupy ID and IF. Redirect the PC and invalidate those younger instructions. Keep the branch and older results valid. In particular, a wrong-path store must never reach an enabled memory write.
 
 ![EX-stage redirect and two younger flushed instructions](fig_flush.svg)
 
 *Figure 5. Taken branch resolves in EX in cycle 3; younger wrong-path instructions in IF and ID are discarded and target fetch starts next cycle. The precise penalty depends on the implementation.*
 
-A one-bit predictor remembers last outcome and mispredicts first and last iterations of typical taken-loop sequence if interleaved. A two-bit saturating counter uses strongly/weakly not-taken, weakly/strongly taken. Increment on taken, decrement on not-taken, saturate; predict taken in states 2,3. It takes two contrary outcomes to move from a strong prediction to the opposite direction. Branch target buffer caches a target; direction and target are distinct. Prediction is speculative; correctness requires squash/recovery on mismatch.
+This model loses two fetch slots; the penalty depends on where direction and target become known. Redirect wins over a stall that concerns only younger wrong-path instructions. RV32I has no architectural branch delay slot [9]; a delay slot is a different historical ISA choice.
 
-For base CPI=1, 25% loads with 40% immediate-use cause 0.10 stalls/instruction; 20% branches, 10% mispredict rate and two-cycle penalty cause 0.04; estimated CPI=1.14 neglecting overlap and cache misses. At 228 ps average 259.9 ps/instruction. Verify with instruction trace and cycle counter rather than only peak frequency.
+### Predict direction, then recover if wrong
 
-**Simulator exercise:** use Ripes single-cycle and five-stage processor configurations, select a short assembly loop and record architectural results, cycles, forwarded values and bubble/flush positions. Compare disabling forwarding. A functional model and timing model must agree on retired register and memory state, not every intermediate speculative value.
+A static predictor may always choose not-taken. A one-bit predictor remembers the last outcome; a repeatedly entered taken loop can mispredict its exit and the first taken branch on reentry. A branch target buffer predicts the target address; direction and target prediction are distinct tasks.
+
+A two-bit saturating counter uses strongly/weakly not-taken (SN/WN) and weakly/strongly taken (WT/ST). Increment on taken, decrement on not-taken, and saturate at the extremes. SN/WN predict N; WT/ST predict T. Two contrary outcomes move a strong prediction to the opposite direction.
+
+### Worked predictor trace
+
+Start in WT. For actual outcomes T,T,N,T,N,N:
+
+| Step | Prediction | Actual | New state | Correct? |
+|---:|---|---|---|---|
+| 1 | T | T | ST | Yes |
+| 2 | T | T | ST | Yes |
+| 3 | T | N | WT | No |
+| 4 | T | T | ST | Yes |
+| 5 | T | N | WT | No |
+| 6 | T | N | WN | No |
+
+Accuracy is 3/6. Hysteresis helps common loop patterns, but aliasing and recovery still matter. Prediction is speculative: correctness comes from detecting mismatches and squashing wrong-path effects.
+
+### Worked performance estimates
+
+With branch fraction 0.20, misprediction rate 0.08 and penalty two cycles, nonoverlapping extra CPI=0.20×0.08×2=0.032. Add 0.10 load-use stalls/instruction to base CPI=1 for **CPI=1.132**. Branch accuracy and total CPI are different quantities.
+
+For a second configuration, 25% loads with 40% immediate use add 0.10 stalls/instruction. A 20% branch fraction, 10% misprediction and two-cycle penalty add 0.04. CPI=1.14; at 228 ps, average time is about 259.9 ps/instruction. Both estimates ignore overlapping penalties and cache misses.
+
+### Checkpoint: compare architectural commits
+
+In Ripes, run a short assembly loop using single-cycle and five-stage configurations. Record architectural results, cycles, forwarded values and bubble/flush positions; then compare with forwarding disabled.
+
+A scoreboard compares committed register and memory state with a reference program, not every speculative internal value. Trace a redirect coinciding with a younger load-use stall and verify that wrong-path stores cannot write. AI-proposed control or tests need these independent counterexamples.
+
+Deeper pipelines can raise branch penalties and clock/power overhead. Week 16 develops superscalar and out-of-order execution as ways to exploit instruction-level parallelism after the memory-hierarchy foundation in Week 15.
 
 ## References and further reading
 
@@ -172,4 +236,3 @@ For base CPI=1, 25% loads with 40% immediate-use cause 0.10 stalls/instruction; 
 ---
 
 [All lecture notes](../) · [Spring 2027 course page](../../../../teaching/course_ece260_2027_spring/)
-

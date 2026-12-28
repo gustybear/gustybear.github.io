@@ -93,7 +93,13 @@ The course grade uses the following weights.[^grading-note]
 
 Compute the quiz average from each quiz's percentage score. A missing quiz submission counts as zero; if there are multiple submissions for a quiz, use the highest score. Thus, zyBooks participation and in-person quizzes each contribute 2.5% of the final course grade.
 
-The five categories above total 100%, matching Fall 2026. Each announced extra-credit seminar adds **2.5 percentage points** to the final course grade, separate from this 100% breakdown.
+The five categories above total 100%, matching Fall 2026.
+
+## Seminar Attendance Bonus {#seminar-bonus}
+
+Attend an instructor-announced eligible seminar to earn **2.5 percentage points added to your final course grade per seminar**. This bonus is separate from the regular 100% grading breakdown.
+
+For example, a final course score of 78% becomes 80.5% after one eligible seminar, or 83% after two. Eligible seminars and the attendance-recording instructions will be announced in class or through course announcements.
 
 ## Cutoffs
 
@@ -145,7 +151,7 @@ Topics, assignment deadlines, and midterm dates below are tentative. Midterm for
 | Week 11 (3/26) | **NO INSTRUCTION — Kūhiō Day and Good Friday** | -- | -- |
 | Week 12 (3/29, 3/31) | [RTL Optimization and ASIC Physical Implementation][handout 12 url] | -- | -- |
 | Week 12 (4/2) | **Midterm II (tentative)** | Format and instructions TBD | TBD |
-| Week 13 (4/5, 4/7, 4/9) | [RISC-V Processor Datapath and Control][handout 13 url] | [Read/HW 11][read 11 url] | 4/11, 11:59 p.m. |
+| Week 13 (4/5, 4/7, 4/9) | [RISC-V Datapath/Control and Arm AArch64 Comparison][handout 13 url] | [Read/HW 11][read 11 url] | 4/11, 11:59 p.m. |
 | Week 14 (4/12, 4/14, 4/16) | [Pipelined Processors, Hazards and Branch Prediction][handout 14 url] | [Read/HW 12][read 12 url] | 4/18, 11:59 p.m. |
 | Week 15 (4/19, 4/21, 4/23) | [Memory Technologies, Cache and Data Movement][handout 15 url] | [Read/HW 13][read 13 url] | 4/25, 11:59 p.m. |
 | Week 16 (4/26, 4/28, 4/30) | [Out-of-Order Processors, Multicore and AI Accelerators][handout 16 url] | [Read/HW 14][read 14 url] | 5/2, 11:59 p.m. |
@@ -178,6 +184,22 @@ Both sections meet on Tuesdays and follow the same laboratory schedule. Labs beg
 | Week 15 (4/20) | [Sequential System Design using ASM Charts][lab video 10 url] | [Vlab 10][vlab10 url] | 4/25, 11:59 p.m. |
 | Week 16 (4/27) | Lab Completion / Catch-up | -- | -- |
 | Week 17 (5/4) | Lab Completion / Catch-up | -- | 5/4, 11:59 p.m. |
+
+# Optional Reading: Chips, Computing and AI {#optional-reading}
+
+These books connect the course to the people, companies and decisions shaping computing. All three won the Financial Times Business Book of the Year award. They are optional industry and societal background; technical work continues to use the lecture notes, assigned textbook sections and labs.
+
+## Chip War — Chris Miller (2022)
+
+[*Chip War: The Fight for the World’s Most Critical Technology*](https://www.simonandschuster.com/books/Chip-War/Chris-Miller/9781982172008) connects semiconductor manufacturing with global supply chains and strategic competition. Start here for context alongside **Week 3’s devices and foundries** and **Week 12’s chip implementation**. [2022 FT award confirmation](https://www.simonandschuster.co.uk/books/Chip-War/Chris-Miller/9781398504110).
+
+## The Thinking Machine — Stephen Witt (2025)
+
+[*The Thinking Machine: Jensen Huang, Nvidia, and the World’s Most Coveted Microchip*](https://www.penguinrandomhouse.com/books/757558/the-thinking-machine-by-stephen-witt/) follows Nvidia’s development and its role in AI computing. Pair it with **Weeks 13–16’s processors, memory and parallelism** to connect hardware choices with the industry around them. [2025 FT award announcement](https://www.ft.com/content/ee20e718-eb1e-4eb9-aeaf-275b90153a56).
+
+## Supremacy — Parmy Olson (2024)
+
+[*Supremacy: AI, ChatGPT, and the Race That Will Change the World*](https://academic.macmillan.com/academictrade/9781250337740/supremacy/) examines the competition behind generative AI. Read it alongside **Week 12’s AI-assisted engineering** and **Weeks 16–17’s AI systems** to discuss incentives, oversight and responsible use. [2024 FT award coverage](https://www.ft.com/content/c19b3120-aae5-443a-a594-48d7543daa6b).
 
 [^grading-note]: The grading breakdown is subject to change at the discretion of the instructor and in accordance with the University grading system and policies.
 
