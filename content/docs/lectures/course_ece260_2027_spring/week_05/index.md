@@ -1,6 +1,7 @@
 ---
 draft: false
 title: 'Week 05: Combinational design and hierarchical systems'
+subtitle: 'ECE 260: Introduction to Digital Design · Spring 2027'
 date: 2026-12-27
 type: book
 commentable: false
@@ -12,45 +13,31 @@ tags:
 weight: 5
 ---
 
-**ECE260: Introduction to Digital Design · Spring 2027**  
-These lecture notes are the primary handout. Worked examples and optional practice supplement the official zyBooks readings and lab assignments; follow the course page for graded work, deadlines, and exam instructions. This expanded reader incorporates material developed for the 2026 offerings. Figures are original teaching schematics and timing diagrams; HDL examples are instructional and timing estimates are illustrative unless stated otherwise.
+Follow the dated sections during lecture; use the complete RTL and verification examples for demonstrations and study. See the [course-wide guide](../#how-to-use-the-notes) for conventions and the course page for graded work, deadlines and exam scope.
 
 **Feb 8, 10, 12 | Theme:** Build scalable functions from reusable, verified blocks.
 
-**Outcomes:** Design encoders/decoders, MUX/DEMUX, comparators, LUT/ROM/PLA; use hierarchy and parameters; explain logic depth, fanout and validity; build test plans.
+## Connection to the course
+
+- **Bring forward:** Week 4 supplied Boolean expressions, complete truth tables and equivalence checks.
+- **This week:** Compose small verified blocks into selection, arbitration and multi-output systems with explicit priority and validity.
+- **Next connection:** [Week 6](../week_06/) adds arithmetic to these routing blocks; later state machines make arbitration and interfaces remember past events.
+
+### Learning goals
+
+- Design decoders, priority encoders, MUX trees and magnitude comparators with defined invalid and tie behavior.
+- Build hierarchical, parameterized RTL and distinguish source-code structure from mapped hardware cost.
+- Combine selection and qualification logic, then test the entire interface contract.
 
 ## Monday Feb 8 — Encoders, decoders, priority and arbitration
 
-
-A decoder converts binary index into one-hot output (with enable). For 2→4, y0=E¬a¬b, y1=E¬ab, y2=Ea¬b, y3=Eab. Demux routes a data input through the selected output. An ordinary one-hot encoder assumes at most one asserted input. A priority encoder must define which input wins with multiple requests. A separate valid flag distinguishes “no input” from index 0.
-
-**Board: 4→2 priority (D3 highest).**
-| D3 D2 D1 D0 | valid | code |
-|---|---:|---|
-| 1--- | 1 | 11 |
-| 01-- | 1 | 10 |
-| 001- | 1 | 01 |
-| 0001 | 1 | 00 |
-| 0000 | 0 | 00 |
-Here '-' means low-priority inputs do not affect the selected result. Build a 16→4 using 4 groups of 4. Each group produces valid and local index. Encode group valids→upper 2 bits; mux winning group's local index→lower 2. If D12 and D3 high, group3 wins, local code00, output 1100 (12). Balanced hierarchy enables parallel local encoders; group valid/selection and final mux add delay. Physical routing matters.
-
-```systemverilog
-module pri4(input logic [3:0] d, output logic [1:0] idx,
-            output logic valid);
-  always_comb begin
-    valid = |d;
-    idx = 2'b00;
-    if (d[3]) idx = 2'd3;
-    else if (d[2]) idx = 2'd2;
-    else if (d[1]) idx = 2'd1;
-  end
-endmodule
-```
-Compare fixed priority with round-robin fairness: the latter requires state from past grants, so the arbitration policy may be sequential. Correct grant property: grant is one-hot or zero, request for granted bit asserted, higher priority never ignored.
-
-### Encoders, decoders and priority networks
+### Decoders and encoders have different input contracts
 
 A decoder expands n input bits to 2^n distinct one-hot outputs. For a 2→4 decoder with enable E, d0=E~a~b, d1=E~ab, d2=Ea~b, d3=Eab. One input code selects exactly one line when enabled; this is how address decoding, register selection and instruction field decoding become hardware. An encoder performs the reverse mapping when inputs are one-hot. If multiple request lines can be asserted, the input contract changes: a priority encoder reports the highest-priority asserted line.
+
+A demultiplexer routes one data input to the selected output; other outputs take their specified inactive level. A decoder can be viewed as this operation with an enable/data input. A plain encoder assumes at most one asserted input; a priority encoder handles simultaneous requests according to an explicit policy.
+
+### Four-input priority encoder: specify priority and validity
 
 | Requests r3 r2 r1 r0 | valid | 2-bit index |
 |---|---:|---|
@@ -61,6 +48,12 @@ A decoder expands n input bits to 2^n distinct one-hot outputs. For a 2→4 deco
 | 0000 | 0 | 00 (defined default) |
 
 Here x in a table means either binary value, not an instruction to drive a simulation unknown. With a fixed highest-index priority, valid=OR of all r. Index bit1=r3+r2, index bit0=r3+~r2·r1. Notice that r3 wins when both r3 and r2 are high.
+
+### Hierarchy: compose four local encoders
+
+Build a 16→4 priority encoder from four 4→2 local encoders. Each group supplies a valid bit and local index. A second encoder chooses the winning group; a MUX selects that group’s local index. Concatenate group index and local index.
+
+If request bits 12 and 3 are high, group 3 wins with local index 0, producing `1100` (12). If there are no requests, valid=0 distinguishes that case from a legitimate grant of index 0.
 
 ```systemverilog
 module pencode4(input logic [3:0] r,
@@ -91,9 +84,9 @@ endmodule
 
 *Figure 1. Four local encoders produce valid and local index, then the upper encoder finds the winning group. The select MUX retrieves the corresponding local index; group and local indices concatenate.*
 
-For 16'h2490, asserted bits include 13,10,7,4; group valid=1110, winning group=3 and local index=1, result 13. Compare the linear priority chain with hierarchical structure: parallel local encoders plus top selection may shorten depth but introduce routing. Fixed-priority arbitration can starve low-priority sources; round-robin needs state and will return in Week 8.
+For 16'h2490, asserted bits include 13,10,7,4; group valid=1110, winning group=3 and local index=1, result 13. Compare the linear priority chain with hierarchical structure: parallel local encoders plus top selection may shorten depth but introduce routing. Fixed-priority arbitration can starve low-priority sources; round-robin needs the state-machine techniques introduced in Week 8.
 
-### From priority index to an actual arbiter
+### From a priority index to a grant and data path
 
 Four devices produce data words d0…d3 and request bits r. Use a priority encoder, decoder to generate one-hot grants, and a four-input data MUX. Gate grants with downstream acceptance. Never grant two devices, and if there is no valid request, ensure no data is considered valid.
 
@@ -119,18 +112,23 @@ endmodule
 
 This is a combinational arbitration demonstration, not a stall-stable streaming interface: if requests change while ready=0, data may change. To satisfy ready/valid's stability rule under backpressure, lock the winning request until accepted or use buffering. This distinction is part of real interface design.
 
+Fixed priority can starve low-priority sources. Round-robin fairness needs state from past grants, so its policy is sequential. For this combinational example, check that grant is one-hot or zero, that a granted request is asserted, and that no higher-priority request was ignored.
+
 ## Wednesday Feb 10 — MUX trees, comparators and data routing
 
+### MUX trees and logic depth
 
-MUX is data selection, not arithmetic; y=(~s&a)|(s&b). A 16:1 binary tree needs 15 two-input muxes and 4 levels with select bits assigned on successive levels. 32:1 requires 31 and 5. Data width W replicates the logic per bit (sharing select). A one-hot select AND/OR tree can trade encoder overhead for different depth/area. Actual FPGA mapping may use LUTs and dedicated mux resources.
+A MUX routes selected data; it does not perform arithmetic. For a 2→1 MUX, `y=(~s&a)|(s&b)`, equivalent to `y=s?b:a` for one-bit binary inputs.
 
-For unsigned one-bit comparator define g=a¬b, e=¬(a XOR b), l=¬ab. Combine upper and lower groups: EQ=e_hi·e_lo, GT=g_hi + e_hi·g_lo, LT=l_hi+e_hi·l_lo. Most significant unequal bit decides. For 4'b1001 vs 0111, uppermost difference makes GT=1 regardless of smaller bits. Signed ordering is different: 1001(−7)<0111(+7). Teach hardware interpretation explicitly.
+Build a 4→1 MUX from three 2→1 blocks. The first level selects d0/d1 and d2/d3 with s0; the second selects a pair with s1. Every level uses a different select bit.
 
-**Design exercise:** A four-antenna RSSI sampler receives four signed 8-bit values; choose highest reading and index, tie→lowest index. Draw 2 pairwise comparators + muxes, then one final comparator + mux. Reference inputs [−10,−5,−5,−20]→−5,index1. Distinguish signed comparator from unsigned for a mix of positive and negative data. Add tests [−128,0,127,−1]→127,index2 and all equal→index0. Tie-breaking must be specified and propagated.
+| Selection size | 2→1 cells per data bit | Logic levels |
+|---|---:|---:|
+| 4→1 | 3 | 2 |
+| 16→1 | 15 | 4 |
+| 32→1 | 31 | 5 |
 
-### Multiplexers and scalable selection trees
-
-A MUX routes selected input to a single output; a demultiplexer routes a single input to one selected output (with other outputs forced inactive according to the interface). Build a 4-to-1 MUX using three 2-to-1 blocks. The first level chooses (d0,d1) and (d2,d3) based on s0; the second chooses the pair using s1. A 16→1 binary tree uses 15 2→1 cells and depth 4. For 32→1, depth 5 and 31 cells. For W-bit words, conceptual one-bit MUX count scales with W.
+For W-bit words, data logic scales with W while select signals are shared. A one-hot AND/OR selector trades encoding overhead for a different depth/area structure. FPGA tools may use LUTs and dedicated MUX resources; inspect the mapped result.
 
 ![Balanced eight-to-one multiplexer](fig_mux.svg)
 
@@ -159,9 +157,17 @@ endmodule
 
 The recursion elaborates a finite circuit. There is no runtime recursion or dynamic allocation. A direct indexed part select `din[sel*W +: W]` may synthesize similarly; compare target reports.
 
-#### Magnitude comparator and priority of significance
+### Magnitude comparison starts at the most significant difference
 
-For unsigned A,B, most significant unequal bit determines GT/LT. Let E_i=~(A_i XOR B_i), G_i=A_i & ~B_i. Then EQ=E3E2E1E0 and GT=G3+E3G2+E3E2G1+E3E2E1G0. LT=~(EQ+GT) for known binary inputs. A signed comparison instead distinguishes opposite signs first, then applies unsigned comparison when signs match.
+For one unsigned bit, define g=a¬b, e=¬(a XOR b), and l=¬ab. Combine upper and lower groups as:
+
+- EQ = e_hi·e_lo.
+- GT = g_hi + e_hi·g_lo.
+- LT = l_hi + e_hi·l_lo.
+
+The most significant unequal bit decides. Unsigned `1001` > `0111`, but signed −7 < +7. Signed comparison checks opposite signs first, then uses unsigned comparison when the signs match.
+
+For unsigned A,B, most significant unequal bit determines GT/LT. Let E_i=~(A_i XOR B_i), G_i=A_i & ~B_i. Then EQ=E3E2E1E0 and GT=G3+E3G2+E3E2G1+E3E2E1G0. LT=~(EQ+GT) for known binary inputs.
 
 ```systemverilog
 module cmp4(input logic [3:0] a,b,output logic gt,eq,lt);
@@ -177,19 +183,19 @@ endmodule
 
 Example A=1011, B=1001: E3=E2=1 then bit1 decides A>B, despite bit0 matching. Test all 16×16 combinations against numeric comparison.
 
+### Selection exercise: maximum RSSI with a tie rule
+
+**Design exercise:** A four-antenna RSSI sampler receives four signed 8-bit values; choose highest reading and index, tie→lowest index. Draw 2 pairwise comparators + muxes, then one final comparator + mux. Reference inputs [−10,−5,−5,−20]→−5,index1. Distinguish signed comparator from unsigned for a mix of positive and negative data. Add tests [−128,0,127,−1]→127,index2 and all equal→index0. Tie-breaking must be specified and propagated.
+
 ## Friday Feb 12 — Multi-output circuits and RTL implementation styles
 
+### One specification, several implementation styles
 
 Design two control outputs for a sensor: alarm = valid AND (hot OR wet); sample = valid AND NOT busy. Factor shared valid; draw gates. For 4-input ROM with 2 outputs, 16×2=32 bits; specify address [valid hot wet busy]. At 1010: valid1 hot0 wet1 busy0→alarm1/sample1. At 1111→1/0. At 0110→0/0. ROM all 16 addressed entries specify deterministic behavior. A PLA uses terms valid·hot, valid·wet, valid·¬busy. Different target trade-off in logic/BRAM/LUTs.
 
 Model structural (instantiated gates/modules), dataflow (assign), behavioral combinational (always_comb with defaults plus if/case). All can infer equivalent hardware; language style does not guarantee mapping. Avoid incomplete assignments (latch inference), wildcard cases masking unknown inputs, and unspecified tie behavior. A self-checking TB stores expected numeric behavior independent of DUT.
 
-**AI exercise:** ask for 16-input priority encoder and 16→1 mux candidate. Require explicit highest priority, no requests behavior, output widths, synthesizability and no inferred storage. Start directed test (all zero, all one, each one-hot, group-boundary requests), then all 65,536 encoder inputs if practical. Independent algorithm scans requests from lowest to highest, updating index (last set wins); do not copy candidate logic as reference. Compare tree vs flattened source after synthesis with same target/constraints.
-
-**Suggested practice:** hierarchical priority encoder or maximum-selector; include tie-case contract, reference model, observed counterexample (or intentionally injected mutation), synthesized resources and logic levels.
-**Extension:** content-addressable lookup and priority encoding appear in cache TLBs, packet lookup and issue-queue selection. Actual CAM uses more than an encoder.
-
-### Multi-output systems: seven-segment display and channel monitoring
+### Worked decoder: seven-segment display
 
 Define a seven-segment active-high pattern {a,b,c,d,e,f,g}, with a the top horizontal segment and g the middle. Valid BCD 0 displays all except g, i.e. 1111110. An invalid digit blanks the display. On common-anode boards invert these signals if board documentation specifies active-low outputs.
 
@@ -208,18 +214,28 @@ module bcd7(input logic [3:0] d, output logic [6:0] seg);
 endmodule
 ```
 
+### Integrated channel monitoring: state the alarm policy
+
 ![Channel qualification and shared data path](fig_channel.svg)
 
 *Figure 3. An integrated design combines a request mask, priority encoder, data MUX, magnitude comparator and alert qualifying logic. Each output has a clear contract.*
 
-A practical design problem inspired by 2026's integrated-device review: four 8-bit sensors share a threshold alarm. Each provides valid and data. Choose the highest-index valid source, compare its selected unsigned data to a programmable threshold, and report both which source was chosen and whether it triggered. For req=0101 with d2=200, d0=251 and T=220, source 2 wins but alert=0; the required priority is not "any channel exceeds threshold." If the specification instead means the latter, compare all sensors in parallel and reduce the qualified alarm bits. These two architectures are not equivalent.
+Four eight-bit sensors each supply valid and data. Choose the highest-index valid source, compare its selected **unsigned** data with a threshold, and report the chosen source and strict greater-than alarm.
+
+For req=0101, d2=200, d0=251 and T=220, source 2 wins and alert=0. This is different from “any valid channel exceeds the threshold.” The latter policy compares all sensors in parallel and reduces their qualified alarms. A counterexample makes the architectural difference visible.
 
 **Self-checking test plan.** Test all 16 request masks, including no requests and every simultaneous-request combination. Test data=T−1, T, T+1, 0 and 255; define strict greater-than. For each granted source verify that the selected data corresponds to the encoder index and that grant is one-hot or zero. A good AI-generated design exercise is to ask for both policies, then find a counterexample showing the difference.
 
+### Practice, independent checking and extensions
+
+**AI exercise:** ask for 16-input priority encoder and 16→1 mux candidate. Require explicit highest priority, no requests behavior, output widths, synthesizability and no inferred storage. Start directed test (all zero, all one, each one-hot, group-boundary requests), then all 65,536 encoder inputs if practical. Independent algorithm scans requests from lowest to highest, updating index (last set wins); do not copy candidate logic as reference. Compare tree vs flattened source after synthesis with same target/constraints.
+
+**Suggested practice:** hierarchical priority encoder or maximum-selector; include tie-case contract, reference model, observed counterexample (or intentionally injected mutation), synthesized resources and logic levels.
+
+**Extension:** content-addressable lookup and priority encoding appear in cache TLBs, packet lookup and issue-queue selection. Actual CAM uses more than an encoder.
 
 *2026 teaching emphasis: Encoders, priority encoders, MUX/DEMUX, comparators and integrated device-design practice.*
 
 ---
 
 [All lecture notes](../) · [Spring 2027 course page](../../../../teaching/course_ece260_2027_spring/)
-

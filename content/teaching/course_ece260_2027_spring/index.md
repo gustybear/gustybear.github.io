@@ -3,7 +3,7 @@ title: "ECE260: Introduction to Digital Design"
 
 subtitle: "Spring, 2027"
 
-summary: "ECE260 is the introductory course on digital circuit synthesis, focusing on the design and implementation of combinational logic, sequential logic, and basic central processor (van Neumann/Princeton architecture) through Verilog HDL and FPGA. Pre: 160 or 110 or ICS 111 or consent."
+summary: "Digital design from specification, number systems, CMOS and Boolean logic through arithmetic circuits, sequential logic, timing, FSMs, interfaces and verified RTL; then RISC-V and Arm architectures, pipelining, memory systems, out-of-order and multicore processors, and AI accelerators. Verilog/FPGA laboratories and an integrating capstone connect the design layers."
 
 date: 2026-12-21T00:00:00-10:00
 featured: false
@@ -45,7 +45,30 @@ links:
 ---
 
 # Executive Summary
-This course explores the foundation of digital circuit design, starting from Boolean algebra, through combinational and sequential logic, to finite state machines and basic central processing units (CPUs) under von Neumann architecture. The associated laboratory segment introduces modern digital design techniques, e.g., Verilog hardware description language (HDL) and field-programmable gate array (FPGA), to model, implement, and test the aforementioned digital circuits. Pre: 160 or 110 or ICS 111 or consent.
+
+ECE 260 develops a connected view of digital hardware: represent information, build circuits, coordinate state and data, then organize complete computing systems. The final third extends the classical digital-design foundation into modern processor and AI accelerator architecture.
+
+## Logic and arithmetic foundations
+
+We begin with specifications, hardware abstraction and verification, then develop number systems, signed arithmetic, fixed-point representation and quantization. Topics include transistors, CMOS gates and modern foundry technology; Boolean algebra, minimization, hazards and equivalence; and hierarchical combinational design using multiplexers, encoders, comparators, adders and arithmetic/logic units (ALUs).
+
+## State, timing and RTL systems
+
+We study latches, flip-flops, clocks, setup/hold timing, reset and metastability; finite state machines (FSMs), algorithmic state machines (ASMs) and high-level state machines; registers, counters, serial links, SPI and clock-domain crossing. These lead to controller/datapath design, streaming interfaces, ready/valid flow control, FIFOs and memory, followed by RTL optimization, power/performance/area trade-offs and practical FPGA/ASIC implementation.
+
+## Processors, memory and advanced architecture
+
+RISC-V introduces instruction-set architecture, single-cycle and multicycle datapaths, control and memory-mapped accelerator interfaces. An Arm AArch64 comparison shows how the same hardware reasoning transfers to another ISA. We then cover pipelining, hazards, forwarding and flushing; memory technologies, caches, locality and bandwidth; and out-of-order execution, dependencies, register renaming and in-order retirement.
+
+The advanced sequence continues with multicore systems, hardware multithreading/SMT, cache coherence and synchronization, SIMD/SIMT and GPUs, and AI accelerators, systolic arrays and dataflow. Students connect these concepts to arithmetic precision, data movement and system throughput.
+
+## Integration and learning approach
+
+The EdgeDot-4 capstone compares serial and parallel dot-product hardware under one specification, bringing together signed widths, state/control, latency, initiation interval, backpressure and independent verification. AI-assisted design and verification are paired with explicit specifications and independent checks throughout the course.
+
+The associated laboratories use Verilog HDL and FPGAs to model, implement and test digital circuits. Optional books connect the technical material to the semiconductor and AI industries; announced eligible seminars provide additional context and the [seminar attendance bonus](#seminar-bonus).
+
+**Prerequisites:** 160 or 110 or ICS 111 or consent.
 
 # Logistics {#logistics}
 
@@ -93,7 +116,13 @@ The course grade uses the following weights.[^grading-note]
 
 Compute the quiz average from each quiz's percentage score. A missing quiz submission counts as zero; if there are multiple submissions for a quiz, use the highest score. Thus, zyBooks participation and in-person quizzes each contribute 2.5% of the final course grade.
 
-The five categories above total 100%, matching Fall 2026. Each announced extra-credit seminar adds **2.5 percentage points** to the final course grade, separate from this 100% breakdown.
+The five categories above total 100%, matching Fall 2026.
+
+## Seminar Attendance Bonus {#seminar-bonus}
+
+Attend an instructor-announced eligible seminar to earn **2.5 percentage points added to your final course grade per seminar**. This bonus is separate from the regular 100% grading breakdown.
+
+For example, a final course score of 78% becomes 80.5% after one eligible seminar, or 83% after two. Eligible seminars and the attendance-recording instructions will be announced in class or through course announcements.
 
 ## Cutoffs
 
@@ -145,7 +174,7 @@ Topics, assignment deadlines, and midterm dates below are tentative. Midterm for
 | Week 11 (3/26) | **NO INSTRUCTION — Kūhiō Day and Good Friday** | -- | -- |
 | Week 12 (3/29, 3/31) | [RTL Optimization and ASIC Physical Implementation][handout 12 url] | -- | -- |
 | Week 12 (4/2) | **Midterm II (tentative)** | Format and instructions TBD | TBD |
-| Week 13 (4/5, 4/7, 4/9) | [RISC-V Processor Datapath and Control][handout 13 url] | [Read/HW 11][read 11 url] | 4/11, 11:59 p.m. |
+| Week 13 (4/5, 4/7, 4/9) | [RISC-V Datapath/Control and Arm AArch64 Comparison][handout 13 url] | [Read/HW 11][read 11 url] | 4/11, 11:59 p.m. |
 | Week 14 (4/12, 4/14, 4/16) | [Pipelined Processors, Hazards and Branch Prediction][handout 14 url] | [Read/HW 12][read 12 url] | 4/18, 11:59 p.m. |
 | Week 15 (4/19, 4/21, 4/23) | [Memory Technologies, Cache and Data Movement][handout 15 url] | [Read/HW 13][read 13 url] | 4/25, 11:59 p.m. |
 | Week 16 (4/26, 4/28, 4/30) | [Out-of-Order Processors, Multicore and AI Accelerators][handout 16 url] | [Read/HW 14][read 14 url] | 5/2, 11:59 p.m. |
@@ -178,6 +207,26 @@ Both sections meet on Tuesdays and follow the same laboratory schedule. Labs beg
 | Week 15 (4/20) | [Sequential System Design using ASM Charts][lab video 10 url] | [Vlab 10][vlab10 url] | 4/25, 11:59 p.m. |
 | Week 16 (4/27) | Lab Completion / Catch-up | -- | -- |
 | Week 17 (5/4) | Lab Completion / Catch-up | -- | 5/4, 11:59 p.m. |
+
+# Optional Reading: Chips, Computing and AI {#optional-reading}
+
+These books connect the course to the people, companies and decisions shaping computing. These selections have been recognized by the Financial Times; the individual entries identify the award or reading-list recognition. They are optional industry and societal background; technical work continues to use the lecture notes, assigned textbook sections and labs.
+
+## Chip War — Chris Miller (2022)
+
+[*Chip War: The Fight for the World’s Most Critical Technology*](https://www.simonandschuster.com/books/Chip-War/Chris-Miller/9781982172008) connects semiconductor manufacturing with global supply chains and strategic competition. Start here for context alongside **Week 3’s devices and foundries** and **Week 12’s chip implementation**. [2022 FT award confirmation](https://www.simonandschuster.co.uk/books/Chip-War/Chris-Miller/9781398504110).
+
+## The Everything Blueprint — James Ashton (2023) {#everything-blueprint}
+
+[*The Everything Blueprint: The Microchip Design that Changed the World*](https://www.hachette.co.uk/titles/james-ashton-2/the-everything-blueprint/9781529394054/) tells the story of **Arm**, its chip-design business and its role in the computing industry. A **Financial Times Best Summer Book of 2023**, it is the closest companion to **Week 13’s RISC-V/Arm comparison** and **Week 16’s processor systems**. Use it for the company and industry context alongside the technical AArch64 notes.
+
+## The Thinking Machine — Stephen Witt (2025)
+
+[*The Thinking Machine: Jensen Huang, Nvidia, and the World’s Most Coveted Microchip*](https://www.penguinrandomhouse.com/books/757558/the-thinking-machine-by-stephen-witt/) follows Nvidia’s development and its role in AI computing. Pair it with **Weeks 13–16’s processors, memory and parallelism** to connect hardware choices with the industry around them. [2025 FT award announcement](https://www.ft.com/content/ee20e718-eb1e-4eb9-aeaf-275b90153a56).
+
+## Supremacy — Parmy Olson (2024)
+
+[*Supremacy: AI, ChatGPT, and the Race That Will Change the World*](https://academic.macmillan.com/academictrade/9781250337740/supremacy/) examines the competition behind generative AI. Read it alongside **Week 12’s AI-assisted engineering** and **Weeks 16–17’s AI systems** to discuss incentives, oversight and responsible use. [2024 FT award coverage](https://www.ft.com/content/c19b3120-aae5-443a-a594-48d7543daa6b).
 
 [^grading-note]: The grading breakdown is subject to change at the discretion of the instructor and in accordance with the University grading system and policies.
 

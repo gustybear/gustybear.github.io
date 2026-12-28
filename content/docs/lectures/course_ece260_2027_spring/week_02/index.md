@@ -1,6 +1,7 @@
 ---
 draft: false
 title: 'Week 02: Number systems, arithmetic and quantization'
+subtitle: 'ECE 260: Introduction to Digital Design · Spring 2027'
 date: 2026-12-27
 type: book
 commentable: false
@@ -12,33 +13,46 @@ tags:
 weight: 2
 ---
 
-**ECE260: Introduction to Digital Design · Spring 2027**  
-These lecture notes are the primary handout. Worked examples and optional practice supplement the official zyBooks readings and lab assignments; follow the course page for graded work, deadlines, and exam instructions. This expanded reader incorporates material developed for the 2026 offerings. Figures are original teaching schematics and timing diagrams; HDL examples are instructional and timing estimates are illustrative unless stated otherwise.
+Follow the dated sections during lecture; use the complete RTL and verification examples for demonstrations and study. See the [course-wide guide](../#how-to-use-the-notes) for conventions and the course page for graded work, deadlines and exam scope.
 
 **Jan 20, 22 (Jan 18 holiday) | Theme:** Bits have no meaning until a representation is defined.
 
-**Outcomes:** Convert binary/hex/decimal; explain two's complement and overflow; extend and truncate; compute fixed-point values and accumulation width; explain AI inference precision without assuming all models use it.
+## Connection to the course
+
+- **Bring forward:** Week 1 established truth tables, concurrent RTL and the need to specify bit widths.
+- **This week:** Give the same bit pattern an explicit numeric meaning, then preserve that meaning through arithmetic, scaling and HDL operations.
+- **Next connection:** The width rules return in [Week 6 arithmetic circuits](../week_06/) and the dot-product system later in the course. Week 3 connects the logic abstraction to transistors.
+
+### Learning goals
+
+- Convert binary, hexadecimal and decimal values; distinguish signed overflow from unsigned carry.
+- Extend, truncate, round and saturate values according to an explicit representation.
+- Compute fixed-point products and safe accumulation widths, and explain what low precision changes in AI arithmetic.
 
 ## Wednesday Jan 20 — Binary, hexadecimal, signed arithmetic
 
-
-Write unsigned value U=Σ(b_i·2^i). Binary 10110110 = 128+32+16+4+2 = 182 = 0xB6. Hex groups four bits; 0x3A = 58. N bits have 2^N codes. Unsigned range 0…2^N−1. Two's complement signed value S=−b_(N−1)·2^(N−1)+Σ(lower bits·2^i), range −2^(N−1)…2^(N−1)−1. Thus the same 0xB6 interpreted signed 8-bit is 182−256=−74. To negate 18: 00010010→11101101+1=11101110 (−18). Most-negative signed number cannot be negated in the same width without overflow.
-
-**Board:** 4-bit 0111 + 0011 = 1010. Unsigned 7+3=10, no carry out; signed 7+3 should be 10 but 1010 means −6, so signed overflow. 1100+0101=1_0001: unsigned 12+5=17, carry; signed −4+5=1, no overflow. Carry and overflow are different. For addition, signed overflow occurs when same-sign operands yield opposite-sign result. In subtraction a−b, overflow occurs when signs differ and result sign differs from a.
-
-Show zero extension: 8'b11110000 → 16'h00F0 = 240. Sign extension → 16'hFFF0 = −16. Truncation reduces modulo 2^n; saturation instead limits to representable range. Explain sized literals and casting. A common AI-generated bug is to assign an N-bit intermediate before widening, losing the carry.
-
-```systemverilog
-logic [7:0] a, b;
-logic [8:0] total;
-assign total = {1'b0,a} + {1'b0,b};
-```
-
-**Quick check:** 0x80 as signed 8-bit = −128; unsigned =128. 8-bit 0xFF + 1 wraps to 0. Require students distinguish target width from mathematical result.
-
-### Numbers are interpretations of bit patterns
+### Place value and conversion
 
 A positional number in radix r is the sum of each digit times its power of r. For example, binary 101101.101 is 32+8+4+1+1/2+1/8 = 45.625. Hexadecimal groups four bits per digit; 1101 0110 is 0xD6. Convert decimal 173 by successive division by 2 (remainders read backward) to 10101101, or by division by 16 to 0xAD.
+
+For unsigned bits, `U = Σ(i=0…N−1) b[i] × 2^i`. For example, `10110110` is 128+32+16+4+2 = 182 = `0xB6`; `0x3A` is 3×16+10 = 58. The prefix `0x` denotes hexadecimal.
+
+To convert decimal 173 to hexadecimal, divide until the quotient is zero and read remainders upward:
+
+| Division | Quotient | Remainder |
+|---|---:|---:|
+| 173 ÷ 16 | 10 | 13 = D |
+| 10 ÷ 16 | 0 | 10 = A |
+
+Thus 173 = `0xAD` = `1010 1101`. Division by 2 uses the same remainder method for binary. To convert back, add the weights of the 1 bits.
+
+### Signed and unsigned interpretations
+
+N bits have `2^N` codes. Unsigned interpretation gives the range 0 through `2^N-1`. In two’s complement the most significant bit has negative weight:
+
+`S = −b[N−1] × 2^(N−1) + Σ(i=0…N−2) b[i] × 2^i`.
+
+The signed range is `-2^(N-1)` through `2^(N-1)-1`. Thus `0xB6` as signed eight-bit data is 182−256 = −74. The bits have not changed; their interpretation has.
 
 ![Bit pattern, weights and interpretations](fig_numbers.svg)
 
@@ -53,7 +67,11 @@ A positional number in radix r is the sum of each digit times its power of r. Fo
 
 Two's complement uses the negative weight of the MSB. Evaluate the actual bit weights, not just the apparent sign. To negate 42 = 00101010, complement and add one → 11010110. Negating 0x80 in eight bits returns 0x80 because +128 does not fit.
 
-#### Worked arithmetic: carry is not overflow
+To negate 18 in eight bits, complement `00010010` and add one: `11101101 + 1 = 11101110` (−18). Perform the complement and addition within the chosen width; signed interpretation determines the resulting value.
+
+### Worked arithmetic: carry is not overflow
+
+For four-bit addition, `0111 + 0011 = 1010`. Unsigned 7+3=10 fits and has no carry-out. Signed 7+3 overflows because `1010` represents −6. Conversely, `1100 + 0101 = 1_0001`: unsigned 12+5 needs a carry, while signed −4+5=1 does not overflow.
 
 | A | B | 8-bit result | Carry out | Signed overflow |
 |---|---|---|---:|---:|
@@ -64,7 +82,9 @@ Two's complement uses the negative weight of the MSB. Evaluate the actual bit we
 
 Addition wraps modulo 256 if the result is truncated. Signed overflow occurs when both inputs have the same sign and the result has a different sign. The carry-out reflects *unsigned* range; for subtraction by A+~B+1, carry-out=1 indicates no unsigned borrow.
 
-Subtraction 5−9 in eight bits: 00000101 + 11110111 = 11111100 = −4 signed, 252 unsigned. For sign extension, copy the sign into all new high bits: 8'hD6 becomes 16'hFFD6; zero extension becomes 16'h00D6.
+Subtraction 5−9 in eight bits: `00000101 + 11110111 = 11111100` = −4 signed, 252 unsigned.
+
+For subtraction A−B, signed overflow occurs when the operand signs differ and the result sign differs from A. Carry-out and signed overflow answer different questions.
 
 ```systemverilog
 module arithmetic_flags(input logic [7:0] a,b,
@@ -75,7 +95,23 @@ module arithmetic_flags(input logic [7:0] a,b,
 endmodule
 ```
 
-### Verilog vector operators from 2026 lectures
+### Extension, truncation and literal widths
+
+Copy the sign into every new high bit when sign-extending. For example, `8'hD6` becomes `16'hFFD6`; zero extension instead gives `16'h00D6`.
+
+Zero extension preserves an unsigned value: `8'b11110000` becomes `16'h00F0` = 240. Sign extension preserves a signed value: the same eight bits interpreted as −16 become `16'hFFF0`.
+
+Truncation reduces the encoded integer modulo `2^n`; saturation limits it to the chosen representable range. Widen **before** computing if all result bits must be preserved. Assigning a narrow intermediate and widening afterward cannot recover a lost carry.
+
+```systemverilog
+logic [7:0] a, b;
+logic [8:0] total;
+assign total = {1'b0,a} + {1'b0,b};
+```
+
+**Quick check:** 0x80 as signed 8-bit = −128; unsigned =128. 8-bit 0xFF + 1 wraps to 0. Require students distinguish target width from mathematical result.
+
+### SystemVerilog vector operations
 
 Use `logic [7:0]` for bits, `logic signed [7:0]` when a signed arithmetic interpretation is needed. A part-select or concatenation can be unsigned even when its source is signed; use explicit casts or signed intermediate variables. Avoid relying on unsized literal width. `>>` shifts in zeros, `>>>` replicates the sign only if the left operand is signed.
 
@@ -93,23 +129,19 @@ Use `logic [7:0]` for bits, `logic signed [7:0]` when a signed arithmetic interp
 
 ## Friday Jan 22 — Fixed point, rounding and AI arithmetic
 
+### Define the fixed-point scale
 
-For today's signed 8-bit fixed-point format, define 4 fractional bits explicitly, value = signed integer/16. Range −8…7.9375, step 0.0625. This is a chosen format, not a universal Q naming convention. 2.375 is 38 = 0x26. −1.5 is −24 = 0xE8. Multiplying raw integers yields a signed 16-bit product with 8 fractional bits: 38×(−24)=−912, or −3.5625. Divide by 16 (rounding policy) before storing again with 4 fractional bits: raw −57 exactly. Non-exact examples require round-to-nearest or truncation; arithmetic shift of negative rounds toward negative infinity, not toward zero.
+Let signed W-bit raw integer R represent `R/2^F`. With W=8 and F=4, the step is 0.0625 and the range is −8 through 7.9375. This definition avoids ambiguity in Q-format naming. For example, `0xEC` has raw value −20, hence represents −1.25.
 
-**Quantization example:** Use scale s=0.1, zero point 0; q=clip(round(x/s),−128,127), x_hat=s·q. x=0.26→3→0.3 (error +0.04). x=20→127→12.7 (saturation). A real neural network needs calibration or training and accuracy testing; smaller formats are not automatically equivalent. Contrast INT8 arithmetic with FP16/BF16/FP8/FP4 (exponent/fraction dynamic range). FP4 is not four-bit integer, and vendor tensor operations may accumulate at another precision [12].
+Adding values of the same scale requires a widened raw sum. Multiplying two eight-bit raw values produces a signed 16-bit result with eight fractional bits. Returning to four fractional bits requires rescaling and an explicit rounding policy.
 
-**Design problem:** Four signed INT8 products summed into one exact signed dot product. A product covers −16256 to 16384, requires 16 signed bits. Worst positive sum =4×16384=65536; signed 17-bit max=65535, so **18 bits** are required for all inputs. Worst negative sum −65024. Sign-extend products to 18 bits before adding. Compare 4 parallel multipliers/adder tree versus 1 MAC reused four cycles; defer architectural details to weeks 6 and 15.
+### Worked products and rounding
 
-**AI-collaborative verification:** Ask for signed dot-product candidates. Tests: all pairs (−128,−128)→65536; all (−128,127)→−65024; all zeros→0; mixed signed pairs (2,−3), (−4,5), (1,1), (3,2) → −19. Verify with Python integer math and an explicit two's complement conversion. Students must catch silent truncation and signedness errors even when happy-path tests pass.
+For 2.375 × (−1.5), the raw operands are 38 (`0x26`) and −24 (`0xE8`). Their product is −912 at F=8, representing −3.5625. Rescaling by 16 gives raw −57 at F=4 exactly.
 
-**Suggested practice:** Convert input switch patterns; build 8-bit unsigned adder + carry and signed-overflow LED; run 0x7F+1, 0xFF+1, 0x80+0x80, 0+0; do a fixed-point reference calculation.
-**Extension:** Gray code encodes consecutive counts so adjacent values differ in one bit; introduce Gray conversion later for CDC, not as ordinary arithmetic.
+For 1.5 × (−0.75), the raw operands are 24 and −12. Their product is −288 (`16'hFEE0`) at F=8. Rescaling gives raw −18 at F=4, representing −1.125.
 
-### Fixed-point arithmetic is integer hardware plus an agreed scale
-
-Use the convention that a signed W-bit raw value R represents R/2^F. For W=8 and F=4 the step is 0.0625 and range is −8 to 7.9375. The pattern 0xEC has raw value −20, hence −1.25. Adding two values of the same scale requires a widened sum; multiplying two raw values produces a 16-bit signed product with eight fractional bits. To return to F=4, shift four bits with a specified rounding rule. An arithmetic right shift rounds negative values toward negative infinity; truncation toward zero differs.
-
-Example: 1.5 (raw 24) × (−0.75) (raw −12) = raw −288 at F=8, represented by 16'hFEE0; after shifting by 4 the raw value is −18, or −1.125. For 0.1, raw 1.6 rounds to 2, representing 0.125. With nearest rounding, error ≤ 0.5 LSB before clipping.
+An arithmetic right shift of a negative signed value rounds toward negative infinity, which differs from truncation toward zero. Nearest rounding is another policy: 0.1 has ideal raw value 1.6, rounded to 2, so it is represented by 0.125. Nearest-rounding error is at most half an LSB before clipping.
 
 ![Fixed point multiplication and requantization](fig_quant.svg)
 
@@ -131,7 +163,27 @@ endmodule
 
 Test negative fractional products, extreme range, zero, maximum positive, and values whose scaled product exceeds +127 or falls below −128. Saturation is a contract, not an automatic property of Verilog arithmetic.
 
-AI inferencing often stores data and weights in compact formats, multiplies them, then accumulates into a wider value. For four signed 8-bit terms, each product is signed 16 bits; an 18-bit signed accumulator safely represents all sums of four. For asymmetric quantization with scale s and zero point z, real x≈s(q−z), so zero point must be taken into account. Low-precision arithmetic saves storage/bandwidth, but quantization errors and saturation must be evaluated on the workload. Distinguish integer INT8 from floating-point formats; a four-bit format is not automatically a signed fixed-point integer.
+### Quantization in AI arithmetic
+
+With scale s=0.1 and zero point 0, use `q = clip(round(x/s), −128, 127)` and reconstructed value `x_hat = s·q`. Then x=0.26 maps to 3 and reconstructs as 0.3 (error +0.04); x=20 saturates at 127 and reconstructs as 12.7.
+
+For asymmetric quantization, `x≈ s(q-z)`, so the zero point z must be included. Compact formats can reduce storage and bandwidth, but require calibration or training and workload accuracy tests. Saturation and quantization error must be measured.
+
+INT8 is an integer format. FP16, BF16, FP8 and FP4 use exponent/fraction representations with different range and precision; FP4 is not a four-bit integer. Vendor tensor operations can accumulate in a different precision [12].
+
+### EdgeDot-4: exact width for four signed products
+
+**EdgeDot-4** is our recurring example: sum four products of signed eight-bit inputs. One product ranges from −16256 to 16384 and needs 16 signed bits. Four products range from −65024 to +65536. Seventeen signed bits stop at +65535, so the exact result needs **18 signed bits**.
+
+Sign-extend each product to 18 bits before addition. Four parallel multipliers and an adder tree can implement the sum; one multiplier/accumulator can be reused over four cycles. Week 6 develops the arithmetic structures, and later lectures add storage and scheduling.
+
+**AI-collaborative verification:** Ask for signed dot-product candidates. Tests: all pairs (−128,−128)→65536; all (−128,127)→−65024; all zeros→0; mixed signed pairs (2,−3), (−4,5), (1,1), (3,2) → −19. Verify with Python integer math and an explicit two's complement conversion. Students must catch silent truncation and signedness errors even when happy-path tests pass.
+
+### Practice and checks
+
+**Suggested practice:** Convert input switch patterns; build 8-bit unsigned adder + carry and signed-overflow LED; run 0x7F+1, 0xFF+1, 0x80+0x80, 0+0; do a fixed-point reference calculation.
+
+**Extension:** Gray code encodes consecutive counts so adjacent values differ in one bit; introduce Gray conversion later for CDC, not as ordinary arithmetic.
 
 **Practice.** For eight unsigned 12-bit ADC samples, maximum sum 8×4095=32760, needing 15 bits. For a power-of-two count the floored mean is a right shift by three; use wider arithmetic before shifting.
 
@@ -139,10 +191,8 @@ AI inferencing often stores data and weights in compact formats, multiplies them
 
 - [12] NVIDIA, [Blackwell architecture technical overview](https://resources.nvidia.com/en-us-blackwell-architecture/blackwell-architecture-technical-brief?ncid=no-ncid); [Tensor Cores](https://www.nvidia.com/en-us/data-center/tensor-cores/). Use as a real product case study without requiring hardware or relying on unverified 2027 specifications.
 
-
 *2026 teaching emphasis: Arithmetic conversion and bit widths, SV vector operations, signed arithmetic and number-system labs.*
 
 ---
 
 [All lecture notes](../) · [Spring 2027 course page](../../../../teaching/course_ece260_2027_spring/)
-
