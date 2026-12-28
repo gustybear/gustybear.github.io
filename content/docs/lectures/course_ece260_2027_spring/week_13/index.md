@@ -278,6 +278,8 @@ Compare architectural register/memory state after each instruction with an indep
 - [20] Arm instruction references: [LDR (immediate)](https://support.arm.com/documentation/100069/0607/A64-Data-Transfer-Instructions/LDR--immediate-?lang=en) and [CMP (immediate)](https://support.arm.com/documentation/100076/0100/A64-Instruction-Set-Reference/A64-General-Instructions/CMP--immediate-?lang=en).
 
 
+**Optional industry reading:** James Ashton’s [*The Everything Blueprint*](../../../../teaching/course_ece260_2027_spring/#everything-blueprint) gives the Arm company story behind this week’s architectural comparison.
+
 *2026 teaching emphasis: November single-cycle/multicycle RISC-V lectures and instruction/datapath traces.*
 
 ---

@@ -187,11 +187,15 @@ Both sections meet on Tuesdays and follow the same laboratory schedule. Labs beg
 
 # Optional Reading: Chips, Computing and AI {#optional-reading}
 
-These books connect the course to the people, companies and decisions shaping computing. All three won the Financial Times Business Book of the Year award. They are optional industry and societal background; technical work continues to use the lecture notes, assigned textbook sections and labs.
+These books connect the course to the people, companies and decisions shaping computing. These selections have been recognized by the Financial Times; the individual entries identify the award or reading-list recognition. They are optional industry and societal background; technical work continues to use the lecture notes, assigned textbook sections and labs.
 
 ## Chip War — Chris Miller (2022)
 
 [*Chip War: The Fight for the World’s Most Critical Technology*](https://www.simonandschuster.com/books/Chip-War/Chris-Miller/9781982172008) connects semiconductor manufacturing with global supply chains and strategic competition. Start here for context alongside **Week 3’s devices and foundries** and **Week 12’s chip implementation**. [2022 FT award confirmation](https://www.simonandschuster.co.uk/books/Chip-War/Chris-Miller/9781398504110).
+
+## The Everything Blueprint — James Ashton (2023) {#everything-blueprint}
+
+[*The Everything Blueprint: The Microchip Design that Changed the World*](https://www.hachette.co.uk/titles/james-ashton-2/the-everything-blueprint/9781529394054/) tells the story of **Arm**, its chip-design business and its role in the computing industry. A **Financial Times Best Summer Book of 2023**, it is the closest companion to **Week 13’s RISC-V/Arm comparison** and **Week 16’s processor systems**. Use it for the company and industry context alongside the technical AArch64 notes.
 
 ## The Thinking Machine — Stephen Witt (2025)
 

@@ -63,7 +63,7 @@ Week 8 introduces the small counter and shift-register operations needed for its
 
 ## Optional broader reading
 
-For the industry story behind the hardware, see the [recommended books on chips, computing and AI](../../../teaching/course_ece260_2027_spring/#optional-reading). Start with Chris Miller’s *Chip War*, then Stephen Witt’s *The Thinking Machine*; Parmy Olson’s *Supremacy* adds AI industry context. These optional readings connect to the technical lectures without adding homework.
+For the industry story behind the hardware, see the [recommended books on chips, computing and AI](../../../teaching/course_ece260_2027_spring/#optional-reading). Start with Chris Miller’s *Chip War*; James Ashton’s *The Everything Blueprint* focuses on Arm, Stephen Witt’s *The Thinking Machine* on Nvidia, and Parmy Olson’s *Supremacy* on the AI industry. These optional readings connect to the technical lectures without adding homework.
 
 ## Conventions used across the notes
 
