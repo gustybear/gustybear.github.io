@@ -3,7 +3,7 @@ title: "ECE260: Introduction to Digital Design"
 
 subtitle: "Spring, 2027"
 
-summary: "ECE260 is the introductory course on digital circuit synthesis, focusing on the design and implementation of combinational logic, sequential logic, and basic central processor (van Neumann/Princeton architecture) through Verilog HDL and FPGA. Pre: 160 or 110 or ICS 111 or consent."
+summary: "Digital design from specification, number systems, CMOS and Boolean logic through arithmetic circuits, sequential logic, timing, FSMs, interfaces and verified RTL; then RISC-V and Arm architectures, pipelining, memory systems, out-of-order and multicore processors, and AI accelerators. Verilog/FPGA laboratories and an integrating capstone connect the design layers."
 
 date: 2026-12-21T00:00:00-10:00
 featured: false
@@ -45,7 +45,30 @@ links:
 ---
 
 # Executive Summary
-This course explores the foundation of digital circuit design, starting from Boolean algebra, through combinational and sequential logic, to finite state machines and basic central processing units (CPUs) under von Neumann architecture. The associated laboratory segment introduces modern digital design techniques, e.g., Verilog hardware description language (HDL) and field-programmable gate array (FPGA), to model, implement, and test the aforementioned digital circuits. Pre: 160 or 110 or ICS 111 or consent.
+
+ECE 260 develops a connected view of digital hardware: represent information, build circuits, coordinate state and data, then organize complete computing systems. The final third extends the classical digital-design foundation into modern processor and AI accelerator architecture.
+
+## Logic and arithmetic foundations
+
+We begin with specifications, hardware abstraction and verification, then develop number systems, signed arithmetic, fixed-point representation and quantization. Topics include transistors, CMOS gates and modern foundry technology; Boolean algebra, minimization, hazards and equivalence; and hierarchical combinational design using multiplexers, encoders, comparators, adders and arithmetic/logic units (ALUs).
+
+## State, timing and RTL systems
+
+We study latches, flip-flops, clocks, setup/hold timing, reset and metastability; finite state machines (FSMs), algorithmic state machines (ASMs) and high-level state machines; registers, counters, serial links, SPI and clock-domain crossing. These lead to controller/datapath design, streaming interfaces, ready/valid flow control, FIFOs and memory, followed by RTL optimization, power/performance/area trade-offs and practical FPGA/ASIC implementation.
+
+## Processors, memory and advanced architecture
+
+RISC-V introduces instruction-set architecture, single-cycle and multicycle datapaths, control and memory-mapped accelerator interfaces. An Arm AArch64 comparison shows how the same hardware reasoning transfers to another ISA. We then cover pipelining, hazards, forwarding and flushing; memory technologies, caches, locality and bandwidth; and out-of-order execution, dependencies, register renaming and in-order retirement.
+
+The advanced sequence continues with multicore systems, hardware multithreading/SMT, cache coherence and synchronization, SIMD/SIMT and GPUs, and AI accelerators, systolic arrays and dataflow. Students connect these concepts to arithmetic precision, data movement and system throughput.
+
+## Integration and learning approach
+
+The EdgeDot-4 capstone compares serial and parallel dot-product hardware under one specification, bringing together signed widths, state/control, latency, initiation interval, backpressure and independent verification. AI-assisted design and verification are paired with explicit specifications and independent checks throughout the course.
+
+The associated laboratories use Verilog HDL and FPGAs to model, implement and test digital circuits. Optional books connect the technical material to the semiconductor and AI industries; announced eligible seminars provide additional context and the [seminar attendance bonus](#seminar-bonus).
+
+**Prerequisites:** 160 or 110 or ICS 111 or consent.
 
 # Logistics {#logistics}
 
