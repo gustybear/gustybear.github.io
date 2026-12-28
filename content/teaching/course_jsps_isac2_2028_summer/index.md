@@ -1,26 +1,26 @@
 ---
-title: "ISAC 2.0 — Proposed JSPS Summer 2027 Mini-Course"
-subtext: "Summer 2027 (proposed) · Osaka University · Eight weeks · Acceptance pending"
-summary: "Proposed for a summer 2027 JSPS visit at Osaka University: eight weeks on Edge & IoT, AI, Quantum, and Chips through OpenISAC. Acceptance pending."
+title: "ISAC 2.0 — Proposed JSPS Summer 2028 Mini-Course"
+subtext: "Summer 2028 (proposed) · Osaka University · Eight weeks"
+summary: "Proposed for a summer 2028 JSPS visit at Osaka University: eight weeks on Edge & IoT, AI, Quantum, and Chips through OpenISAC."
 date: 2026-12-20
 featured: false
-draft: true
+draft: false
 authors:
   - Yao Zheng
 image:
-  filename: featured.jpg
-  filename_top: featured.jpg
+  filename: featured.png
+  filename_top: featured.png
   fit: cover
   focal_point: Center
-  alt: "Osaka Castle and skyline with ISAC 2.0, JSPS Mini-Course, Osaka University, Summer 2027, in a minimalist green-and-ivory design."
+  alt: "Osaka Castle and skyline with ISAC 2.0, JSPS Mini-Course, Osaka University, Summer 2028, in a minimalist green-and-ivory design."
 tags:
   - integrated sensing and communication
   - OpenISAC
   - proposed course
-  - summer 2027
+  - summer 2028
 ---
 
-> **Proposed for summer 2027 — acceptance pending.** This mini-course is planned for a proposed JSPS summer visit at **Osaka University**. The JSPS visit has not yet been accepted. Exact dates, meeting times, and participation arrangements remain to be confirmed.
+> **Proposed for summer 2028.** This eight-week mini-course is planned for a proposed JSPS summer visit at **Osaka University**, subject to JSPS selection and host arrangements. Exact dates, meeting times, and participation arrangements remain to be confirmed.
 
 # Course overview
 
@@ -73,9 +73,9 @@ This is a proposed research mini-course. Formal enrollment, academic credit, and
 
 # OpenISAC resources
 
-- [OpenISAC hub and experimental lab](https://openisac.github.io/#lab)
-- [OpenISAC-Edge repository](https://github.com/OpenISAC-Edge/OpenISAC-Edge)
+- [OpenISAC hub](https://openisac.github.io/)
+- [OpenISAC-Edge project website](https://openisac-edge.github.io/)
 - [OpenISAC-AI and the ISAC² workshop](/isac2-2027/)
 - [OpenISAC-Quantum and the QEMI workshop](/qemi-2027/)
 
-The experimental lab currently contains placeholders for OCUDU-CSI and RIS control. Course notes, datasets, slides, and any recordings will be linked here as they become available.
+Course notes, datasets, slides, and any recordings will be linked here as they become available.
