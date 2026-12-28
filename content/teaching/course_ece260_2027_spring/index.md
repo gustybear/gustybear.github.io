@@ -118,36 +118,38 @@ Each threshold is the minimum final course percentage required for that grade.
 
 # Schedule
 
-The lecture sequence follows the Spring 2026 course plan, and the laboratory sequence follows Fall 2026, adjusted to the [Spring 2027 academic calendar](https://manoa.hawaii.edu/registrar/academic-calendar/spring-2027/). Instruction begins January 11 and ends May 5. There is no instruction on January 18, February 15, March 15–19 (spring recess), or March 26 (Kūhiō Day and Good Friday).
+The lecture sequence retains the classical digital-design foundations and expands them with modern semiconductor implementation, AI-collaborative RTL/verification, and processor/AI accelerator architecture. The laboratory sequence follows Fall 2026, adjusted to the [Spring 2027 academic calendar](https://manoa.hawaii.edu/registrar/academic-calendar/spring-2027/). Instruction begins January 11 and ends May 5. There is no instruction on January 18, February 15, March 15–19 (spring recess), or March 26 (Kūhiō Day and Good Friday).
 
 Topics, assignment deadlines, and midterm dates below are tentative. Midterm format and submission instructions will be announced in class. All deadlines are in HST.
 
 ## Lecture
 
+**Lecture handouts:** The linked weekly [lecture notes][lecture notes index] replace slide handouts. They contain worked examples, HDL, suggested practice, and modern extensions. zyBooks reading/homework and laboratory deadlines are unchanged; textbook assignments may revisit material introduced in an earlier lecture.
+
 | TIME | TOPICS | READING/HW/EXAM | DEADLINE |
 | --- | --- | --- | --- |
-| Week 1 (1/11, 1/13, 1/15) | Course Logistics and Introduction | [Read/HW 01][read 01 url] | 1/17, 11:59 p.m. |
+| Week 1 (1/11, 1/13, 1/15) | [Digital Design and AI-Collaborative Engineering][handout 01 url] | [Read/HW 01][read 01 url] | 1/17, 11:59 p.m. |
 | Week 2 (1/18) | **NO INSTRUCTION — Martin Luther King Jr. Day** | -- | -- |
-| Week 2 (1/20, 1/22) | Number Systems | [Read/HW 02][read 02 url] | 1/24, 11:59 p.m. |
-| Week 3 (1/25, 1/27, 1/29) | Combinational Logic: Switches, Transistors, Logic Gates | [Read/HW 03][read 03 url] | 1/31, 11:59 p.m. |
-| Week 4 (2/1, 2/3, 2/5) | Combinational Logic: Boolean Algebra | [Read/HW 04][read 04 url] | 2/7, 11:59 p.m. |
-| Week 5 (2/8, 2/10, 2/12) | Combinational Logic: Design Process, More Gates | [Read/HW 05][read 05 url] | 2/14, 11:59 p.m. |
+| Week 2 (1/20, 1/22) | [Number Systems, Arithmetic and Quantization][handout 02 url] | [Read/HW 02][read 02 url] | 1/24, 11:59 p.m. |
+| Week 3 (1/25, 1/27, 1/29) | [Logic Gates, CMOS and Modern Foundry Technology][handout 03 url] | [Read/HW 03][read 03 url] | 1/31, 11:59 p.m. |
+| Week 4 (2/1, 2/3, 2/5) | [Boolean Algebra, Minimization and Equivalence][handout 04 url] | [Read/HW 04][read 04 url] | 2/7, 11:59 p.m. |
+| Week 5 (2/8, 2/10, 2/12) | [Combinational Building Blocks and Hierarchical Design][handout 05 url] | [Read/HW 05][read 05 url] | 2/14, 11:59 p.m. |
 | Week 6 (2/15) | **NO INSTRUCTION — Presidents’ Day** | -- | -- |
-| Week 6 (2/17, 2/19) | Encoder, Priority Encoder, Decoder | [Read/HW 06][read 06 url] | 2/21, 11:59 p.m. |
-| Week 7 (2/22, 2/24) | Arithmetic Logic Unit; Midterm I Review | -- | -- |
+| Week 6 (2/17, 2/19) | [Arithmetic Circuits, ALU and Midterm I Review][handout 06 url] | [Read/HW 06][read 06 url] | 2/21, 11:59 p.m. |
+| Week 7 (2/22, 2/24) | [Sequential Logic: Clocks, Latches, Flip-Flops and Timing][handout 07 url] | -- | -- |
 | Week 7 (2/26) | **Midterm I (tentative)** | Format and instructions TBD | TBD |
-| Week 8 (3/1, 3/3, 3/5) | Sequential Logic: Clocks, Latches, and Flip-Flops | [Read/HW 07][read 07 url] | 3/7, 11:59 p.m. |
-| Week 9 (3/8, 3/10, 3/12) | Sequential Logic: Finite State Machines | [Read/HW 08][read 08 url] | 3/14, 11:59 p.m. |
+| Week 8 (3/1, 3/3, 3/5) | [Finite State Machines and Protocol Control][handout 08 url] | [Read/HW 07][read 07 url] | 3/7, 11:59 p.m. |
+| Week 9 (3/8, 3/10, 3/12) | [Registers, Counters, Shifters, SPI and Synchronization][handout 09 url] | [Read/HW 08][read 08 url] | 3/14, 11:59 p.m. |
 | Week 10 (3/15–3/19) | **SPRING RECESS — No instruction** | -- | -- |
-| Week 11 (3/22, 3/24) | Sequential Logic: Registers, Counters, Shifters, Arithmetic | [Read/HW 09][read 09 url] | 3/28, 11:59 p.m. |
+| Week 11 (3/22, 3/24) | [RTL Datapaths, FIFO and Midterm II Review][handout 11 url] | [Read/HW 09][read 09 url] | 3/28, 11:59 p.m. |
 | Week 11 (3/26) | **NO INSTRUCTION — Kūhiō Day and Good Friday** | -- | -- |
-| Week 12 (3/29, 3/31) | Sequential Datapath and Simple Processor Architecture; Midterm II Review | -- | -- |
+| Week 12 (3/29, 3/31) | [RTL Optimization and ASIC Physical Implementation][handout 12 url] | -- | -- |
 | Week 12 (4/2) | **Midterm II (tentative)** | Format and instructions TBD | TBD |
-| Week 13 (4/5, 4/7, 4/9) | Register-Transfer Level Design | [Read/HW 11][read 11 url] | 4/11, 11:59 p.m. |
-| Week 14 (4/12, 4/14, 4/16) | Register Memory Components and FIFO | [Read/HW 12][read 12 url] | 4/18, 11:59 p.m. |
-| Week 15 (4/19, 4/21, 4/23) | Optimizations and Tradeoffs | [Read/HW 13][read 13 url] | 4/25, 11:59 p.m. |
-| Week 16 (4/26, 4/28, 4/30) | Physical Implementation on ICs | [Read/HW 14][read 14 url] | 5/2, 11:59 p.m. |
-| Week 17 (5/3, 5/5) | Programmable Processors; Final Review | [Read/HW 15][read 15 url] | 5/9, 11:59 p.m. |
+| Week 13 (4/5, 4/7, 4/9) | [RISC-V Processor Datapath and Control][handout 13 url] | [Read/HW 11][read 11 url] | 4/11, 11:59 p.m. |
+| Week 14 (4/12, 4/14, 4/16) | [Pipelined Processors, Hazards and Branch Prediction][handout 14 url] | [Read/HW 12][read 12 url] | 4/18, 11:59 p.m. |
+| Week 15 (4/19, 4/21, 4/23) | [Memory Technologies, Cache and Data Movement][handout 15 url] | [Read/HW 13][read 13 url] | 4/25, 11:59 p.m. |
+| Week 16 (4/26, 4/28, 4/30) | [Out-of-Order Processors, Multicore and AI Accelerators][handout 16 url] | [Read/HW 14][read 14 url] | 5/2, 11:59 p.m. |
+| Week 17 (5/3, 5/5) | [Accelerator Integration and Final Review][handout 17 url] | [Read/HW 15][read 15 url] | 5/9, 11:59 p.m. |
 | Study Period (5/6–5/7) | **Study Period — No instruction** | -- | -- |
 | Finals (5/14) | **Friday, 9:45–11:45 a.m. — Final Exam** | Room TBD | 5/14, 11:45 a.m. |
 
@@ -225,3 +227,23 @@ Both sections meet on Tuesdays and follow the same laboratory schedule. Labs beg
 [lab video 08 url]: https://youtu.be/frvdQcka0x0
 [lab video 09 url]: https://youtu.be/xhgT7T8U130
 [lab video 10 url]: https://youtu.be/4Fg3OoCjEho
+
+
+[handout urls]: # (handout urls)
+[lecture notes index]: ../../docs/lectures/course_ece260_2027_spring/
+[handout 01 url]: ../../docs/lectures/course_ece260_2027_spring/week_01/
+[handout 02 url]: ../../docs/lectures/course_ece260_2027_spring/week_02/
+[handout 03 url]: ../../docs/lectures/course_ece260_2027_spring/week_03/
+[handout 04 url]: ../../docs/lectures/course_ece260_2027_spring/week_04/
+[handout 05 url]: ../../docs/lectures/course_ece260_2027_spring/week_05/
+[handout 06 url]: ../../docs/lectures/course_ece260_2027_spring/week_06/
+[handout 07 url]: ../../docs/lectures/course_ece260_2027_spring/week_07/
+[handout 08 url]: ../../docs/lectures/course_ece260_2027_spring/week_08/
+[handout 09 url]: ../../docs/lectures/course_ece260_2027_spring/week_09/
+[handout 11 url]: ../../docs/lectures/course_ece260_2027_spring/week_11/
+[handout 12 url]: ../../docs/lectures/course_ece260_2027_spring/week_12/
+[handout 13 url]: ../../docs/lectures/course_ece260_2027_spring/week_13/
+[handout 14 url]: ../../docs/lectures/course_ece260_2027_spring/week_14/
+[handout 15 url]: ../../docs/lectures/course_ece260_2027_spring/week_15/
+[handout 16 url]: ../../docs/lectures/course_ece260_2027_spring/week_16/
+[handout 17 url]: ../../docs/lectures/course_ece260_2027_spring/week_17/
