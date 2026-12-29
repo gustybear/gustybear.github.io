@@ -1,0 +1,58 @@
+{{/* The native blox-plugin-reveal renderer and shortcodes are provided by the
+  pinned module. This site shell self-hosts its runtime and retains page dates.
+*/}}
+<!doctype html>
+<html lang="{{ site.LanguageCode | default "en-us" }}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content="Hugo Blox Reveal 1.2.1" />
+    <meta name="slide-runtime" content="reveal-5.0.4" />
+    <link rel="canonical" href="{{ .Permalink }}" />
+    <meta
+      property="article:modified_time"
+      content="{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}"
+    />
+    <title>{{ .Title }} | {{ site.Title }}</title>
+    <link
+      rel="icon"
+      type="image/png"
+      href="{{ (partial "blox-core/functions/get_icon" 32).RelPermalink }}"
+    />
+    {{ $reveal := "vendor/reveal/5.0.4/" | relURL }}
+    <link rel="stylesheet" href="{{ $reveal }}dist/reset.css" />
+    <link rel="stylesheet" href="{{ $reveal }}dist/reveal.css" />
+    {{ if ne (.Param "slides.theme" | default "white") "white" }}
+      {{ errorf "Self-hosted classroom slides currently provide the white theme: %s" .File.Path }}
+    {{ end }}
+    <link rel="stylesheet" href="{{ $reveal }}dist/theme/white.css" />
+    {{ $highlight := .Param "slides.highlight_style" | default "github-light" }}
+    {{ $highlightCSS := resources.Get (printf "css/libs/chroma/%s.css" $highlight) }}
+    {{ if not $highlightCSS }}
+      {{ errorf "Unknown slide syntax highlighting style %s" $highlight }}
+    {{ end }}
+    <link rel="stylesheet" href="{{ ($highlightCSS | minify).RelPermalink }}" />
+    {{ $customCSS := resources.Get "css/reveal_custom.css" | minify }}
+    <link rel="stylesheet" href="{{ $customCSS.RelPermalink }}" />
+  </head>
+  <body data-page-kind="slides">
+    {{ block "main" . }}{{ end }}
+    <footer class="slide-footer">
+      {{ partial "page-last-updated.html" . }}
+    </footer>
+    <noscript
+      >JavaScript is required for slide navigation. Read the complete linked laboratory notes
+      instead.</noscript
+    >
+    {{ $reveal := "vendor/reveal/5.0.4/" | relURL }}
+    <script src="{{ $reveal }}dist/reveal.js"></script>
+    <script src="{{ $reveal }}plugin/markdown/markdown.js"></script>
+    <script src="{{ $reveal }}plugin/notes/notes.js"></script>
+    <script src="{{ $reveal }}plugin/search/search.js"></script>
+    <script src="{{ $reveal }}plugin/math/math.js"></script>
+    <script src="{{ $reveal }}plugin/zoom/zoom.js"></script>
+    {{ $params := dict "slides" .Params.slides "katexURL" ("vendor/katex/0.16.11" | relURL) }}
+    {{ $init := resources.Get "js/classroom-slides.js" | js.Build (dict "params" $params) | minify }}
+    <script src="{{ $init.RelPermalink }}"></script>
+  </body>
+</html>

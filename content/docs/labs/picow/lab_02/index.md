@@ -13,7 +13,7 @@ tags:
 - labs
 ---
 
-[All Pico W labs](../) · [Original PDF](original.pdf)
+[Slides]({{< relref "/slides/picow-lab-02" >}}) · [All Pico W labs](../) · [Original PDF](original.pdf)
 
 The lab text, tasks, examples, and answers below follow the source handout. Diagrams and complex equations retain the original artwork. Typographic quotation marks in code have been normalized to straight quotes, and line-wrapped comments have been joined for copying. Code excerpts retain the source page boundaries; some continue on the next page. Annotated source excerpts preserve the original additions, highlighting, and crossed-out lines in their accompanying images.
 
@@ -21,40 +21,8 @@ The lab text, tasks, examples, and answers below follow the source handout. Diag
 
 <!-- Source page 1 -->
 
-# Lab 2  Circuits and Breadboard
 G. Sasaki
 September 29, 2025
-
-**Contents:**
-
-- Introduction
-
-- Embedded systems
-- Digital and analog circuits
-- Electronic basics
-
-- Electric potential and voltage
-
-- Current
-
-- Resistance
-
-- Resistors in series and parallel
-
-- Voltage divider
-
-- Components
-
-- Resistors
-- Variable resistors
-- Diodes
-- Breadboard
-
-- Raspberry Pi Pico W
-
-- PWM
-- Analog inputs
-- Review Python lists
 
 **Components:**
 
@@ -76,7 +44,7 @@ September 29, 2025
 
 - A 10 KΩ resistor
 
-**Tasks:**
+## Tasks
 
 - Do a tutorial on breadboards
 

@@ -13,7 +13,7 @@ tags:
 weight: 5
 ---
 
-[All Pico W laboratories](../) · [Original handout (PDF)](original.pdf)
+[Slides]({{< relref "/slides/picow-lab-05" >}}) · [All Pico W laboratories](../) · [Original handout (PDF)](original.pdf)
 
 This transcription preserves the handout's explanations, tasks, examples, and answers. Code quotation marks are normalized to straight quotes; source examples and pseudocode retain their original behavior. Source-page images retain the original layout of diagrams and equations.
 
@@ -23,33 +23,8 @@ Network credentials replaced with placeholders for publication.
 
 <!-- Source page 1 -->
 
-## Lab 5  Client Server
 
 Galen Sasaki October 8, 2025
-
-### Content
-
-- Introduction
-
-  - MAC registration
-
-- Client Server paradigm
-
-  - Client server paradigm
-
-  - Pico W client
-
-- Controlling an RGB LED using the Internet
-
-  - Sockets
-
-- Pico W as a simple web server to control an RGB LED
-
-  - HTML
-
-  - HTTP
-
-  - Web server code
 
 ### Components
 
@@ -59,7 +34,7 @@ Galen Sasaki October 8, 2025
 
 - Three 220Ω resistors
 
-### Tasks
+## Tasks
 
 - Task 1: Make the Raspberry Pi Pico W download time data from `https://timeapi.io`
 

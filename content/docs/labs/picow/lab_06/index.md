@@ -13,7 +13,7 @@ tags:
 weight: 6
 ---
 
-[All Pico W laboratories](../) · [Original handout (PDF)](original.pdf)
+[Slides]({{< relref "/slides/picow-lab-06" >}}) · [All Pico W laboratories](../) · [Original handout (PDF)](original.pdf)
 
 This transcription preserves the handout's explanations, tasks, examples, and answers. Code quotation marks are normalized to straight quotes; source examples and pseudocode retain their original behavior. Source-page images retain the original layout of diagrams and equations.
 
@@ -23,28 +23,8 @@ Network credentials replaced with placeholders for publication.
 
 <!-- Source page 1 -->
 
-## Lab 6 Internet-Continued and Performance
 
 Galen Sasaki October 8, 2025
-
-### Contents
-
-- Introduction
-
-- Internet-Continued
-
-  - Project 1: Astronaut warmup
-
-  - Project 2: Sensorless weather station
-
-  - Project 3: Remote sensorless weather station
-
-- Fundamental Computer Engineering Concepts
-
-  - Recursive Functions: Recursion is an important technique in code development
-
-  - Algorithms and Performance: Discuss how algorithm design affects performance: execution
-  time and memory space efficiency.
 
 ### Components
 
@@ -54,7 +34,7 @@ Galen Sasaki October 8, 2025
 
 - LiPo rechargeable battery
 
-### Tasks
+## Tasks
 
 | Task | Difficulty | Description |
 | --- | --- | --- |

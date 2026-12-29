@@ -2,6 +2,7 @@
 from html.parser import HTMLParser
 from pathlib import Path
 import sys
+from check_slides import slide_source, check_deck
 
 
 class Page(HTMLParser):
@@ -30,6 +31,7 @@ static_root = Path(__file__).resolve().parents[1] / 'static'
 errors = []
 count = 0
 static_count = 0
+slide_count = 0
 for file in root.rglob('*.html'):
     # Standalone HTML copied from static/ owns its own shell and stylesheet.
     # Only exempt exact copies; generated/modified pages still require checks.
@@ -41,6 +43,13 @@ for file in root.rglob('*.html'):
     # Hugo pagination redirects have no page shell.
     if 'http-equiv="refresh"' in html.lower() or "http-equiv=refresh" in html.lower():
         continue
+    # Source-declared presentation pages intentionally use the native Reveal
+    # shell. Validate that contract and its local dependencies instead of
+    # exempting every page under /slides/ from site checks.
+    if slide_source(static_root.parent, file.relative_to(root)):
+        slide_count += 1
+        errors.extend(f'{file.relative_to(root)}: {error}' for error in check_deck(file, root))
+        continue
     page = Page()
     page.feed(html)
     count += 1
@@ -51,4 +60,5 @@ if errors:
 if not count:
     raise SystemExit('No HTML pages found')
 print(f'Checked shared shell and stylesheet on {count} pages; '
+      f'validated {slide_count} native slide decks; '
       f'excluded {static_count} standalone static pages.')

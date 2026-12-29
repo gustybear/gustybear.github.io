@@ -19,3 +19,8 @@ LICENSE.md
 layouts/baseof.html
 layouts/partials/article.html
 layouts/_partials/views/card.html
+
+# Preserve exact upstream module and presentation dependencies.
+modules/blox-core/
+modules/blox-plugin-reveal/
+static/vendor/

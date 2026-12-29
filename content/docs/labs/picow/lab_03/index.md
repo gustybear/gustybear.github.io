@@ -13,7 +13,7 @@ tags:
 - labs
 ---
 
-[All Pico W labs](../) · [Original PDF](original.pdf)
+[Slides]({{< relref "/slides/picow-lab-03" >}}) · [All Pico W labs](../) · [Original PDF](original.pdf)
 
 The lab text, tasks, examples, and answers below follow the source handout. Diagrams and complex equations retain the original artwork. Typographic quotation marks in code have been normalized to straight quotes, and line-wrapped comments have been joined for copying. Code excerpts retain the source page boundaries; some continue on the next page. Annotated source excerpts preserve the original additions, highlighting, and crossed-out lines in their accompanying images.
 
@@ -21,37 +21,7 @@ The lab text, tasks, examples, and answers below follow the source handout. Diag
 
 <!-- Source page 1 -->
 
-# Lab 3  Digital Circuits
 Galen Sasaki September 29, 2025
-
-**Contents:**
-
-- Introduction
-
-- Digital Circuits
-
-- Combinational circuits and MicroPython functions
-- Sequential Circuits and MicroPython objects
-
-- Review Python classes and objects
-
-- Clocks
-
-- Parallel to serial conversion and vice versa
-
-- Push Buttons
-
-- Push buttons
-- Pull up resistors
-- Debouncing a switch
-
-- Logic probes for hardware debugging
-
-- DHT Temperature Sensor: An example of Parallel to Serial Conversion and Vice Versa
-
-- Transistor
-- Open drain
-- Half duplex communication over one-wire
 
 **Components:**
 
@@ -63,7 +33,7 @@ Galen Sasaki September 29, 2025
 
 - Buzzer
 
-**Tasks:**
+## Tasks
 
 - Task 1: Go through tutorials on Micropython objects.
 

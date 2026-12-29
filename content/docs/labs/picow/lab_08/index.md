@@ -13,33 +13,20 @@ tags:
   - labs
 ---
 
-[All Pico W labs](../) · [Original PDF](original.pdf)
+[Slides]({{< relref "/slides/picow-lab-08" >}}) · [All Pico W labs](../) · [Original PDF](original.pdf)
 
 [Markdown source](https://github.com/gustybear/gustybear.github.io/blob/main/content/docs/labs/picow/lab_08/index.md)
 
 <!-- Source page 1 -->
 
-**Lab 8 Version Control: Git and GitHub**
 November 10, 2025
 G. Sasaki
-
-**Contents**
-
-- Version Control
-
-- Git, GitHub and Desktop GitHub
-
-- Task 1: Solo Project
-
-- GitHub Portfolio Project
-
-- Task 3: Group Project
 
 **Components**
 
 - Raspberry Pi Pico W
 
-**Tasks**
+## Tasks
 
 - **Task 1. Solo project**
 

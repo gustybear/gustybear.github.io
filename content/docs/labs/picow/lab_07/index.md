@@ -13,30 +13,13 @@ tags:
   - labs
 ---
 
-[All Pico W labs](../) · [Original PDF](original.pdf)
+[Slides]({{< relref "/slides/picow-lab-07" >}}) · [All Pico W labs](../) · [Original PDF](original.pdf)
 
 [Markdown source](https://github.com/gustybear/gustybear.github.io/blob/main/content/docs/labs/picow/lab_07/index.md)
 
 <!-- Source page 1 -->
 
-**Lab 7 Multitasking**
 Galen Sasaki October 22, 2025
-
-**Content:**
-
-- Introduction
-
-- A program multitask.py which is a clock with a temperature sensor
-
-- Interrupts
-
-- Timers
-
-  - Implementing PWM objects with timers
-
-- Multiple Cores
-
-- Mutual Exclusion Locks
 
 **Components and Parts:**
 
@@ -48,7 +31,7 @@ Galen Sasaki October 22, 2025
 
 - Breadboard
 
-**Tasks:**
+## Tasks
 
 - Task 1: Run multitask.py and make sure it works.
 

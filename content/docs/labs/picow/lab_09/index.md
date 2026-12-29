@@ -13,7 +13,7 @@ tags:
   - labs
 ---
 
-[All Pico W labs](../) · [Original PDF](original.pdf)
+[Slides]({{< relref "/slides/picow-lab-09" >}}) · [All Pico W labs](../) · [Original PDF](original.pdf)
 
 [Editable source handout](original.docx)
 
@@ -21,23 +21,8 @@ tags:
 
 <!-- Source page 1 -->
 
-**Lab 9 AI Tools**
 G. Sasaki January 8, 2026
 Developed using Microsoft CoPilot
-
-**Contents**
-
-- Why AI Is Important to the Computer Engineering Profession
-
-- Risks To Learning When Using AI
-
-- How a Student Can Learn Optimally Using AI — While Avoiding the Risks
-
-- Let’s Practice
-
-- Writing Effective Prompts
-
-- Project Development with AI
 
 ## 1. Why AI Is Important to the Computer Engineering Profession
 
