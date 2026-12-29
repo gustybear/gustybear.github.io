@@ -117,17 +117,19 @@ Lab 9 brings this practice together through co-design, critique, iterative debug
 
 # Lab Schedule
 
+Read the complete [Pico W laboratory notes](../../docs/labs/picow/), with the original handouts, code downloads, course overview, and supporting documents.
+
 | **Lab** | **Time Range** | **Focus and Core Tasks** |
 |--------|---------------|--------------------------|
-| **Lab 1: Embedded Computing Foundations** | Week 1 | Raspberry Pi Pico W architecture and I/O<br>Toolchain setup and debugging<br>First embedded program |
-| **Lab 2: Circuits and Prototyping Basics** | Week 2 | Breadboard prototyping<br>Passive components (resistors, LEDs)<br>Power and grounding basics |
-| **Lab 3: Digital I/O and Sensor Interfaces** | Week 3 | Digital inputs and outputs<br>Button debouncing and state machines<br>Temperature sensor interfacing |
-| **Lab 4: Human–Device Interfaces** | Week 4 → Week 5 (first half) | I²C/SPI communication<br>OLED display pipelines<br>Joystick input and interactive application |
-| **Lab 5: Networked Embedded Systems** | Week 5 (second half) → Week 6 | Embedded web servers<br>Socket-based client–server communication<br>Remote control of LEDs and displays |
-| **Lab 6: Internet Services and Performance** | Week 7 → Week 8 (first half) | REST APIs and cloud data ingestion<br>Latency and throughput considerations<br>Sensorless “weather station” |
-| **Lab 7: Concurrent and Multicore Systems** | Week 8 (second half) → Week 9 | Multicore programming on Pico W<br>Concurrent sensing and display tasks<br>Synchronization primitives |
-| **Lab 8: Collaborative Software Development** | Week 10 | Git and GitHub workflows<br>Branching, pull requests, and code review<br>Team-based development |
-| **Lab 9: Human–AI Collaborative Development** | Week 11 | Co-design and iterative coding with AI<br>Collaborative debugging and critique<br>Independent testing and responsible use |
+| **[Lab 1: Embedded Computing Foundations](../../docs/labs/picow/lab_01/)** | Week 1 | Raspberry Pi Pico W architecture and I/O<br>Toolchain setup and debugging<br>First embedded program |
+| **[Lab 2: Circuits and Prototyping Basics](../../docs/labs/picow/lab_02/)** | Week 2 | Breadboard prototyping<br>Passive components (resistors, LEDs)<br>Power and grounding basics |
+| **[Lab 3: Digital I/O and Sensor Interfaces](../../docs/labs/picow/lab_03/)** | Week 3 | Digital inputs and outputs<br>Button debouncing and state machines<br>Temperature sensor interfacing |
+| **[Lab 4: Human–Device Interfaces](../../docs/labs/picow/lab_04/)** | Week 4 → Week 5 (first half) | I²C/SPI communication<br>OLED display pipelines<br>Joystick input and interactive application |
+| **[Lab 5: Networked Embedded Systems](../../docs/labs/picow/lab_05/)** | Week 5 (second half) → Week 6 | Embedded web servers<br>Socket-based client–server communication<br>Remote control of LEDs and displays |
+| **[Lab 6: Internet Services and Performance](../../docs/labs/picow/lab_06/)** | Week 7 → Week 8 (first half) | REST APIs and cloud data ingestion<br>Latency and throughput considerations<br>Sensorless “weather station” |
+| **[Lab 7: Concurrent and Multicore Systems](../../docs/labs/picow/lab_07/)** | Week 8 (second half) → Week 9 | Multicore programming on Pico W<br>Concurrent sensing and display tasks<br>Synchronization primitives |
+| **[Lab 8: Collaborative Software Development](../../docs/labs/picow/lab_08/)** | Week 10 | Git and GitHub workflows<br>Branching, pull requests, and code review<br>Team-based development |
+| **[Lab 9: Human–AI Collaborative Development](../../docs/labs/picow/lab_09/)** | Week 11 | Co-design and iterative coding with AI<br>Collaborative debugging and critique<br>Independent testing and responsible use |
 | **Final Project: Integrated IoT System** | Weeks 12–15 | End-to-end embedded and networked system<br> |
 
 
