@@ -71,6 +71,12 @@ The associated laboratories use Verilog HDL and FPGAs to model, implement and te
 
 **Prerequisites:** 160 or 110 or ICS 111 or consent.
 
+{{< course-ai course="ECE 260" url="https://gemini.google.com/gem/1x6ZXRm79IlMzlYaSTZ7FeOJgXvnohnz5" >}}
+**Course sources:** [Lecture notes](../../docs/lectures/course_ece260_2027_spring/) · [Lab workbooks](../../docs/labs/ece260-spring2027/)
+
+Use Campus Tutor for homework submission when its links are available.
+{{< /course-ai >}}
+
 # Logistics {#logistics}
 
 **CRN**
@@ -193,7 +199,7 @@ Both sections meet on Tuesdays and use the same **15 individual workbooks across
 
 **[All lab workbooks](../../docs/labs/ece260-spring2027/)** · **[Setup and bitstream workflow](../../docs/labs/ece260-spring2027/setup/)** · **[Download all starter source files](../../downloads/ece260-spring2027/ece260-all-starters.zip)**
 
-The [proposed ECE 161: Introduction to Computer Engineering Laboratories](../course_ece161_proposed/) provides application context through its Pico W activities. ECE 260 implements the corresponding digital hardware; ECE 161 is helpful preparation, not an additional prerequisite. Each workbook links the relevant 161 activities and lecture notes. Use the supplied RTL templates to develop your own implementation, and submit completed work privately through the course submission channel.
+The current [Introduction to Computer Engineering Laboratories (x96 Pico W project)](../../projects/x96_intro_ceng_pico/) provides the application context and laboratory materials. ECE 260 implements the corresponding digital hardware; the Pico W activities are helpful preparation, not an additional prerequisite. Each workbook links the relevant 161 activities and lecture notes. Use the supplied RTL templates to develop your own implementation, and submit completed work privately through the course submission channel.
 
 Functional simulation precedes the board demonstration. Labs 12–14 retain simulation as the core architecture evidence and include optional on-board demonstrations; Lab 15 has two meetings. A `.bit` file configures the Basys 3 FPGA. The setup guide distinguishes functional validation, synthesis, place-and-route/timing, and physical board testing.
 

@@ -28,3 +28,6 @@ static/vendor/
 # Downloadable lab workbooks and source preserve their teaching layout.
 static/downloads/ece260-spring2027/
 
+# Public AI reference digests preserve the course materials' teaching layout.
+static/downloads/course-ai/
+

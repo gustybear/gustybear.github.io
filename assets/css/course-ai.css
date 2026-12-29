@@ -1,0 +1,181 @@
+.course-ai {
+  min-width: 0;
+  margin: 1.5rem 0;
+  padding: 1.25rem;
+  border: 1px solid var(--site-border, #dce5df);
+  border-left: 4px solid var(--site-accent, #1a5f4f);
+  border-radius: var(--site-radius, 12px);
+  background: var(--site-bg, #ffffff);
+  color: var(--site-text, #24332e);
+}
+.course-ai [hidden] {
+  display: none !important;
+}
+.course-ai h3 {
+  margin: 0.4rem 0 0.5rem;
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+.course-ai p {
+  margin: 0.75rem 0;
+}
+.course-ai-badge {
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  border: 1px solid var(--site-border, #dce5df);
+  border-radius: 999px;
+  background: var(--site-surface, #f5f7f6);
+  color: var(--site-muted, #596760);
+  font-size: 0.75rem;
+  font-weight: 650;
+  letter-spacing: 0.025em;
+}
+.course-ai a.course-ai-link,
+.course-ai-launcher {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 0.65rem 1rem;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  background: var(--site-accent, #1a5f4f);
+  color: var(--site-bg, #ffffff);
+  font: inherit;
+  font-weight: 650;
+  line-height: 1.4;
+  text-decoration: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.course-ai a.course-ai-link {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+.course-ai a.course-ai-link:hover,
+.course-ai-launcher:hover {
+  background: var(--site-accent-hover, #267963);
+  color: var(--site-bg, #ffffff);
+  text-decoration: none;
+}
+.course-ai-new-tab {
+  font-size: 0.8em;
+  font-weight: 400;
+}
+.course-ai .course-ai-note {
+  margin-bottom: 0;
+  color: var(--site-muted, #596760);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.course-ai-launcher {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 45;
+  max-width: calc(100vw - 2rem);
+  border-radius: 999px;
+  box-shadow: 0 3px 14px rgb(0 0 0 / 18%);
+  cursor: pointer;
+}
+.course-ai-launcher svg {
+  flex: 0 0 auto;
+}
+.course-ai-dialog {
+  position: fixed;
+  inset: auto 1rem 5.5rem auto;
+  width: 26rem;
+  max-width: calc(100vw - 2rem);
+  max-height: calc(100vh - 7rem);
+  max-height: calc(100dvh - 7rem);
+  margin: 0;
+  padding: 1.25rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--site-border, #dce5df);
+  border-radius: var(--site-radius, 12px);
+  background: var(--site-bg, #ffffff);
+  color: var(--site-text, #24332e);
+  box-shadow: 0 12px 40px rgb(0 0 0 / 24%);
+  font: inherit;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.course-ai-dialog:not([open]) {
+  display: none;
+}
+.course-ai-dialog::backdrop {
+  background: rgb(0 0 0 / 20%);
+}
+.course-ai-dialog-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.course-ai-dialog h2 {
+  margin: 0.85rem 0 0.5rem;
+  font-size: 1.35rem;
+  line-height: 1.3;
+  color: var(--site-text, #24332e);
+}
+.course-ai-close {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.4rem 0.65rem;
+  border: 1px solid var(--site-border, #dce5df);
+  border-radius: 0.375rem;
+  background: var(--site-surface, #f5f7f6);
+  color: var(--site-text, #24332e);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+.course-ai-close:hover {
+  border-color: var(--site-accent, #1a5f4f);
+}
+.course-ai a:focus-visible,
+.course-ai button:focus-visible {
+  outline: 3px solid var(--site-accent, #1a5f4f);
+  outline-offset: 3px;
+}
+.course-ai-sources {
+  margin: 1rem 0;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  background: var(--site-surface, #f5f7f6);
+  font-size: 0.875rem;
+}
+.course-ai-sources > :first-child {
+  margin-top: 0;
+}
+.course-ai-sources > :last-child {
+  margin-bottom: 0;
+}
+.course-ai-sources ul {
+  padding-left: 1.25rem;
+}
+@media (max-width: 480px) {
+  .course-ai {
+    padding: 1rem;
+  }
+  .course-ai-launcher {
+    font-size: 0.875rem;
+  }
+  .course-ai-dialog {
+    inset: auto 0.75rem 5rem;
+    width: auto;
+    max-width: calc(100vw - 1.5rem);
+    max-height: calc(100vh - 6rem);
+    max-height: calc(100dvh - 6rem);
+    padding: 1rem;
+  }
+}
+@media print {
+  .course-ai-launcher,
+  .course-ai-dialog {
+    display: none !important;
+  }
+}

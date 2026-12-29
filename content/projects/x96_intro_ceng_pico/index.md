@@ -66,6 +66,12 @@ Build and test computer engineering systems with the **Raspberry Pi Pico W**. Ni
 
 Students from other engineering majors can explore physical computing through applications such as environmental monitoring, instrumentation, and automation. Discuss preparation with the teaching team and degree credit with your program advisor. The skills developed here support later IoT, robotics, VIP, and capstone work.
 
+{{< course-ai course="Pico W lab" url="https://gemini.google.com/gem/1IqUrA9ifk1ichwtoFy3ZSSrhTJwAC6Rv" >}}
+**Course sources:** [Nine lab workbooks](../../docs/labs/picow/) · [Source-example notes](../../docs/labs/picow/source-notes/)
+
+This tutor supports the current x96 project. Follow the teaching team's instructions for submissions.
+{{< /course-ai >}}
+
 # Logistics {#logistics}
 
 ## CRN
