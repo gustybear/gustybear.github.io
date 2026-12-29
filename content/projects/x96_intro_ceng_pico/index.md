@@ -74,10 +74,12 @@ Students from other engineering majors can explore physical computing through ap
 
 
 - **Personnel**
-| Advisor                                                                                                                          | Office Hours                |
-| ----                                                                                                                             | ---                         |
-| {{< spoiler text="Yao Zheng">}} Email yao.zheng@hawaii.edu with ''[x96 R-Pi Pico W]'' in the subject line.{{< /spoiler >}}  | [See here](https://calendly.com/yaozheng-hawaii/30min) |
-| Galen Sasaki                        | N/A |
+
+| Role / Personnel | Office Hours / Notes |
+| --- | --- |
+| Advisor: {{< spoiler text="Yao Zheng">}} Email yao.zheng@hawaii.edu with ''[x96 R-Pi Pico W]'' in the subject line.{{< /spoiler >}} | [See here](https://calendly.com/yaozheng-hawaii/30min) |
+| Advisor: Galen Sasaki | N/A |
+| TA: Cho-Hao Yu ([chyu@hawaii.edu](mailto:chyu@hawaii.edu)) | Mondays, 12:00–2:00 p.m. HST, Holmes Hall 451 (HOLM 451) |
 
 - **Meeting**:
 | Time                 | Location    |
@@ -90,31 +92,6 @@ Students from other engineering majors can explore physical computing through ap
 Basic familiarity with Python variables, conditionals, loops, functions, and reading simple programs is helpful. Students with limited programming experience should discuss preparation with the teaching team before enrolling. The early laboratories introduce the board, development tools, prototyping, and debugging; later laboratories build on those skills.
 
 Use documentation and worked examples, ask for help early, and choose a final-project scope that can be built and tested with the available kit and semester time. Networking and multicore work begin with guided implementations and an explanation of their observable behavior.
-
-# Optional Reading {#optional-reading}
-
-These books are optional companions to the project. Choose a book or selected sections that match your interests; no book purchase or additional hardware is required for the course.
-
-## Short Guides to Engineering Practice
-
-For concise advice in the spirit of *The Elements of Style*, start with **The Unwritten Laws of Engineering** for professional habits or **The Elements of Programming Style** for clear code. **Debugging** is especially useful while building and testing the Pico W labs.
-
-| Book and author | Edition / year | How it supports this project |
-| --- | --- | --- |
-| [*The Unwritten Laws of Engineering*](https://www.asme.org/publications-submissions/books/find-book/unwritten-laws-engineering-second-edition) — W. J. King; revised by James G. Skakoon | 2nd edition, 2019; original 1944 | A compact guide to professional conduct, communication, responsibility, and working with others. Useful for teamwork and project discussions. |
-| [*The Elements of Programming Style*](https://www.cs.princeton.edu/~bwk/bwkbib.html) — Brian W. Kernighan and P. J. Plauger | 2nd edition, 1978; original 1974 | The direct programming counterpart to Strunk and White: clarity and simplicity taught through examples and revisions. Apply the principles to Python and code review; the examples use older languages. The link is the author's bibliography. |
-| [*Debugging: The 9 Indispensable Rules for Finding Even the Most Elusive Software and Hardware Problems*](https://debuggingrules.com/about-the-book/) — David J. Agans | 2002 classic | A short, practical guide to investigating failures in both hardware and software. Useful throughout the labs for systematic experiments, fault isolation, and recording test results. |
-| [*101 Things I Learned in Engineering School*](https://www.penguinrandomhouse.com/books/558357/101-things-i-learned-in-engineering-school-by-john-kuprenas-with-matthew-frederick/9781524761967/) — John Kuprenas with Matthew Frederick | 2018 edition | Brief lessons and real-world examples that develop engineering intuition. Broadens the project beyond computing, with many examples drawn from civil and mechanical engineering. |
-
-## Recent Practical Books (2025–2026)
-
-| Book and author | Edition / year | How to use it |
-| --- | --- | --- |
-| [*Introduction to Electrical Engineering: Building Intelligent Hardware*](https://khan.usc.edu/introduction-to-electrical-engineering/) — Yasser Khan | 1st edition, 2026 | **Boris Murmann's recommendation**, with his foreword. The author's site provides the textbook PDF. Read Chapters 0–3 for circuits and sensors, and Chapters 4 and 6 for machine learning and project ideas. Hardware examples use an Arduino-based board. |
-| [*Programming the Raspberry Pi Pico/W in MicroPython*](https://www.iopress.info/index.php/books/pico/programming-the-raspberry-pi-pico-w-in-micropython-second-edition) — Harry Fairhead and Mike James | 3rd edition, 2025 | A detailed technical reference for GPIO, sensors, I²C/SPI, networking, asynchronous tasks, and multicore programming. Covers the original Pico W as well as Pico 2 W; best used alongside the relevant lab. |
-| [*Python Projects for Raspberry Pi*](https://magazine.raspberrypi.com/books/python-projects-raspberry-pi-buy-now) — Ben Everard | 2026 | Further project ideas after the introductory labs: sensors, displays, web interfaces, and connected devices. Written for intermediate users and mixes Pico and Raspberry Pi computer projects; some examples require Pico 2 or a Linux Raspberry Pi. |
-
-Follow the **[Pico W laboratory notes](../../docs/labs/picow/)** for this project's wiring, pin assignments, and code. When exploring a book's example, check that its board and components match your kit.
 
 # Learning Objectives
 
@@ -195,3 +172,36 @@ Components will be provided.
 
 
 ![Picture of two OLED screens, one of a surprised pikachu, another of a cat.](./images/oled-pika-cat.png)
+
+# Optional Reading: Engineering Practice and Physical Computing {#optional-reading}
+
+These optional books connect the labs to good engineering habits, clear programming, and practical system design. The selection combines recent books from 2025–2026 with enduring guides in the spirit of *The Elements of Style*. Choose the entries that interest you; no book purchase or additional hardware is required for the course. Technical work continues to use the [Pico W laboratory notes](../../docs/labs/picow/).
+
+## Introduction to Electrical Engineering — Yasser Khan (2026)
+
+[*Introduction to Electrical Engineering: Building Intelligent Hardware*](https://khan.usc.edu/introduction-to-electrical-engineering/), first edition, is **Boris Murmann's recommendation**, with his foreword. The author's site provides the textbook PDF. Pair Chapters 0–3 with **Labs 1–3's electronic systems, circuits, and sensors**, and explore Chapters 4 and 6 for machine learning and final-project ideas. The examples use an Arduino-based board; follow our Pico W notes for wiring, pin assignments, and code.
+
+## The Unwritten Laws of Engineering — W. J. King and James G. Skakoon (2019 edition)
+
+[*The Unwritten Laws of Engineering*](https://www.asme.org/publications-submissions/books/find-book/unwritten-laws-engineering-second-edition), originally published in 1944 and revised by James G. Skakoon for this second edition, is a compact guide to professional conduct, communication, responsibility, and working with others. Start here for broader engineering habits alongside **Lab 8's teamwork** and **the final project's design explanations**.
+
+## The Elements of Programming Style — Brian W. Kernighan and P. J. Plauger (1978 edition)
+
+[*The Elements of Programming Style*](https://www.cs.princeton.edu/~bwk/bwkbib.html), second edition (originally published in 1974), is the direct programming counterpart to Strunk and White. It develops clarity and simplicity through examples and revisions. Apply the principles to **readable Python throughout the labs** and **Lab 8's code review**; its examples use older languages. The link is the author's bibliography, rather than a full-text download.
+
+## Debugging — David J. Agans (2002)
+
+[*Debugging: The 9 Indispensable Rules for Finding Even the Most Elusive Software and Hardware Problems*](https://debuggingrules.com/about-the-book/) is a short, practical guide to investigating failures in hardware and software. Use it throughout **Labs 1–7** for systematic experiments, fault isolation, and recording test results, and during **Lab 9** when independently checking AI-generated suggestions. This is the most directly useful short handbook for troubleshooting the Pico W projects.
+
+## 101 Things I Learned in Engineering School — John Kuprenas with Matthew Frederick (2018)
+
+[*101 Things I Learned in Engineering School*](https://www.penguinrandomhouse.com/books/558357/101-things-i-learned-in-engineering-school-by-john-kuprenas-with-matthew-frederick/9781524761967/) offers brief lessons and real-world examples that develop engineering intuition. Many examples draw on civil and mechanical engineering, making it useful broader reading for **students from different engineering majors** and for thinking through **final-project design choices**.
+
+## Programming the Raspberry Pi Pico/W in MicroPython — Harry Fairhead and Mike James (2025)
+
+[*Programming the Raspberry Pi Pico/W in MicroPython*](https://www.iopress.info/index.php/books/pico/programming-the-raspberry-pi-pico-w-in-micropython-second-edition), third edition, is a detailed technical companion covering the original Pico W as well as Pico 2 W. Consult selected sections alongside **Labs 2–4's GPIO, sensors, and I²C/SPI**, **Labs 5–6's networking**, and **Lab 7's asynchronous and multicore work**. This is a reference to use as needed after learning basic Python.
+
+## Python Projects for Raspberry Pi — Ben Everard (2026)
+
+[*Python Projects for Raspberry Pi*](https://magazine.raspberrypi.com/books/python-projects-raspberry-pi-buy-now) offers further ideas using sensors, displays, web interfaces, and connected devices. Read selected projects after the introductory labs for **the personal final project**. It targets intermediate users and mixes Pico microcontrollers with Linux Raspberry Pi computers; some examples require Pico 2 or additional components, so check compatibility with the course kit.
+
