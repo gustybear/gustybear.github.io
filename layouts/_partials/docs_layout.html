@@ -11,7 +11,7 @@
         {{ $breadcrumbClass := "mb-1" }}
         {{ if .IsSection }}
           {{ with .File }}
-            {{ if strings.HasPrefix .Path "docs/lectures/" }}
+            {{ if or (strings.HasPrefix .Path "docs/lectures/") (strings.HasPrefix .Path "docs/labs/") }}
               {{ $breadcrumbClass = "mb-1 lecture-index-breadcrumb" }}
               <style>
                 .lecture-index-breadcrumb > div {
@@ -38,7 +38,7 @@
         {{/* Course indexes retain the docs layout and place their subtitle in the heading area. */}}
         {{ if .IsSection }}
           {{ with .File }}
-            {{ if strings.HasPrefix .Path "docs/lectures/" }}
+            {{ if or (strings.HasPrefix .Path "docs/lectures/") (strings.HasPrefix .Path "docs/labs/") }}
               {{ with $.Params.subtitle }}
                 <p class="article-subtext">{{ . }}</p>
               {{ end }}
