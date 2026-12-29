@@ -77,15 +77,15 @@ def stateless(x):
 
 ---
 
-## Task 3 · Make button input reliable
+## Task 3 · Reliable button input
 
-![Switch bounce from the handout](../../docs/labs/picow/lab_03/images/page-12-figure-01.png)
+<img src="../../docs/labs/picow/lab_03/images/page-12-figure-01.png" alt="Switch bounce from the handout" style="max-height: 270px; width: auto;">
 
 - Follow the pull-up resistor and push-button tutorials.
-- A pressed button in the later game setup reads `0`.
-- Debounce the input so one press is treated consistently.
+- In the game’s pull-up setup, a pressed button reads `0`.
+- Debounce so one press is treated consistently.
 
-**Discuss:** Why can one physical press create several transitions?
+**Discuss:** Why can one press create several transitions?
 
 ---
 
