@@ -21,39 +21,8 @@ This transcription preserves the handout's explanations, tasks, examples, and an
 
 <!-- Source page 1 -->
 
-## Lab 4  OLED Display
 
 Galen Sasaki September 29, 2025
-
-### Contents
-
-- Introduction (very short)
-
-- Circuit Components
-
-  - Logic gates
-
-  - Capacitors
-
-- Debouncing with RC circuits
-
-  - Transistors
-
-- Standard Communication Interfaces
-
-  - SPI
-
-  - I2C
-
-- Simple Ping Pong Game
-
-  - I2C Device: OLED 1306 Display
-
-  - Joystick
-
-- Youtube tutorials
-
-  - The Game
 
 ### Components
 
@@ -63,7 +32,7 @@ Galen Sasaki September 29, 2025
 
 - Joystick
 
-### Tasks
+## Tasks
 
 - Task 1. Youtube videos about the OLED display.
 

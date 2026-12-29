@@ -19,27 +19,14 @@ tags:
 
 <!-- Source page 1 -->
 
-**Lab 8 Version Control: Git and GitHub**
 November 10, 2025
 G. Sasaki
-
-**Contents**
-
-- Version Control
-
-- Git, GitHub and Desktop GitHub
-
-- Task 1: Solo Project
-
-- GitHub Portfolio Project
-
-- Task 3: Group Project
 
 **Components**
 
 - Raspberry Pi Pico W
 
-**Tasks**
+## Tasks
 
 - **Task 1. Solo project**
 

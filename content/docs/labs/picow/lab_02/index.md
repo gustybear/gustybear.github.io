@@ -21,40 +21,8 @@ The lab text, tasks, examples, and answers below follow the source handout. Diag
 
 <!-- Source page 1 -->
 
-# Lab 2  Circuits and Breadboard
 G. Sasaki
 September 29, 2025
-
-**Contents:**
-
-- Introduction
-
-- Embedded systems
-- Digital and analog circuits
-- Electronic basics
-
-- Electric potential and voltage
-
-- Current
-
-- Resistance
-
-- Resistors in series and parallel
-
-- Voltage divider
-
-- Components
-
-- Resistors
-- Variable resistors
-- Diodes
-- Breadboard
-
-- Raspberry Pi Pico W
-
-- PWM
-- Analog inputs
-- Review Python lists
 
 **Components:**
 
@@ -76,7 +44,7 @@ September 29, 2025
 
 - A 10 KΩ resistor
 
-**Tasks:**
+## Tasks
 
 - Do a tutorial on breadboards
 

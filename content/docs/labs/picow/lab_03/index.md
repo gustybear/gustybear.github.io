@@ -21,37 +21,7 @@ The lab text, tasks, examples, and answers below follow the source handout. Diag
 
 <!-- Source page 1 -->
 
-# Lab 3  Digital Circuits
 Galen Sasaki September 29, 2025
-
-**Contents:**
-
-- Introduction
-
-- Digital Circuits
-
-- Combinational circuits and MicroPython functions
-- Sequential Circuits and MicroPython objects
-
-- Review Python classes and objects
-
-- Clocks
-
-- Parallel to serial conversion and vice versa
-
-- Push Buttons
-
-- Push buttons
-- Pull up resistors
-- Debouncing a switch
-
-- Logic probes for hardware debugging
-
-- DHT Temperature Sensor: An example of Parallel to Serial Conversion and Vice Versa
-
-- Transistor
-- Open drain
-- Half duplex communication over one-wire
 
 **Components:**
 
@@ -63,7 +33,7 @@ Galen Sasaki September 29, 2025
 
 - Buzzer
 
-**Tasks:**
+## Tasks
 
 - Task 1: Go through tutorials on Micropython objects.
 

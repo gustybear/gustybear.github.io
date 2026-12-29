@@ -21,7 +21,6 @@ The lab text, tasks, examples, and answers below follow the source handout. Diag
 
 <!-- Source page 1 -->
 
-# Lab 1  Introduction to Computers
 G. Sasaki September 29, 2025
 
 **Objectives:**
@@ -49,31 +48,6 @@ Gain hands-on experience with computer technology fundamentals. Learn
 - Participating in research projects in computing and engineering
 - Competing in hackathons and maker challenges
 
-**Contents**
-
-1. Introduction
-
-- Introduction
-- Computer organization
-- Raspberry Pi Pico W
-- GPIO pins
-
-- Pulse Width Modulation (PWM)
-
-2. Micropython
-3. Computer Data
-
-- Data representation and positional number systems
-- Enumerating binary numbers
-- How data is stored in hardware
-- Converting between decimal and binary
-- Converting between binary and hexadecimal
-- Logic operations
-- Addition
-- Shifting
-
-4. Answers to Tasks 2 and 3
-
 **Prerequisites:**
 You should know python or python3 at least at the level of ECE 160. You will need the following:
 
@@ -89,7 +63,9 @@ You should know python or python3 at least at the level of ECE 160. You will nee
 
 <!-- Source page 2 -->
 
-**Tasks:  There are three tasks, that are not graded.**
+## Tasks
+
+There are three tasks, that are not graded.
 
 - Task 1: Follow an instructional video
 

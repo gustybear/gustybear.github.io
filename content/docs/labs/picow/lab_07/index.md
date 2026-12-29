@@ -19,24 +19,7 @@ tags:
 
 <!-- Source page 1 -->
 
-**Lab 7 Multitasking**
 Galen Sasaki October 22, 2025
-
-**Content:**
-
-- Introduction
-
-- A program multitask.py which is a clock with a temperature sensor
-
-- Interrupts
-
-- Timers
-
-  - Implementing PWM objects with timers
-
-- Multiple Cores
-
-- Mutual Exclusion Locks
 
 **Components and Parts:**
 
@@ -48,7 +31,7 @@ Galen Sasaki October 22, 2025
 
 - Breadboard
 
-**Tasks:**
+## Tasks
 
 - Task 1: Run multitask.py and make sure it works.
 
