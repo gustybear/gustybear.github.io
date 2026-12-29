@@ -93,11 +93,28 @@ Use documentation and worked examples, ask for help early, and choose a final-pr
 
 # Optional Reading {#optional-reading}
 
-**Yasser Khan, [*Introduction to Electrical Engineering: Building Intelligent Hardware*](https://khan.usc.edu/introduction-to-electrical-engineering/), first edition (2026).** Recommended by Boris Murmann, who also wrote the foreword. The author's site provides the textbook PDF and supporting course materials.
+These books are optional companions to the project. Choose a book or selected sections that match your interests; no book purchase or additional hardware is required for the course.
 
-This optional companion introduces circuits, semiconductor devices, sensors, machine learning on microcontrollers, and communication through practical examples. Start with Chapters 0–3 for background on electronic systems, circuits, and sensors; explore Chapters 4 and 6 for machine learning and final-project ideas.
+## Short Guides to Engineering Practice
 
-The book's hardware examples use an Arduino-based board. Use them for concepts and inspiration, and follow the **[Pico W laboratory notes](../../docs/labs/picow/)** for this project's wiring, pin assignments, and code. This reading is optional and requires no additional hardware.
+For concise advice in the spirit of *The Elements of Style*, start with **The Unwritten Laws of Engineering** for professional habits or **The Elements of Programming Style** for clear code. **Debugging** is especially useful while building and testing the Pico W labs.
+
+| Book and author | Edition / year | How it supports this project |
+| --- | --- | --- |
+| [*The Unwritten Laws of Engineering*](https://www.asme.org/publications-submissions/books/find-book/unwritten-laws-engineering-second-edition) — W. J. King; revised by James G. Skakoon | 2nd edition, 2019; original 1944 | A compact guide to professional conduct, communication, responsibility, and working with others. Useful for teamwork and project discussions. |
+| [*The Elements of Programming Style*](https://www.cs.princeton.edu/~bwk/bwkbib.html) — Brian W. Kernighan and P. J. Plauger | 2nd edition, 1978; original 1974 | The direct programming counterpart to Strunk and White: clarity and simplicity taught through examples and revisions. Apply the principles to Python and code review; the examples use older languages. The link is the author's bibliography. |
+| [*Debugging: The 9 Indispensable Rules for Finding Even the Most Elusive Software and Hardware Problems*](https://debuggingrules.com/about-the-book/) — David J. Agans | 2002 classic | A short, practical guide to investigating failures in both hardware and software. Useful throughout the labs for systematic experiments, fault isolation, and recording test results. |
+| [*101 Things I Learned in Engineering School*](https://www.penguinrandomhouse.com/books/558357/101-things-i-learned-in-engineering-school-by-john-kuprenas-with-matthew-frederick/9781524761967/) — John Kuprenas with Matthew Frederick | 2018 edition | Brief lessons and real-world examples that develop engineering intuition. Broadens the project beyond computing, with many examples drawn from civil and mechanical engineering. |
+
+## Recent Practical Books (2025–2026)
+
+| Book and author | Edition / year | How to use it |
+| --- | --- | --- |
+| [*Introduction to Electrical Engineering: Building Intelligent Hardware*](https://khan.usc.edu/introduction-to-electrical-engineering/) — Yasser Khan | 1st edition, 2026 | **Boris Murmann's recommendation**, with his foreword. The author's site provides the textbook PDF. Read Chapters 0–3 for circuits and sensors, and Chapters 4 and 6 for machine learning and project ideas. Hardware examples use an Arduino-based board. |
+| [*Programming the Raspberry Pi Pico/W in MicroPython*](https://www.iopress.info/index.php/books/pico/programming-the-raspberry-pi-pico-w-in-micropython-second-edition) — Harry Fairhead and Mike James | 3rd edition, 2025 | A detailed technical reference for GPIO, sensors, I²C/SPI, networking, asynchronous tasks, and multicore programming. Covers the original Pico W as well as Pico 2 W; best used alongside the relevant lab. |
+| [*Python Projects for Raspberry Pi*](https://magazine.raspberrypi.com/books/python-projects-raspberry-pi-buy-now) — Ben Everard | 2026 | Further project ideas after the introductory labs: sensors, displays, web interfaces, and connected devices. Written for intermediate users and mixes Pico and Raspberry Pi computer projects; some examples require Pico 2 or a Linux Raspberry Pi. |
+
+Follow the **[Pico W laboratory notes](../../docs/labs/picow/)** for this project's wiring, pin assignments, and code. When exploring a book's example, check that its board and components match your kit.
 
 # Learning Objectives
 
