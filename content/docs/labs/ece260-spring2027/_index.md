@@ -16,6 +16,8 @@ Start with the [setup guide](setup/): simulate with Icarus Verilog, complete the
 
 Labs 01–14 occupy one 165-minute meeting each; Lab 15 spans two meetings. Labs 12–14 keep simulation as their core architecture evidence and include an optional board demonstration. Every lab starts from a clean supplied project, so an unfinished earlier lab does not block the next one. Dates below are the proposed meeting sequence; follow the course page and instructor announcements for submission deadlines.
 
+{{< scroll-table "ECE 260 laboratory workbooks and downloads" >}}
+
 | Lab | Meeting | Individual workbook | ECE 161 connection | Starter ZIP |
 | --- | --- | --- | --- | --- |
 | 01 | Jan 12 | [First FPGA design](lab01/) | Introduction to Computers; Digital Circuits and Objects | [ZIP](../../../downloads/ece260-spring2027/ece260-lab01-starter.zip) |
@@ -33,6 +35,8 @@ Labs 01–14 occupy one 165-minute meeting each; Lab 15 spans two meetings. Labs
 | 13 | Apr 13 | [Pipeline hazards and performance](lab13/) | Internet and Performance; Multitasking | [ZIP](../../../downloads/ece260-spring2027/ece260-lab13-starter.zip) |
 | 14 | Apr 20 | [Cache lookup and locality](lab14/) | Internet and Performance; Multitasking | [ZIP](../../../downloads/ece260-spring2027/ece260-lab14-starter.zip) |
 | 15 | Apr 27 and May 4 | [EdgeDot-4 serial and parallel accelerator](lab15/) | Introduction to Computers; Internet and Performance; Multitasking | [ZIP](../../../downloads/ece260-spring2027/ece260-lab15-starter.zip) |
+
+{{< /scroll-table >}}
 
 There is no laboratory meeting during spring recess on March 16. Lab 15's first meeting develops the serial and parallel engines; its second meeting demonstrates runtime inputs and compares implementation reports.
 
