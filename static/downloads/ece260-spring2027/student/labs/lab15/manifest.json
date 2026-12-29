@@ -1,0 +1,22 @@
+{
+  "number": 15,
+  "title": "EdgeDot-4 shared and parallel hardware",
+  "board": true,
+  "sim_top": "tb_lab15",
+  "board_top": "lab15_top",
+  "student_edit_files": [
+    "rtl/lab15_serial.sv",
+    "rtl/lab15_parallel.sv"
+  ],
+  "tests": [
+    "signed extrema and fourth-product-only",
+    "serial indexing and final product",
+    "independent arithmetic scoreboard",
+    "continuous input and II",
+    "latency to validity",
+    "backpressure and held output",
+    "at most one outstanding vector",
+    "no dropped duplicated reordered result",
+    "reset cancellation"
+  ]
+}

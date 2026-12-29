@@ -1,0 +1,57 @@
+name: Check ECE 260 lab downloads
+
+on:
+  pull_request:
+    paths:
+      - "static/downloads/ece260-spring2027/**"
+      - "scripts/*ece260.py"
+      - ".github/workflows/check-ece260.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  student-packages:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install simulation and synthesis tools
+        run: sudo apt-get update && sudo apt-get install -y iverilog yosys
+      - name: Check isolated downloads and starter behavior
+        run: python3 scripts/check_ece260.py
+      - name: Synthesize public starter board tops
+        run: python3 scripts/synth_ece260.py
+
+  bitstream-smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install verified Apio 1.7.0 CLI
+        shell: bash
+        run: |
+          set -euo pipefail
+          bundle="$RUNNER_TEMP/apio-cli-linux-x86-64-20261218-bundle.tgz"
+          curl --fail --location --retry 3 --output "$bundle" \
+            https://github.com/FPGAwars/apio/releases/download/2026-12-18/apio-cli-linux-x86-64-20261218-bundle.tgz
+          printf 'fbd7fbd6b37bd37eabc7d0a9e38bdde5b19c10ab9bee94806824bb47e978aef3  %s\n' "$bundle" | sha256sum --check -
+          mkdir -p "$RUNNER_TEMP/ece260-apio"
+          tar -xzf "$bundle" -C "$RUNNER_TEMP/ece260-apio"
+          "$RUNNER_TEMP/ece260-apio/apio/apio" --version
+          echo "$RUNNER_TEMP/ece260-apio/apio" >> "$GITHUB_PATH"
+      - name: Install Apio tool packages
+        run: |
+          apio packages install
+          apio packages list --check
+      - name: Build public Lab 01 starter bitstream
+        shell: bash
+        run: |
+          set -euo pipefail
+          ece260_build="$RUNNER_TEMP/ece260-bitstream"
+          cp -R static/downloads/ece260-spring2027/student "$ece260_build"
+          python3 "$ece260_build/scripts/export_project.py" --lab 1
+          cd "$ece260_build/projects/lab01"
+          apio build
+          test -s _build/default/hardware.bit
+          apio report

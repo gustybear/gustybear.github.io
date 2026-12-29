@@ -1,0 +1,18 @@
+{
+  "number": 5,
+  "title": "A hierarchical channel selector",
+  "board": true,
+  "sim_top": "tb_lab05",
+  "board_top": "lab05_top",
+  "student_edit_files": [
+    "rtl/lab05_core.sv"
+  ],
+  "tests": [
+    "All 16 request masks",
+    "No-request defined default",
+    "Priority under competing requests",
+    "Every hexadecimal value on every selected channel",
+    "All request masks with changing channel data",
+    "Active-low decoder and blanking"
+  ]
+}

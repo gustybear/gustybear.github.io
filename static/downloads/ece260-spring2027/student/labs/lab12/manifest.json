@@ -1,0 +1,20 @@
+{
+  "number": 12,
+  "title": "Instructions through a processor",
+  "board": true,
+  "sim_top": "tb_lab12",
+  "board_top": "lab12_top",
+  "student_edit_files": [
+    "rtl/lab12_decode.sv"
+  ],
+  "tests": [
+    "negative immediate",
+    "x0",
+    "arithmetic and load/store",
+    "taken/untaken branch",
+    "unsupported encoding",
+    "cycle and retirement contract"
+  ],
+  "board_optional": true,
+  "board_test_top": "tb_lab12_board"
+}

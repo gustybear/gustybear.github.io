@@ -1,0 +1,19 @@
+{
+  "number": 9,
+  "title": "Digital Night Lamp: Counters and PWM",
+  "board": true,
+  "sim_top": "tb_lab09",
+  "board_top": "lab09_top",
+  "student_edit_files": [
+    "rtl/lab09_core.sv"
+  ],
+  "tests": [
+    "reset_priority",
+    "exact_off_and_on",
+    "known_intermediate_duties",
+    "phase_period",
+    "boundary_only_update",
+    "clock_enable_pause",
+    "reset_mid_period"
+  ]
+}

@@ -1,0 +1,15 @@
+address_hex,description
+00,cold
+04,same_line
+00,repeat
+40,conflict
+00,repeat
+40,repeat
+10,new_set
+14,same_line
+50,conflict
+10,repeat
+80,third_competing_line
+40,reuse
+80,reuse
+00,evicted_line

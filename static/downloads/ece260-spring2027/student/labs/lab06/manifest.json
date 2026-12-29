@@ -1,0 +1,17 @@
+{
+  "number": 6,
+  "title": "Eight-bit ALU and arithmetic flags",
+  "board": true,
+  "sim_top": "tb_lab06",
+  "board_top": "lab06_top",
+  "student_edit_files": [
+    "rtl/lab06_core.sv"
+  ],
+  "tests": [
+    "Named signed and unsigned boundaries",
+    "All 262144 operand/operation combinations",
+    "Independent widened integer arithmetic oracle",
+    "Carry versus no-borrow versus signed overflow",
+    "Logic-operation flag clearing and zero"
+  ]
+}

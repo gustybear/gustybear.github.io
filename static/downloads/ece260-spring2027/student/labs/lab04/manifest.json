@@ -1,0 +1,16 @@
+{
+  "number": 4,
+  "title": "Equivalent logic: simplify and prove",
+  "board": true,
+  "sim_top": "tb_lab04",
+  "board_top": "lab04_top",
+  "student_edit_files": [
+    "rtl/lab04_core.sv"
+  ],
+  "tests": [
+    "All 16 control combinations at both fault levels",
+    "Independent literal truth-table equivalence",
+    "Fault assertion and removal",
+    "Reverse-order combinational settling"
+  ]
+}
