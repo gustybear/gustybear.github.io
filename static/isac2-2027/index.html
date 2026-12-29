@@ -37,6 +37,157 @@
       crossorigin
     />
     <link rel="stylesheet" href="style.css?v=20261220" />
+    <style>
+      /* Matches the course-ai launcher/dialog used by ECE 260 and Pico W. */
+      .course-ai [hidden] {
+        display: none !important;
+      }
+      .course-ai p {
+        margin: 0.75rem 0;
+      }
+      .course-ai-badge {
+        display: inline-block;
+        padding: 0.1rem 0.5rem;
+        border: 1px solid #bcdde3;
+        border-radius: 999px;
+        background: #edf9fb;
+        color: #39526a;
+        font-size: 0.75rem;
+        font-weight: 650;
+        letter-spacing: 0.025em;
+      }
+      .course-ai a.course-ai-link,
+      .course-ai-launcher {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.4rem;
+        max-width: 100%;
+        min-height: 44px;
+        padding: 0.65rem 1rem;
+        border: 1px solid transparent;
+        border-radius: 0.5rem;
+        background: #06335a;
+        color: #ffffff;
+        font: inherit;
+        font-weight: 650;
+        line-height: 1.4;
+        text-decoration: none;
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+      .course-ai a.course-ai-link {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+      }
+      .course-ai a.course-ai-link:hover,
+      .course-ai-launcher:hover {
+        background: #005e79;
+        color: #ffffff;
+        text-decoration: none;
+      }
+      .course-ai-new-tab {
+        font-size: 0.8em;
+        font-weight: 400;
+      }
+      .course-ai .course-ai-note {
+        margin-bottom: 0;
+        color: #39526a;
+        font-size: 0.875rem;
+        line-height: 1.5;
+      }
+      .course-ai-launcher {
+        position: fixed;
+        right: max(1rem, env(safe-area-inset-right));
+        bottom: max(1rem, env(safe-area-inset-bottom));
+        z-index: 45;
+        max-width: calc(100vw - 2rem);
+        border-radius: 999px;
+        box-shadow: 0 3px 14px rgb(0 0 0 / 18%);
+        cursor: pointer;
+      }
+      .course-ai-launcher svg {
+        flex: 0 0 auto;
+      }
+      .course-ai-dialog {
+        position: fixed;
+        inset: auto 1rem 5.5rem auto;
+        width: 26rem;
+        max-width: calc(100vw - 2rem);
+        max-height: calc(100vh - 7rem);
+        max-height: calc(100dvh - 7rem);
+        margin: 0;
+        padding: 1.25rem;
+        overflow: auto;
+        overscroll-behavior: contain;
+        border: 1px solid #bcdde3;
+        border-radius: 12px;
+        background: #ffffff;
+        color: #06335a;
+        box-shadow: 0 12px 40px rgb(0 0 0 / 24%);
+        font: inherit;
+        text-align: left;
+        overflow-wrap: anywhere;
+      }
+      .course-ai-dialog:not([open]) {
+        display: none;
+      }
+      .course-ai-dialog::backdrop {
+        background: rgb(0 0 0 / 20%);
+      }
+      .course-ai-dialog-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+      }
+      .course-ai-dialog h2 {
+        margin: 0.85rem 0 0.5rem;
+        font-family: inherit;
+        font-size: 1.35rem;
+        line-height: 1.3;
+        color: #06335a;
+      }
+      .course-ai-close {
+        min-width: 44px;
+        min-height: 44px;
+        padding: 0.4rem 0.65rem;
+        border: 1px solid #bcdde3;
+        border-radius: 0.375rem;
+        background: #edf9fb;
+        color: #06335a;
+        font: inherit;
+        font-size: 0.875rem;
+        cursor: pointer;
+      }
+      .course-ai-close:hover {
+        border-color: #06335a;
+      }
+      .course-ai a:focus-visible,
+      .course-ai button:focus-visible {
+        outline: 3px solid #06335a;
+        outline-offset: 3px;
+      }
+      @media (max-width: 480px) {
+        .course-ai-launcher {
+          font-size: 0.875rem;
+        }
+        .course-ai-dialog {
+          inset: auto 0.75rem 5rem;
+          width: auto;
+          max-width: calc(100vw - 1.5rem);
+          max-height: calc(100vh - 6rem);
+          max-height: calc(100dvh - 6rem);
+          padding: 1rem;
+        }
+      }
+      @media print {
+        .course-ai-launcher,
+        .course-ai-dialog {
+          display: none !important;
+        }
+      }
+    </style>
   </head>
   <body>
     <a class="skip" href="#main-content">Skip to content</a>
@@ -327,5 +478,111 @@
         <a href="https://infocom2027.ieee-infocom.org/">IEEE INFOCOM 2027 conference website</a>
       </div>
     </footer>
+    <!-- Standalone adaptation of layouts/shortcodes/course-ai.html. -->
+    <div class="course-ai" data-course-ai>
+      <button
+        type="button"
+        class="course-ai-launcher"
+        data-course-ai-open
+        aria-haspopup="dialog"
+        aria-controls="isac2-ai-dialog"
+        aria-expanded="false"
+        hidden
+      >
+        <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" focusable="false">
+          <path
+            d="M20 11.5a8 8 0 0 1-8 8H5l-3 2v-10a9 9 0 0 1 18 0Z"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M7 10h8M7 14h5"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+          />
+        </svg>
+        Ask ISAC²
+      </button>
+      <dialog
+        id="isac2-ai-dialog"
+        class="course-ai-dialog"
+        aria-labelledby="isac2-ai-title"
+        aria-describedby="isac2-ai-instructions"
+        data-course-ai-dialog
+      >
+        <div class="course-ai-dialog-heading">
+          <span class="course-ai-badge">Experimental</span>
+          <button
+            type="button"
+            class="course-ai-close"
+            data-course-ai-close
+            aria-label="Close ISAC² assistant"
+          >
+            Close
+          </button>
+        </div>
+        <h2 id="isac2-ai-title">ISAC² assistant</h2>
+        <p id="isac2-ai-instructions">
+          Ask about the workshop, integrated sensing and communication, and related research.
+          Continue in Gemini; Google sign-in may be required.
+        </p>
+        <a
+          class="course-ai-link"
+          href="https://gemini.google.com/gem/1qaZBecurt-WEhUB01bjxlODBSbk-Horn?usp=sharing"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Open ISAC² assistant in Gemini <span class="course-ai-new-tab">(new tab)</span>
+        </a>
+        <p class="course-ai-note">
+          Check AI answers against the official workshop information and cited research.
+        </p>
+        <p class="course-ai-note">Questions are entered in Gemini; this page does not collect them.</p>
+      </dialog>
+    </div>
+    <script>
+      // Opens the ISAC² Gemini assistant. No chat requests or questions are collected here.
+      (() => {
+        function initializeCourseAssistants() {
+          document.querySelectorAll("[data-course-ai]").forEach((assistant) => {
+            if (assistant.dataset.courseAiReady) return;
+            assistant.dataset.courseAiReady = "true";
+      
+            const launcher = assistant.querySelector("[data-course-ai-open]");
+            const dialog = assistant.querySelector("[data-course-ai-dialog]");
+            const close = assistant.querySelector("[data-course-ai-close]");
+      
+            // The inline Gemini link remains usable without JavaScript or native dialog support.
+            if (!launcher || !dialog || !close || typeof dialog.showModal !== "function") return;
+            launcher.hidden = false;
+      
+            launcher.addEventListener("click", () => {
+              if (dialog.open) return;
+              dialog.showModal();
+              launcher.setAttribute("aria-expanded", "true");
+              close.focus();
+            });
+      
+            close.addEventListener("click", () => dialog.close());
+      
+            // Native dialogs contain keyboard focus and handle Escape. Restore the launcher on close.
+            dialog.addEventListener("close", () => {
+              launcher.setAttribute("aria-expanded", "false");
+              launcher.focus({ preventScroll: true });
+            });
+          });
+        }
+      
+        if (document.readyState === "loading") {
+          document.addEventListener("DOMContentLoaded", initializeCourseAssistants, { once: true });
+        } else {
+          initializeCourseAssistants();
+        }
+      })();
+    </script>
   </body>
 </html>
