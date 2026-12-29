@@ -91,6 +91,14 @@ Basic familiarity with Python variables, conditionals, loops, functions, and rea
 
 Use documentation and worked examples, ask for help early, and choose a final-project scope that can be built and tested with the available kit and semester time. Networking and multicore work begin with guided implementations and an explanation of their observable behavior.
 
+# Optional Reading {#optional-reading}
+
+**Yasser Khan, [*Introduction to Electrical Engineering: Building Intelligent Hardware*](https://khan.usc.edu/introduction-to-electrical-engineering/), first edition (2026).** Recommended by Boris Murmann, who also wrote the foreword. The author's site provides the textbook PDF and supporting course materials.
+
+This optional companion introduces circuits, semiconductor devices, sensors, machine learning on microcontrollers, and communication through practical examples. Start with Chapters 0–3 for background on electronic systems, circuits, and sensors; explore Chapters 4 and 6 for machine learning and final-project ideas.
+
+The book's hardware examples use an Arduino-based board. Use them for concepts and inspiration, and follow the **[Pico W laboratory notes](../../docs/labs/picow/)** for this project's wiring, pin assignments, and code. This reading is optional and requires no additional hardware.
+
 # Learning Objectives
 
 By the end of the project course, students should be able to:
