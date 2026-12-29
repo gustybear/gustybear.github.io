@@ -154,36 +154,36 @@ Topics, assignment deadlines, and midterm dates below are tentative. Midterm for
 
 ## Lecture
 
-**Lecture handouts:** The linked weekly [lecture notes][lecture notes index] replace slide handouts. They contain worked examples, HDL, suggested practice, and modern extensions. Use the textbook link below for reading. Campus Tutor assignment links will be added when ready; the listed deadlines remain tentative.
+**Lecture handouts:** The linked weekly [lecture notes][lecture notes index] replace slide handouts. They contain worked examples, HDL, suggested practice, and modern extensions. The Reading column links to the course textbook. Campus Tutor is for homework submission; submission links will be added when ready. The listed deadlines remain tentative.
 
 **Reading:** [ECE260: Introduction to Digital Design — course textbook (zyBooks)](https://learn.zybooks.com/zybook/HAWAIIECE260ZhengSpring2027).
 
-| TIME | TOPIC AND NOTES | CAMPUS TUTOR | DEADLINE |
-| --- | --- | --- | --- |
-| Week 1 (1/11, 1/13, 1/15) | [Digital Design and AI-Collaborative Engineering][handout 01 url] | Coming soon | 1/17, 11:59 p.m. |
-| Week 2 (1/18) | **NO INSTRUCTION — Martin Luther King Jr. Day** | -- | -- |
-| Week 2 (1/20, 1/22) | [Number Systems, Arithmetic and Quantization][handout 02 url] | Coming soon | 1/24, 11:59 p.m. |
-| Week 3 (1/25, 1/27, 1/29) | [Logic Gates, CMOS and Modern Foundry Technology][handout 03 url] | Coming soon | 1/31, 11:59 p.m. |
-| Week 4 (2/1, 2/3, 2/5) | [Boolean Algebra, Minimization and Equivalence][handout 04 url] | Coming soon | 2/7, 11:59 p.m. |
-| Week 5 (2/8, 2/10, 2/12) | [Combinational Building Blocks and Hierarchical Design][handout 05 url] | Coming soon | 2/14, 11:59 p.m. |
-| Week 6 (2/15) | **NO INSTRUCTION — Presidents’ Day** | -- | -- |
-| Week 6 (2/17, 2/19) | [Arithmetic Circuits, ALU and Midterm I Review][handout 06 url] | Coming soon | 2/21, 11:59 p.m. |
-| Week 7 (2/22, 2/24) | [Sequential Logic: Clocks, Latches, Flip-Flops and Timing][handout 07 url] | Coming soon | -- |
-| Week 7 (2/26) | **Midterm I (tentative)** — Format and instructions TBD | -- | TBD |
-| Week 8 (3/1, 3/3, 3/5) | [Finite State Machines and Protocol Control][handout 08 url] | Coming soon | 3/7, 11:59 p.m. |
-| Week 9 (3/8, 3/10, 3/12) | [Registers, Counters, Shifters, SPI and Synchronization][handout 09 url] | Coming soon | 3/14, 11:59 p.m. |
-| Week 10 (3/15–3/19) | **SPRING RECESS — No instruction** | -- | -- |
-| Week 11 (3/22, 3/24) | [RTL Datapaths, FIFO and Midterm II Review][handout 11 url] | Coming soon | 3/28, 11:59 p.m. |
-| Week 11 (3/26) | **NO INSTRUCTION — Kūhiō Day and Good Friday** | -- | -- |
-| Week 12 (3/29, 3/31) | [RTL Optimization and ASIC Physical Implementation][handout 12 url] | Coming soon | -- |
-| Week 12 (4/2) | **Midterm II (tentative)** — Format and instructions TBD | -- | TBD |
-| Week 13 (4/5, 4/7, 4/9) | [RISC-V Datapath/Control and Arm AArch64 Comparison][handout 13 url] | Coming soon | 4/11, 11:59 p.m. |
-| Week 14 (4/12, 4/14, 4/16) | [Pipelined Processors, Hazards and Branch Prediction][handout 14 url] | Coming soon | 4/18, 11:59 p.m. |
-| Week 15 (4/19, 4/21, 4/23) | [Memory Technologies, Cache and Data Movement][handout 15 url] | Coming soon | 4/25, 11:59 p.m. |
-| Week 16 (4/26, 4/28, 4/30) | [Out-of-Order Processors, Multicore and AI Accelerators][handout 16 url] | Coming soon | 5/2, 11:59 p.m. |
-| Week 17 (5/3, 5/5) | [Accelerator Integration and Final Review][handout 17 url] | Coming soon | 5/9, 11:59 p.m. |
-| Study Period (5/6–5/7) | **Study Period — No instruction** | -- | -- |
-| Finals (5/14) | **Friday, 9:45–11:45 a.m. — Final Exam** — Room TBD | -- | 5/14, 11:45 a.m. |
+| TIME | TOPIC AND NOTES | READING | CAMPUS TUTOR | DEADLINE |
+| --- | --- | --- | --- | --- |
+| Week 1 (1/11, 1/13, 1/15) | [Digital Design and AI-Collaborative Engineering][handout 01 url] | [Reading][course textbook] | Coming soon | 1/17, 11:59 p.m. |
+| Week 2 (1/18) | **NO INSTRUCTION — Martin Luther King Jr. Day** | -- | -- | -- |
+| Week 2 (1/20, 1/22) | [Number Systems, Arithmetic and Quantization][handout 02 url] | [Reading][course textbook] | Coming soon | 1/24, 11:59 p.m. |
+| Week 3 (1/25, 1/27, 1/29) | [Logic Gates, CMOS and Modern Foundry Technology][handout 03 url] | [Reading][course textbook] | Coming soon | 1/31, 11:59 p.m. |
+| Week 4 (2/1, 2/3, 2/5) | [Boolean Algebra, Minimization and Equivalence][handout 04 url] | [Reading][course textbook] | Coming soon | 2/7, 11:59 p.m. |
+| Week 5 (2/8, 2/10, 2/12) | [Combinational Building Blocks and Hierarchical Design][handout 05 url] | [Reading][course textbook] | Coming soon | 2/14, 11:59 p.m. |
+| Week 6 (2/15) | **NO INSTRUCTION — Presidents’ Day** | -- | -- | -- |
+| Week 6 (2/17, 2/19) | [Arithmetic Circuits, ALU and Midterm I Review][handout 06 url] | [Reading][course textbook] | Coming soon | 2/21, 11:59 p.m. |
+| Week 7 (2/22, 2/24) | [Sequential Logic: Clocks, Latches, Flip-Flops and Timing][handout 07 url] | [Reading][course textbook] | Coming soon | -- |
+| Week 7 (2/26) | **Midterm I (tentative)** — Format and instructions TBD | -- | -- | TBD |
+| Week 8 (3/1, 3/3, 3/5) | [Finite State Machines and Protocol Control][handout 08 url] | [Reading][course textbook] | Coming soon | 3/7, 11:59 p.m. |
+| Week 9 (3/8, 3/10, 3/12) | [Registers, Counters, Shifters, SPI and Synchronization][handout 09 url] | [Reading][course textbook] | Coming soon | 3/14, 11:59 p.m. |
+| Week 10 (3/15–3/19) | **SPRING RECESS — No instruction** | -- | -- | -- |
+| Week 11 (3/22, 3/24) | [RTL Datapaths, FIFO and Midterm II Review][handout 11 url] | [Reading][course textbook] | Coming soon | 3/28, 11:59 p.m. |
+| Week 11 (3/26) | **NO INSTRUCTION — Kūhiō Day and Good Friday** | -- | -- | -- |
+| Week 12 (3/29, 3/31) | [RTL Optimization and ASIC Physical Implementation][handout 12 url] | [Reading][course textbook] | Coming soon | -- |
+| Week 12 (4/2) | **Midterm II (tentative)** — Format and instructions TBD | -- | -- | TBD |
+| Week 13 (4/5, 4/7, 4/9) | [RISC-V Datapath/Control and Arm AArch64 Comparison][handout 13 url] | [Reading][course textbook] | Coming soon | 4/11, 11:59 p.m. |
+| Week 14 (4/12, 4/14, 4/16) | [Pipelined Processors, Hazards and Branch Prediction][handout 14 url] | [Reading][course textbook] | Coming soon | 4/18, 11:59 p.m. |
+| Week 15 (4/19, 4/21, 4/23) | [Memory Technologies, Cache and Data Movement][handout 15 url] | [Reading][course textbook] | Coming soon | 4/25, 11:59 p.m. |
+| Week 16 (4/26, 4/28, 4/30) | [Out-of-Order Processors, Multicore and AI Accelerators][handout 16 url] | [Reading][course textbook] | Coming soon | 5/2, 11:59 p.m. |
+| Week 17 (5/3, 5/5) | [Accelerator Integration and Final Review][handout 17 url] | [Reading][course textbook] | Coming soon | 5/9, 11:59 p.m. |
+| Study Period (5/6–5/7) | **Study Period — No instruction** | -- | -- | -- |
+| Finals (5/14) | **Friday, 9:45–11:45 a.m. — Final Exam** — Room TBD | -- | -- | 5/14, 11:45 a.m. |
 
 The final exam time follows the [official Spring 2027 final examination schedule](https://manoa.hawaii.edu/undergrad/schedule/final-exams/spring/) for MWF classes beginning at 9:30 a.m.
 
@@ -246,6 +246,7 @@ These books connect the course to the people, companies and decisions shaping co
 [recording urls]: # (recording urls)
 
 [handout urls]: # (handout urls)
+[course textbook]: https://learn.zybooks.com/zybook/HAWAIIECE260ZhengSpring2027
 [lecture notes index]: ../../docs/lectures/course_ece260_2027_spring/
 [handout 01 url]: ../../docs/lectures/course_ece260_2027_spring/week_01/
 [handout 02 url]: ../../docs/lectures/course_ece260_2027_spring/week_02/
