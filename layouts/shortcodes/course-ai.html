@@ -1,0 +1,94 @@
+{{- $course := .Get "course" -}}
+{{- $url := .Get "url" -}}
+{{- if not (and $course $url) -}}
+  {{- errorf "course-ai requires course and url in %s" .Page.File.Path -}}
+{{- end -}}
+{{- if not (hasPrefix $url "https://gemini.google.com/") -}}
+  {{- errorf "course-ai requires a Gemini HTTPS link in %s" .Page.File.Path -}}
+{{- end -}}
+{{- $id := printf "course-ai-%d" .Ordinal -}}
+<section class="course-ai" aria-labelledby="{{ $id }}-title" data-course-ai>
+  <span class="course-ai-badge">Experimental</span>
+  <h3 id="{{ $id }}-title">AI study assistant</h3>
+  <p>
+    Ask about {{ $course }}, explore concepts, or work through a hint with Gemini. Open the tutor in
+    a new tab and sign in with your own UH Google account.
+  </p>
+  <a class="course-ai-link" href="{{ $url }}" target="_blank" rel="noopener noreferrer">
+    Open {{ $course }} tutor in Gemini <span class="course-ai-new-tab">(new tab)</span>
+  </a>
+  <p class="course-ai-note">
+    Check AI answers against the course materials. This assistant does not submit coursework.
+  </p>
+  <button
+    type="button"
+    class="course-ai-launcher"
+    data-course-ai-open
+    aria-haspopup="dialog"
+    aria-controls="{{ $id }}-dialog"
+    aria-expanded="false"
+    hidden
+  >
+    <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" focusable="false">
+      <path
+        d="M20 11.5a8 8 0 0 1-8 8H5l-3 2v-10a9 9 0 0 1 18 0Z"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.7"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M7 10h8M7 14h5"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.7"
+        stroke-linecap="round"
+      />
+    </svg>
+    AI study assistant
+  </button>
+  <dialog
+    id="{{ $id }}-dialog"
+    class="course-ai-dialog"
+    aria-labelledby="{{ $id }}-dialog-title"
+    aria-describedby="{{ $id }}-instructions"
+    data-course-ai-dialog
+  >
+    <div class="course-ai-dialog-heading">
+      <span class="course-ai-badge">Experimental</span>
+      <button
+        type="button"
+        class="course-ai-close"
+        data-course-ai-close
+        aria-label="Close AI study assistant"
+      >
+        Close
+      </button>
+    </div>
+    <h2 id="{{ $id }}-dialog-title">{{ $course }} study assistant</h2>
+    <p id="{{ $id }}-instructions">
+      Continue in Gemini to ask questions using your own UH Google account. Try asking for a concept
+      explanation, a debugging hint, or a practice question.
+    </p>
+    {{- with .Inner }}
+      <div class="course-ai-sources">{{ . | markdownify }}</div>
+    {{- end }}
+    <a class="course-ai-link" href="{{ $url }}" target="_blank" rel="noopener noreferrer">
+      Open {{ $course }} tutor in Gemini <span class="course-ai-new-tab">(new tab)</span>
+    </a>
+    <p class="course-ai-note">
+      Check AI answers against the course materials and develop your own work. This assistant does
+      not submit coursework.
+    </p>
+    <p class="course-ai-note">Questions are entered in Gemini; this page does not collect them.</p>
+  </dialog>
+</section>
+{{- if not (.Page.Store.Get "course-ai-assets") -}}
+  {{- .Page.Store.Set "course-ai-assets" true -}}
+  {{- with resources.Get "css/course-ai.css" | minify -}}
+    <style>{{ .Content | safeCSS }}</style>
+  {{- end -}}
+  {{- with resources.Get "js/course-ai.js" | minify -}}
+    <script>{{ .Content | safeJS }}</script>
+  {{- end -}}
+{{- end -}}
