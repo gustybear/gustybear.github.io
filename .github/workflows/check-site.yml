@@ -34,6 +34,8 @@ jobs:
           HUGO_ENVIRONMENT: production
       - name: Check shared styles and page shell
         run: python3 scripts/check_site.py public
+      - name: Check classroom slide decks and self-hosted dependencies
+        run: python3 scripts/check_slides.py public
       - name: Check page timestamps and metadata
         run: python3 scripts/check_page_dates.py public
       - name: Install browser for layout checks

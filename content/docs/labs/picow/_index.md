@@ -7,7 +7,7 @@ sidebar:
   open: true
 ---
 
-[Project course page](../../../projects/x96_intro_ceng_pico/)
+[Project course page](../../../projects/x96_intro_ceng_pico/) · [Classroom slides]({{< relref "/slides" >}})
 
 Work through the nine laboratories in order. These notes reproduce the source handouts by G. Sasaki, including explanations, tasks, homework, examples, and supplied answers. Source dates and numbering are retained. Original page views accompany the text for diagrams, equations, and precise layout; PDF downloads are available in each chapter.
 

@@ -11,6 +11,7 @@ draft: false
 
 authors:
   - Yao Zheng
+  - cho-hao-yu
 
 tags:
   - digital circuit

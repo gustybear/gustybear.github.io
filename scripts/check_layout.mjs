@@ -129,6 +129,7 @@ for (const section of [
 }
 const representativeRoutes = new Set(routes);
 const tableRoutes = new Set();
+const slideRoutes = new Set();
 // Discover tables in every generated page, including standalone HTML workbooks.
 // Strip scripts/comments first so examples of HTML do not become phantom pages.
 async function findTablePages(directory, relative = "") {
@@ -141,10 +142,16 @@ async function findTablePages(directory, relative = "") {
       const html = (await readFile(path, "utf8"))
         .replace(/<!--[^]*?-->/g, "")
         .replace(/<(script|style)\b[^>]*>[^]*?<\/\1>/gi, "");
+      const pageRoute = route.replace(/(?:^|\/)index\.html$/i, (match) =>
+        match.startsWith("/") ? "/" : "",
+      );
+      if (/\bdata-page-kind=["']?slides["']?(?:\s|>)/i.test(html)) {
+        // Reveal scales a presentation canvas rather than using the normal
+        // document/table layout. Exercise every deck separately below.
+        slideRoutes.add(pageRoute);
+        continue;
+      }
       if (/<table\b/i.test(html) && !/<meta\b[^>]*http-equiv\s*=\s*["']?refresh\b/i.test(html)) {
-        const pageRoute = route.replace(/(?:^|\/)index\.html$/i, (match) =>
-          match.startsWith("/") ? "/" : "",
-        );
         routes.add(pageRoute);
         tableRoutes.add(pageRoute);
       }
@@ -286,7 +293,116 @@ await mkdir("layout-screenshots", { recursive: true });
 let checked = 0;
 let tablesChecked = 0;
 let crnChecks = 0;
+let slideChecks = 0;
+
+async function checkClassroomSlides() {
+  for (let number = 1; number <= 9; number++) {
+    assert(slideRoutes.has(`slides/picow-lab-${String(number).padStart(2, "0")}/`));
+  }
+  for (const viewport of [
+    { width: 1440, height: 900 },
+    { width: 390, height: 844 },
+  ]) {
+    const context = await browser.newContext({ viewport, reducedMotion: "reduce" });
+    await context.route("**/*", (route) =>
+      route.request().url().startsWith(origin) || route.request().url().startsWith("data:")
+        ? route.continue()
+        : route.abort(),
+    );
+    try {
+      for (const route of slideRoutes) {
+        const page = await context.newPage();
+        const runtimeErrors = [];
+        page.on("pageerror", (error) => runtimeErrors.push(error.message));
+        page.on("requestfailed", (request) =>
+          runtimeErrors.push(`Request failed: ${request.url()}`),
+        );
+        page.on("response", (response) => {
+          if (response.status() >= 400)
+            runtimeErrors.push(`${response.status()}: ${response.url()}`);
+        });
+        const response = await page.goto(origin + prefix + route, { waitUntil: "networkidle" });
+        assert(response?.ok(), `Slide deck failed: ${route}`);
+        await page.waitForFunction(() => window.Reveal?.isReady() && window.katex);
+        await page.evaluate(() => document.fonts.ready);
+        const plugins = await page.evaluate(() => Object.keys(Reveal.getPlugins()));
+        for (const plugin of ["notes", "search", "katex", "zoom"]) {
+          assert(plugins.includes(plugin), `${route}: missing ${plugin} plugin`);
+        }
+        await page.keyboard.press("ArrowRight");
+        await page.waitForFunction(() => Reveal.getIndices().h === 1);
+        assert(new URL(page.url()).hash, `${route}: slide position missing from URL`);
+        await page.keyboard.press("ArrowLeft");
+        await page.waitForFunction(() => Reveal.getIndices().h === 0);
+        await page.keyboard.press("Escape");
+        await page.waitForFunction(() => Reveal.isOverview());
+        await page.keyboard.press("Escape");
+        await page.waitForFunction(() => !Reveal.isOverview());
+        const count = await page.evaluate(() => Reveal.getTotalSlides());
+        for (let index = 0; index < count; index++) {
+          await page.evaluate((index) => Reveal.slide(index), index);
+          await page.evaluate(() => new Promise(requestAnimationFrame));
+          await page.waitForFunction(
+            () =>
+              [...Reveal.getCurrentSlide().querySelectorAll("img")].every(
+                (image) => image.complete,
+              ),
+            null,
+            { timeout: 15000 },
+          );
+          const result = await page.evaluate(() => {
+            const slide = Reveal.getCurrentSlide();
+            const height = Reveal.getConfig().height;
+            const codeOverflow = [...slide.querySelectorAll("pre")].some(
+              (code) =>
+                code.scrollHeight > code.clientHeight + 2 ||
+                code.scrollWidth > code.clientWidth + 2,
+            );
+            return {
+              slideHeight: slide.scrollHeight,
+              height,
+              codeOverflow,
+              pageOverflow:
+                document.documentElement.scrollWidth - document.documentElement.clientWidth,
+              brokenImages: [...slide.querySelectorAll("img")].filter(
+                (image) => !image.complete || image.naturalWidth === 0,
+              ).length,
+            };
+          });
+          if (
+            result.slideHeight > result.height ||
+            result.codeOverflow ||
+            result.pageOverflow > 1 ||
+            result.brokenImages
+          ) {
+            errors.push({ route, viewport, slide: index + 1, ...result });
+            await page.screenshot({
+              path: `layout-screenshots/slides-${viewport.width}-${route.replaceAll("/", "-")}-${index + 1}.png`,
+            });
+          }
+          slideChecks++;
+        }
+        await page.evaluate(() => Reveal.slide(1));
+        await page.reload({ waitUntil: "networkidle" });
+        await page.waitForFunction(() => window.Reveal?.isReady() && Reveal.getIndices().h === 1);
+        await page.screenshot({
+          path: `layout-screenshots/slides-${viewport.width}-${route.replaceAll("/", "-")}.png`,
+        });
+        assert.deepEqual(
+          runtimeErrors,
+          [],
+          `${route}: runtime must work with external requests blocked`,
+        );
+        await page.close();
+      }
+    } finally {
+      await context.close();
+    }
+  }
+}
+
 try {
+  await checkClassroomSlides();
   await checkIndependentSemesters();
   for (const viewport of [
     { width: 1440, height: 1000 },
@@ -440,5 +556,8 @@ if (errors.length) {
   );
   console.log(
     `Passed ${crnChecks} project CRN access checks and independent two-semester passcode checks.`,
+  );
+  console.log(
+    `Passed ${slideChecks} slide checks across ${slideRoutes.size} native classroom decks, with keyboard navigation, overview, URL restoration, local math, and no external requests.`,
   );
 }

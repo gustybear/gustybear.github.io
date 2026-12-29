@@ -13,7 +13,7 @@ tags:
   - labs
 ---
 
-[All Pico W labs](../) · [Original PDF](original.pdf)
+[Slides]({{< relref "/slides/picow-lab-09" >}}) · [All Pico W labs](../) · [Original PDF](original.pdf)
 
 [Editable source handout](original.docx)
 

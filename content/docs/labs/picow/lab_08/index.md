@@ -13,7 +13,7 @@ tags:
   - labs
 ---
 
-[All Pico W labs](../) · [Original PDF](original.pdf)
+[Slides]({{< relref "/slides/picow-lab-08" >}}) · [All Pico W labs](../) · [Original PDF](original.pdf)
 
 [Markdown source](https://github.com/gustybear/gustybear.github.io/blob/main/content/docs/labs/picow/lab_08/index.md)
 

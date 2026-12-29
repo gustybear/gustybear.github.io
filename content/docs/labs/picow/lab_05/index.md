@@ -13,7 +13,7 @@ tags:
 weight: 5
 ---
 
-[All Pico W laboratories](../) · [Original handout (PDF)](original.pdf)
+[Slides]({{< relref "/slides/picow-lab-05" >}}) · [All Pico W laboratories](../) · [Original handout (PDF)](original.pdf)
 
 This transcription preserves the handout's explanations, tasks, examples, and answers. Code quotation marks are normalized to straight quotes; source examples and pseudocode retain their original behavior. Source-page images retain the original layout of diagrams and equations.
 
