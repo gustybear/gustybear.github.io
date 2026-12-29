@@ -1,4 +1,6 @@
 ---
+type: book
+commentable: false
 title: "Lab 07 — State, reset, enable and input events"
 summary: "Spring 2027 ECE 260 workbook, starter RTL, testbench and Basys 3 build files for state, reset and events."
 date: 2026-12-29T00:00:00-10:00

@@ -1,4 +1,6 @@
 ---
+type: book
+commentable: false
 title: "Lab 13 — Pipeline hazards and performance"
 summary: "Spring 2027 ECE 260 workbook, starter RTL, testbench and Basys 3 build files for pipeline hazards and performance."
 date: 2026-12-29T00:00:00-10:00

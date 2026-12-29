@@ -1,4 +1,6 @@
 ---
+type: book
+commentable: false
 title: "Lab 15 — EdgeDot-4 accelerator"
 summary: "Spring 2027 ECE 260 workbook, starter RTL, testbench and Basys 3 build files for edgedot-4 serial and parallel accelerator."
 date: 2026-12-29T00:00:00-10:00

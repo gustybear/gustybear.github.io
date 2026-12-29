@@ -1,4 +1,6 @@
 ---
+type: book
+commentable: false
 title: "Setup: simulation, bitstream and Basys 3"
 summary: "Install the open-source tools, test a design, build its FPGA bitstream, and program a Basys 3."
 weight: 1

@@ -1,4 +1,6 @@
 ---
+type: book
+commentable: false
 title: "Lab 08 — Binary Simon: A Sequence-Game FSM"
 summary: "Spring 2027 ECE 260 workbook, starter RTL, testbench and Basys 3 build files for binary simon fsm."
 date: 2026-12-29T00:00:00-10:00

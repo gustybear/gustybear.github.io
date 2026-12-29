@@ -1,4 +1,6 @@
 ---
+type: book
+commentable: false
 title: "Lab 12 — Instructions through a processor"
 summary: "Spring 2027 ECE 260 workbook, starter RTL, testbench and Basys 3 build files for instructions through a processor."
 date: 2026-12-29T00:00:00-10:00
