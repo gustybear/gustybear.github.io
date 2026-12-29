@@ -195,26 +195,29 @@ The [proposed ECE 161: Introduction to Computer Engineering Laboratories](../cou
 
 Functional simulation precedes the board demonstration. Labs 12–14 retain simulation as the core architecture evidence and include optional on-board demonstrations; Lab 15 has two meetings. A `.bit` file configures the Basys 3 FPGA. The setup guide distinguishes functional validation, synthesis, place-and-route/timing, and physical board testing.
 
-| Meeting | Workbook | Starter files | Tentative deadline (HST) |
-| --- | --- | --- | --- |
-| 1/12 | [Lab 01: First FPGA design](../../docs/labs/ece260-spring2027/lab01/) | [ZIP](../../downloads/ece260-spring2027/ece260-lab01-starter.zip) | 1/17, 11:59 p.m. |
-| 1/19 | [Lab 02: Bits, signedness and verification](../../docs/labs/ece260-spring2027/lab02/) | [ZIP](../../downloads/ece260-spring2027/ece260-lab02-starter.zip) | 1/24, 11:59 p.m. |
-| 1/26 | [Lab 03: Sensor-alarm decisions](../../docs/labs/ece260-spring2027/lab03/) | [ZIP](../../downloads/ece260-spring2027/ece260-lab03-starter.zip) | 1/31, 11:59 p.m. |
-| 2/2 | [Lab 04: Boolean equivalence](../../docs/labs/ece260-spring2027/lab04/) | [ZIP](../../downloads/ece260-spring2027/ece260-lab04-starter.zip) | 2/7, 11:59 p.m. |
-| 2/9 | [Lab 05: Selection and display decoding](../../docs/labs/ece260-spring2027/lab05/) | [ZIP](../../downloads/ece260-spring2027/ece260-lab05-starter.zip) | 2/14, 11:59 p.m. |
-| 2/16 | [Lab 06: ALU arithmetic and flags](../../docs/labs/ece260-spring2027/lab06/) | [ZIP](../../downloads/ece260-spring2027/ece260-lab06-starter.zip) | 2/21, 11:59 p.m. |
-| 2/23 | [Lab 07: Registers, reset and input events](../../docs/labs/ece260-spring2027/lab07/) | [ZIP](../../downloads/ece260-spring2027/ece260-lab07-starter.zip) | 2/28, 11:59 p.m. |
-| 3/2 | [Lab 08: Binary Simon FSM](../../docs/labs/ece260-spring2027/lab08/) | [ZIP](../../downloads/ece260-spring2027/ece260-lab08-starter.zip) | 3/7, 11:59 p.m. |
-| 3/9 | [Lab 09: Night-lamp PWM](../../docs/labs/ece260-spring2027/lab09/) | [ZIP](../../downloads/ece260-spring2027/ece260-lab09-starter.zip) | 3/14, 11:59 p.m. |
-| 3/16 | **Spring recess — no laboratory** | — | — |
-| 3/23 | [Lab 10: Shift-add multiplier](../../docs/labs/ece260-spring2027/lab10/) | [ZIP](../../downloads/ece260-spring2027/ece260-lab10-starter.zip) | 3/28, 11:59 p.m. |
-| 3/30 | [Lab 11: Ready/valid streams and timing](../../docs/labs/ece260-spring2027/lab11/) | [ZIP](../../downloads/ece260-spring2027/ece260-lab11-starter.zip) | 4/4, 11:59 p.m. |
-| 4/6 | [Lab 12: Instructions through a processor](../../docs/labs/ece260-spring2027/lab12/) | [ZIP](../../downloads/ece260-spring2027/ece260-lab12-starter.zip) | 4/11, 11:59 p.m. |
-| 4/13 | [Lab 13: Pipeline interlock and CPI](../../docs/labs/ece260-spring2027/lab13/) | [ZIP](../../downloads/ece260-spring2027/ece260-lab13-starter.zip) | 4/18, 11:59 p.m. |
-| 4/20 | [Lab 14: Cache locality and conflicts](../../docs/labs/ece260-spring2027/lab14/) | [ZIP](../../downloads/ece260-spring2027/ece260-lab14-starter.zip) | 4/25, 11:59 p.m. |
-| 4/27 and 5/4 | [Lab 15: EdgeDot-4: serial and parallel hardware](../../docs/labs/ece260-spring2027/lab15/) | [ZIP](../../downloads/ece260-spring2027/ece260-lab15-starter.zip) | 5/9, 11:59 p.m. |
+The **Campus Tutor** column is a temporary placeholder for the assignment pages. Links will be added when those pages are ready. Each one-meeting lab is due the following Sunday; the two-meeting capstone has a checkpoint and final submission.
 
-Lab 15 checkpoint: serial engine and verification plan by May 2; final comparison by May 9. The dates above are tentative; follow instructor announcements for changes. The remaining lecture, exam and grading policies are unchanged.
+| Week / Tuesday meeting | Workbook and starter files | Campus Tutor | Deadline (HST) |
+| --- | --- | --- | --- |
+| Week 1 (1/12) | [Lab 01: First FPGA design](../../docs/labs/ece260-spring2027/lab01/) · [Starter ZIP](../../downloads/ece260-spring2027/ece260-lab01-starter.zip) | Coming soon | 1/17, 11:59 p.m. |
+| Week 2 (1/19) | [Lab 02: Bits, signedness and verification](../../docs/labs/ece260-spring2027/lab02/) · [Starter ZIP](../../downloads/ece260-spring2027/ece260-lab02-starter.zip) | Coming soon | 1/24, 11:59 p.m. |
+| Week 3 (1/26) | [Lab 03: Sensor-alarm decisions](../../docs/labs/ece260-spring2027/lab03/) · [Starter ZIP](../../downloads/ece260-spring2027/ece260-lab03-starter.zip) | Coming soon | 1/31, 11:59 p.m. |
+| Week 4 (2/2) | [Lab 04: Boolean equivalence](../../docs/labs/ece260-spring2027/lab04/) · [Starter ZIP](../../downloads/ece260-spring2027/ece260-lab04-starter.zip) | Coming soon | 2/7, 11:59 p.m. |
+| Week 5 (2/9) | [Lab 05: Selection and display decoding](../../docs/labs/ece260-spring2027/lab05/) · [Starter ZIP](../../downloads/ece260-spring2027/ece260-lab05-starter.zip) | Coming soon | 2/14, 11:59 p.m. |
+| Week 6 (2/16) | [Lab 06: ALU arithmetic and flags](../../docs/labs/ece260-spring2027/lab06/) · [Starter ZIP](../../downloads/ece260-spring2027/ece260-lab06-starter.zip) | Coming soon | 2/21, 11:59 p.m. |
+| Week 7 (2/23) | [Lab 07: Registers, reset and input events](../../docs/labs/ece260-spring2027/lab07/) · [Starter ZIP](../../downloads/ece260-spring2027/ece260-lab07-starter.zip) | Coming soon | 2/28, 11:59 p.m. |
+| Week 8 (3/2) | [Lab 08: Binary Simon FSM](../../docs/labs/ece260-spring2027/lab08/) · [Starter ZIP](../../downloads/ece260-spring2027/ece260-lab08-starter.zip) | Coming soon | 3/7, 11:59 p.m. |
+| Week 9 (3/9) | [Lab 09: Night-lamp PWM](../../docs/labs/ece260-spring2027/lab09/) · [Starter ZIP](../../downloads/ece260-spring2027/ece260-lab09-starter.zip) | Coming soon | 3/14, 11:59 p.m. |
+| Week 10 (3/16) | **Spring recess — no laboratory** | — | — |
+| Week 11 (3/23) | [Lab 10: Shift-add multiplier](../../docs/labs/ece260-spring2027/lab10/) · [Starter ZIP](../../downloads/ece260-spring2027/ece260-lab10-starter.zip) | Coming soon | 3/28, 11:59 p.m. |
+| Week 12 (3/30) | [Lab 11: Ready/valid streams and timing](../../docs/labs/ece260-spring2027/lab11/) · [Starter ZIP](../../downloads/ece260-spring2027/ece260-lab11-starter.zip) | Coming soon | 4/4, 11:59 p.m. |
+| Week 13 (4/6) | [Lab 12: Instructions through a processor](../../docs/labs/ece260-spring2027/lab12/) · [Starter ZIP](../../downloads/ece260-spring2027/ece260-lab12-starter.zip) | Coming soon | 4/11, 11:59 p.m. |
+| Week 14 (4/13) | [Lab 13: Pipeline interlock and CPI](../../docs/labs/ece260-spring2027/lab13/) · [Starter ZIP](../../downloads/ece260-spring2027/ece260-lab13-starter.zip) | Coming soon | 4/18, 11:59 p.m. |
+| Week 15 (4/20) | [Lab 14: Cache locality and conflicts](../../docs/labs/ece260-spring2027/lab14/) · [Starter ZIP](../../downloads/ece260-spring2027/ece260-lab14-starter.zip) | Coming soon | 4/25, 11:59 p.m. |
+| Week 16 (4/27) | [Lab 15A: EdgeDot-4 implementation and verification checkpoint](../../docs/labs/ece260-spring2027/lab15/) · [Starter ZIP](../../downloads/ece260-spring2027/ece260-lab15-starter.zip) | Coming soon | 5/2, 11:59 p.m. |
+| Week 17 (5/4) | [Lab 15B: EdgeDot-4 demonstration and final comparison](../../docs/labs/ece260-spring2027/lab15/) · [Starter ZIP](../../downloads/ece260-spring2027/ece260-lab15-starter.zip) | Coming soon | 5/9, 11:59 p.m. |
+
+Lab 15A checkpoint: serial engine and verification plan. Lab 15B final submission: serial/parallel comparison, completed tests and demonstration evidence. Both meetings use the same Lab 15 workbook and source package. Dates are tentative; follow instructor announcements for changes.
 
 # Optional Reading: Chips, Computing and AI {#optional-reading}
 
@@ -256,34 +259,6 @@ These books connect the course to the people, companies and decisions shaping co
 [read 13 url]: https://learn.zybooks.com/zybook/HAWAIIECE260ZhengSpring2027/chapter/12/section/1
 [read 14 url]: https://learn.zybooks.com/zybook/HAWAIIECE260ZhengSpring2027/chapter/13/section/1
 [read 15 url]: https://learn.zybooks.com/zybook/HAWAIIECE260ZhengSpring2027/chapter/14/section/1
-
-
-[vlabs urls]: # (vlabs urls)
-[vlab00 url]: https://learn.zybooks.com/zybook/HAWAIIECE260ZhengSpring2027/chapter/15/section/1
-[vlab01 url]: https://learn.zybooks.com/zybook/HAWAIIECE260ZhengSpring2027/chapter/15/section/2
-[vlab02 url]: https://learn.zybooks.com/zybook/HAWAIIECE260ZhengSpring2027/chapter/15/section/3
-[vlab03 url]: https://learn.zybooks.com/zybook/HAWAIIECE260ZhengSpring2027/chapter/15/section/4
-[vlab04 url]: https://learn.zybooks.com/zybook/HAWAIIECE260ZhengSpring2027/chapter/15/section/5
-[vlab05 url]: https://learn.zybooks.com/zybook/HAWAIIECE260ZhengSpring2027/chapter/15/section/6
-[vlab06 url]: https://learn.zybooks.com/zybook/HAWAIIECE260ZhengSpring2027/chapter/15/section/7
-[vlab07 url]: https://learn.zybooks.com/zybook/HAWAIIECE260ZhengSpring2027/chapter/15/section/8
-[vlab08 url]: https://learn.zybooks.com/zybook/HAWAIIECE260ZhengSpring2027/chapter/15/section/9
-[vlab09 url]: https://learn.zybooks.com/zybook/HAWAIIECE260ZhengSpring2027/chapter/15/section/10
-[vlab10 url]: https://learn.zybooks.com/zybook/HAWAIIECE260ZhengSpring2027/chapter/15/section/11
-
-
-[lab video urls]: # (lab video urls)
-[lab video 00 url]: https://youtu.be/zd7QDoAOB5M
-[lab video 01 url]: https://youtu.be/zd7QDoAOB5M
-[lab video 02 url]: https://youtu.be/aKAWfHtch7E
-[lab video 03 url]: https://youtu.be/j1XKgbZsiyQ
-[lab video 04 url]: https://youtu.be/Iy2d9AWodQk
-[lab video 05 url]: https://youtu.be/anNbjOznNO8
-[lab video 06 url]: https://youtu.be/9vp-RKdkr5I
-[lab video 07 url]: https://youtu.be/J_4rpI6FpI0
-[lab video 08 url]: https://youtu.be/frvdQcka0x0
-[lab video 09 url]: https://youtu.be/xhgT7T8U130
-[lab video 10 url]: https://youtu.be/4Fg3OoCjEho
 
 
 [handout urls]: # (handout urls)
