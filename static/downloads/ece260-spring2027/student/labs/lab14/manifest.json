@@ -1,0 +1,25 @@
+{
+  "number": 14,
+  "title": "Cache lookup and locality",
+  "board": true,
+  "sim_top": "tb_lab14",
+  "board_top": "lab14_top",
+  "student_edit_files": [
+    "rtl/lab14_lookup.sv"
+  ],
+  "tests": [
+    "address decomposition",
+    "valid/tag lookup",
+    "word and way selection",
+    "equal-capacity organizations",
+    "returned data",
+    "cold/repeated/conflict traces",
+    "LRU replacement",
+    "fixed response latency",
+    "response backpressure",
+    "reset invalidation",
+    "service cycle accounting"
+  ],
+  "board_optional": true,
+  "board_test_top": "tb_lab14_board"
+}

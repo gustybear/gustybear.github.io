@@ -1,0 +1,15 @@
+{
+  "number": 2,
+  "title": "Bits and meaning",
+  "board": true,
+  "sim_top": "tb_lab02",
+  "board_top": "lab02_top",
+  "student_edit_files": [
+    "rtl/lab02_core.sv"
+  ],
+  "tests": [
+    "all 256 representations",
+    "signed and unsigned comparisons",
+    "zero/sign extension"
+  ]
+}

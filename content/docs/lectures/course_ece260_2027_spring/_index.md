@@ -7,7 +7,7 @@ sidebar:
   open: true
 ---
 
-[Spring 2027 course page](../../../teaching/course_ece260_2027_spring/)
+[Spring 2027 course page](../../../teaching/course_ece260_2027_spring/) · [Laboratory workbooks and starter downloads](../../labs/ece260-spring2027/)
 
 These handouts follow the Spring 2027 lecture sequence: logic and arithmetic, state and RTL systems, then processors and AI accelerators. Each day develops a concept, a worked example, and a check that students can follow during class. Complete RTL and verification examples also support study after class.
 
@@ -111,3 +111,4 @@ For the industry story behind the hardware, see the [recommended books on chips,
 - **Verification and implementation:** a correct simulation establishes behavior only for the checks performed. Timing, resource and power claims require the relevant constraints and implementation evidence.
 
 The 2026 course sequence and lecture materials informed the selection: classical combinational/sequential circuits, integrated devices, metastability and Llama training coordination, SPI diagnostic waveforms, ASM/datapath and FIFO, practical RTL optimization, physical design, RISC-V and pipeline hazards, cache and memory, OoO/renaming/ROB, multicore coherence, GPU and matrix engines. Modern vendor examples use public technical materials available by December 2026; illustrative classroom calculations are not vendor measurements.
+

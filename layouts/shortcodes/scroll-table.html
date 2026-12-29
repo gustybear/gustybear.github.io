@@ -1,0 +1,8 @@
+<div
+  role="region"
+  aria-label="{{ .Get 0 | default "Scrollable table" }}"
+  tabindex="0"
+  style="width: 100%; max-width: 100%; overflow-x: auto;"
+>
+  {{ .Inner | markdownify }}
+</div>

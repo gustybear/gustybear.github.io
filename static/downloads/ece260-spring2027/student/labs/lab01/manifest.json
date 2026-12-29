@@ -1,0 +1,14 @@
+{
+  "number": 1,
+  "title": "First FPGA design",
+  "board": true,
+  "sim_top": "tb_lab01",
+  "board_top": "lab01_top",
+  "student_edit_files": [
+    "rtl/lab01_core.sv"
+  ],
+  "tests": [
+    "all four two-input cases",
+    "intentional AND mutation detected"
+  ]
+}

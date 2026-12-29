@@ -7,3 +7,6 @@ sidebar:
 ---
 
 [Pico W laboratories](picow/)
+
+
+[ECE 260 — Spring 2027 Basys 3 workbooks](ece260-spring2027/)

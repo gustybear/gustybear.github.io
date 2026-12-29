@@ -1,0 +1,20 @@
+{
+  "number": 7,
+  "title": "State, reset, enable and input events",
+  "board": true,
+  "sim_top": "tb_lab07",
+  "board_top": "lab07_top",
+  "student_edit_files": [
+    "rtl/lab07_core.sv"
+  ],
+  "tests": [
+    "Latch transparency versus edge capture",
+    "Synchronous reset and reset priority",
+    "Single-cycle rising-event pulse",
+    "Held button and changed data",
+    "Disabled events and re-enable while held",
+    "Successive captures and 4-bit counter wrap",
+    "All captured byte values",
+    "Reset with capture level high"
+  ]
+}

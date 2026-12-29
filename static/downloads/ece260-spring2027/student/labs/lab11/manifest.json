@@ -1,0 +1,23 @@
+{
+  "number": 11,
+  "title": "Reliable Streams and Arithmetic Timing",
+  "board": true,
+  "sim_top": "tb_lab11",
+  "board_top": "lab11_top",
+  "student_edit_files": [
+    "rtl/lab11_buffer.sv"
+  ],
+  "tests": [
+    "empty_capture",
+    "long_stall_stability",
+    "simultaneous_pop_push",
+    "all_byte_transform_values",
+    "randomized_backpressure_scoreboard",
+    "reset_cancellation",
+    "provided_arithmetic_correctness_and_latency"
+  ],
+  "timing_tops": [
+    "lab11_chain_top",
+    "lab11_pipe_top"
+  ]
+}

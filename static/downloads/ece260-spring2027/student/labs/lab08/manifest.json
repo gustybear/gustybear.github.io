@@ -1,0 +1,20 @@
+{
+  "number": 8,
+  "title": "Binary Simon: A Sequence-Game FSM",
+  "board": true,
+  "sim_top": "tb_lab08",
+  "board_top": "lab08_top",
+  "student_edit_files": [
+    "rtl/lab08_controller.sv"
+  ],
+  "tests": [
+    "display_sequence_and_gaps",
+    "correct_sequence",
+    "wrong_response",
+    "simultaneous_keys",
+    "held_key",
+    "held_across_entry",
+    "restart_and_ignored_start",
+    "reset_during_display_and_entry"
+  ]
+}

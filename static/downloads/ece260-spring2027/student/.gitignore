@@ -1,0 +1,6 @@
+build/
+projects/
+__pycache__/
+*.vcd
+*.vvp
+.DS_Store

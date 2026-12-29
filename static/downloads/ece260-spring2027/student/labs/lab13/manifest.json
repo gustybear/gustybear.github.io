@@ -1,0 +1,23 @@
+{
+  "number": 13,
+  "title": "Pipeline hazards and performance",
+  "board": true,
+  "sim_top": "tb_lab13",
+  "board_top": "lab13_top",
+  "student_edit_files": [
+    "rtl/lab13_interlock.sv"
+  ],
+  "tests": [
+    "load-use",
+    "source-used mask and immediate alias",
+    "x0",
+    "load-to-store data",
+    "load-to-store base",
+    "newest producer",
+    "wrong-path store",
+    "reference architectural state",
+    "measured cycles and retirement"
+  ],
+  "board_optional": true,
+  "board_test_top": "tb_lab13_board"
+}

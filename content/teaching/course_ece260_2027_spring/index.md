@@ -148,13 +148,13 @@ Each threshold is the minimum final course percentage required for that grade.
 
 # Schedule
 
-The lecture sequence retains the classical digital-design foundations and expands them with modern semiconductor implementation, AI-collaborative RTL/verification, and processor/AI accelerator architecture. The laboratory sequence follows Fall 2026, adjusted to the [Spring 2027 academic calendar](https://manoa.hawaii.edu/registrar/academic-calendar/spring-2027/). Instruction begins January 11 and ends May 5. There is no instruction on January 18, February 15, March 15–19 (spring recess), or March 26 (Kūhiō Day and Good Friday).
+The lecture sequence retains the classical digital-design foundations and expands them with modern semiconductor implementation, AI-collaborative RTL/verification, and processor/AI accelerator architecture. The laboratory sequence uses 15 individual Basys 3 workbooks aligned with the lectures and the proposed ECE 161 laboratory, adjusted to the [Spring 2027 academic calendar](https://manoa.hawaii.edu/registrar/academic-calendar/spring-2027/). Instruction begins January 11 and ends May 5. There is no instruction on January 18, February 15, March 15–19 (spring recess), or March 26 (Kūhiō Day and Good Friday).
 
 Topics, assignment deadlines, and midterm dates below are tentative. Midterm format and submission instructions will be announced in class. All deadlines are in HST.
 
 ## Lecture
 
-**Lecture handouts:** The linked weekly [lecture notes][lecture notes index] replace slide handouts. They contain worked examples, HDL, suggested practice, and modern extensions. zyBooks reading/homework and laboratory deadlines are unchanged; textbook assignments may revisit material introduced in an earlier lecture.
+**Lecture handouts:** The linked weekly [lecture notes][lecture notes index] replace slide handouts. They contain worked examples, HDL, suggested practice, and modern extensions. zyBooks reading/homework retains the listed deadlines; the revised laboratory sequence is below. Textbook assignments may revisit material introduced in an earlier lecture.
 
 | TIME | TOPIC AND NOTES | READING/HW/EXAM | DEADLINE |
 | --- | --- | --- | --- |
@@ -187,27 +187,37 @@ The final exam time follows the [official Spring 2027 final examination schedule
 
 ## Laboratory
 
-Both sections meet on Tuesdays and follow the same laboratory schedule. Labs begin in Week 1. Numbering Systems and Multi-Output Circuits each span two weeks, following the Fall 2026 pacing. Finite State Machines also has two lab meetings, with spring recess in between. Vlabs 01, 05, and 07 each span two weeks; their second weeks overlap the start of Vlabs 02, 06, and 09, respectively. Vlab 09 also has two weeks, overlapping Vlab 10, to stagger deadlines. Overlapping labs share the indicated Tuesday meeting. Deadlines apply at the end of each lab's allotted period.
+Both sections meet on Tuesdays and use the same **15 individual workbooks across 16 meetings**. Each downloadable starter includes its Markdown workbook, editable RTL solution templates, self-checking testbench, shared board support, Basys 3 pin constraints, and open-source simulation/build scripts. Start with the setup guide; no prior FPGA experience is required.
 
-| TIME | MATERIALS | VIRTUAL | DEADLINE |
+**[All lab workbooks](../../docs/labs/ece260-spring2027/)** · **[Setup and bitstream workflow](../../docs/labs/ece260-spring2027/setup/)** · **[Download all starter source files](../../downloads/ece260-spring2027/ece260-all-starters.zip)**
+
+The [proposed ECE 161: Introduction to Computer Engineering Laboratories](../course_ece161_proposed/) provides application context through its Pico W activities. ECE 260 implements the corresponding digital hardware; ECE 161 is helpful preparation, not an additional prerequisite. Each workbook links the relevant 161 activities and lecture notes. Use the supplied RTL templates to develop your own implementation, and submit completed work privately through the course submission channel.
+
+Functional simulation precedes the board demonstration. Labs 12–14 retain simulation as the core architecture evidence and include optional on-board demonstrations; Lab 15 has two meetings. A `.bit` file configures the Basys 3 FPGA. The setup guide distinguishes functional validation, synthesis, place-and-route/timing, and physical board testing.
+
+The **Campus Tutor** column is a temporary placeholder for the assignment pages. Links will be added when those pages are ready. Each one-meeting lab is due the following Sunday; the two-meeting capstone has a checkpoint and final submission.
+
+| Week / Tuesday meeting | Workbook and starter files | Campus Tutor | Deadline (HST) |
 | --- | --- | --- | --- |
-| Week 1 (1/12) | [Vivado Tutorial][lab video 00 url] | [Vlab 00][vlab00 url] | 1/17, 11:59 p.m. |
-| Week 2 (1/19) | [Modeling Concepts][lab video 01 url] | [Vlab 01][vlab01 url] | — |
-| Week 3 (1/26) | [Modeling Concepts][lab video 01 url] / [Numbering Systems][lab video 02 url] | [Vlab 01][vlab01 url] / [Vlab 02][vlab02 url] | Vlab 01: 1/31, 11:59 p.m.; Vlab 02: -- |
-| Week 4 (2/2) | [Numbering Systems][lab video 02 url] | [Vlab 02][vlab02 url] | 2/7, 11:59 p.m. |
-| Week 5 (2/9) | [Multi-Output Circuits][lab video 03 url] | [Vlab 03][vlab03 url] | -- |
-| Week 6 (2/16) | [Multi-Output Circuits][lab video 03 url] | [Vlab 03][vlab03 url] | 2/21, 11:59 p.m. |
-| Week 7 (2/23) | [Tasks, Functions, and Testbench][lab video 04 url] | [Vlab 04][vlab04 url] | 2/28, 11:59 p.m. |
-| Week 8 (3/2) | [Modeling Latches and Flip-Flops][lab video 05 url] | [Vlab 05][vlab05 url] | — |
-| Week 9 (3/9) | [Modeling Latches and Flip-Flops][lab video 05 url] / [Finite State Machines][lab video 06 url] | [Vlab 05][vlab05 url] / [Vlab 06][vlab06 url] | Vlab 05: 3/14, 11:59 p.m.; Vlab 06: -- |
-| Week 10 (3/16) | **SPRING RECESS — No laboratory** | -- | -- |
-| Week 11 (3/23) | [Finite State Machines][lab video 06 url] | [Vlab 06][vlab06 url] | 3/28, 11:59 p.m. |
-| Week 12 (3/30) | [Modeling Registers and Counters][lab video 07 url] | [Vlab 07][vlab07 url] | — |
-| Week 13 (4/6) | [Modeling Registers and Counters][lab video 07 url] / [Behavioral Modeling and Timing Constraints][lab video 09 url] | [Vlab 07][vlab07 url] / [Vlab 09][vlab09 url] | Vlab 07: 4/11, 11:59 p.m.; Vlab 09: — |
-| Week 14 (4/13) | [Behavioral Modeling and Timing Constraints][lab video 09 url] / [Sequential System Design using ASM Charts][lab video 10 url] | [Vlab 09][vlab09 url] / [Vlab 10][vlab10 url] | Vlab 09: 4/18, 11:59 p.m.; Vlab 10: -- |
-| Week 15 (4/20) | [Sequential System Design using ASM Charts][lab video 10 url] | [Vlab 10][vlab10 url] | 4/25, 11:59 p.m. |
-| Week 16 (4/27) | Lab Completion / Catch-up | -- | -- |
-| Week 17 (5/4) | Lab Completion / Catch-up | -- | 5/4, 11:59 p.m. |
+| Week 1 (1/12) | [Lab 01: First FPGA design](../../docs/labs/ece260-spring2027/lab01/) · [Starter ZIP](../../downloads/ece260-spring2027/ece260-lab01-starter.zip) | Coming soon | 1/17, 11:59 p.m. |
+| Week 2 (1/19) | [Lab 02: Bits, signedness and verification](../../docs/labs/ece260-spring2027/lab02/) · [Starter ZIP](../../downloads/ece260-spring2027/ece260-lab02-starter.zip) | Coming soon | 1/24, 11:59 p.m. |
+| Week 3 (1/26) | [Lab 03: Sensor-alarm decisions](../../docs/labs/ece260-spring2027/lab03/) · [Starter ZIP](../../downloads/ece260-spring2027/ece260-lab03-starter.zip) | Coming soon | 1/31, 11:59 p.m. |
+| Week 4 (2/2) | [Lab 04: Boolean equivalence](../../docs/labs/ece260-spring2027/lab04/) · [Starter ZIP](../../downloads/ece260-spring2027/ece260-lab04-starter.zip) | Coming soon | 2/7, 11:59 p.m. |
+| Week 5 (2/9) | [Lab 05: Selection and display decoding](../../docs/labs/ece260-spring2027/lab05/) · [Starter ZIP](../../downloads/ece260-spring2027/ece260-lab05-starter.zip) | Coming soon | 2/14, 11:59 p.m. |
+| Week 6 (2/16) | [Lab 06: ALU arithmetic and flags](../../docs/labs/ece260-spring2027/lab06/) · [Starter ZIP](../../downloads/ece260-spring2027/ece260-lab06-starter.zip) | Coming soon | 2/21, 11:59 p.m. |
+| Week 7 (2/23) | [Lab 07: Registers, reset and input events](../../docs/labs/ece260-spring2027/lab07/) · [Starter ZIP](../../downloads/ece260-spring2027/ece260-lab07-starter.zip) | Coming soon | 2/28, 11:59 p.m. |
+| Week 8 (3/2) | [Lab 08: Binary Simon FSM](../../docs/labs/ece260-spring2027/lab08/) · [Starter ZIP](../../downloads/ece260-spring2027/ece260-lab08-starter.zip) | Coming soon | 3/7, 11:59 p.m. |
+| Week 9 (3/9) | [Lab 09: Night-lamp PWM](../../docs/labs/ece260-spring2027/lab09/) · [Starter ZIP](../../downloads/ece260-spring2027/ece260-lab09-starter.zip) | Coming soon | 3/14, 11:59 p.m. |
+| Week 10 (3/16) | **Spring recess — no laboratory** | — | — |
+| Week 11 (3/23) | [Lab 10: Shift-add multiplier](../../docs/labs/ece260-spring2027/lab10/) · [Starter ZIP](../../downloads/ece260-spring2027/ece260-lab10-starter.zip) | Coming soon | 3/28, 11:59 p.m. |
+| Week 12 (3/30) | [Lab 11: Ready/valid streams and timing](../../docs/labs/ece260-spring2027/lab11/) · [Starter ZIP](../../downloads/ece260-spring2027/ece260-lab11-starter.zip) | Coming soon | 4/4, 11:59 p.m. |
+| Week 13 (4/6) | [Lab 12: Instructions through a processor](../../docs/labs/ece260-spring2027/lab12/) · [Starter ZIP](../../downloads/ece260-spring2027/ece260-lab12-starter.zip) | Coming soon | 4/11, 11:59 p.m. |
+| Week 14 (4/13) | [Lab 13: Pipeline interlock and CPI](../../docs/labs/ece260-spring2027/lab13/) · [Starter ZIP](../../downloads/ece260-spring2027/ece260-lab13-starter.zip) | Coming soon | 4/18, 11:59 p.m. |
+| Week 15 (4/20) | [Lab 14: Cache locality and conflicts](../../docs/labs/ece260-spring2027/lab14/) · [Starter ZIP](../../downloads/ece260-spring2027/ece260-lab14-starter.zip) | Coming soon | 4/25, 11:59 p.m. |
+| Week 16 (4/27) | [Lab 15A: EdgeDot-4 implementation and verification checkpoint](../../docs/labs/ece260-spring2027/lab15/) · [Starter ZIP](../../downloads/ece260-spring2027/ece260-lab15-starter.zip) | Coming soon | 5/2, 11:59 p.m. |
+| Week 17 (5/4) | [Lab 15B: EdgeDot-4 demonstration and final comparison](../../docs/labs/ece260-spring2027/lab15/) · [Starter ZIP](../../downloads/ece260-spring2027/ece260-lab15-starter.zip) | Coming soon | 5/9, 11:59 p.m. |
+
+Lab 15A checkpoint: serial engine and verification plan. Lab 15B final submission: serial/parallel comparison, completed tests and demonstration evidence. Both meetings use the same Lab 15 workbook and source package. Dates are tentative; follow instructor announcements for changes.
 
 # Optional Reading: Chips, Computing and AI {#optional-reading}
 
@@ -251,34 +261,6 @@ These books connect the course to the people, companies and decisions shaping co
 [read 15 url]: https://learn.zybooks.com/zybook/HAWAIIECE260ZhengSpring2027/chapter/14/section/1
 
 
-[vlabs urls]: # (vlabs urls)
-[vlab00 url]: https://learn.zybooks.com/zybook/HAWAIIECE260ZhengSpring2027/chapter/15/section/1
-[vlab01 url]: https://learn.zybooks.com/zybook/HAWAIIECE260ZhengSpring2027/chapter/15/section/2
-[vlab02 url]: https://learn.zybooks.com/zybook/HAWAIIECE260ZhengSpring2027/chapter/15/section/3
-[vlab03 url]: https://learn.zybooks.com/zybook/HAWAIIECE260ZhengSpring2027/chapter/15/section/4
-[vlab04 url]: https://learn.zybooks.com/zybook/HAWAIIECE260ZhengSpring2027/chapter/15/section/5
-[vlab05 url]: https://learn.zybooks.com/zybook/HAWAIIECE260ZhengSpring2027/chapter/15/section/6
-[vlab06 url]: https://learn.zybooks.com/zybook/HAWAIIECE260ZhengSpring2027/chapter/15/section/7
-[vlab07 url]: https://learn.zybooks.com/zybook/HAWAIIECE260ZhengSpring2027/chapter/15/section/8
-[vlab08 url]: https://learn.zybooks.com/zybook/HAWAIIECE260ZhengSpring2027/chapter/15/section/9
-[vlab09 url]: https://learn.zybooks.com/zybook/HAWAIIECE260ZhengSpring2027/chapter/15/section/10
-[vlab10 url]: https://learn.zybooks.com/zybook/HAWAIIECE260ZhengSpring2027/chapter/15/section/11
-
-
-[lab video urls]: # (lab video urls)
-[lab video 00 url]: https://youtu.be/zd7QDoAOB5M
-[lab video 01 url]: https://youtu.be/zd7QDoAOB5M
-[lab video 02 url]: https://youtu.be/aKAWfHtch7E
-[lab video 03 url]: https://youtu.be/j1XKgbZsiyQ
-[lab video 04 url]: https://youtu.be/Iy2d9AWodQk
-[lab video 05 url]: https://youtu.be/anNbjOznNO8
-[lab video 06 url]: https://youtu.be/9vp-RKdkr5I
-[lab video 07 url]: https://youtu.be/J_4rpI6FpI0
-[lab video 08 url]: https://youtu.be/frvdQcka0x0
-[lab video 09 url]: https://youtu.be/xhgT7T8U130
-[lab video 10 url]: https://youtu.be/4Fg3OoCjEho
-
-
 [handout urls]: # (handout urls)
 [lecture notes index]: ../../docs/lectures/course_ece260_2027_spring/
 [handout 01 url]: ../../docs/lectures/course_ece260_2027_spring/week_01/
@@ -297,3 +279,4 @@ These books connect the course to the people, companies and decisions shaping co
 [handout 15 url]: ../../docs/lectures/course_ece260_2027_spring/week_15/
 [handout 16 url]: ../../docs/lectures/course_ece260_2027_spring/week_16/
 [handout 17 url]: ../../docs/lectures/course_ece260_2027_spring/week_17/
+

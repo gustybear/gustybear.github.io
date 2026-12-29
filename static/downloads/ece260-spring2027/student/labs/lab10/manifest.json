@@ -1,0 +1,21 @@
+{
+  "number": 10,
+  "title": "Shift-Add Engine: Controller and Datapath",
+  "board": true,
+  "sim_top": "tb_lab10",
+  "board_top": "lab10_top",
+  "student_edit_files": [
+    "rtl/lab10_control.sv",
+    "rtl/lab10_accumulate.sv"
+  ],
+  "tests": [
+    "acceptance_and_fixed_eight_cycles",
+    "unsigned_products",
+    "captured_operands",
+    "ignored_busy_requests",
+    "zero_and_max_operand_sweep",
+    "one_hot_products",
+    "reset_cancellation",
+    "held_start_reacceptance"
+  ]
+}

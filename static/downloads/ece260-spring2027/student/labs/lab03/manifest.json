@@ -1,0 +1,15 @@
+{
+  "number": 3,
+  "title": "Digital decisions",
+  "board": true,
+  "sim_top": "tb_lab03",
+  "board_top": "lab03_top",
+  "student_edit_files": [
+    "rtl/lab03_core.sv"
+  ],
+  "tests": [
+    "all 16 truth-table rows",
+    "fire override",
+    "unarmed warning independent of fire"
+  ]
+}
