@@ -56,7 +56,7 @@ crn_semesters:
 
 MONET integrates RF communication, sensing, edge computing, and machine intelligence in cellular and Wi-Fi networks. Applications span object detection and tracking, localization and environmental mapping, connected mobility, autonomous systems, industrial automation, and sensing-aware network optimization.
 
-## Spring 2027: [OpenISAC Lab][openisac-site] development
+## Spring 2027: OpenISAC Lab development
 
 This offering starts with **[OpenISAC Lab][openisac-site] development**: a programmable RF environment for automated, repeatable integrated sensing and communication experiments. MONET focuses on the experiment interface, [OCUDU-based OpenISAC-Edge][edge-page] and [OpenISAC CSI][csi-page] integration, data logging, and coordination of transmitter, receiver and [OpenISAC RIS][edge-site] control. The work also covers reproducible hardware assembly and 3D-printed fixtures.
 
