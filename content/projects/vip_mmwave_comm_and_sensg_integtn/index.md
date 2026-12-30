@@ -26,6 +26,7 @@ authors:
 
 image:
   filename: featured.png
+  filename_top: featured.png
   focal_point: Center
   preview_only: true
 
