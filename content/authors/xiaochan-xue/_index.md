@@ -11,8 +11,7 @@ social:
   google scholar: "https://scholar.google.com/citations?user=rhcjOdQAAAAJ"
   website: https://luna-xue.github.io/
   github: https://github.com/Luna-Xue
-  email: "xxue@hawaii.edu"
-
+  email_link: "#email-bWFpbHRvOnh4dWVAaGF3YWlpLmVkdQ=="
 interests:
   - "Wireless Communication & FutureG"
   - “Integrated Sensing and Communcation (ISAC)”

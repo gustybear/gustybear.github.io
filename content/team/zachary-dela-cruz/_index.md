@@ -10,8 +10,7 @@ status: "alumni"
 social:
   linkedin: "https://www.linkedin.com/in/zachary-delacruz/"
   github: "https://github.com/zachdc"
-  email: "zpdc@hawaii.edu"
-
+  email_link: "#email-bWFpbHRvOnpwZGNAaGF3YWlpLmVkdQ=="
 interests:
   - "Analog and digital circuits"
   - "Environmental/biological sensing"

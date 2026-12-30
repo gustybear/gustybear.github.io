@@ -10,8 +10,7 @@ status: "alumni"
 social:
   linkedin: "https://www.linkedin.com/in/willychang/"
   github: "https://github.com/willychangx"
-  email: "changw@hawaii.edu"
-
+  email_link: "#email-bWFpbHRvOmNoYW5nd0BoYXdhaWkuZWR1"
 interests:
   - "Machine Learning & AI"
   - "Image Processing"

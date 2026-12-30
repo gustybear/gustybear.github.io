@@ -1,5 +1,9 @@
 <article
-  class="article-single-page{{ if and .IsPage (in (slice "projects" "teaching" "grant" "event") .Section) }} wide-academic-page{{ end }}{{ with .File }}{{ if eq .Path "teaching/course_how_to_fix_everything/index.md" }} course-wide-tables{{ end }}{{ end }}"
+  class="article-single-page{{ if and .IsPage (in (slice "projects" "teaching" "grant" "event") .Section) }}
+    wide-academic-page
+  {{ end }}{{ with .File }}
+    {{ if eq .Path "teaching/course_how_to_fix_everything/index.md" }}course-wide-tables{{ end }}
+  {{ end }}"
 >
   <!-- Table of Contents -->
   {{ if .TableOfContents }}
@@ -25,7 +29,7 @@
         {{ end }}
       {{ end }}
       {{ with .Params.subtext }}
-        <p class="article-subtext{{ if eq $.Section "grant" }} no-math{{ end }}">{{ . }}</p>
+        <p class="article-subtext{{ if eq $.Section "grant" }}no-math{{ end }}">{{ . }}</p>
       {{ end }}
       {{ partial "page-last-updated.html" . }}
     </header>
@@ -109,8 +113,10 @@
                   {{ end }}
                   {{ with $social }}
                     <div class="author-social">
-                      {{ with .email }}
-                        <a href="mailto:{{ . }}" title="Email"><i class="fas fa-envelope"></i></a>
+                      {{ with .email_link }}
+                        <a href="{{ . }}" title="Email" aria-label="Email author"
+                          ><i class="fas fa-envelope"></i
+                        ></a>
                       {{ end }}
                       {{ with .website }}
                         <a href="{{ . }}" target="_blank" title="Website"
@@ -143,4 +149,3 @@
     {{ end }}
   </div>
 </article>
-

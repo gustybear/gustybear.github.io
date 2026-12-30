@@ -27,7 +27,7 @@ By combining sensing and communication functions within the same mmWave infrastr
 🕗 **Time:** 8:00 AM – 11:50 AM (Local) / 11:00 AM – 2:50 PM EDT  
 🏛️ **Venue:** Room 206, Moscone Center, San Francisco, CA.  
 🔗 **Workshop Page:** [IMS 2025 Workshops](https://ims-ieee.org/technical-program/workshops?date=2025-06-15)
-📧 **Organizer Contact:** [grace_ho@tmytek.com](mailto:grace_ho@tmytek.com)
+📧 **Organizer Contact:** [Email](#email-bWFpbHRvOmdyYWNlX2hvQHRteXRlay5jb20=)
 
 # Workshop Overview
 
@@ -56,11 +56,11 @@ By combining sensing and communication functions within the same mmWave infrastr
 🕗 **Time:** 8:00 AM – 11:50 AM (Local) / 11:00 AM – 2:50 PM EDT  
 🏛️ **Venue:** Room 206, Moscone Center, San Francisco, CA.  
 🔗 **Workshop Page:** [IMS 2025 Workshops](https://ims-ieee.org/technical-program/workshops?date=2025-06-15)
-📧 **Organizer Contact:** [grace_ho@tmytek.com](mailto:grace_ho@tmytek.com)
+📧 **Organizer Contact:** [Email](#email-bWFpbHRvOmdyYWNlX2hvQHRteXRlay5jb20=)
 
 ---
 
 **Dr. Yao Zheng**  
 Department of Electrical and Computer Engineering  
 University of Hawai‘i at Mānoa  
-[yaozheng@hawaii.edu](mailto:yaozheng@hawaii.edu)
+[Email](#email-bWFpbHRvOnlhb3poZW5nQGhhd2FpaS5lZHU=)

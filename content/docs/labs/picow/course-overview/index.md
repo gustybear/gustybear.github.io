@@ -20,7 +20,7 @@ ECE 296 Sophomore Projects:  Introduction to Computer Engineering (1 credit)
 
 ECE 296 Sophomore Projects is required by all computer engineering (CENG) students, as well as electrical engineering (EE) students.  Each faculty member offers their own version of this course.  Professor Yao Zheng’s version is:  Introduction to Computer Engineering for Freshmen.
 
-To sign up (register) with Professor Zheng, send a request to yaozheng@hawaii.edu
+To sign up (register) with Professor Zheng, send a request to [Email instructor](#email-bWFpbHRvOnlhb3poZW5nQGhhd2FpaS5lZHU=)
 
 Prerequisite:  EE 160 – Programming for Engineers (Python)
 
@@ -86,7 +86,7 @@ ECE 296 Sophomore Projects is _required by all computer engineering (CENG) stude
 electrical engineering (EE) students. Each faculty member offers their own version of this course.
 Professor Yao Zheng’s version is: Introduction to Computer Engineering for Freshmen.
 
-**To sign up (register) with Professor Zheng, send a request to yaozheng@hawaii.edu**
+**To sign up (register) with Professor Zheng, send a request to [Email instructor](#email-bWFpbHRvOnlhb3poZW5nQGhhd2FpaS5lZHU=)**
 
 **Prerequisite: EE 160 – Programming for Engineers (Python)**
 

@@ -21,4 +21,4 @@ To illustrate the practical applications of these research areas, two significan
 🗓️ **Date:** June 6, 2025  
 🏛️ **Venue:** USDA ARS Pacific Basin Agricultural Research Center (PBARC), Hilo, HI  
 🎙️ **Host:** Dr. Matthew Siderhurst  
-📧 **Contact:** [Matthew.Siderhurst@usda.gov](mailto:Matthew.Siderhurst@usda.gov)
+📧 **Contact:** [Email](#email-bWFpbHRvOk1hdHRoZXcuU2lkZXJodXJzdEB1c2RhLmdvdg==)

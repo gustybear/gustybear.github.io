@@ -10,8 +10,7 @@ status: "alumni"
 social:
   website: "https://marionne.github.io/"
   github: "https://github.com/marionne"
-  email: "marionne@hawaii.edu"
-
+  email_link: "#email-bWFpbHRvOm1hcmlvbm5lQGhhd2FpaS5lZHU="
 interests:
   - "Wireless Security"
   - "Computer Architecture"

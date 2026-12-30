@@ -10,7 +10,7 @@ status:
   icon: 🖖
 
 social:
-  email: "yao.zheng@hawaii.edu"
+  email_link: "#email-bWFpbHRvOnlhby56aGVuZ0BoYXdhaWkuZWR1"
   github: "https://github.com/gustybear-research"
 
 superuser: false
@@ -35,7 +35,7 @@ profiles:
   - icon: brands/github
     link: https://github.com/gustybear-research
   - icon: at-symbol
-    link: mailto:yao.zheng@hawaii.edu
+    link: "#email-bWFpbHRvOnlhby56aGVuZ0BoYXdhaWkuZWR1"
 
 interests:
   - Electronic devices and hardware systems

@@ -24,9 +24,9 @@ The second part focuses on **ISAC-enabled vital sign detection**, demonstrating 
 
 📅 **Date:** April 10, 2025  
 🏛️ **Venue:** George Mason University, Fairfax, VA  
-🎙️ **Host:** Sarah Campbell ([scampben@gmu.edu](mailto:scampben@gmu.edu))  
+🎙️ **Host:** Sarah Campbell ([Email](#email-bWFpbHRvOnNjYW1wYmVuQGdtdS5lZHU=))  
 🧭 **Session:** Applied ISAC: Drones, Defense, and Health Applications  
-📧 **Presenter Contact:** [yaozheng@hawaii.edu](mailto:yaozheng@hawaii.edu)
+📧 **Presenter Contact:** [Email](#email-bWFpbHRvOnlhb3poZW5nQGhhd2FpaS5lZHU=)
 
 # Key Themes
 

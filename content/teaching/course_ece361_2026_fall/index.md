@@ -51,9 +51,12 @@ ECE 361 is an undergraduate-level course on computer organization and processor 
 - **Personnel**
 | Role / Personnel                                       | Assigned Session                   | Office Hours / Notes                                   |
 | ---                                                    | ---                                | ---                                                    |
-| Lecturer: [Yao Zheng](mailto:yao.zheng@hawaii.edu)     | N/A                                | see [here](https://calendly.com/yaozheng-hawaii/30min) |
-| TA: [Chohao Yu](mailto:chyu@hawaii.edu)                | Session 1 (T 09:00am - 11:45am)    | TBD                                                    |
-| TA: [Chohao Yu](mailto:chyu@hawaii.edu)                | Session 2 (T 13:30pm - 16:15pm)    | TBD                                                    |
+| Lecturer: Yao Zheng     | N/A                                | [Schedule office hours](https://calendly.com/yaozheng-hawaii/30min) |
+| TA: [Chohao Yu](#email-bWFpbHRvOmNoeXVAaGF3YWlpLmVkdQ==)                | Session 1 (T 09:00am - 11:45am)    | TBD                                                    |
+| TA: [Chohao Yu](#email-bWFpbHRvOmNoeXVAaGF3YWlpLmVkdQ==)                | Session 2 (T 13:30pm - 16:15pm)    | TBD                                                    |
+
+Contact: [Email instructor](#email-bWFpbHRvOnlhby56aGVuZ0BoYXdhaWkuZWR1)
+
 - **Classroom**
 | Time                | Location        | Textbook/HW                                                                                                  | HW/Exam Effort |
 | ---                 | ---             | ---                                                                                                          | ---            |

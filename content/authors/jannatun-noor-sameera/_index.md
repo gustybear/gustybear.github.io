@@ -8,8 +8,7 @@ department: "Department of Electrical Engineering"
 status: "student"
 
 social:
-  email: "jsameera@hawaii.edu"
-
+  email_link: "#email-bWFpbHRvOmpzYW1lZXJhQGhhd2FpaS5lZHU="
 interests:
   - "Machine Learning"
   - "Signal Processing"

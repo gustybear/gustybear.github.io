@@ -9,7 +9,7 @@ status: "alumni"
 
 social:
   website: "https://alvinyang101.github.io/"
-  email: "ayang27@hawaii.edu"
+  email_link: "#email-bWFpbHRvOmF5YW5nMjdAaGF3YWlpLmVkdQ=="
   github: "https://github.com/AlvinYang101"
 
 interests:

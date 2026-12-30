@@ -44,7 +44,9 @@ Fundamental understanding of computer architecture is key to hardware and proces
 - **Personnel**:
 |                                                    |                                             |
 | ----                                               | ---                                         |
-| Lecturer: [Yao Zheng](mailto:yao.zheng@hawaii.edu) | Office Hours: see [here](../../../#contact) |
+| Lecturer: Yao Zheng | [Schedule office hours](https://calendly.com/yaozheng-hawaii/30min) |
+
+Contact: [Email instructor](#email-bWFpbHRvOnlhby56aGVuZ0BoYXdhaWkuZWR1)
 
 - **Format**:
 | Lecture Time       | Lecture Location | Textbook                                                                            | Quiz       | Assignment |

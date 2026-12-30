@@ -50,12 +50,13 @@ this course focuses on selected research topics of current interest in wireless 
 
 # Logistics
 
-- _lecturer_: [yao zheng](mailto:yao.zheng@hawaii.edu) et al.
+- _lecturer_: Yao Zheng et al.
+- Contact: [Email instructor](#email-bWFpbHRvOnlhby56aGVuZ0BoYXdhaWkuZWR1)
 - _lecture_: mondays wednesday 9:00am-10:15am,
   virtual via [zoom](https://hawaii.zoom.us/j/5764842348).
 
 - _discussion_: virtual via [discord](https://discord.gg/x5qtzzs).
-- _office hours_: schedule it [here](../../#contact).
+- _office hours_: [Schedule office hours](https://calendly.com/yaozheng-hawaii/30min).
 - _laboratory hours_: schedule it [here](../../facility/#schedule).
 
 ---

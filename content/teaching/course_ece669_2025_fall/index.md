@@ -60,7 +60,9 @@ Students will investigate the vulnerabilities and protection strategies at physi
 
 📍 **Meeting Time:** MW 1:30 PM – 2:20 PM  
 🏛️ **Location:** Holmes Hall 488  
-👨‍🏫 **Instructor:** Dr. Yao Zheng ([yaozheng@hawaii.edu](mailto:yaozheng@hawaii.edu))  
+👨‍🏫 **Instructor:** Dr. Yao Zheng  
+
+Contact: [Email instructor](#email-bWFpbHRvOnlhb3poZW5nQGhhd2FpaS5lZHU=)
 
 # Learning Objectives
 By the end of the course, students will:

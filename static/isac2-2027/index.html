@@ -420,14 +420,14 @@
             <ul>
               <li>
                 <strong>Yao Zheng</strong> · University of Hawaiʻi at Mānoa<br /><a
-                  href="mailto:yaozheng@hawaii.edu"
-                  >yaozheng@hawaii.edu</a
+                  href="#email-bWFpbHRvOnlhb3poZW5nQGhhd2FpaS5lZHU="
+                  >Email</a
                 >
               </li>
               <li>
                 <strong>Xiaochan Xue</strong> · University of Hawaiʻi at Mānoa<br /><a
-                  href="mailto:xxue@hawaii.edu"
-                  >xxue@hawaii.edu</a
+                  href="#email-bWFpbHRvOnh4dWVAaGF3YWlpLmVkdQ=="
+                  >Email</a
                 >
               </li>
             </ul>
@@ -541,7 +541,9 @@
         <p class="course-ai-note">
           Check AI answers against the official workshop information and cited research.
         </p>
-        <p class="course-ai-note">Questions are entered in Gemini; this page does not collect them.</p>
+        <p class="course-ai-note">
+          Questions are entered in Gemini; this page does not collect them.
+        </p>
       </dialog>
     </div>
     <script>
@@ -551,24 +553,24 @@
           document.querySelectorAll("[data-course-ai]").forEach((assistant) => {
             if (assistant.dataset.courseAiReady) return;
             assistant.dataset.courseAiReady = "true";
-      
+
             const launcher = assistant.querySelector("[data-course-ai-open]");
             const dialog = assistant.querySelector("[data-course-ai-dialog]");
             const close = assistant.querySelector("[data-course-ai-close]");
-      
+
             // The inline Gemini link remains usable without JavaScript or native dialog support.
             if (!launcher || !dialog || !close || typeof dialog.showModal !== "function") return;
             launcher.hidden = false;
-      
+
             launcher.addEventListener("click", () => {
               if (dialog.open) return;
               dialog.showModal();
               launcher.setAttribute("aria-expanded", "true");
               close.focus();
             });
-      
+
             close.addEventListener("click", () => dialog.close());
-      
+
             // Native dialogs contain keyboard focus and handle Escape. Restore the launcher on close.
             dialog.addEventListener("close", () => {
               launcher.setAttribute("aria-expanded", "false");
@@ -576,7 +578,7 @@
             });
           });
         }
-      
+
         if (document.readyState === "loading") {
           document.addEventListener("DOMContentLoaded", initializeCourseAssistants, { once: true });
         } else {
@@ -584,5 +586,7 @@
         }
       })();
     </script>
+    <script src="../js/email-contact.js" defer></script>
+    <noscript><p>Email contact links require JavaScript.</p></noscript>
   </body>
 </html>

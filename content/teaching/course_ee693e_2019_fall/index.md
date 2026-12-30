@@ -26,10 +26,11 @@ This course focuses on selected research topics of current interest in wireless 
 
 ***
 # Logistics
-- *Lecturer*: [Yao Zheng](mailto:yao.zheng@hawaii.edu) et al.
+- *Lecturer*: Yao Zheng et al.
+- Contact: [Email instructor](#email-bWFpbHRvOnlhby56aGVuZ0BoYXdhaWkuZWR1)
 - *Lecture*: Mondays Wednesday 9:00am-10:15am, Watanabe Hall 113 or
   Holmes Hall 488.
-- *Office hours*: schedule it [here](../../#contact).
+- *Office hours*: [Schedule office hours](https://calendly.com/yaozheng-hawaii/30min).
 - *Laboratory hours*: schedule it [here](../../facility/#schedule).
 - *[Discord Group](https://discord.gg/6aTBhMW)*
 
@@ -46,18 +47,18 @@ This course focuses on selected research topics of current interest in wireless 
 | Week 01 (Aug 26, 28)        | Course logistic and lab setup                                            | Yao Zheng                                      |                                                                                     |
 | Week 02 (Sep 04)            | Properties of the physical layer                                         | Yao Zheng                                      | Proakis chp 03, chp 13. [slides][material week 02 url]                              |
 | Week 03 (Sep 09, 11)        | Fundamentals of information theoretic security                           | Yao Zheng                                      | Proakis chp 14 [slides][material week 03 url]                                       |
-| Week 04 (Sep 16, 18)        | Physical layer security techniques: cooperative jamming                  | [Makiko Kuwahara](mailto:makikoku@hawaii.edu)  | [Gollakota 2011][gollakota 2011 url], [Tippenhauer 2013][tippenhauer 2013 url]      |
-| Week 05 (Sep 23, 25)        | Physical layer security techniques: zero forcing and orthogonal blinding | [Jie Zhou](mailto:zhoujie@hawaii.edu)          | [Yoo 2006][yoo 2006 url], [Anand 2012][anand 2012 url]                              |
-| Week 06 (Sep 30, Oct 2)     | Physical layer security techniques: interference alignment               | [Matt Troglia](mailto:mtroglia@hawaii.edu)     | [Yener 2015][yener 2015 url], [Fan 2018][fan 2018 url]                              |
-| Week 07 (Oct 07, 09)        | Physical layer security techniques: key extraction                       | [Khaldoon Ishmael](mailto:khaldoon@hawaii.edu) | [Gollakota 2011a][gollakota 2011a url], [Steinmetzer 2015][steinmetzer 2015 url]    |
-| Week 08 (Oct 14, 16)        | Physical layer security techniques: channel randomization                | [Jordan Melcher](mailto:melcherj@hawaii.edu)   | [Schulz 2014][schulz 2014 url], [Pan 2019][pan 2019 url]                            |
+| Week 04 (Sep 16, 18)        | Physical layer security techniques: cooperative jamming                  | [Makiko Kuwahara](#email-bWFpbHRvOm1ha2lrb2t1QGhhd2FpaS5lZHU=)  | [Gollakota 2011][gollakota 2011 url], [Tippenhauer 2013][tippenhauer 2013 url]      |
+| Week 05 (Sep 23, 25)        | Physical layer security techniques: zero forcing and orthogonal blinding | [Jie Zhou](#email-bWFpbHRvOnpob3VqaWVAaGF3YWlpLmVkdQ==)          | [Yoo 2006][yoo 2006 url], [Anand 2012][anand 2012 url]                              |
+| Week 06 (Sep 30, Oct 2)     | Physical layer security techniques: interference alignment               | [Matt Troglia](#email-bWFpbHRvOm10cm9nbGlhQGhhd2FpaS5lZHU=)     | [Yener 2015][yener 2015 url], [Fan 2018][fan 2018 url]                              |
+| Week 07 (Oct 07, 09)        | Physical layer security techniques: key extraction                       | [Khaldoon Ishmael](#email-bWFpbHRvOmtoYWxkb29uQGhhd2FpaS5lZHU=) | [Gollakota 2011a][gollakota 2011a url], [Steinmetzer 2015][steinmetzer 2015 url]    |
+| Week 08 (Oct 14, 16)        | Physical layer security techniques: channel randomization                | [Jordan Melcher](#email-bWFpbHRvOm1lbGNoZXJqQGhhd2FpaS5lZHU=)   | [Schulz 2014][schulz 2014 url], [Pan 2019][pan 2019 url]                            |
 | Week 09 (Oct 21, 23)        | Cognitive radio and secur spectrum sensing                               | Yao Zheng                                      | [slides a][material week 09 a url] [slides b][material week 09 b url]               |
 | Week 10 (Oct 28, 30)        | No Class                                                                 |                                                |                                                                                     |
-| Week 11 (Nov 04, 06)        | Secure spectrum access: wide band spectrum sensing                       | [Makiko Kuwahara](mailto:makikoku@hawaii.edu)  | [Hassanieh 2013][hassanieh 2013 url] [Shi 2014][shi 2014 url]                       |
-| Week 12-13 (Nov 13, 18)    | Secure spectrum access: secondary user detection                         | [Jordan Melcher](mailto:melcherj@hawaii.edu)   | [Rahul 2012][rahul 2012 url] [Rahul 2012a][Rahul 2012a url] |
-| Week 13-14 (Nov 20, 27)     | Secure spectrum access: primary user detection                           | [Matt Troglia](mailto:mtroglia@hawaii.edu)     | [Caromi 2019][caromi 2019 url] [Dou 2017][dou 2017 url]                             |
-| Week 14-15 (Nov 27, Dec 02) | Secure spectrum access: spectrum enforcment                              | [Jie Zhou](mailto:zhoujie@hawaii.edu)          | [Kumar 2014][kumar 2014 url] [Jin 2015][jin 2015 url]                               |
-| Week 15-16 (Dec 04, Dec 09) | Secure spectrum access: spectrum sharing and misbehavior detection        |[Khaldoon Ishmael](mailto:khaldoon@hawaii.edu) | [Abinader 2014][abinader 2014 url] [Samy 2018][samy 2018 url]                       |
+| Week 11 (Nov 04, 06)        | Secure spectrum access: wide band spectrum sensing                       | [Makiko Kuwahara](#email-bWFpbHRvOm1ha2lrb2t1QGhhd2FpaS5lZHU=)  | [Hassanieh 2013][hassanieh 2013 url] [Shi 2014][shi 2014 url]                       |
+| Week 12-13 (Nov 13, 18)    | Secure spectrum access: secondary user detection                         | [Jordan Melcher](#email-bWFpbHRvOm1lbGNoZXJqQGhhd2FpaS5lZHU=)   | [Rahul 2012][rahul 2012 url] [Rahul 2012a][Rahul 2012a url] |
+| Week 13-14 (Nov 20, 27)     | Secure spectrum access: primary user detection                           | [Matt Troglia](#email-bWFpbHRvOm10cm9nbGlhQGhhd2FpaS5lZHU=)     | [Caromi 2019][caromi 2019 url] [Dou 2017][dou 2017 url]                             |
+| Week 14-15 (Nov 27, Dec 02) | Secure spectrum access: spectrum enforcment                              | [Jie Zhou](#email-bWFpbHRvOnpob3VqaWVAaGF3YWlpLmVkdQ==)          | [Kumar 2014][kumar 2014 url] [Jin 2015][jin 2015 url]                               |
+| Week 15-16 (Dec 04, Dec 09) | Secure spectrum access: spectrum sharing and misbehavior detection        |[Khaldoon Ishmael](#email-bWFpbHRvOmtoYWxkb29uQGhhd2FpaS5lZHU=) | [Abinader 2014][abinader 2014 url] [Samy 2018][samy 2018 url]                       |
 | Week 16 (Dec 11)            |                                                                          |                                                |                                                                                     |
 | Week 17 (Dec 16, 19)        |                                                                          |                                                |                                                                                     |
 | Week 18 (Dec 16, 19)        |                                                                          |                                                |                                                                                     |

@@ -9,8 +9,7 @@ status: "faculty"
 
 social:
   google scholar: "https://scholar.google.com/citations?user=VOWakLgAAAAJ&hl=en"
-  email: "haofanc@hawaii.edu"
-
+  email_link: "#email-bWFpbHRvOmhhb2ZhbmNAaGF3YWlpLmVkdQ=="
 interests:
   - "Wireless sensing"
   - "Mobile Computing"

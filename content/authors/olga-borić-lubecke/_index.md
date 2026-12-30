@@ -6,8 +6,7 @@ department: "Department of Electrical & Computer Engineering"
 status: "faculty"
 
 social:
-  linkedin: "https://www.linkedin.com/in/yanjun-pan-223930193/"
-  email: "olgabl@hawaii.edu"
+  email_link: "#email-bWFpbHRvOm9sZ2FibEBoYXdhaWkuZWR1"
   website: https://ee.hawaii.edu/faculty/profile?usr=4
 
 education:

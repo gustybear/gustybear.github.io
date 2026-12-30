@@ -55,10 +55,13 @@ This course explores the foundation of digital circuit design, starting from Boo
 - **Personnel**
 | Role / Personnel                                       | Assigned Session                   | Office Hours / Notes                                   |
 | ---                                                    | ---                                | ---                                                    |
-| Lecturer: [Yao Zheng](mailto:yao.zheng@hawaii.edu)     | N/A                                | see [here](https://calendly.com/yaozheng-hawaii/30min) |
-| TA: [Anindya Bal](mailto:anindyab@hawaii.edu)          | Session 1 (R 09:00am - 11:45am)    | TBD                                                    |
-| TA: [Anindya Bal](mailto:anindyab@hawaii.edu)          | Session 2 (R 13:30pm - 16:15pm)    | TBD                                                    |
-| TA: [Ziyu Chen](mailto:ziyu89@hawaii.edu)              | Session 3 (R 16:30pm - 19:15pm)    | TBD                                                    |
+| Lecturer: Yao Zheng     | N/A                                | [Schedule office hours](https://calendly.com/yaozheng-hawaii/30min) |
+| TA: [Anindya Bal](#email-bWFpbHRvOmFuaW5keWFiQGhhd2FpaS5lZHU=)          | Session 1 (R 09:00am - 11:45am)    | TBD                                                    |
+| TA: [Anindya Bal](#email-bWFpbHRvOmFuaW5keWFiQGhhd2FpaS5lZHU=)          | Session 2 (R 13:30pm - 16:15pm)    | TBD                                                    |
+| TA: [Ziyu Chen](#email-bWFpbHRvOnppeXU4OUBoYXdhaWkuZWR1)              | Session 3 (R 16:30pm - 19:15pm)    | TBD                                                    |
+
+Contact: [Email instructor](#email-bWFpbHRvOnlhby56aGVuZ0BoYXdhaWkuZWR1)
+
 - **Classroom**
 | Time                 | Location            | Textbook/HW                                                                                            | HW/Exam Effort |
 | ----                 | ---                 | ---                                                                                                    | ---            |

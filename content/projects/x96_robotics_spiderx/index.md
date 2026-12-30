@@ -62,11 +62,13 @@ Students can collaborate with AI throughout the design cycle: explore ideas, dev
 | Semester and CRNs | Spring 2027 — enter the semester passcode below |
 | Enrollment limit | Maximum 10 students; target enrollment of 8 |
 | Hardware and teams | Four SpiderX kits; four teams of 2-3 students, with one kit per team |
-| Faculty contact | [Yao Zheng](mailto:yao.zheng@hawaii.edu?subject=SpiderX%20x396-x496%20Project) — use “[x396–x496 SpiderX]” in the subject line |
-| Office hours | [Schedule a meeting](https://calendly.com/yaozheng-hawaii/30min) |
+| Faculty contact | Yao Zheng |
+| Office hours | [Schedule office hours](https://calendly.com/yaozheng-hawaii/30min) |
 | Meeting time and location | To be announced |
 | Recommended preparation | Digital logic and introductory Verilog; C/C++ programming; basic Linux command-line skills. ECE 260/361 experience is useful. |
 | Planning workload | Approximately 6–8 hours per week, adjusted to the enrolled course and agreed project scope |
+
+Contact: [Email advisor](#email-bWFpbHRvOnlhby56aGVuZ0BoYXdhaWkuZWR1P3N1YmplY3Q9U3BpZGVyWCUyMHgzOTYteDQ5NiUyMFByb2plY3Q=) — use “[x396–x496 SpiderX]” in the subject line.
 
 Recommended preparation and workload are planning guidance, not formal catalog prerequisites or a finalized syllabus.
 

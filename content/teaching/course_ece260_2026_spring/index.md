@@ -54,9 +54,11 @@ This course explores the foundation of digital circuit design, starting from Boo
 - **Personnel**
 | Role / Personnel                                                | Assigned Session                     | Office Hours / Notes                                                 |
 | ----                                                            | ---                                  | ---                                                                  |
-| Lecturer: [Yao Zheng](mailto:yao.zheng@hawaii.edu)              | N/A                                  | see [here](https://calendly.com/yaozheng-hawaii/30min)               |
-| TA: [Ethan Ibanez](mailto:eibanez@hawaii.edu)                   | Session 1 (T  9:00am - 11:45am)      | TBD                                                                  |
-| TA: [Ethan Ibanez](mailto:eibanez@hawaii.edu)                   | Session 2 (T  13:30pm - 16:15pm)     | TBD                                                                  |
+| Lecturer: Yao Zheng              | N/A                                  | [Schedule office hours](https://calendly.com/yaozheng-hawaii/30min)               |
+| TA: [Ethan Ibanez](#email-bWFpbHRvOmVpYmFuZXpAaGF3YWlpLmVkdQ==)                   | Session 1 (T  9:00am - 11:45am)      | TBD                                                                  |
+| TA: [Ethan Ibanez](#email-bWFpbHRvOmVpYmFuZXpAaGF3YWlpLmVkdQ==)                   | Session 2 (T  13:30pm - 16:15pm)     | TBD                                                                  |
+
+Contact: [Email instructor](#email-bWFpbHRvOnlhby56aGVuZ0BoYXdhaWkuZWR1)
 
 - **Classroom**
 | Time                 | Location            | Textbook/HW                                                                                            | HW/Exam Effort |

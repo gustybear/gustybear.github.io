@@ -8,10 +8,8 @@ department: "Department of Electrical and Computer Engineering"
 status: "alumni"
 
 social:
-  linkedin: "https://www.linkedin.com/in/willychang/"
   github: "https://github.com/DennyLandika"
-  email: "dennyvp@hawaii.edu"
-
+  email_link: "#email-bWFpbHRvOmRlbm55dnBAaGF3YWlpLmVkdQ=="
 interests:
   - "Wireless Communications"
   - "Internet of Things"

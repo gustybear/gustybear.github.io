@@ -114,8 +114,10 @@
                   {{ end }}
                   {{ with $social }}
                     <div class="author-social">
-                      {{ with .email }}
-                        <a href="mailto:{{ . }}" title="Email"><i class="fas fa-envelope"></i></a>
+                      {{ with .email_link }}
+                        <a href="{{ . }}" title="Email" aria-label="Email author"
+                          ><i class="fas fa-envelope"></i
+                        ></a>
                       {{ end }}
                       {{ with .website }}
                         <a href="{{ . }}" target="_blank" title="Website"

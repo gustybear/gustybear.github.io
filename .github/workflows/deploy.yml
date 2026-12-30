@@ -86,6 +86,9 @@ jobs:
           echo "Hugo Cache Dir: $(hugo config | grep cachedir)"
           python3 scripts/prepare_page_dates.py
           hugo --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
+          python3 scripts/test_contact_privacy.py
+          node scripts/test_email_contact.mjs
+          python3 scripts/check_contact_privacy.py public
           python3 scripts/check_site.py public
           python3 scripts/check_page_dates.py public
 

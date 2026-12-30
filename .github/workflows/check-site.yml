@@ -32,6 +32,11 @@ jobs:
           hugo --minify --baseURL 'https://example.org/~yaozheng/'
         env:
           HUGO_ENVIRONMENT: production
+      - name: Check contact privacy
+        run: |
+          python3 scripts/test_contact_privacy.py
+          node scripts/test_email_contact.mjs
+          python3 scripts/check_contact_privacy.py public
       - name: Check shared styles and page shell
         run: python3 scripts/check_site.py public
       - name: Check classroom slide decks and self-hosted dependencies

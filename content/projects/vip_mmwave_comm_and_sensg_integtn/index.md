@@ -64,7 +64,9 @@ MONET integrates RF communication, sensing, edge computing, and machine intellig
 
 | Advisor                                                                                                                          | Office Hours                |
 | ----                                                                                                                             | ---                         |
-| {{< spoiler text="Yao Zheng">}} Email yao.zheng@hawaii.edu with ''[VIP MONET]'' in the subject line.{{< /spoiler >}} | See [here](https://calendly.com/yaozheng-hawaii/30min) |
+| Yao Zheng | [Schedule office hours](https://calendly.com/yaozheng-hawaii/30min) |
+
+Contact: [Email advisor](#email-bWFpbHRvOnlhby56aGVuZ0BoYXdhaWkuZWR1P3N1YmplY3Q9JTVCVklQJTIwTU9ORVQlNUQ=) — use “[VIP MONET]” in the subject line.
 
 ## Meeting
 

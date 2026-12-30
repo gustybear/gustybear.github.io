@@ -9,8 +9,7 @@ status: "student"
 
 social:
   linkedin: "https://linkedin.com/in/cho-hao-yu"
-  email: "chyu@hawaii.edu"
-
+  email_link: "#email-bWFpbHRvOmNoeXVAaGF3YWlpLmVkdQ=="
 interests:
   - "Network security and cybersecurity"
   - "Telecommunications"

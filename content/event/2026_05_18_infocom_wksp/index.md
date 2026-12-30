@@ -62,7 +62,7 @@ All accepted papers will be **included in IEEE Xplore** and indexed in major dat
 # Contact
 
 For questions, please contact the organizers at:  
-📧 [infocom2026isac@gmail.com](mailto:infocom2026isac@gmail.com)
+📧 [Email](#email-bWFpbHRvOmluZm9jb20yMDI2aXNhY0BnbWFpbC5jb20=)
 
 **Call for Papers:** [link](https://infocom2026.ieee-infocom.org/workshop-integrated-sensing-and-communication-futureg-wireless-technologies-isac-futureg-call)
 

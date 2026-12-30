@@ -70,7 +70,9 @@ RASRE explores diverse architectures for large-aperture passive and active array
 
 | Advisor                                                                                                                          | Office Hours                |
 | ----                                                                                                                             | ---                         |
-| {{< spoiler text="Yao Zheng">}} Email yao.zheng@hawaii.edu with ''[VIP RASRE]'' in the subject line.{{< /spoiler >}} | See [here](https://calendly.com/yaozheng-hawaii/30min) |
+| Yao Zheng | [Schedule office hours](https://calendly.com/yaozheng-hawaii/30min) |
+
+Contact: [Email advisor](#email-bWFpbHRvOnlhby56aGVuZ0BoYXdhaWkuZWR1P3N1YmplY3Q9JTVCVklQJTIwUkFTUkUlNUQ=) — use “[VIP RASRE]” in the subject line.
 
 ## Meeting
 

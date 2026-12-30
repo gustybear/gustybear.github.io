@@ -10,8 +10,7 @@ status: "faculty"
 
 social:
   linkedin: "https://www.linkedin.com/in/galen-sasaki-07a738/"
-  email: "galens@hawaii.edu"
-
+  email_link: "#email-bWFpbHRvOmdhbGVuc0BoYXdhaWkuZWR1"
 education:
   - degree: "PhD. in Electrical & Computer Engineering"
     institution: "University of Illinois at Urbana-Champaign"

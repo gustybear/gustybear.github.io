@@ -7,8 +7,7 @@ status: "faculty"
 
 social:
   linkedin: "https://www.linkedin.com/in/yanjun-pan-223930193/"
-  email: "yanjunp@uark.edu"
-
+  email_link: "#email-bWFpbHRvOnlhbmp1bnBAdWFyay5lZHU="
 education:
   - degree: "PhD. in Electrical, Electronics and Communications Engineering"
     institution: "University of Arizona"

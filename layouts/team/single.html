@@ -55,8 +55,8 @@
                   ><i class="fab fa-github"></i
                 ></a>
               {{ end }}
-              {{ with .email }}
-                <a href="mailto:{{ . }}" class="social-icon" title="Email"
+              {{ with .email_link }}
+                <a href="{{ . }}" class="social-icon" title="Email" aria-label="Email team member"
                   ><i class="fas fa-envelope"></i
                 ></a>
               {{ end }}

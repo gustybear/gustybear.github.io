@@ -8,8 +8,7 @@ department: "College of Tropical Agriculture and Human Resources, Plant and Envi
 status: "faculty"
 
 social:
-  email: "danielje@hawaii.edu"
-
+  email_link: "#email-bWFpbHRvOmRhbmllbGplQGhhd2FpaS5lZHU="
 interests:
   - Biosensing
   - Molecular Diagnostics

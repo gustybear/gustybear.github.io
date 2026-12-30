@@ -26,10 +26,8 @@ profiles:
     link: https://calendly.com/yaozheng-hawaii/30min
   - icon: academicons/orcid
     link: https://orcid.org/0000-0003-2820-1034
-  - icon: custom/bitcoin
-    link: bitcoin:bc1q2xk5a56tz7wzuxruwt0tmldsg7qtdu47z6fqlg
   - icon: at-symbol
-    link: mailto:yao.zheng@hawaii.edu
+    link: "#email-bWFpbHRvOnlhby56aGVuZ0BoYXdhaWkuZWR1"
 
 interests:
   - Electronic devices and hardware systems

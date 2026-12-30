@@ -49,9 +49,11 @@ This course focuses on selected research topics in wireless communication and se
 - **Personnel**:
 |                                                    |                                                        |
 | ----                                               | ---                                                    |
-| Lecturer: [Yao Zheng](mailto:yao.zheng@hawaii.edu) | Overview the area of study                             |
+| Lecturer: Yao Zheng | Overview the area of study                             |
 | Presenter[^1]: students                            | Give presenation and written report of the given paper |
 | Audience[^2]: students                             | Discuss the given paper                                |
+
+Contact: [Email instructor](#email-bWFpbHRvOnlhby56aGVuZ0BoYXdhaWkuZWR1)
 
 - **Format**:
 | Lecture/Presentation Time | Lecture/Presenatation Location              | Textbook                                                             | Persentation | Report |

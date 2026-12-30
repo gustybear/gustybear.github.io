@@ -103,6 +103,6 @@ Collaborators include **USDA-PBARC** and **NIWC Pacific** for field validation a
 - **Validated multi-drone localization system** (> 100 m effective range)
 - Technical documentation and open-source dataset for future HISC programs
 
-📡 **Project Lead:** [yaozheng@hawaii.edu](mailto:yaozheng@hawaii.edu)  
+📡 **Project Lead:** [Email](#email-bWFpbHRvOnlhb3poZW5nQGhhd2FpaS5lZHU=)  
 🏛️ **Institution:** University of Hawai‘i at Mānoa – College of Engineering  
 🌺 **Supported by:** Hawai‘i Invasive Species Council (HISC) 2026–2027

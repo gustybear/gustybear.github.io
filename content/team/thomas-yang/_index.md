@@ -10,8 +10,7 @@ status: "student"
 social:
   linkedin: "https://linkedin.com/in/thomasyang-hi"
   github: "https://github.com/toomasyang"
-  email: "thomasy4@hawaii.edu"
-
+  email_link: "#email-bWFpbHRvOnRob21hc3k0QGhhd2FpaS5lZHU="
 interests:
   - "Wireless comm., sensing, and security"
   - "Biomedical sensors"
