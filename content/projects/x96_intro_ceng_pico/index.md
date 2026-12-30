@@ -85,9 +85,9 @@ This tutor explains the current x96 project's course materials. Assignment-speci
 
 | Role / Personnel | Office Hours / Notes |
 | --- | --- |
-| Advisor: Yao Zheng ([Email](#email-bWFpbHRvOnlhby56aGVuZ0BoYXdhaWkuZWR1P3N1YmplY3Q9JTVCWDE5Ni0yOTYlMjBSLVBpJTIwUGljbyUyMFclNUQ=)) | [Schedule office hours](https://calendly.com/yaozheng-hawaii/30min) |
+| Advisor: Yao Zheng ([Email](#email-bWFpbHRvOnlhby56aGVuZ0BoYXdhaWkuZWR1P3N1YmplY3Q9JTVCWDE5Ni0yOTYlMjBQaWNvJTIwVyU1RA==)) | [Schedule office hours](https://calendly.com/yaozheng-hawaii/30min) |
 | Advisor: Galen Sasaki | N/A |
-| TA: Cho-Hao Yu ([Email](#email-bWFpbHRvOmNoeXVAaGF3YWlpLmVkdT9zdWJqZWN0PSU1QlgxOTYtMjk2JTIwUi1QaSUyMFBpY28lMjBXJTVE)) | Mondays, 12:00–2:00 p.m. HST, Holmes Hall 451 (HOLM 451) |
+| TA: Cho-Hao Yu ([Email](#email-bWFpbHRvOmNoeXVAaGF3YWlpLmVkdT9zdWJqZWN0PSU1QlgxOTYtMjk2JTIwUGljbyUyMFclNUQ=)) | Mondays, 12:00–2:00 p.m. HST, Holmes Hall 451 (HOLM 451) |
 
 - **Meeting**:
 | Time                 | Location    |

@@ -34,6 +34,7 @@
     {{ partial "notification-container" . }}
     {{ partial "site-interactions.html" . }}
     {{ partial "course-code-folding.html" . }}
+    <link rel="stylesheet" href="{{ "css/email-compose.css" | relURL }}" />
     <script src="{{ "js/email-contact.js" | relURL }}" defer></script>
     <noscript><p class="text-center">Email contact links require JavaScript.</p></noscript>
     {{ partial "functions/get_hook" (dict "hook" "body-end" "context" .) }}

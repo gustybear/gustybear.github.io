@@ -64,3 +64,22 @@ handler({ target: { closest: () => null } });
 console.log(
   "Email contact checks passed: activation, subject, keyboard-style click, DOM privacy, and invalid destinations.",
 );
+
+// Use the prompt fallback to test the same subject builder as the native dialog.
+const prefixed = "mailto:reader@example.invalid?subject=%5BX196-296%20Pico%20W%5D";
+for (const answer of [null, "   ", "  Lab 2 & 3? #1  "]) {
+  const context = {
+    document: {
+      addEventListener: (_, callback) => { handler = callback; },
+      createElement: () => ({}),
+    },
+    window: {
+      prompt: () => answer,
+      location: { assign: (value) => destinations.push(value) },
+    },
+    atob, Uint8Array, TextDecoder,
+  };
+  vm.runInNewContext(code, context);
+  activate(prefixed);
+}
+assert.deepEqual(destinations.slice(3), [prefixed + "%20Lab%202%20%26%203%3F%20%231"]);

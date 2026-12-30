@@ -34,7 +34,7 @@ projects: []
 
 # Personnel
 
-**Instructor:** Yao Zheng ([Email](#email-bWFpbHRvOnlhby56aGVuZ0BoYXdhaWkuZWR1P3N1YmplY3Q9JTVCRUNFJTIwNDkxeCUyMCUyRiUyMDY5M3glMjBIb3clMjB0byUyMEZpeCUyMEV2ZXJ5dGhpbmclNUQ=))
+**Instructor:** Yao Zheng ([Email](#email-bWFpbHRvOnlhby56aGVuZ0BoYXdhaWkuZWR1P3N1YmplY3Q9JTVCRUNFJTIwNDkxeCUyRjY5M3glNUQ=))
 
 # Executive Summary
 

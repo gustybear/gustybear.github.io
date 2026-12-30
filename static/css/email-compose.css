@@ -1,0 +1,61 @@
+#email-compose {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(30rem, calc(100% - 2rem));
+  max-height: 90dvh;
+  overflow: auto;
+  padding: clamp(18px, 4vw, 28px);
+  border: none;
+  border-radius: 16px;
+  background: white;
+  color: #17201e;
+  font: 600 16px/1.45 system-ui, sans-serif;
+  text-align: left;
+  color-scheme: light;
+  box-shadow: 0 16px 60px #001e1938;
+}
+#email-compose, #email-compose * { box-sizing: border-box; }
+#email-compose::backdrop { background: rgb(7 18 23 / 50%); }
+#email-compose form { margin: 0; }
+#email-compose .heading, #email-compose .actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+#email-compose .heading { font-size: 21px; font-weight: 700; }
+#email-compose svg { display: inline-block; vertical-align: middle; flex: none; color: #006634; }
+#email-compose button {
+  background: transparent;
+  color: #005932;
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font: inherit;
+  min-height: 44px;
+  cursor: pointer;
+}
+#email-compose .heading button { margin-left: auto; padding: 0 10px; font-size: 26px; }
+#email-compose button:hover { background: #edf6ef; }
+#email-compose #email-prefix, #email-compose label { display: block; margin: 18px 0 0; }
+#email-compose #email-prefix span, #email-compose input {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font: 400 16px/1.5 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+  background: #e6f4e9;
+}
+#email-compose input { background: white; color: #17201e; border: 1px solid #68746c; }
+#email-compose input:focus, #email-compose button:focus-visible {
+  outline: 2px solid #006634;
+  outline-offset: 2px;
+}
+#email-compose .actions { justify-content: flex-end; margin-top: 24px; }
+#email-compose button[type="submit"] { background: #006634; color: white; }
+#email-compose button[type="submit"]:hover { background: #004929; }
+@media (max-width: 480px) {
+  #email-compose .actions { flex-direction: column-reverse; align-items: stretch; gap: 4px; }
+}
