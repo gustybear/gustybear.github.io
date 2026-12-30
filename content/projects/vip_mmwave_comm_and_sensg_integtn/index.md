@@ -56,11 +56,19 @@ crn_semesters:
 
 MONET integrates RF communication, sensing, edge computing, and machine intelligence in cellular and Wi-Fi networks. Applications span object detection and tracking, localization and environmental mapping, connected mobility, autonomous systems, industrial automation, and sensing-aware network optimization.
 
-## Spring 2027: OpenISAC Lab development
+## Spring 2027: [OpenISAC Lab][openisac-site] development
 
-This offering starts with **OpenISAC Lab development**: a programmable RF environment for automated, repeatable integrated sensing and communication experiments. MONET focuses on the experiment interface, OCUDU and OpenISAC CSI integration, data logging, and coordination of transmitter, receiver and RIS control. The work also covers reproducible hardware assembly and 3D-printed fixtures.
+This offering starts with **[OpenISAC Lab][openisac-site] development**: a programmable RF environment for automated, repeatable integrated sensing and communication experiments. MONET focuses on the experiment interface, [OCUDU-based OpenISAC-Edge][edge-page] and [OpenISAC CSI][csi-page] integration, data logging, and coordination of transmitter, receiver and [OpenISAC RIS][edge-site] control. The work also covers reproducible hardware assembly and 3D-printed fixtures.
 
 **[Spring 2027 project documents and development schedule](../../docs/projects/openisac-lab/spring-2027/)** — component overview, starting baseline, work packages, milestones and completion evidence.
+
+**OpenISAC resources:** [Main website][openisac-site] · [OpenISAC-Edge website][edge-site]
+
+| Component | Website | GitHub |
+| --- | --- | --- |
+| OCUDU / OpenISAC-Edge | [Component page][edge-page] | [Source repository][edge-repo] |
+| OpenISAC CSI | [Component page][csi-page] | [OpenISAC-Edge GitHub hub][edge-github] |
+| OpenISAC RIS | [OpenISAC-Edge website][edge-site] | [OpenISAC-Edge GitHub hub][edge-github] |
 
 # Logistics {#logistics}
 
@@ -140,14 +148,17 @@ Each threshold is the minimum final project percentage required for that grade. 
 
 | Semester | Topic | Documents |
 | --- | --- | --- |
-| Spring 2027 | OpenISAC Lab development | [Overview and development schedule](../../docs/projects/openisac-lab/spring-2027/) |
+| Spring 2027 | [OpenISAC Lab][openisac-site] development | [Overview and development schedule](../../docs/projects/openisac-lab/spring-2027/) |
 
 ---
 
 [^1]: This course adheres to UH Manoa W focus requirements and ECE Department requirements. So you are required to write 4,000 words or more throughout the semester, split between the proposal and the final report.
 
-[^2]: Reports should be uploaded to the Google Drive before the deadline. Late reports are subject to a minimum 15% reduction in grade. Presentation files (PowerPoint or PDF) should be uploaded to the Google Drive before or immediately after your presentation. 
+[^2]: Reports should be uploaded to the Google Drive before the deadline. Late reports are subject to a minimum 15% reduction in grade. Presentation files (PowerPoint or PDF) should be uploaded to the Google Drive before or immediately after your presentation.
 
-
-
-
+[openisac-site]: https://openisac.github.io/
+[edge-site]: https://openisac-edge.github.io/
+[edge-page]: https://openisac-edge.github.io/products/edge/
+[edge-repo]: https://github.com/OpenISAC-Edge/OpenISAC-Edge
+[edge-github]: https://github.com/OpenISAC-Edge
+[csi-page]: https://openisac-edge.github.io/products/csi/

@@ -13,7 +13,7 @@ toc: true
 
 ## Project summary
 
-**OpenISAC Lab is a programmable RF environment for automated, repeatable integrated sensing and communication experiments.** It brings an OCUDU-based radio platform, OpenISAC CSI measurement tools, and OpenISAC RIS configuration and control into a common experimental workflow. The goal is to make a setup understandable, configurable and reproducible by another student, with each capture linked to the hardware state that produced it.
+**[OpenISAC Lab][openisac-site] is a programmable RF environment for automated, repeatable integrated sensing and communication experiments.** It brings the [OCUDU-based OpenISAC-Edge radio platform][edge-page], [OpenISAC CSI][csi-page] measurement tools, and [OpenISAC RIS][edge-site] configuration and control into a common experimental workflow. The goal is to make a setup understandable, configurable and reproducible by another student, with each capture linked to the hardware state that produced it.
 
 The Spring 2027 MONET iteration concentrates on four connected areas: **user-interface optimization; hardware setup and 3D-printed structures; experiment control; and synchronization**. These tasks build on existing components and laboratory work. The complete coordinated system is the semester's development objective.
 
@@ -21,19 +21,19 @@ The Spring 2027 MONET iteration concentrates on four connected areas: **user-int
 
 | Component | Role in the laboratory | Spring 2027 work |
 | --- | --- | --- |
-| [OpenISAC](https://openisac.github.io/) | Broader open research effort in integrated sensing and communication. | Keep the lab's setup guides and reusable experiment descriptions consistent with the initiative. |
-| [OCUDU](https://ocudu.org/) and [OpenISAC-Edge](https://openisac-edge.github.io/products/edge/) | Radio-access-network software and the OCUDU-based instrumentation for uplink CSI and equalized-symbol streaming. | Document the exact working radio configuration, versions, interfaces and acquisition procedure. |
-| [OpenISAC CSI](https://openisac-edge.github.io/products/csi/) | Live visualization, recording, replay and data export for channel measurements. | Improve acquisition status, configuration handling and association of captures with experiment and RIS states. |
-| OpenISAC RIS | The team's RIS configuration and control component, building on the RAtool API and web interface. | Refine the interface; validate pattern input; implement and test sequence playback and timing records. |
-| OpenISAC Lab | The integrated experiment workflow connecting software, radio hardware, programmable surfaces and mechanical fixtures. | Provide a reproducible setup, coordinated execution, traceable data and an independently repeatable demonstration. |
+| [OpenISAC][openisac-site] | Broader open research effort in integrated sensing and communication. | Keep the lab's setup guides and reusable experiment descriptions consistent with the initiative. |
+| [OCUDU / OpenISAC-Edge][edge-page] | Radio-access-network software and the OCUDU-based instrumentation for uplink CSI and equalized-symbol streaming. | Document the exact working radio configuration, versions, interfaces and acquisition procedure. |
+| [OpenISAC CSI][csi-page] | Live visualization, recording, replay and data export for channel measurements. | Improve acquisition status, configuration handling and association of captures with experiment and RIS states. |
+| [OpenISAC RIS][edge-site] | The team's RIS configuration and control component, building on the RAtool API and web interface. | Refine the interface; validate pattern input; implement and test sequence playback and timing records. |
+| [OpenISAC Lab][openisac-site] | The integrated experiment workflow connecting software, radio hardware, programmable surfaces and mechanical fixtures. | Provide a reproducible setup, coordinated execution, traceable data and an independently repeatable demonstration. |
 
 ## Starting baseline
 
-The plan builds on the reusable infrastructure developed during the NIWC laboratory work: a USRP/OCUDU uplink setup, a frequency-converted 28 GHz RF path, antennas, a RIS and positioning hardware, together with preliminary signal captures. This is a starting testbed to reproduce and document, rather than a completed turnkey laboratory.
+The plan builds on the reusable infrastructure developed during the NIWC laboratory work: a USRP/[OCUDU][edge-page] uplink setup, a frequency-converted 28 GHz RF path, antennas, a RIS and positioning hardware, together with preliminary signal captures. This is a starting testbed to reproduce and document, rather than a completed turnkey laboratory.
 
 Wenyuan's development provides an initial RAtool API, web application and beam-pattern evaluation work. The team completed initial RIS hardware validation in November 2026. The beam-pattern evaluation includes simulation-derived beam direction, beamwidth and unwanted-peak measures. Simulation outputs and hardware measurements must remain separately labeled.
 
-Custom pattern-sequence playback, switching-speed characterization, OCUDU integration and end-to-end transmitter/receiver/RIS timing are integration tasks to verify during this iteration. The first milestone establishes the exact working versions and identifies which functions can already be reproduced.
+Custom pattern-sequence playback, switching-speed characterization, [OCUDU / OpenISAC-Edge][edge-page] integration and end-to-end transmitter/receiver/RIS timing are integration tasks to verify during this iteration. The first milestone establishes the exact working versions and identifies which functions can already be reproduced.
 
 ## Work packages
 
@@ -106,10 +106,19 @@ January 18, February 15 and March 26 are non-instructional days. Reviews within 
 
 The [MONET grading breakdown and cutoffs](../../../../projects/vip_mmwave_comm_and_sensg_integtn/#grading) apply. Keep the design notebook throughout the semester, record failed experiments as well as successful ones, and identify each student's contributions in shared deliverables.
 
-## Public references
+## Websites and source code
 
-- [OpenISAC initiative](https://openisac.github.io/)
-- [OCUDU project](https://ocudu.org/)
-- [OpenISAC-Edge instrumentation overview](https://openisac-edge.github.io/products/edge/)
-- [OpenISAC CSI measurement tools](https://openisac-edge.github.io/products/csi/)
+[OpenISAC main website][openisac-site] · [OpenISAC-Edge website][edge-site] · [OpenISAC-Edge GitHub hub][edge-github]
 
+| Component | Website | GitHub |
+| --- | --- | --- |
+| OCUDU / OpenISAC-Edge | [Component page][edge-page] | [Source repository][edge-repo] |
+| OpenISAC CSI | [Component page][csi-page] | [OpenISAC-Edge GitHub hub][edge-github] |
+| OpenISAC RIS | [OpenISAC-Edge website][edge-site] | [OpenISAC-Edge GitHub hub][edge-github] |
+
+[openisac-site]: https://openisac.github.io/
+[edge-site]: https://openisac-edge.github.io/
+[edge-page]: https://openisac-edge.github.io/products/edge/
+[edge-repo]: https://github.com/OpenISAC-Edge/OpenISAC-Edge
+[edge-github]: https://github.com/OpenISAC-Edge
+[csi-page]: https://openisac-edge.github.io/products/csi/
