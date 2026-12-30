@@ -2,7 +2,7 @@
 draft: false
 title: "RASRE: Reconfigurable Arrays for Sensing, RF Computing, and Electromagnetic Intelligence"
 
-subtitle: "Vertically Integrated Project (VIP), Spring 2025 - present"
+subtitle: "Vertically Integrated Project (VIP), Spring 2027 - present"
 
 summary: "Explore large-aperture passive and active arrays with under-array computation for beamforming, wave-based computing, and intelligent electromagnetic applications."
 
@@ -24,7 +24,7 @@ tags:
   - recent-project
   - active-project
 
-date: 2024-12-10T00:00:00-10:00
+date: 2026-12-29T00:00:00-10:00
 
 authors:
   - Yao Zheng
@@ -38,6 +38,8 @@ image:
 links:
   - name: CRN
     url: /projects/vip_reflectarray_and_applications/#logistics
+  - name: Spring 2027 documents
+    url: /docs/projects/rasre/spring-2027/
 
 # CRN access note (source only): Spring 2027 passcode is Invent27.
 # To add a semester, copy the list entry below, change semester/passcode and its
@@ -58,6 +60,12 @@ crn_semesters:
 # Executive Summary
 
 RASRE explores diverse architectures for large-aperture passive and active arrays with integrated under-array computation. The project investigates far-field beam steering, near-field beamforming and focusing, and programmable electromagnetic wave transformations as building blocks for wave-based computing, with applications in communication, sensing, and wireless energy transfer.
+
+## Spring 2027: 28 GHz transmitarray simulation and fabrication
+
+This offering starts with a **28 GHz transmitarray**, progressing from electromagnetic simulation of the unit cell to finite-array design and fabrication. Students will evaluate transmission phase and loss, build a realizable aperture phase profile, study the illuminated array, and prepare and assemble a fabrication-ready prototype. Reconfigurable elements and control are extensions after the basic design is validated.
+
+**[Spring 2027 project documents and development schedule](../../docs/projects/rasre/spring-2027/)** — design requirements, unit-cell simulation, array simulation, fabrication gates and validation deliverables.
 
 # Logistics {#logistics}
 
@@ -114,17 +122,30 @@ Contact: [Email advisor](#email-bWFpbHRvOnlhby56aGVuZ0BoYXdhaWkuZWR1P3N1YmplY3Q9
 
 ## Cutoffs
 
-| A-     | B-    | C-    |
-| ------ | ----- | ----- |
-| 70%    | 50%   | 30%   |
+Each threshold is the minimum final project percentage required for that grade. This scale matches the published ECE 260 and ECE 361 course scales and applies to the Spring 2027 offering.
+
+| Letter Grade | Minimum Final Project Percentage |
+| --- | --- |
+| A | 90% |
+| A- | 87% |
+| B+ | 83% |
+| B | 80% |
+| B- | 77% |
+| C+ | 73% |
+| C | 70% |
+| C- | 67% |
+| D+ | 63% |
+| D | 60% |
+| D- | 57% |
+| F | Below 57% |
 
 ---
 
 # Iterations
 
-| SEMESTER     | TOPICS                                                 | DOCUMENTS                    |
-| ---          | ---                                                    | ---                          |
-| Spring, 2025 | Designing 3.5GHz reflectarray with transistors         | [doc sp2025][doc sp2025 url] |
+| Semester | Topic | Documents |
+| --- | --- | --- |
+| Spring 2027 | 28 GHz transmitarray simulation and fabrication | [Overview and development schedule](../../docs/projects/rasre/spring-2027/) |
 
 ---
 
@@ -132,7 +153,6 @@ Contact: [Email advisor](#email-bWFpbHRvOnlhby56aGVuZ0BoYXdhaWkuZWR1P3N1YmplY3Q9
 
 [^2]: Reports should be uploaded to the Google Drive before the deadline. Late reports are subject to a minimum 15% reduction in grade. Presentation files (PowerPoint or PDF) should be uploaded to the Google Drive before or immediately after your presentation. 
 
-[doc urls]: # (doc urls)
-[doc sp2025 url]: https://drive.google.com/drive/folders/1tHfBRH6r_y3a_MFIbG5wmJlmmtjjZKw-?usp=share_link
+
 
 

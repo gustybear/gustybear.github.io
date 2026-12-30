@@ -2,7 +2,7 @@
 draft: false
 title: "MONET: Machine Intelligence for Open Network Communications, Edge Computing, and Target Sensing"
 
-subtitle: "Vertically Integrated Project (VIP), Spring 2022 - present"
+subtitle: "Vertically Integrated Project (VIP), Spring 2027 - present"
 
 summary: "Develop intelligent RF integrated sensing and communication (ISAC) systems combining wireless connectivity, sensing, edge computing, and machine intelligence."
 
@@ -19,7 +19,7 @@ tags:
   - recent-project
   - active-project
 
-date: 2024-12-09T00:00:00-10:00
+date: 2026-12-29T00:00:00-10:00
 
 authors:
   - Yao Zheng
@@ -33,6 +33,8 @@ image:
 links:
   - name: CRN
     url: /projects/vip_mmwave_comm_and_sensg_integtn/#logistics
+  - name: Spring 2027 documents
+    url: /docs/projects/openisac-lab/spring-2027/
 
 # CRN access note (source only): Spring 2027 passcode is Invent27.
 # To add a semester, copy the list entry below, change semester/passcode and its
@@ -53,6 +55,12 @@ crn_semesters:
 # Executive Summary
 
 MONET integrates RF communication, sensing, edge computing, and machine intelligence in cellular and Wi-Fi networks. Applications span object detection and tracking, localization and environmental mapping, connected mobility, autonomous systems, industrial automation, and sensing-aware network optimization.
+
+## Spring 2027: OpenISAC Lab development
+
+This offering starts with **OpenISAC Lab development**: a programmable RF environment for automated, repeatable integrated sensing and communication experiments. MONET focuses on the experiment interface, OCUDU and OpenISAC CSI integration, data logging, and coordination of transmitter, receiver and RIS control. The work also covers reproducible hardware assembly and 3D-printed fixtures.
+
+**[Spring 2027 project documents and development schedule](../../docs/projects/openisac-lab/spring-2027/)** — component overview, starting baseline, work packages, milestones and completion evidence.
 
 # Logistics {#logistics}
 
@@ -109,17 +117,30 @@ Contact: [Email advisor](#email-bWFpbHRvOnlhby56aGVuZ0BoYXdhaWkuZWR1P3N1YmplY3Q9
 
 ## Cutoffs
 
-| A-     | B-    | C-    |
-| ------ | ----- | ----- |
-| 70%    | 50%   | 30%   |
+Each threshold is the minimum final project percentage required for that grade. This scale matches the published ECE 260 and ECE 361 course scales and applies to the Spring 2027 offering.
+
+| Letter Grade | Minimum Final Project Percentage |
+| --- | --- |
+| A | 90% |
+| A- | 87% |
+| B+ | 83% |
+| B | 80% |
+| B- | 77% |
+| C+ | 73% |
+| C | 70% |
+| C- | 67% |
+| D+ | 63% |
+| D | 60% |
+| D- | 57% |
+| F | Below 57% |
 
 ---
 
 # Iterations
 
-| SEMESTER     | TOPICS                                       | DOCUMENTS                    |
-| ---          | ---                                          | ---                          |
-| Spring, 2025 | Setup an O-RAN based ISAC System at FR2 band | [doc sp2025][doc sp2025 url] |
+| Semester | Topic | Documents |
+| --- | --- | --- |
+| Spring 2027 | OpenISAC Lab development | [Overview and development schedule](../../docs/projects/openisac-lab/spring-2027/) |
 
 ---
 
@@ -127,7 +148,6 @@ Contact: [Email advisor](#email-bWFpbHRvOnlhby56aGVuZ0BoYXdhaWkuZWR1P3N1YmplY3Q9
 
 [^2]: Reports should be uploaded to the Google Drive before the deadline. Late reports are subject to a minimum 15% reduction in grade. Presentation files (PowerPoint or PDF) should be uploaded to the Google Drive before or immediately after your presentation. 
 
-[doc urls]: # (doc urls)
-[doc sp2025 url]: https://drive.google.com/drive/folders/1Ux0zfHDvQM3pQBudNF2OqI25NsptN4W7?usp=share_link
+
 
 
