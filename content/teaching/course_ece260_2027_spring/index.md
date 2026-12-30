@@ -90,10 +90,8 @@ Assignment-specific support is planned for CampusTutor. Until the course workspa
 
 | Role / Personnel | Assigned Section | Office Hours / Notes |
 | --- | --- | --- |
-| Lecturer: Yao Zheng | Both sections | [Schedule office hours](https://calendly.com/yaozheng-hawaii/30min) |
+| Lecturer: Yao Zheng ([Email](#email-bWFpbHRvOnlhby56aGVuZ0BoYXdhaWkuZWR1P3N1YmplY3Q9JTVCRUNFJTIwMjYwJTIwSW50cm9kdWN0aW9uJTIwdG8lMjBEaWdpdGFsJTIwRGVzaWduJTVE)) | Both sections | [Schedule office hours](https://calendly.com/yaozheng-hawaii/30min) |
 | TA: Cho-Hao Yu ([Email](#email-bWFpbHRvOmNoeXVAaGF3YWlpLmVkdT9zdWJqZWN0PSU1QkVDRSUyMDI2MCUyMEludHJvZHVjdGlvbiUyMHRvJTIwRGlnaXRhbCUyMERlc2lnbiU1RA==)) | Sections 001 and 002 | Mondays, 12:00–2:00 p.m., Holmes Hall 451 (HOLM 451) |
-
-Contact: [Email instructor](#email-bWFpbHRvOnlhby56aGVuZ0BoYXdhaWkuZWR1P3N1YmplY3Q9JTVCRUNFJTIwMjYwJTIwSW50cm9kdWN0aW9uJTIwdG8lMjBEaWdpdGFsJTIwRGVzaWduJTVE) — use “[ECE 260 Introduction to Digital Design]” in the subject line.
 
 **Classroom**
 

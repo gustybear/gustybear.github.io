@@ -79,11 +79,9 @@ This offering starts with **[OpenISAC Lab][openisac-site] development**: a progr
 
 ## Personnel
 
-| Advisor                                                                                                                          | Office Hours                |
-| ----                                                                                                                             | ---                         |
-| Yao Zheng | [Schedule office hours](https://calendly.com/yaozheng-hawaii/30min) |
-
-Contact: [Email advisor](#email-bWFpbHRvOnlhby56aGVuZ0BoYXdhaWkuZWR1P3N1YmplY3Q9JTVCVklQJTIwTU9ORVQlNUQ=) — use “[VIP MONET]” in the subject line.
+| Role / Personnel | Office Hours |
+| --- | --- |
+| Advisor: Yao Zheng ([Email](#email-bWFpbHRvOnlhby56aGVuZ0BoYXdhaWkuZWR1P3N1YmplY3Q9JTVCVklQJTIwTU9ORVQlNUQ=)) | [Schedule office hours](https://calendly.com/yaozheng-hawaii/30min) |
 
 ## Meeting
 

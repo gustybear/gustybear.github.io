@@ -76,11 +76,9 @@ This offering starts with a **28 GHz transmitarray**, progressing from electroma
 
 ## Personnel
 
-| Advisor                                                                                                                          | Office Hours                |
-| ----                                                                                                                             | ---                         |
-| Yao Zheng | [Schedule office hours](https://calendly.com/yaozheng-hawaii/30min) |
-
-Contact: [Email advisor](#email-bWFpbHRvOnlhby56aGVuZ0BoYXdhaWkuZWR1P3N1YmplY3Q9JTVCVklQJTIwUkFTUkUlNUQ=) — use “[VIP RASRE]” in the subject line.
+| Role / Personnel | Office Hours |
+| --- | --- |
+| Advisor: Yao Zheng ([Email](#email-bWFpbHRvOnlhby56aGVuZ0BoYXdhaWkuZWR1P3N1YmplY3Q9JTVCVklQJTIwUkFTUkUlNUQ=)) | [Schedule office hours](https://calendly.com/yaozheng-hawaii/30min) |
 
 ## Meeting
 
