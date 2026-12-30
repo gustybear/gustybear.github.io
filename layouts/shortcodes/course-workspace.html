@@ -1,0 +1,27 @@
+{{- $id := printf "course-workspace-%d" .Ordinal -}}
+<section class="course-workspace" aria-labelledby="{{ $id }}-title">
+  <h2 id="{{ $id }}-title">How to use this course</h2>
+  <dl class="course-workspace-roles">
+    <div>
+      <dt>Course website</dt>
+      <dd>Course information, lecture notes, laboratory guides, and reference materials.</dd>
+    </div>
+    <div>
+      <dt>CampusTutor</dt>
+      <dd>
+        Planned course workspace for assignments, projects, submissions, feedback, grades, and class
+        announcements.
+      </dd>
+    </div>
+  </dl>
+  <div class="course-workspace-actions">
+    <button type="button" disabled aria-describedby="{{ $id }}-status">
+      CampusTutor workspace — Coming soon
+    </button>
+    <a href="https://wings-uhm.github.io/CampusTutor/">CampusTutor introduction and guide</a>
+  </div>
+  <p id="{{ $id }}-status" class="course-workspace-note">
+    Course-specific access and assignment links will be added here when available. Until then,
+    follow the teaching team's current submission instructions.
+  </p>
+</section>

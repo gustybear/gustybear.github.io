@@ -60,16 +60,18 @@ crn_semesters:
         crn: "56561"
 ---
 
+{{< course-workspace >}}
+
 # Executive Summary
 
 Build and test computer engineering systems with the **Raspberry Pi Pico W**. Nine laboratories connect Python programming, circuits, sensors, device interfaces, networking, and concurrent computing. A personal integrated IoT project brings these skills together through design, implementation, testing, and explanation of engineering choices.
 
 Students from other engineering majors can explore physical computing through applications such as environmental monitoring, instrumentation, and automation. Discuss preparation with the teaching team and degree credit with your program advisor. The skills developed here support later IoT, robotics, VIP, and capstone work.
 
-{{< course-ai course="Pico W lab" url="https://gemini.google.com/gem/1IqUrA9ifk1ichwtoFy3ZSSrhTJwAC6Rv" >}}
+{{< course-ai title="Ask about course materials" scope="materials" course="Pico W lab" url="https://gemini.google.com/gem/1IqUrA9ifk1ichwtoFy3ZSSrhTJwAC6Rv" >}}
 **Course sources:** [Nine lab workbooks](../../docs/labs/picow/) · [Source-example notes](../../docs/labs/picow/source-notes/)
 
-This tutor supports the current x96 project. Follow the teaching team's instructions for submissions.
+This tutor explains the current x96 project's course materials. Assignment-specific support is planned for CampusTutor. Until the course workspace is ready, follow the teaching team's current submission instructions.
 {{< /course-ai >}}
 
 # Logistics {#logistics}
@@ -127,7 +129,9 @@ Lab 9 brings this practice together through co-design, critique, iterative debug
 
 Read the complete [Pico W laboratory notes](../../docs/labs/picow/), with the original handouts, code downloads, course overview, and supporting documents.
 
-| **Lab** | **Time Range** | **Focus and Core Tasks** | **Campus Tutor** |
+The **CampusTutor assignment** column will link to the corresponding lab or project assignment when the course workspace is ready.
+
+| **Lab guide** | **Time range** | **Focus and core tasks** | **CampusTutor assignment** |
 |--------|---------------|--------------------------| --- |
 | **[Lab 1: Embedded Computing Foundations](../../docs/labs/picow/lab_01/)** | Week 1 | Raspberry Pi Pico W architecture and I/O<br>Toolchain setup and debugging<br>First embedded program | Coming soon |
 | **[Lab 2: Circuits and Prototyping Basics](../../docs/labs/picow/lab_02/)** | Week 2 | Breadboard prototyping<br>Passive components (resistors, LEDs)<br>Power and grounding basics | Coming soon |
@@ -167,6 +171,8 @@ Use the following criteria to guide the project and its demonstration:
 - **Explanation and reflection:** Describe debugging, revisions, individual work, and any AI assistance.
 
 Start with a small working system and add features after its core behavior is reliable. These criteria guide the existing project; grading weights and course policies are provided in the offering syllabus.
+
+Individual scores, feedback and class records are planned for private access in CampusTutor when the course workspace is ready.
 
 # Required Lab Components
 

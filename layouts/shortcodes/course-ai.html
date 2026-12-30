@@ -1,5 +1,7 @@
 {{- $course := .Get "course" -}}
 {{- $url := .Get "url" -}}
+{{- $title := .Get "title" | default "AI study assistant" -}}
+{{- $materialsOnly := eq (.Get "scope") "materials" -}}
 {{- if not (and $course $url) -}}
   {{- errorf "course-ai requires course and url in %s" .Page.File.Path -}}
 {{- end -}}
@@ -9,16 +11,24 @@
 {{- $id := printf "course-ai-%d" .Ordinal -}}
 <section class="course-ai" aria-labelledby="{{ $id }}-title" data-course-ai>
   <span class="course-ai-badge">Experimental</span>
-  <h3 id="{{ $id }}-title">AI study assistant</h3>
+  <h3 id="{{ $id }}-title">{{ $title }}</h3>
   <p>
-    Ask about {{ $course }}, explore concepts, or work through a hint with Gemini. Open the tutor in
-    a new tab and sign in with your own UH Google account.
+    {{ if $materialsOnly }}
+      Ask Gemini to explain the {{ $course }} notes, worked examples, and background concepts. Open
+      the tutor in a new tab and sign in with your own UH Google account.
+    {{ else }}
+      Ask about {{ $course }}, explore concepts, or work through a hint with Gemini. Open the tutor
+      in a new tab and sign in with your own UH Google account.
+    {{ end }}
   </p>
   <a class="course-ai-link" href="{{ $url }}" target="_blank" rel="noopener noreferrer">
     Open {{ $course }} tutor in Gemini <span class="course-ai-new-tab">(new tab)</span>
   </a>
   <p class="course-ai-note">
     Check AI answers against the course materials. This assistant does not submit coursework.
+    {{ if $materialsOnly }}
+      Assignment-specific support is planned for CampusTutor when the course workspace opens.
+    {{ end }}
   </p>
   <button
     type="button"
@@ -45,7 +55,7 @@
         stroke-linecap="round"
       />
     </svg>
-    AI study assistant
+    {{ $title }}
   </button>
   <dialog
     id="{{ $id }}-dialog"
@@ -65,10 +75,21 @@
         Close
       </button>
     </div>
-    <h2 id="{{ $id }}-dialog-title">{{ $course }} study assistant</h2>
+    <h2 id="{{ $id }}-dialog-title">
+      {{ if $materialsOnly }}
+        {{ $title }}
+      {{ else }}
+        {{ $course }} study assistant
+      {{ end }}
+    </h2>
     <p id="{{ $id }}-instructions">
-      Continue in Gemini to ask questions using your own UH Google account. Try asking for a concept
-      explanation, a debugging hint, or a practice question.
+      {{ if $materialsOnly }}
+        Continue in Gemini using your own UH Google account to ask about the {{ $course }} notes,
+        worked examples, and background concepts.
+      {{ else }}
+        Continue in Gemini to ask questions using your own UH Google account. Try asking for a
+        concept explanation, a debugging hint, or a practice question.
+      {{ end }}
     </p>
     {{- with .Inner }}
       <div class="course-ai-sources">{{ . | markdownify }}</div>

@@ -45,6 +45,8 @@ links:
     url: https://learn.zybooks.com/zybook/HAWAIIECE260ZhengSpring2027
 ---
 
+{{< course-workspace >}}
+
 # Executive Summary
 
 ECE 260 develops a connected view of digital hardware: represent information, build circuits, coordinate state and data, then organize complete computing systems. The final third extends the classical digital-design foundation into modern processor and AI accelerator architecture.
@@ -71,10 +73,10 @@ The associated laboratories use Verilog HDL and FPGAs to model, implement and te
 
 **Prerequisites:** 160 or 110 or ICS 111 or consent.
 
-{{< course-ai course="ECE 260" url="https://gemini.google.com/gem/1x6ZXRm79IlMzlYaSTZ7FeOJgXvnohnz5" >}}
+{{< course-ai title="Ask about course materials" scope="materials" course="ECE 260" url="https://gemini.google.com/gem/1x6ZXRm79IlMzlYaSTZ7FeOJgXvnohnz5" >}}
 **Course sources:** [Lecture notes](../../docs/lectures/course_ece260_2027_spring/) · [Lab workbooks](../../docs/labs/ece260-spring2027/)
 
-Use Campus Tutor for homework submission when its links are available.
+Assignment-specific support is planned for CampusTutor. Until the course workspace is ready, follow the teaching team's current submission instructions.
 {{< /course-ai >}}
 
 # Logistics {#logistics}
@@ -108,6 +110,8 @@ Use Campus Tutor for homework submission when its links are available.
 All times are Hawaiʻi Standard Time (HST). Section assignments are listed in [UH Mānoa's Spring 2027 Class Availability](https://www.sis.hawaii.edu:9350/crseavail/202730/MAN/ECE).
 
 # Grading
+
+The grading policies below remain public. Individual scores, feedback and class records are planned for private access in CampusTutor when the course workspace is ready.
 
 ## Breakdown
 
@@ -156,40 +160,40 @@ Each threshold is the minimum final course percentage required for that grade.
 
 The lecture sequence retains the classical digital-design foundations and expands them with modern semiconductor implementation, AI-collaborative RTL/verification, and processor/AI accelerator architecture. The laboratory sequence uses 15 individual Basys 3 workbooks aligned with the lectures and the proposed ECE 161 laboratory, adjusted to the [Spring 2027 academic calendar](https://manoa.hawaii.edu/registrar/academic-calendar/spring-2027/). Instruction begins January 11 and ends May 5. There is no instruction on January 18, February 15, March 15–19 (spring recess), or March 26 (Kūhiō Day and Good Friday).
 
-Topics, assignment deadlines, and midterm dates below are tentative. Midterm format and submission instructions will be announced in class. All deadlines are in HST.
+Topics and midterm dates below are tentative. Midterm format and submission instructions will be announced in class.
 
 ## Lecture
 
-**Lecture handouts:** The linked weekly [lecture notes][lecture notes index] replace slide handouts. They contain worked examples, HDL, suggested practice, and modern extensions. The Reading column links to the course textbook. Campus Tutor is for homework submission; submission links will be added when ready. The listed deadlines remain tentative.
+**Lecture handouts:** The linked weekly [lecture notes][lecture notes index] replace slide handouts. They contain worked examples, HDL, suggested practice, and modern extensions. The Reading column links to the course textbook. The CampusTutor assignment column will link to the relevant homework when available.
 
 **Reading:** [ECE260: Introduction to Digital Design — course textbook (zyBooks)](https://learn.zybooks.com/zybook/HAWAIIECE260ZhengSpring2027).
 
-| TIME | TOPIC AND NOTES | READING | CAMPUS TUTOR | DEADLINE |
-| --- | --- | --- | --- | --- |
-| Week 1 (1/11, 1/13, 1/15) | [Digital Design and AI-Collaborative Engineering][handout 01 url] | [Reading][course textbook] | Coming soon | 1/17, 11:59 p.m. |
-| Week 2 (1/18) | **NO INSTRUCTION — Martin Luther King Jr. Day** | -- | -- | -- |
-| Week 2 (1/20, 1/22) | [Number Systems, Arithmetic and Quantization][handout 02 url] | [Reading][course textbook] | Coming soon | 1/24, 11:59 p.m. |
-| Week 3 (1/25, 1/27, 1/29) | [Logic Gates, CMOS and Modern Foundry Technology][handout 03 url] | [Reading][course textbook] | Coming soon | 1/31, 11:59 p.m. |
-| Week 4 (2/1, 2/3, 2/5) | [Boolean Algebra, Minimization and Equivalence][handout 04 url] | [Reading][course textbook] | Coming soon | 2/7, 11:59 p.m. |
-| Week 5 (2/8, 2/10, 2/12) | [Combinational Building Blocks and Hierarchical Design][handout 05 url] | [Reading][course textbook] | Coming soon | 2/14, 11:59 p.m. |
-| Week 6 (2/15) | **NO INSTRUCTION — Presidents’ Day** | -- | -- | -- |
-| Week 6 (2/17, 2/19) | [Arithmetic Circuits, ALU and Midterm I Review][handout 06 url] | [Reading][course textbook] | Coming soon | 2/21, 11:59 p.m. |
-| Week 7 (2/22, 2/24) | [Sequential Logic: Clocks, Latches, Flip-Flops and Timing][handout 07 url] | [Reading][course textbook] | Coming soon | -- |
-| Week 7 (2/26) | **Midterm I (tentative)** — Format and instructions TBD | -- | -- | TBD |
-| Week 8 (3/1, 3/3, 3/5) | [Finite State Machines and Protocol Control][handout 08 url] | [Reading][course textbook] | Coming soon | 3/7, 11:59 p.m. |
-| Week 9 (3/8, 3/10, 3/12) | [Registers, Counters, Shifters, SPI and Synchronization][handout 09 url] | [Reading][course textbook] | Coming soon | 3/14, 11:59 p.m. |
-| Week 10 (3/15–3/19) | **SPRING RECESS — No instruction** | -- | -- | -- |
-| Week 11 (3/22, 3/24) | [RTL Datapaths, FIFO and Midterm II Review][handout 11 url] | [Reading][course textbook] | Coming soon | 3/28, 11:59 p.m. |
-| Week 11 (3/26) | **NO INSTRUCTION — Kūhiō Day and Good Friday** | -- | -- | -- |
-| Week 12 (3/29, 3/31) | [RTL Optimization and ASIC Physical Implementation][handout 12 url] | [Reading][course textbook] | Coming soon | -- |
-| Week 12 (4/2) | **Midterm II (tentative)** — Format and instructions TBD | -- | -- | TBD |
-| Week 13 (4/5, 4/7, 4/9) | [RISC-V Datapath/Control and Arm AArch64 Comparison][handout 13 url] | [Reading][course textbook] | Coming soon | 4/11, 11:59 p.m. |
-| Week 14 (4/12, 4/14, 4/16) | [Pipelined Processors, Hazards and Branch Prediction][handout 14 url] | [Reading][course textbook] | Coming soon | 4/18, 11:59 p.m. |
-| Week 15 (4/19, 4/21, 4/23) | [Memory Technologies, Cache and Data Movement][handout 15 url] | [Reading][course textbook] | Coming soon | 4/25, 11:59 p.m. |
-| Week 16 (4/26, 4/28, 4/30) | [Out-of-Order Processors, Multicore and AI Accelerators][handout 16 url] | [Reading][course textbook] | Coming soon | 5/2, 11:59 p.m. |
-| Week 17 (5/3, 5/5) | [Accelerator Integration and Final Review][handout 17 url] | [Reading][course textbook] | Coming soon | 5/9, 11:59 p.m. |
-| Study Period (5/6–5/7) | **Study Period — No instruction** | -- | -- | -- |
-| Finals (5/14) | **Friday, 9:45–11:45 a.m. — Final Exam** — Room TBD | -- | -- | 5/14, 11:45 a.m. |
+| Time | Topic and notes | Reading | CampusTutor assignment |
+| --- | --- | --- | --- |
+| Week 1 (1/11, 1/13, 1/15) | [Digital Design and AI-Collaborative Engineering][handout 01 url] | [Reading][course textbook] | Coming soon |
+| Week 2 (1/18) | **NO INSTRUCTION — Martin Luther King Jr. Day** | -- | -- |
+| Week 2 (1/20, 1/22) | [Number Systems, Arithmetic and Quantization][handout 02 url] | [Reading][course textbook] | Coming soon |
+| Week 3 (1/25, 1/27, 1/29) | [Logic Gates, CMOS and Modern Foundry Technology][handout 03 url] | [Reading][course textbook] | Coming soon |
+| Week 4 (2/1, 2/3, 2/5) | [Boolean Algebra, Minimization and Equivalence][handout 04 url] | [Reading][course textbook] | Coming soon |
+| Week 5 (2/8, 2/10, 2/12) | [Combinational Building Blocks and Hierarchical Design][handout 05 url] | [Reading][course textbook] | Coming soon |
+| Week 6 (2/15) | **NO INSTRUCTION — Presidents’ Day** | -- | -- |
+| Week 6 (2/17, 2/19) | [Arithmetic Circuits, ALU and Midterm I Review][handout 06 url] | [Reading][course textbook] | Coming soon |
+| Week 7 (2/22, 2/24) | [Sequential Logic: Clocks, Latches, Flip-Flops and Timing][handout 07 url] | [Reading][course textbook] | Coming soon |
+| Week 7 (2/26) | **Midterm I (tentative)** — Format and instructions TBD | -- | -- |
+| Week 8 (3/1, 3/3, 3/5) | [Finite State Machines and Protocol Control][handout 08 url] | [Reading][course textbook] | Coming soon |
+| Week 9 (3/8, 3/10, 3/12) | [Registers, Counters, Shifters, SPI and Synchronization][handout 09 url] | [Reading][course textbook] | Coming soon |
+| Week 10 (3/15–3/19) | **SPRING RECESS — No instruction** | -- | -- |
+| Week 11 (3/22, 3/24) | [RTL Datapaths, FIFO and Midterm II Review][handout 11 url] | [Reading][course textbook] | Coming soon |
+| Week 11 (3/26) | **NO INSTRUCTION — Kūhiō Day and Good Friday** | -- | -- |
+| Week 12 (3/29, 3/31) | [RTL Optimization and ASIC Physical Implementation][handout 12 url] | [Reading][course textbook] | Coming soon |
+| Week 12 (4/2) | **Midterm II (tentative)** — Format and instructions TBD | -- | -- |
+| Week 13 (4/5, 4/7, 4/9) | [RISC-V Datapath/Control and Arm AArch64 Comparison][handout 13 url] | [Reading][course textbook] | Coming soon |
+| Week 14 (4/12, 4/14, 4/16) | [Pipelined Processors, Hazards and Branch Prediction][handout 14 url] | [Reading][course textbook] | Coming soon |
+| Week 15 (4/19, 4/21, 4/23) | [Memory Technologies, Cache and Data Movement][handout 15 url] | [Reading][course textbook] | Coming soon |
+| Week 16 (4/26, 4/28, 4/30) | [Out-of-Order Processors, Multicore and AI Accelerators][handout 16 url] | [Reading][course textbook] | Coming soon |
+| Week 17 (5/3, 5/5) | [Accelerator Integration and Final Review][handout 17 url] | [Reading][course textbook] | Coming soon |
+| Study Period (5/6–5/7) | **Study Period — No instruction** | -- | -- |
+| Finals (5/14) | **Friday, 9:45–11:45 a.m. — Final Exam** — Room TBD | -- | -- |
 
 The final exam time follows the [official Spring 2027 final examination schedule](https://manoa.hawaii.edu/undergrad/schedule/final-exams/spring/) for MWF classes beginning at 9:30 a.m.
 
@@ -203,29 +207,29 @@ The current [Introduction to Computer Engineering Laboratories (x96 Pico W proje
 
 Functional simulation precedes the board demonstration. Labs 12–14 retain simulation as the core architecture evidence and include optional on-board demonstrations; Lab 15 has two meetings. A `.bit` file configures the Basys 3 FPGA. The setup guide distinguishes functional validation, synthesis, place-and-route/timing, and physical board testing.
 
-The **Campus Tutor** column is a temporary placeholder for the assignment pages. Links will be added when those pages are ready. Each one-meeting lab is due the following Sunday; the two-meeting capstone has a checkpoint and final submission.
+The **CampusTutor assignment** column is a temporary placeholder for the assignment pages. Links will be added when those pages are ready. The two-meeting capstone has a checkpoint and final submission.
 
-| Week / Tuesday meeting | Workbook and starter files | Campus Tutor | Deadline (HST) |
-| --- | --- | --- | --- |
-| Week 1 (1/12) | [Lab 01: First FPGA design](../../docs/labs/ece260-spring2027/lab01/) · [Starter ZIP](../../downloads/ece260-spring2027/ece260-lab01-starter.zip) | Coming soon | 1/17, 11:59 p.m. |
-| Week 2 (1/19) | [Lab 02: Bits, signedness and verification](../../docs/labs/ece260-spring2027/lab02/) · [Starter ZIP](../../downloads/ece260-spring2027/ece260-lab02-starter.zip) | Coming soon | 1/24, 11:59 p.m. |
-| Week 3 (1/26) | [Lab 03: Sensor-alarm decisions](../../docs/labs/ece260-spring2027/lab03/) · [Starter ZIP](../../downloads/ece260-spring2027/ece260-lab03-starter.zip) | Coming soon | 1/31, 11:59 p.m. |
-| Week 4 (2/2) | [Lab 04: Boolean equivalence](../../docs/labs/ece260-spring2027/lab04/) · [Starter ZIP](../../downloads/ece260-spring2027/ece260-lab04-starter.zip) | Coming soon | 2/7, 11:59 p.m. |
-| Week 5 (2/9) | [Lab 05: Selection and display decoding](../../docs/labs/ece260-spring2027/lab05/) · [Starter ZIP](../../downloads/ece260-spring2027/ece260-lab05-starter.zip) | Coming soon | 2/14, 11:59 p.m. |
-| Week 6 (2/16) | [Lab 06: ALU arithmetic and flags](../../docs/labs/ece260-spring2027/lab06/) · [Starter ZIP](../../downloads/ece260-spring2027/ece260-lab06-starter.zip) | Coming soon | 2/21, 11:59 p.m. |
-| Week 7 (2/23) | [Lab 07: Registers, reset and input events](../../docs/labs/ece260-spring2027/lab07/) · [Starter ZIP](../../downloads/ece260-spring2027/ece260-lab07-starter.zip) | Coming soon | 2/28, 11:59 p.m. |
-| Week 8 (3/2) | [Lab 08: Binary Simon FSM](../../docs/labs/ece260-spring2027/lab08/) · [Starter ZIP](../../downloads/ece260-spring2027/ece260-lab08-starter.zip) | Coming soon | 3/7, 11:59 p.m. |
-| Week 9 (3/9) | [Lab 09: Night-lamp PWM](../../docs/labs/ece260-spring2027/lab09/) · [Starter ZIP](../../downloads/ece260-spring2027/ece260-lab09-starter.zip) | Coming soon | 3/14, 11:59 p.m. |
-| Week 10 (3/16) | **Spring recess — no laboratory** | — | — |
-| Week 11 (3/23) | [Lab 10: Shift-add multiplier](../../docs/labs/ece260-spring2027/lab10/) · [Starter ZIP](../../downloads/ece260-spring2027/ece260-lab10-starter.zip) | Coming soon | 3/28, 11:59 p.m. |
-| Week 12 (3/30) | [Lab 11: Ready/valid streams and timing](../../docs/labs/ece260-spring2027/lab11/) · [Starter ZIP](../../downloads/ece260-spring2027/ece260-lab11-starter.zip) | Coming soon | 4/4, 11:59 p.m. |
-| Week 13 (4/6) | [Lab 12: Instructions through a processor](../../docs/labs/ece260-spring2027/lab12/) · [Starter ZIP](../../downloads/ece260-spring2027/ece260-lab12-starter.zip) | Coming soon | 4/11, 11:59 p.m. |
-| Week 14 (4/13) | [Lab 13: Pipeline interlock and CPI](../../docs/labs/ece260-spring2027/lab13/) · [Starter ZIP](../../downloads/ece260-spring2027/ece260-lab13-starter.zip) | Coming soon | 4/18, 11:59 p.m. |
-| Week 15 (4/20) | [Lab 14: Cache locality and conflicts](../../docs/labs/ece260-spring2027/lab14/) · [Starter ZIP](../../downloads/ece260-spring2027/ece260-lab14-starter.zip) | Coming soon | 4/25, 11:59 p.m. |
-| Week 16 (4/27) | [Lab 15A: EdgeDot-4 implementation and verification checkpoint](../../docs/labs/ece260-spring2027/lab15/) · [Starter ZIP](../../downloads/ece260-spring2027/ece260-lab15-starter.zip) | Coming soon | 5/2, 11:59 p.m. |
-| Week 17 (5/4) | [Lab 15B: EdgeDot-4 demonstration and final comparison](../../docs/labs/ece260-spring2027/lab15/) · [Starter ZIP](../../downloads/ece260-spring2027/ece260-lab15-starter.zip) | Coming soon | 5/9, 11:59 p.m. |
+| Week / Tuesday meeting | Lab guide and starter files | CampusTutor assignment |
+| --- | --- | --- |
+| Week 1 (1/12) | [Lab 01: First FPGA design](../../docs/labs/ece260-spring2027/lab01/) · [Starter ZIP](../../downloads/ece260-spring2027/ece260-lab01-starter.zip) | Coming soon |
+| Week 2 (1/19) | [Lab 02: Bits, signedness and verification](../../docs/labs/ece260-spring2027/lab02/) · [Starter ZIP](../../downloads/ece260-spring2027/ece260-lab02-starter.zip) | Coming soon |
+| Week 3 (1/26) | [Lab 03: Sensor-alarm decisions](../../docs/labs/ece260-spring2027/lab03/) · [Starter ZIP](../../downloads/ece260-spring2027/ece260-lab03-starter.zip) | Coming soon |
+| Week 4 (2/2) | [Lab 04: Boolean equivalence](../../docs/labs/ece260-spring2027/lab04/) · [Starter ZIP](../../downloads/ece260-spring2027/ece260-lab04-starter.zip) | Coming soon |
+| Week 5 (2/9) | [Lab 05: Selection and display decoding](../../docs/labs/ece260-spring2027/lab05/) · [Starter ZIP](../../downloads/ece260-spring2027/ece260-lab05-starter.zip) | Coming soon |
+| Week 6 (2/16) | [Lab 06: ALU arithmetic and flags](../../docs/labs/ece260-spring2027/lab06/) · [Starter ZIP](../../downloads/ece260-spring2027/ece260-lab06-starter.zip) | Coming soon |
+| Week 7 (2/23) | [Lab 07: Registers, reset and input events](../../docs/labs/ece260-spring2027/lab07/) · [Starter ZIP](../../downloads/ece260-spring2027/ece260-lab07-starter.zip) | Coming soon |
+| Week 8 (3/2) | [Lab 08: Binary Simon FSM](../../docs/labs/ece260-spring2027/lab08/) · [Starter ZIP](../../downloads/ece260-spring2027/ece260-lab08-starter.zip) | Coming soon |
+| Week 9 (3/9) | [Lab 09: Night-lamp PWM](../../docs/labs/ece260-spring2027/lab09/) · [Starter ZIP](../../downloads/ece260-spring2027/ece260-lab09-starter.zip) | Coming soon |
+| Week 10 (3/16) | **Spring recess — no laboratory** | — |
+| Week 11 (3/23) | [Lab 10: Shift-add multiplier](../../docs/labs/ece260-spring2027/lab10/) · [Starter ZIP](../../downloads/ece260-spring2027/ece260-lab10-starter.zip) | Coming soon |
+| Week 12 (3/30) | [Lab 11: Ready/valid streams and timing](../../docs/labs/ece260-spring2027/lab11/) · [Starter ZIP](../../downloads/ece260-spring2027/ece260-lab11-starter.zip) | Coming soon |
+| Week 13 (4/6) | [Lab 12: Instructions through a processor](../../docs/labs/ece260-spring2027/lab12/) · [Starter ZIP](../../downloads/ece260-spring2027/ece260-lab12-starter.zip) | Coming soon |
+| Week 14 (4/13) | [Lab 13: Pipeline interlock and CPI](../../docs/labs/ece260-spring2027/lab13/) · [Starter ZIP](../../downloads/ece260-spring2027/ece260-lab13-starter.zip) | Coming soon |
+| Week 15 (4/20) | [Lab 14: Cache locality and conflicts](../../docs/labs/ece260-spring2027/lab14/) · [Starter ZIP](../../downloads/ece260-spring2027/ece260-lab14-starter.zip) | Coming soon |
+| Week 16 (4/27) | [Lab 15A: EdgeDot-4 implementation and verification checkpoint](../../docs/labs/ece260-spring2027/lab15/) · [Starter ZIP](../../downloads/ece260-spring2027/ece260-lab15-starter.zip) | Coming soon |
+| Week 17 (5/4) | [Lab 15B: EdgeDot-4 demonstration and final comparison](../../docs/labs/ece260-spring2027/lab15/) · [Starter ZIP](../../downloads/ece260-spring2027/ece260-lab15-starter.zip) | Coming soon |
 
-Lab 15A checkpoint: serial engine and verification plan. Lab 15B final submission: serial/parallel comparison, completed tests and demonstration evidence. Both meetings use the same Lab 15 workbook and source package. Dates are tentative; follow instructor announcements for changes.
+Lab 15A checkpoint: serial engine and verification plan. Lab 15B final submission: serial/parallel comparison, completed tests and demonstration evidence. Both meetings use the same Lab 15 workbook and source package. The schedule is tentative; follow instructor announcements for changes.
 
 # Optional Reading: Chips, Computing and AI {#optional-reading}
 

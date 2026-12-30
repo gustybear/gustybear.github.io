@@ -10,6 +10,7 @@
 {{ end }}
 {{ $styles = $styles | append (resources.Get "css/site.css") }}
 {{ $styles = $styles | append (resources.Get "css/course-code-folding.css") }}
+{{ $styles = $styles | append (resources.Get "css/course-workspace.css") }}
 {{/* Keep the SpiderX table labels readable without changing other pages. */}}
 {{ with .File }}
   {{ if eq .Path "projects/x96_robotics_spiderx/index.md" }}
