@@ -1,7 +1,11 @@
 <!doctype html>
 <html
   lang="{{ site.Language.Lang }}"
-  dir="{{ if in site.Language.Lang "ar" }}rtl{{ else }}ltr{{ end }}"
+  dir="{{ if in site.Language.Lang "ar" }}
+    rtl
+  {{ else }}
+    ltr
+  {{ end }}"
   data-wc-theme-default="{{ site.Params.appearance.mode | default "system" }}"
 >
   {{ partial "site_head" . }}
@@ -29,6 +33,7 @@
     <div class="page-footer">{{ partial "site_footer" . }}</div>
     {{ partial "notification-container" . }}
     {{ partial "site-interactions.html" . }}
+    {{ partial "course-code-folding.html" . }}
     {{ partial "functions/get_hook" (dict "hook" "body-end" "context" .) }}
   </body>
 </html>

@@ -1,0 +1,7 @@
+{{/* Progressively enhance only the current Pico W and ECE 260 notes. */}}
+{{ with .File }}
+  {{ if or (hasPrefix .Path "docs/labs/picow/") (hasPrefix .Path "docs/lectures/course_ece260_2027_spring/") (hasPrefix .Path "docs/labs/ece260-spring2027/") }}
+    {{ $script := resources.Get "js/course-code-folding.js" | minify }}
+    <script id="course-code-folding">{{ $script.Content | safeJS }}</script>
+  {{ end }}
+{{ end }}
