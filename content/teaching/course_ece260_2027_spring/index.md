@@ -91,9 +91,9 @@ Assignment-specific support is planned for CampusTutor. Until the course workspa
 | Role / Personnel | Assigned Section | Office Hours / Notes |
 | --- | --- | --- |
 | Lecturer: Yao Zheng | Both sections | [Schedule office hours](https://calendly.com/yaozheng-hawaii/30min) |
-| TA: Cho-Hao Yu ([Email](#email-bWFpbHRvOmNoeXVAaGF3YWlpLmVkdQ==)) | Sections 001 and 002 | Mondays, 12:00–2:00 p.m., Holmes Hall 451 (HOLM 451) |
+| TA: Cho-Hao Yu ([Email](#email-bWFpbHRvOmNoeXVAaGF3YWlpLmVkdT9zdWJqZWN0PSU1QkVDRSUyMDI2MCU1RA==)) | Sections 001 and 002 | Mondays, 12:00–2:00 p.m., Holmes Hall 451 (HOLM 451) |
 
-Contact: [Email instructor](#email-bWFpbHRvOnlhby56aGVuZ0BoYXdhaWkuZWR1)
+Contact: [Email instructor](#email-bWFpbHRvOnlhby56aGVuZ0BoYXdhaWkuZWR1P3N1YmplY3Q9JTVCRUNFJTIwMjYwJTVE) — use “[ECE 260]” in the subject line.
 
 **Classroom**
 

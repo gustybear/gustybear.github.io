@@ -87,7 +87,7 @@ This tutor explains the current x96 project's course materials. Assignment-speci
 | --- | --- |
 | Advisor: Yao Zheng | [Schedule office hours](https://calendly.com/yaozheng-hawaii/30min) |
 | Advisor: Galen Sasaki | N/A |
-| TA: Cho-Hao Yu ([Email](#email-bWFpbHRvOmNoeXVAaGF3YWlpLmVkdQ==)) | Mondays, 12:00–2:00 p.m. HST, Holmes Hall 451 (HOLM 451) |
+| TA: Cho-Hao Yu ([Email](#email-bWFpbHRvOmNoeXVAaGF3YWlpLmVkdT9zdWJqZWN0PSU1Qng5NiUyMFItUGklMjBQaWNvJTIwVyU1RA==)) | Mondays, 12:00–2:00 p.m. HST, Holmes Hall 451 (HOLM 451) |
 
 Contact: [Email advisor](#email-bWFpbHRvOnlhby56aGVuZ0BoYXdhaWkuZWR1P3N1YmplY3Q9JTVCeDk2JTIwUi1QaSUyMFBpY28lMjBXJTVE) — use “[x96 R-Pi Pico W]” in the subject line.
 

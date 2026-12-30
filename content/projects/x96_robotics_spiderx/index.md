@@ -68,7 +68,7 @@ Students can collaborate with AI throughout the design cycle: explore ideas, dev
 | Recommended preparation | Digital logic and introductory Verilog; C/C++ programming; basic Linux command-line skills. ECE 260/361 experience is useful. |
 | Planning workload | Approximately 6–8 hours per week, adjusted to the enrolled course and agreed project scope |
 
-Contact: [Email advisor](#email-bWFpbHRvOnlhby56aGVuZ0BoYXdhaWkuZWR1P3N1YmplY3Q9U3BpZGVyWCUyMHgzOTYteDQ5NiUyMFByb2plY3Q=) — use “[x396–x496 SpiderX]” in the subject line.
+Contact: [Email advisor](#email-bWFpbHRvOnlhby56aGVuZ0BoYXdhaWkuZWR1P3N1YmplY3Q9JTVCeDM5NiVFMiU4MCU5M3g0OTYlMjBTcGlkZXJYJTVE) — use “[x396–x496 SpiderX]” in the subject line.
 
 Recommended preparation and workload are planning guidance, not formal catalog prerequisites or a finalized syllabus.
 
