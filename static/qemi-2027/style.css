@@ -38,7 +38,8 @@ a {
 a:hover {
   text-decoration-thickness: 2px;
 }
-a:focus-visible {
+a:focus-visible,
+button:focus-visible {
   outline: 3px solid #db542d;
   outline-offset: 4px;
 }
@@ -175,6 +176,111 @@ h1 {
   font-size: 0.8rem;
   border-left: 1px solid #a56d54;
   padding-left: 12px;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.ask-link {
+  background: transparent;
+  color: white;
+  border: 1px solid var(--warm);
+}
+.ask-link:hover {
+  color: var(--ink);
+}
+#ask-description {
+  color: #d4e4e8;
+  font-size: 0.9rem;
+  max-width: 49ch;
+  margin: 12px 0 0;
+}
+.ask-launcher,
+.ask-header button {
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+.ask-launcher {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 5;
+  align-items: center;
+  gap: 8px;
+  color: white;
+  background: var(--ink);
+  border: 1px solid var(--warm);
+  border-radius: 2rem;
+  padding: 10px 18px;
+  box-shadow: 0 4px 18px #132f3a38;
+}
+.ask-launcher:not([hidden]) {
+  display: inline-flex;
+}
+.ask-launcher svg {
+  color: var(--warm);
+}
+.ask-launcher:hover {
+  background: #13566a;
+}
+#ask-dialog {
+  position: fixed;
+  inset: auto 1rem 5rem auto;
+  margin: 0;
+  width: min(26rem, 100% - 2rem);
+  max-height: calc(100vh - 6rem);
+  max-height: calc(100dvh - 6rem);
+  padding: clamp(18px, 4vw, 26px);
+  border: 0;
+  border-radius: 8px;
+  background: white;
+  color: var(--ink);
+  box-shadow: 0 6px 32px #132f3a40;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+#ask-dialog::backdrop {
+  background: #091f2a70;
+}
+.ask-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.ask-header h2 {
+  font-size: 2rem;
+  margin: 0;
+}
+.ask-header button {
+  padding: 8px 12px;
+  background: white;
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+}
+.ask-header button:hover {
+  background: #e6efed;
+}
+#ask-dialog ul {
+  padding-left: 1.25rem;
+  margin-bottom: 22px;
+}
+#ask-dialog li + li {
+  margin-top: 8px;
+}
+.ask-note {
+  color: var(--muted);
+  font-size: 0.88rem;
+  margin: 14px 0 0;
+}
+.ask-note a {
+  display: block;
+  padding-block: 10px;
+  margin-bottom: -10px;
 }
 .art {
   position: relative;
@@ -369,6 +475,21 @@ footer {
 }
 .foot {
   padding-block: 12px;
+  padding-right: 10rem;
+}
+@media (max-width: 850px) {
+  .hero-actions {
+    max-width: 24rem;
+  }
+  .hero-actions .button {
+    padding-inline: 12px;
+    gap: 10px;
+    justify-content: center;
+    flex-grow: 1;
+  }
+  .hero-actions .button span {
+    padding-left: 9px;
+  }
 }
 @media (max-width: 800px) {
   .hero {
@@ -392,6 +513,9 @@ footer {
   }
 }
 @media (max-width: 650px) {
+  .ask-launcher.over-hero {
+    display: none;
+  }
   .frame {
     width: calc(100% - 36px);
   }
@@ -473,6 +597,10 @@ footer {
   .foot {
     flex-wrap: wrap;
     padding-block: 20px;
+    padding-right: 0;
+  }
+  footer {
+    padding-bottom: 4.5rem;
   }
   .dates dl div {
     gap: 10px;
@@ -507,4 +635,12 @@ footer {
   opacity: 0.85;
   padding-block: 0 20px;
   margin-block: 0;
+}
+@media print {
+  .ask-launcher:not([hidden]),
+  #ask-dialog,
+  .ask-link,
+  #ask-description {
+    display: none;
+  }
 }

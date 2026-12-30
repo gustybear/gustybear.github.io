@@ -9,7 +9,7 @@
       content="QEMI is a proposed half-day workshop on quantum sensing, computing and networking for mobile systems at IEEE VTC2027-Fall in Osaka, Japan."
     />
     <title>QEMI 2027 · Quantum Enhanced Mobile Intelligence</title>
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=ask-qemi" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -32,9 +32,24 @@
             connected and make decisions on the move?
           </p>
           <p class="status">Proposed workshop · Pending conference approval</p>
-          <a class="button" href="qemi-2027-call-for-papers.pdf"
-            >Download draft CFP <span>PDF</span></a
-          >
+          <div class="hero-actions">
+            <a class="button" href="qemi-2027-call-for-papers.pdf"
+              >Download draft CFP <span>PDF</span></a
+            >
+            <a
+              class="button ask-link"
+              href="https://gemini.google.com/gem/1vNsTpSx-qI-cxWeJqBV4QrReMADBH2Gz?usp=sharing"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Ask QEMI in Gemini (opens in a new tab)"
+              aria-describedby="ask-description"
+              >Ask QEMI</a
+            >
+          </div>
+          <p id="ask-description">
+            Ask about the proposal or explore a research idea with AI in Gemini. Google sign-in may
+            be required.
+          </p>
         </div>
         <div class="art">
           <img
@@ -301,6 +316,82 @@
         >
       </div>
     </footer>
+    <button
+      type="button"
+      class="ask-launcher"
+      aria-haspopup="dialog"
+      aria-controls="ask-dialog"
+      aria-expanded="false"
+      hidden
+    >
+      <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" focusable="false">
+        <path
+          d="M20 11.5a8 8 0 0 1-8 8H5l-3 2v-10a9 9 0 0 1 18 0Z"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M7 10h8M7 14h5"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+        />
+      </svg>
+      Ask QEMI
+    </button>
+    <dialog id="ask-dialog" aria-labelledby="ask-title" aria-describedby="ask-intro">
+      <div class="ask-header">
+        <h2 id="ask-title">Ask QEMI</h2>
+        <form method="dialog">
+          <button type="submit" aria-label="Close QEMI assistant" autofocus>Close</button>
+        </form>
+      </div>
+      <p id="ask-intro">
+        Chat with an AI assistant about the proposed workshop and quantum mobile intelligence.
+      </p>
+      <ul>
+        <li>How could an atomic sensor help a vehicle navigate during a GPS outage?</li>
+        <li>Would my paper fit QEMI, and what baseline should I use?</li>
+        <li>Which sessions are planned for Osaka?</li>
+      </ul>
+      <a
+        class="button"
+        href="https://gemini.google.com/gem/1vNsTpSx-qI-cxWeJqBV4QrReMADBH2Gz?usp=sharing"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Open chat in Gemini (opens in a new tab)"
+        >Open chat in Gemini</a
+      >
+      <p class="ask-note">
+        Gemini opens in a new tab and may require Google sign-in.
+        <a href="#papers">View the draft call for papers</a>
+      </p>
+    </dialog>
+    <script>
+      const launcher = document.querySelector(".ask-launcher");
+      const dialog = document.getElementById("ask-dialog");
+      if (typeof dialog.showModal === "function") {
+        launcher.hidden = false;
+        if ("IntersectionObserver" in window) {
+          const heroObserver = new IntersectionObserver(([entry]) => {
+            launcher.classList.toggle("over-hero", entry.isIntersecting);
+          });
+          heroObserver.observe(document.querySelector(".hero-copy"));
+        }
+        launcher.addEventListener("click", () => {
+          dialog.showModal();
+          launcher.setAttribute("aria-expanded", "true");
+        });
+        dialog.addEventListener("close", () => {
+          launcher.setAttribute("aria-expanded", "false");
+          launcher.focus({ preventScroll: true });
+        });
+        dialog.querySelector('a[href="#papers"]').addEventListener("click", () => dialog.close());
+      }
+    </script>
     <script src="../js/email-contact.js" defer></script>
     <noscript><p>Email contact links require JavaScript.</p></noscript>
   </body>
