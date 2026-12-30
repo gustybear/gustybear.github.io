@@ -169,34 +169,40 @@ Topics and midterm dates below are tentative. Midterm format and submission inst
 
 **Reading:** Coming Soon.
 
-| Time | Topic and notes | Reading | CampusTutor assignment |
-| --- | --- | --- | --- |
-| Week 1 (1/11, 1/13, 1/15) | [Digital Design and AI-Collaborative Engineering][handout 01 url] | Coming Soon | Coming soon |
-| Week 2 (1/18) | **NO INSTRUCTION — Martin Luther King Jr. Day** | -- | -- |
-| Week 2 (1/20, 1/22) | [Number Systems, Arithmetic and Quantization][handout 02 url] | Coming Soon | Coming soon |
-| Week 3 (1/25, 1/27, 1/29) | [Logic Gates, CMOS and Modern Foundry Technology][handout 03 url] | Coming Soon | Coming soon |
-| Week 4 (2/1, 2/3, 2/5) | [Boolean Algebra, Minimization and Equivalence][handout 04 url] | Coming Soon | Coming soon |
-| Week 5 (2/8, 2/10, 2/12) | [Combinational Building Blocks and Hierarchical Design][handout 05 url] | Coming Soon | Coming soon |
-| Week 6 (2/15) | **NO INSTRUCTION — Presidents’ Day** | -- | -- |
-| Week 6 (2/17, 2/19) | [Arithmetic Circuits, ALU and Midterm I Review][handout 06 url] | Coming Soon | Coming soon |
-| Week 7 (2/22, 2/24) | [Sequential Logic: Clocks, Latches, Flip-Flops and Timing][handout 07 url] | Coming Soon | Coming soon |
-| Week 7 (2/26) | **Midterm I (tentative)** — Format and instructions TBD | -- | -- |
-| Week 8 (3/1, 3/3, 3/5) | [Finite State Machines and Protocol Control][handout 08 url] | Coming Soon | Coming soon |
-| Week 9 (3/8, 3/10, 3/12) | [Registers, Counters, Shifters, SPI and Synchronization][handout 09 url] | Coming Soon | Coming soon |
-| Week 10 (3/15–3/19) | **SPRING RECESS — No instruction** | -- | -- |
-| Week 11 (3/22, 3/24) | [RTL Datapaths, FIFO and Midterm II Review][handout 11 url] | Coming Soon | Coming soon |
-| Week 11 (3/26) | **NO INSTRUCTION — Kūhiō Day and Good Friday** | -- | -- |
-| Week 12 (3/29, 3/31) | [RTL Optimization and ASIC Physical Implementation][handout 12 url] | Coming Soon | Coming soon |
-| Week 12 (4/2) | **Midterm II (tentative)** — Format and instructions TBD | -- | -- |
-| Week 13 (4/5, 4/7, 4/9) | [RISC-V Datapath/Control and Arm AArch64 Comparison][handout 13 url] | Coming Soon | Coming soon |
-| Week 14 (4/12, 4/14, 4/16) | [Pipelined Processors, Hazards and Branch Prediction][handout 14 url] | Coming Soon | Coming soon |
-| Week 15 (4/19, 4/21, 4/23) | [Memory Technologies, Cache and Data Movement][handout 15 url] | Coming Soon | Coming soon |
-| Week 16 (4/26, 4/28, 4/30) | [Out-of-Order Processors, Multicore and AI Accelerators][handout 16 url] | Coming Soon | Coming soon |
-| Week 17 (5/3, 5/5) | [Accelerator Integration and Final Review][handout 17 url] | Coming Soon | Coming soon |
-| Study Period (5/6–5/7) | **Study Period — No instruction** | -- | -- |
-| Finals (5/14) | **Friday, 9:45–11:45 a.m. — Final Exam** — Room TBD | -- | -- |
+| Time | Topic and notes | Reading | CampusTutor assignment | Quiz |
+| --- | --- | --- | --- | --- |
+| Week 1 (1/11, 1/13, 1/15) | [Digital Design and AI-Collaborative Engineering][handout 01 url] | Coming Soon | Coming soon | W01 — Coming soon |
+| Week 2 (1/18) | **NO INSTRUCTION — Martin Luther King Jr. Day** | -- | -- | — |
+| Week 2 (1/20, 1/22) | [Number Systems, Arithmetic and Quantization][handout 02 url] | Coming Soon | Coming soon | W02 — Coming soon |
+| Week 3 (1/25, 1/27, 1/29) | [Logic Gates, CMOS and Modern Foundry Technology][handout 03 url] | Coming Soon | Coming soon | W03 — Coming soon |
+| Week 4 (2/1, 2/3, 2/5) | [Boolean Algebra, Minimization and Equivalence][handout 04 url] | Coming Soon | Coming soon | W04 — Coming soon |
+| Week 5 (2/8, 2/10, 2/12) | [Combinational Building Blocks and Hierarchical Design][handout 05 url] | Coming Soon | Coming soon | W05 — Coming soon |
+| Week 6 (2/15) | **NO INSTRUCTION — Presidents’ Day** | -- | -- | — |
+| Week 6 (2/17, 2/19) | [Arithmetic Circuits, ALU and Midterm I Review][handout 06 url] | Coming Soon | Coming soon | W06 — Coming soon |
+| Week 7 (2/22, 2/24) | [Sequential Logic: Clocks, Latches, Flip-Flops and Timing][handout 07 url] | Coming Soon | Coming soon | W07 — Coming soon |
+| Week 7 (2/26) | **Midterm I (tentative)** — Format and instructions TBD | -- | -- | — |
+| Week 8 (3/1, 3/3, 3/5) | [Finite State Machines and Protocol Control][handout 08 url] | Coming Soon | Coming soon | W08 — Coming soon |
+| Week 9 (3/8, 3/10, 3/12) | [Registers, Counters, Shifters, SPI and Synchronization][handout 09 url] | Coming Soon | Coming soon | W09 — Coming soon |
+| Week 10 (3/15–3/19) | **SPRING RECESS — No instruction** | -- | -- | — |
+| Week 11 (3/22, 3/24) | [RTL Datapaths, FIFO and Midterm II Review][handout 11 url] | Coming Soon | Coming soon | W11 — Coming soon |
+| Week 11 (3/26) | **NO INSTRUCTION — Kūhiō Day and Good Friday** | -- | -- | — |
+| Week 12 (3/29, 3/31) | [RTL Optimization and ASIC Physical Implementation][handout 12 url] | Coming Soon | Coming soon | W12 — Coming soon |
+| Week 12 (4/2) | **Midterm II (tentative)** — Format and instructions TBD | -- | -- | — |
+| Week 13 (4/5, 4/7, 4/9) | [RISC-V Datapath/Control and Arm AArch64 Comparison][handout 13 url] | Coming Soon | Coming soon | W13 — Coming soon |
+| Week 14 (4/12, 4/14, 4/16) | [Pipelined Processors, Hazards and Branch Prediction][handout 14 url] | Coming Soon | Coming soon | W14 — Coming soon |
+| Week 15 (4/19, 4/21, 4/23) | [Memory Technologies, Cache and Data Movement][handout 15 url] | Coming Soon | Coming soon | W15 — Coming soon |
+| Week 16 (4/26, 4/28, 4/30) | [Out-of-Order Processors, Multicore and AI Accelerators][handout 16 url] | Coming Soon | Coming soon | W16 — Coming soon |
+| Week 17 (5/3, 5/5) | [Accelerator Integration and Final Review][handout 17 url] | Coming Soon | Coming soon | W17 — Coming soon |
+| Study Period (5/6–5/7) | **Study Period — No instruction** | -- | -- | — |
+| Finals (5/14) | **Friday, 9:45–11:45 a.m. — Final Exam** — Room TBD | -- | -- | — |
 
 The final exam time follows the [official Spring 2027 final examination schedule](https://manoa.hawaii.edu/undergrad/schedule/final-exams/spring/) for MWF classes beginning at 9:30 a.m.
+
+### Weekly quizzes {#weekly-quizzes}
+
+A short individual quiz is planned at the end of each weekly seminar. Each quiz has **five questions (10 points)** and takes about **8–10 minutes**. Google Forms links will be added to the **Quiz** column when ready. Each quiz will have its own release password, announced during class.
+
+There is no quiz during spring recess. During shortened teaching weeks, the quiz is planned for the final teaching session; no separate quiz is scheduled on a holiday or exam day. Any timing changes will be announced in class. These quizzes count toward the existing [in-person quiz component of participation](#grading).
 
 ## Laboratory
 
