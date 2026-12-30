@@ -1,11 +1,13 @@
 ---
-title: "Proposed IEEE VTC2027-Fall Workshop on Quantum Enhanced Mobile Intelligence (QEMI)"
+title: "IEEE VTC2027-Fall Workshop on Quantum Enhanced Mobile Intelligence (QEMI)"
 summary: "Osaka, Japan · September 27, 2027, pending conference approval. How can quantum sensing, computing and networking help vehicles navigate, communicate and make decisions?"
 date: 2027-09-27
 publishDate: 2026-12-29
 location: Osaka, Japan
 category: conference
 featured: true
+tags:
+  - proposed workshop
 image:
   fit: contain
   aspect_ratio: "3/2"
