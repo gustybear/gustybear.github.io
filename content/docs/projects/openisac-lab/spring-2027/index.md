@@ -113,7 +113,7 @@ The [MONET grading breakdown and cutoffs](../../../../projects/vip_mmwave_comm_a
 | Component | Website | GitHub |
 | --- | --- | --- |
 | OCUDU / OpenISAC-Edge | [Component page][edge-page] | [Source repository][edge-repo] |
-| OpenISAC CSI | [Component page][csi-page] | [OpenISAC-Edge GitHub hub][edge-github] |
+| OpenISAC CSI | [Component page][csi-page] | [Source repository (access required)][csi-repo] |
 | OpenISAC RIS | [OpenISAC-Edge website][edge-site] | [OpenISAC-Edge GitHub hub][edge-github] |
 
 [openisac-site]: https://openisac.github.io/
@@ -122,3 +122,4 @@ The [MONET grading breakdown and cutoffs](../../../../projects/vip_mmwave_comm_a
 [edge-repo]: https://github.com/OpenISAC-Edge/OpenISAC-Edge
 [edge-github]: https://github.com/OpenISAC-Edge
 [csi-page]: https://openisac-edge.github.io/products/csi/
+[csi-repo]: https://github.com/OpenISAC-Edge/OpenISAC-CSI

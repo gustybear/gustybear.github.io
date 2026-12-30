@@ -67,7 +67,7 @@ This offering starts with **[OpenISAC Lab][openisac-site] development**: a progr
 | Component | Website | GitHub |
 | --- | --- | --- |
 | OCUDU / OpenISAC-Edge | [Component page][edge-page] | [Source repository][edge-repo] |
-| OpenISAC CSI | [Component page][csi-page] | [OpenISAC-Edge GitHub hub][edge-github] |
+| OpenISAC CSI | [Component page][csi-page] | [Source repository (access required)][csi-repo] |
 | OpenISAC RIS | [OpenISAC-Edge website][edge-site] | [OpenISAC-Edge GitHub hub][edge-github] |
 
 # Logistics {#logistics}
@@ -162,3 +162,4 @@ Each threshold is the minimum final project percentage required for that grade. 
 [edge-repo]: https://github.com/OpenISAC-Edge/OpenISAC-Edge
 [edge-github]: https://github.com/OpenISAC-Edge
 [csi-page]: https://openisac-edge.github.io/products/csi/
+[csi-repo]: https://github.com/OpenISAC-Edge/OpenISAC-CSI
