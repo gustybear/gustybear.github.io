@@ -94,7 +94,7 @@ Contact: [Email advisor](#email-bWFpbHRvOnlhby56aGVuZ0BoYXdhaWkuZWR1P3N1YmplY3Q9
 - **Meeting**:
 | Time                 | Location    |
 | ----                 | ---         |
-| R 12:00pm - 13:00pm  | HH389       |
+| To be announced      | HH389       |
 
 
 # Preparation and Support
