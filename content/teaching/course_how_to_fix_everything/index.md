@@ -32,7 +32,7 @@ projects: []
 
 > **Fall 2027 proposal — not yet offered.** ECE 491x / 693x is a proposed stacked undergraduate–graduate course. The matching suffix (C: Circuits or E: Computer Hardware), enrollment, schedule, and approvals remain TBD.
 
-Contact: [Email instructor](#email-bWFpbHRvOnlhby56aGVuZ0BoYXdhaWkuZWR1P3N1YmplY3Q9JTVCSG93JTIwdG8lMjBGaXglMjBFdmVyeXRoaW5nJTVE) — use “[How to Fix Everything]” in the subject line.
+Contact: [Email instructor](#email-bWFpbHRvOnlhby56aGVuZ0BoYXdhaWkuZWR1P3N1YmplY3Q9JTVCRUNFJTIwNDkxeCUyMCUyRiUyMDY5M3glMjBIb3clMjB0byUyMEZpeCUyMEV2ZXJ5dGhpbmclNUQ=) — use “[ECE 491x / 693x How to Fix Everything]” in the subject line.
 
 # Executive Summary
 

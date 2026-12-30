@@ -22,7 +22,7 @@ tags:
 
 > **Proposed for summer 2028.** This eight-week mini-course is planned for a proposed JSPS summer visit at **Osaka University**, subject to JSPS selection and host arrangements. Exact dates, meeting times, and participation arrangements remain to be confirmed.
 
-Contact: [Email instructor](#email-bWFpbHRvOnlhby56aGVuZ0BoYXdhaWkuZWR1P3N1YmplY3Q9JTVCSVNBQyUyMDIuMCU1RA==) — use “[ISAC 2.0]” in the subject line.
+Contact: [Email instructor](#email-bWFpbHRvOnlhby56aGVuZ0BoYXdhaWkuZWR1P3N1YmplY3Q9JTVCSlNQUyUyMElTQUMlMjAyLjAlNUQ=) — use “[JSPS ISAC 2.0]” in the subject line.
 
 # Course overview
 
