@@ -1,0 +1,50 @@
+---
+draft: true
+title: "SwimCoach AI"
+subtext: "Family Project with Aaron Zheng"
+summary: "A family project with Aaron Zheng exploring wearable sensors, vital-sign collection, and AI to improve his swimming technique."
+date: 2026-12-30T00:00:00-10:00
+project_type: "Family"
+tags:
+  - family-project
+  - swimming
+  - wearable sensors
+  - artificial intelligence
+---
+
+# Executive Summary
+
+SwimCoach AI is a family project by **Yao Zheng and Aaron Zheng**. Its objective is to use wearable sensors, vital-sign collection, and AI to help Aaron understand and improve his swimming technique. We aim to connect what he feels in the water with measurable patterns in his strokes, kicks, breathing, and effort.
+
+The project combines a practical swimming goal with learning together about sensors, electronics, signal processing, and AI. Aaron's experience in the pool will help guide what we build and which feedback is useful.
+
+# Objective
+
+Our central question is: **Can synchronized movement and physiological measurements help Aaron make more consistent, effective technique changes?**
+
+The initial focus is freestyle swimming: coordinating arm strokes, kicks, and breathing; developing a steady rhythm; and comparing repeated practice sessions. The aim is to turn observations into one clear adjustment at a time, then evaluate whether that adjustment helps.
+
+# Planned Sensing Approach
+
+| Information | Proposed collection | Purpose |
+| --- | --- | --- |
+| Head motion and submersion | Motion and pressure sensing near the goggles | Examine head rotation and breathing-related timing |
+| Arm strokes | A wrist-mounted motion sensor | Measure stroke rhythm and consistency |
+| Kicks | An ankle-mounted motion sensor | Examine kick timing and coordination with strokes |
+| Vital signals | Heart-rate measurements, where reliable signals can be obtained during swimming | Add physiological context to technique and effort |
+| Visual reference | Optional swimming video synchronized with sensor data | Help interpret movement patterns and review technique |
+
+Breathing-related events would be inferred from movement and submersion signals and checked against video when available. Sensor placement, comfort, and signal quality are part of the prototype development.
+
+# From Measurements to Practice
+
+1. **Collect and align.** Record movement and available vital signals on a shared timeline.
+2. **Review the session.** Use signal analysis and AI-assisted summaries to identify patterns in stroke, kick, and breathing coordination.
+3. **Choose a focused adjustment.** Translate the observations into a practical technique cue for Aaron to try.
+4. **Compare and refine.** Repeat similar swimming sets and review changes in coordination, consistency, and effort.
+
+The first goal is useful feedback after a session. A later direction is to explore simple visual or vibration cues during swimming, once sensing and interpretation are reliable enough.
+
+# Current Status
+
+This family project is in the design and prototyping stage. Initial work focuses on a comfortable wearable setup, synchronized sensor collection, and clear session summaries. Personalized feedback and any improvement in Aaron's swimming will be evaluated through future practice sessions.
