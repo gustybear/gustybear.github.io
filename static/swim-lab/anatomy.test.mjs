@@ -19,6 +19,11 @@ function recorder() {
       close(dot(basis[0], basis[2]), 0);
       calls.push({ type: "ellipsoid", center, radii, faces: rings * slices });
     },
+    face(points, color, normal) {
+      assert.ok([...points.flat(), ...color, ...normal].every(Number.isFinite));
+      close(length(normal), 1);
+      calls.push({ type: "face", points, faces: 1 });
+    },
     tube(a, b, r1, r2, color, slices) {
       assert.ok([...a, ...b, r1, r2, ...color].every(Number.isFinite));
       assert.ok(length(delta(a, b)) > 0 && r1 > 0 && r2 > 0);
@@ -47,7 +52,7 @@ test("hands have five distinct digits, medial thumb and attached proportional pa
       const tipXs = hand.digits.map((d) => dot(d.tip, hand.axis));
       assert.ok(tipXs[1] > tipXs[0] && tipXs[0] > tipXs[3]);
       assert.ok(hand.digits.every((d) => d.points.every((p) => p[0] >= 0 && p[0] < 0.2)));
-      assert.ok(draw.calls.some((c) => c.type === "ellipsoid" && c.center[0] - c.radii[0] < 0));
+      assert.ok(draw.calls.some((c) => c.type === "face" && c.points.some((p) => p[0] < 0)));
       assert.ok(draw.calls.reduce((s, c) => s + c.faces, 0) < 1000);
     }
 });

@@ -3,7 +3,7 @@
  * they are not motion capture or a personalized biomechanical measurement.
  * +X is forward, +Y is up, +Z is the swimmer's right side.
  */
-import { instantSignals, normalizeSettings } from "./model.js?v=1.4";
+import { instantSignals, normalizeSettings } from "./model.js?v=1.5";
 
 const TAU = 2 * Math.PI;
 const mod = (x) => ((x % 1) + 1) % 1;
@@ -150,12 +150,14 @@ export function swimmerPose(time, input = {}) {
     (Math.cos(TAU * (signals.leftArmPhase - s.leftCatchDelay - s.pullDuty - lag)) -
       Math.cos(TAU * (signals.rightArmPhase - s.rightCatchDelay - s.pullDuty - lag))) /
     2;
-  const roll = 0.4 * rotation(0.08);
-  const hipRoll = 0.17 * rotation(0.125);
+  const breathSign = signals.breathSide === "right" ? 1 : -1;
+  // A modest extra shoulder turn opens the breathing side; the hips follow
+  // gently. The envelope is C1 and does not retime arm strokes or kick events.
+  const roll = 0.4 * rotation(0.08) - breathSign * 0.1 * signals.breath;
+  const hipRoll = 0.17 * rotation(0.125) - breathSign * 0.03 * signals.breath;
   const origin = BODY_ORIGIN;
   const bodyAt = (p) => add(rx(p, roll), origin);
   const hipAt = (p) => add(rx(p, hipRoll), origin);
-  const breathSign = signals.breathSide === "right" ? 1 : -1;
   const headRoll = roll - breathSign * 1.0 * signals.breath;
   const pose = {
     roll,

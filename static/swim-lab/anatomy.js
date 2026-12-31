@@ -44,6 +44,48 @@ function segmentBasis(a, b, normal) {
   return [axis, n, unit(cross(axis, n))];
 }
 
+// A connected, softly interpolated envelope avoids the stacked-sphere look of
+// the palm and instep. Each ring is [axis distance, center height, half depth,
+// half width]; local coordinates are mapped through the actual wrist/ankle frame.
+function organicEnvelope(draw, f, rings, color, scale, relief = () => 0) {
+  const slices = 16;
+  const ringCount = (rings.length - 1) * 2 + 1;
+  const rows = Array.from({ length: ringCount }, (_, row) => {
+    const q = row / 2;
+    const i = Math.min(rings.length - 2, Math.floor(q));
+    const u = q - i;
+    const p0 = rings[Math.max(0, i - 1)],
+      p1 = rings[i];
+    const p2 = rings[i + 1],
+      p3 = rings[Math.min(rings.length - 1, i + 2)];
+    const value = p1.map((v, k) =>
+      k === 0
+        ? v + (p2[k] - v) * u
+        : 0.5 *
+          (2 * v +
+            (-p0[k] + p2[k]) * u +
+            (2 * p0[k] - 5 * v + 4 * p2[k] - p3[k]) * u ** 2 +
+            (-p0[k] + 3 * v - 3 * p2[k] + p3[k]) * u ** 3),
+    );
+    return Array.from({ length: slices }, (_, j) => {
+      const theta = (j * Math.PI * 2) / slices;
+      const x = value[0],
+        z = Math.sin(theta) * value[3];
+      const y = value[1] + Math.cos(theta) * value[2] + relief(x, theta, z);
+      return f.at(x * scale, y * scale, z * scale);
+    });
+  });
+  for (let i = 0; i < rows.length - 1; i++) {
+    for (let j = 0; j < slices; j++) {
+      const next = (j + 1) % slices;
+      const points = [rows[i][j], rows[i + 1][j], rows[i + 1][next], rows[i][next]];
+      const normal = unit(cross(sub(points[3], points[0]), sub(points[1], points[0])));
+      draw.face(points, color, normal);
+    }
+  }
+  return rows;
+}
+
 function renderDigit(draw, points, radius, color, nailColor, normal, nailSide = -1, thumb = false) {
   const { ellipsoid, tube } = draw;
   // Two/three tapered phalanges, joined at their shared knuckles.
@@ -81,45 +123,34 @@ export function drawHand(draw, arm, side, palette) {
   const at = (x, y, z) => f.at(x * scale, y * scale, z * scale);
   const medial = side === "left" ? -1 : 1;
   const skin = palette.skin || [218, 170, 137];
-  const palmColor = tint(skin, [244, 201, 178], 0.17);
   const nailColor = tint(skin, [231, 199, 187], 0.4);
   const requestedCurl = Number(arm.fingerCurl);
   const curl = clamp(Number.isFinite(requestedCurl) ? requestedCurl : 0.08, 0, 0.45);
   const { ellipsoid, tube } = draw;
 
-  // Narrow carpal transition, broad metacarpals and a soft palmar pad.
-  ellipsoid(
-    at(0.011, 0, 0),
-    [0.024, 0.016, 0.025].map((x) => x * scale),
+  // One carpal-to-metacarpal shell with a shallow palmar hollow. The thumb
+  // mound is blended into this envelope rather than attached as a separate ball.
+  organicEnvelope(
+    draw,
+    f,
+    [
+      [-0.014, 0, 0.014, 0.022],
+      [0.006, 0, 0.016, 0.026],
+      [0.032, 0, 0.018, 0.033],
+      [0.059, 0, 0.017, 0.039],
+      [0.082, 0, 0.015, 0.038],
+      [0.1, 0, 0.011, 0.031],
+      [0.108, 0, 0.006, 0.018],
+    ],
     skin,
-    f.basis,
-    5,
-    10,
-  );
-  ellipsoid(
-    at(0.053, 0, 0),
-    [0.054, 0.018, 0.039].map((x) => x * scale),
-    skin,
-    f.basis,
-    6,
-    12,
-  );
-  ellipsoid(
-    at(0.057, 0.014, medial * 0.007),
-    [0.04, 0.006, 0.029].map((x) => x * scale),
-    palmColor,
-    f.basis,
-    4,
-    10,
-  );
-  // The thumb's thenar mound is distinct from the finger bases.
-  ellipsoid(
-    at(0.039, 0.005, medial * 0.026),
-    [0.028, 0.016, 0.02].map((x) => x * scale),
-    skin,
-    f.basis,
-    4,
-    10,
+    scale,
+    (x, theta, z) => {
+      const palmar = Math.max(0, Math.cos(theta));
+      const thenar =
+        0.006 * Math.exp(-(((x - 0.04) / 0.026) ** 2) - ((z - medial * 0.024) / 0.019) ** 2);
+      const hollow = 0.003 * Math.exp(-(((x - 0.063) / 0.026) ** 2) - (z / 0.021) ** 2);
+      return palmar * (thenar - hollow);
+    },
   );
 
   const definitions = [
@@ -185,68 +216,45 @@ export function drawFoot(draw, leg, side, palette) {
   const at = (x, y, z) => f.at(x * scale, y * scale, z * scale);
   const medial = side === "left" ? -1 : 1;
   const skin = palette.skin || [218, 170, 137];
-  const sole = tint(skin, [239, 191, 164], 0.19);
   const nail = tint(skin, [231, 199, 187], 0.36);
   const { ellipsoid } = draw;
 
-  // Heel extends behind the ankle; the lifted medial arch separates heel and ball.
-  ellipsoid(
-    at(-0.016, -0.012, 0),
-    [0.032, 0.026, 0.03].map((x) => x * scale),
+  // Continuous heel, instep, arch and forefoot, with a raised medial arch.
+  // The forefoot fans toward the toe roots; the ankle remains much narrower.
+  organicEnvelope(
+    draw,
+    f,
+    [
+      [-0.047, -0.012, 0.006, 0.008],
+      [-0.032, -0.012, 0.023, 0.026],
+      [-0.006, -0.004, 0.03, 0.029],
+      [0.028, 0.002, 0.031, 0.028],
+      [0.07, -0.002, 0.026, 0.031],
+      [0.112, -0.01, 0.024, 0.042],
+      [0.148, -0.014, 0.022, 0.047],
+      [0.174, -0.014, 0.014, 0.038],
+      [0.181, -0.014, 0.008, 0.026],
+    ],
     skin,
-    f.basis,
-    6,
-    12,
+    scale,
+    (x, theta, z) => {
+      const soleFacing = Math.max(0, -Math.cos(theta));
+      const medialFacing = Math.max(0, medial * Math.sin(theta));
+      return (
+        0.013 * Math.exp(-(((x - 0.06) / 0.042) ** 2)) * soleFacing * (0.4 + 0.6 * medialFacing)
+      );
+    },
   );
-  ellipsoid(
-    at(0.006, 0.008, 0),
-    [0.029, 0.027, 0.026].map((x) => x * scale),
-    skin,
-    f.basis,
-    5,
-    10,
-  );
+  // Malleoli are restrained bony contours, not large spherical ankle joints.
   for (const z of [-1, 1])
     ellipsoid(
-      at(0.002, 0.003, z * 0.024),
-      [0.015, 0.016, 0.01].map((x) => x * scale),
+      at(0.002, 0.005, z * 0.025),
+      [0.012, 0.014, 0.007].map((x) => x * scale),
       skin,
       f.basis,
       4,
-      8,
+      10,
     );
-  ellipsoid(
-    at(0.073, -0.006, -0.005 * medial),
-    [0.078, 0.027, 0.035].map((x) => x * scale),
-    skin,
-    f.basis,
-    6,
-    12,
-  );
-  ellipsoid(
-    at(0.139, -0.014, 0),
-    [0.049, 0.023, 0.047].map((x) => x * scale),
-    skin,
-    f.basis,
-    6,
-    12,
-  );
-  ellipsoid(
-    at(-0.015, -0.033, 0),
-    [0.028, 0.006, 0.026].map((x) => x * scale),
-    sole,
-    f.basis,
-    4,
-    10,
-  );
-  ellipsoid(
-    at(0.143, -0.034, 0),
-    [0.039, 0.006, 0.041].map((x) => x * scale),
-    sole,
-    f.basis,
-    4,
-    10,
-  );
 
   const definitions = [
     { name: "big", root: [0.171, -0.01, 0.032], size: 0.039, radius: 0.0132 },

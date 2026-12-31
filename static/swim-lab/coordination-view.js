@@ -8,8 +8,8 @@
  * are not validated thresholds or measurements of a real swimmer.
  * https://sport.nuaa.edu.cn/2007/0704/c3676a60245/page.htm
  */
-import { normalizeSettings, coordinationMetrics } from "./model.js?v=1.4";
-import { swimmerPose } from "./pose.js?v=1.4";
+import { normalizeSettings, coordinationMetrics } from "./model.js?v=1.5";
+import { swimmerPose } from "./pose.js?v=1.5";
 
 const DEG = 180 / Math.PI;
 const POSITION_REGIONS = new Set(["front", "middle", "rear"]);

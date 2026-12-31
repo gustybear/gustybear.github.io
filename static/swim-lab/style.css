@@ -1276,3 +1276,30 @@ noscript {
   color: var(--muted);
   margin: 0 0 9px;
 }
+
+.kick-interval-summary {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid #24404d;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+.kick-interval-summary p {
+  margin: 4px 0;
+}
+.kick-cycle-count {
+  color: var(--mint);
+  font-weight: 700;
+}
+.kick-interval-summary details {
+  margin-top: 6px;
+}
+.kick-interval-summary summary {
+  cursor: pointer;
+  color: #c5dfec;
+}
+#kick-alternation-sequence {
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}

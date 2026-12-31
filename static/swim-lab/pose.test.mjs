@@ -8,6 +8,8 @@ import {
   coordinationMetrics,
   kickCoordinationMetrics,
   instantSignals,
+  kickEvents,
+  kickOffsetBounds,
 } from "./model.js";
 
 const distance = (a, b) => Math.hypot(...a.map((v, i) => v - b[i]));
@@ -163,7 +165,7 @@ test("hand-path angle symmetrically changes entry spacing and reports crossover"
 test("flutter kick stays narrow, opposes legs and releases knee flexion on return", () => {
   for (const kickBeats of [2, 4, 6])
     for (let i = 0; i < 360; i++) {
-      const p = swimmerPose(i / 180, { kickBeats });
+      const p = swimmerPose(i / 180, { kickBeats, fourBeatPattern: "even" });
       const { left, right } = p.legs;
       close((((left.phase - right.phase) % 1) + 1) % 1, 0.5, 1e-8);
       for (const [name, l] of Object.entries(p.legs)) {
@@ -209,7 +211,7 @@ test("maximum downward toe velocity aligns with each same-side force peak", () =
   };
   for (const kickBeats of [2, 4, 6])
     for (const armKickOffset of [-1 / kickBeats, 0, 1 / kickBeats]) {
-      const settings = { kickBeats, armKickOffset, peakGap: 0.35 };
+      const settings = { kickBeats, armKickOffset, peakGap: 0.35, fourBeatPattern: "even" };
       const metrics = kickCoordinationMetrics(settings);
       const legPeriod = 4 / kickBeats;
       for (const name of ["right", "left"]) {
@@ -263,8 +265,9 @@ test("rhythm phases and breathing use the model clock; head has no breathing lif
           close(p.arms.right.phase, signal.rightArmPhase);
           close(p.signals.breath, signal.breath);
           const alternative = swimmerPose(time, { ...s, breathEvery: 2, breathSide: "right" });
-          close(distance(p.head, alternative.head), 0);
-          assert.ok(Math.abs(p.roll) <= 0.400001 && Math.abs(p.hipRoll) <= 0.170001);
+          // Breathing adds a small body turn, without an independent head lift.
+          assert.ok(Math.abs(p.head[1] + 0.085) <= 0.018001);
+          assert.ok(Math.abs(p.roll) <= 0.500001 && Math.abs(p.hipRoll) <= 0.200001);
         }
         const a = swimmerPose(0.1, s),
           b = swimmerPose(0.1 + (6 * 120) / strokeRate, s);
@@ -337,4 +340,66 @@ test("mixed timing keeps fixed anatomy and aligns backward motion with the indiv
         const later = swimmerPose(12, settings);
         positions(left).forEach((point, i) => close(distance(point, positions(later)[i]), 0, 1e-8));
       }
+});
+
+test("unequal and breathing-linked kicks remain C1 through every event, hold and arm-cycle seam", () => {
+  const epsilon = 1e-6;
+  for (const fourBeatPattern of ["3+1", "1+3", "breathing"])
+    for (const peakGap of [0.15, 0.5, 0.85]) {
+      const settings = normalizeSettings({
+        kickBeats: 4,
+        fourBeatPattern,
+        peakGap,
+        breathEvery: 3,
+        armKickOffset: 0.02,
+      });
+      const events = Array.from({ length: 8 }, (_, i) => kickEvents(settings, i - 2)).flat();
+      const boundaries = new Set(events.map((e) => e.absolutePeak));
+      for (const side of ["left", "right"]) {
+        const same = events.filter((e) => e.side === side);
+        for (let i = 1; i < same.length - 2; i++) {
+          const t = same[i].absolutePeak,
+            next = same[i + 1].absolutePeak,
+            gap = next - t;
+          boundaries.add(t + Math.min(gap, t - same[i - 1].absolutePeak) / 2);
+          boundaries.add(next - Math.min(gap, same[i + 2].absolutePeak - next) / 2);
+        }
+      }
+      for (const phase of boundaries) {
+        const time = 2 * phase,
+          a = swimmerPose(time - epsilon, settings),
+          b = swimmerPose(time, settings),
+          c = swimmerPose(time + epsilon, settings);
+        for (const side of ["left", "right"])
+          for (const joint of ["knee", "ankle", "toe"]) {
+            const pa = a.legs[side][joint],
+              pb = b.legs[side][joint],
+              pc = c.legs[side][joint];
+            assert.ok(distance(pa, pb) < 0.0001 && distance(pb, pc) < 0.0001);
+            for (let k = 0; k < 3; k++)
+              close((pb[k] - pa[k]) / epsilon, (pc[k] - pb[k]) / epsilon, 0.02);
+          }
+      }
+    }
+});
+
+test("breathing adds a bounded smooth shoulder/hip turn without moving arm timing", () => {
+  for (const breathSide of ["left", "right"]) {
+    const s = normalizeSettings({ breathSide, breathEvery: 2 });
+    for (let i = 0; i < 100; i++) {
+      const t = i / 25,
+        p = swimmerPose(t, s),
+        signal = instantSignals(t, s);
+      close(p.arms.left.phase, signal.leftArmPhase);
+      close(p.arms.right.phase, signal.rightArmPhase);
+      assert.ok(Math.abs(p.roll) <= 0.500001 && Math.abs(p.hipRoll) <= 0.200001);
+      const rotation = (lag) =>
+        (Math.cos(2 * Math.PI * (signal.leftArmPhase - s.leftCatchDelay - s.pullDuty - lag)) -
+          Math.cos(2 * Math.PI * (signal.rightArmPhase - s.rightCatchDelay - s.pullDuty - lag))) /
+        2;
+      const sign = signal.breathSide === "right" ? 1 : -1;
+      close(p.roll - 0.4 * rotation(0.08), -sign * 0.1 * signal.breath);
+      close(p.hipRoll - 0.17 * rotation(0.125), -sign * 0.03 * signal.breath);
+    }
+  }
 });

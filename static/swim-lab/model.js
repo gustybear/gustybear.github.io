@@ -3,14 +3,15 @@
  *
  * m_eff dv/dt = F_arm(t) + F_kick(t) - drag * v^2; dx/dt = v.
  * Coefficients and pulse shapes below are assumptions, not fitted measurements.
- * Breath timing is an animation signal only. There is no oxygen, fatigue,
- * internal limb-work, physiology, body-roll, or turn/push-off model.
+ * Breathing can select the asymmetric four-beat schedule, but carries no
+ * physiological penalty. There is no oxygen, fatigue, internal limb-work,
+ * physiology, body-roll dynamics, or turn/push-off model.
  *
  * Individual arm strokes/minute is deliberately different from full cycles/min.
  * A kick beat is one downbeat; 2/4/6 beats occur in one left-right arm cycle.
  */
 
-export const MODEL_VERSION = "1.4.0";
+export const MODEL_VERSION = "1.5.0";
 
 export const SOURCES = Object.freeze([
   Object.freeze({
@@ -33,6 +34,7 @@ export const SOURCES = Object.freeze([
 export const DEFAULTS = Object.freeze({
   strokeRate: 60,
   kickBeats: 4,
+  fourBeatPattern: "breathing",
   armKickOffset: 0,
   breathEvery: 3,
   breathSide: "right",
@@ -94,10 +96,15 @@ const bounded = (value, fallback, min, max) => {
 const option = (value, allowed, fallback) =>
   allowed.includes(Number(value)) ? Number(value) : fallback;
 
-/** One signed nearest same-side kick offset, in fractions of a full cycle. */
+/** Global kick shift bounds, in full cycles; unequal four-beat keeps extras inside their arm interval. */
 export function kickOffsetBounds(input = {}) {
   const beats = option(input?.kickBeats, [2, 4, 6], DEFAULTS.kickBeats);
-  return { min: -1 / beats, max: 1 / beats };
+  const pattern = ["breathing", "3+1", "1+3", "even"].includes(input?.fourBeatPattern)
+    ? input.fourBeatPattern
+    : DEFAULTS.fourBeatPattern;
+  const gap = bounded(input?.peakGap, DEFAULTS.peakGap, 0.15, 0.85);
+  const limit = beats === 4 && pattern !== "even" ? Math.min(gap, 1 - gap) / 6 : 1 / beats;
+  return { min: -limit, max: limit };
 }
 
 function nearestKickOffset(value, sameSidePeriod) {
@@ -120,6 +127,9 @@ export function normalizeSettings(input = {}) {
   const settings = {
     strokeRate: bounded(source.strokeRate, DEFAULTS.strokeRate, 30, 100),
     kickBeats: option(source.kickBeats, [2, 4, 6], DEFAULTS.kickBeats),
+    fourBeatPattern: ["breathing", "3+1", "1+3", "even"].includes(source.fourBeatPattern)
+      ? source.fourBeatPattern
+      : DEFAULTS.fourBeatPattern,
     breathEvery: option(source.breathEvery, [2, 3, 4], DEFAULTS.breathEvery),
     breathSide: source.breathSide === "left" ? "left" : "right",
     pullDuty: bounded(source.pullDuty, DEFAULTS.pullDuty, 0.3, 0.65),
@@ -142,6 +152,8 @@ export function normalizeSettings(input = {}) {
     armImpulse: bounded(source.armImpulse, DEFAULTS.armImpulse, 30, 100),
     kickImpulse: bounded(source.kickImpulse, DEFAULTS.kickImpulse, 0, 12),
   };
+  if (source.fourBeatPattern === undefined && source.kickPhase !== undefined)
+    settings.fourBeatPattern = "even";
   const bounds = kickOffsetBounds(settings);
   settings.armKickOffset = bounded(
     source.armKickOffset,
@@ -160,6 +172,7 @@ export function normalizeSettings(input = {}) {
     typeof source.kickPhase !== "boolean" &&
     Number.isFinite(Number(source.kickPhase))
   ) {
+    if (source.fourBeatPattern === undefined) settings.fourBeatPattern = "even";
     const legacyStart = bounded(source.kickPhase, 0, 0, 360) / 360;
     const leftArmPeak = settings.leftCatchDelay + settings.pullDuty / 2;
     settings.armKickOffset = nearestKickOffset(
@@ -167,6 +180,11 @@ export function normalizeSettings(input = {}) {
       2 / settings.kickBeats,
     );
   }
+  const finalBounds = kickOffsetBounds(settings);
+  settings.armKickOffset = Math.min(
+    finalBounds.max,
+    Math.max(finalBounds.min, settings.armKickOffset),
+  );
   return settings;
 }
 
@@ -182,37 +200,211 @@ function kickStartPhase(settings) {
   );
 }
 
-/**
- * Positive offsets mean the foot peak follows the same-side arm force peak;
- * negative offsets mean it leads. Peaks are normalized cycle phases, offsets
- * and sameSidePeriod are full-cycle fractions, and leftMs/rightMs are ms.
- * Only the left pair is directly controlled: a single alternating kick clock
- * cannot in general align both pairs, particularly for four-beat/mixed timing.
- */
-export function kickCoordinationMetrics(input = {}) {
+const unevenFour = (s) => s.kickBeats === 4 && s.fourBeatPattern !== "even";
+const scheduleCache = new WeakMap();
+// Latch the most recent scheduled breathing finish before the cycle window
+// ends: use a breath within this window, otherwise retain the prior side.
+function patternFor(s, cycleIndex) {
+  if (s.fourBeatPattern !== "breathing")
+    return {
+      side: s.fourBeatPattern === "1+3" ? "right" : "left",
+      pattern: s.fourBeatPattern,
+      cycleIndex,
+    };
+  const end = cycleIndex + s.leftCatchDelay + s.pullDuty / 2 + 1;
+  const first = s.breathSide === "right" ? 1 : 0;
+  const entryOffset = mod(s.peakGap + s.leftCatchDelay - s.rightCatchDelay);
+  const estimate = Math.floor((2 * end - first) / s.breathEvery);
+  let last = -Infinity,
+    side = s.breathSide;
+  for (let index = estimate - 3; index <= estimate + 1; index++) {
+    const stroke = first + index * s.breathEvery;
+    const candidate = mod(stroke, 2) === 1 ? "right" : "left";
+    const entry = Math.floor(stroke / 2) + (candidate === "right" ? entryOffset : 0);
+    const finish = entry + s[`${candidate}CatchDelay`] + s.pullDuty;
+    if (finish < end - 1e-10 && finish > last) {
+      last = finish;
+      side = candidate;
+    }
+  }
+  return { side, pattern: side === "left" ? "3+1" : "1+3", cycleIndex, breathFinish: last };
+}
+/** cycleIndex identifies [left arm peak + index, next left arm peak). */
+export function kickPatternForCycle(input = {}, cycleIndex = 0) {
   const s = normalizeSettings(input);
-  const sameSidePeriod = 2 / s.kickBeats;
-  const leftArmPeak = mod(s.leftCatchDelay + s.pullDuty / 2);
-  const rightArmPeak = mod(leftArmPeak + s.peakGap);
-  const leftOffset = s.armKickOffset;
-  const leftFootPeak = mod(leftArmPeak + leftOffset);
-  const rightOffset = nearestKickOffset(
-    leftFootPeak + 1 / s.kickBeats - rightArmPeak,
-    sameSidePeriod,
-  );
-  const rightFootPeak = mod(rightArmPeak + rightOffset);
-  const cycleMs = 120000 / s.strokeRate;
+  return patternFor(s, Number.isFinite(Number(cycleIndex)) ? Math.floor(Number(cycleIndex)) : 0);
+}
+function scheduleFor(s, cycleIndex = 0) {
+  let cache = scheduleCache.get(s);
+  if (!cache) {
+    cache = new Map();
+    scheduleCache.set(s, cache);
+  }
+  if (cache.has(cycleIndex)) return cache.get(cycleIndex);
+  const left = cycleIndex + s.leftCatchDelay + s.pullDuty / 2 + s.armKickOffset;
+  const q = s.peakGap,
+    pattern = patternFor(s, cycleIndex).pattern;
+  let events;
+  if (unevenFour(s)) {
+    const relative =
+      pattern === "3+1"
+        ? [0, q / 3, (2 * q) / 3, q]
+        : [0, q, q + (1 - q) / 3, q + (2 * (1 - q)) / 3];
+    events = relative.map((r, i) => ({
+      side: i % 2 ? "right" : "left",
+      peak: mod(left + r),
+      absolutePeak: left + r,
+      anchor: i === 0 || (pattern === "3+1" ? i === 3 : i === 1),
+      sourceCycle: cycleIndex,
+    }));
+    for (let i = 0; i < events.length; i++) {
+      const prior = mod(relative[i] - relative[mod(i - 1, 4)]),
+        next = mod(relative[(i + 1) % 4] - relative[i]);
+      events[i].width = KICK_DUTY * Math.min(prior, next);
+    }
+  } else
+    events = Array.from({ length: s.kickBeats }, (_, i) => ({
+      side: i % 2 ? "right" : "left",
+      peak: mod(left + i / s.kickBeats),
+      absolutePeak: left + i / s.kickBeats,
+      width: KICK_DUTY / s.kickBeats,
+      anchor: i === 0 || Math.abs(i / s.kickBeats - q) < 1e-10,
+      sourceCycle: cycleIndex,
+    }));
+  cache.set(cycleIndex, events);
+  return events;
+}
+/** Ordered source-cycle downbeats; absolutePeak/width use full-cycle units. */
+export function kickEvents(input = {}, cycleIndex = 0) {
+  const s = normalizeSettings(input),
+    index = Number.isFinite(Number(cycleIndex)) ? Math.floor(Number(cycleIndex)) : 0;
+  return scheduleFor(s, index).map((e) => ({ ...e }));
+}
+/** Actual nearest same-side peak offsets. time is elapsed simulation seconds. */
+export function kickCoordinationMetrics(input = {}, time = 0) {
+  const s = normalizeSettings(input),
+    period = 120 / s.strokeRate;
+  const leftArmPeak = mod(s.leftCatchDelay + s.pullDuty / 2),
+    rightArmPeak = mod(leftArmPeak + s.peakGap);
+  const cycleIndex = Math.floor((Number(time) || 0) / period - leftArmPeak + 1e-10);
+  const sameSidePeriod = unevenFour(s) ? null : 2 / s.kickBeats;
+  let leftOffset = s.armKickOffset,
+    rightOffset = nearestKickOffset(
+      mod(leftArmPeak + leftOffset) + 1 / s.kickBeats - rightArmPeak,
+      2 / s.kickBeats,
+    );
+  let leftFootPeak = mod(leftArmPeak + leftOffset),
+    rightFootPeak = mod(rightArmPeak + rightOffset);
+  if (unevenFour(s)) {
+    const events = [cycleIndex - 1, cycleIndex, cycleIndex + 1].flatMap((index) =>
+      scheduleFor(s, index),
+    );
+    const nearest = (side, arm) =>
+      events
+        .filter((e) => e.side === side)
+        .map((e) => ({ ...e, offset: e.absolutePeak - arm }))
+        .sort(
+          (a, b) => Math.abs(a.offset) - Math.abs(b.offset) || Number(b.anchor) - Number(a.anchor),
+        )[0];
+    const l = nearest("left", cycleIndex + leftArmPeak),
+      r = nearest("right", cycleIndex + leftArmPeak + s.peakGap);
+    leftOffset = l.offset;
+    rightOffset = r.offset;
+    leftFootPeak = l.peak;
+    rightFootPeak = r.peak;
+  }
   return {
     leftOffset,
     rightOffset,
-    leftMs: leftOffset * cycleMs,
-    rightMs: rightOffset * cycleMs,
+    leftMs: leftOffset * period * 1000,
+    rightMs: rightOffset * period * 1000,
     leftArmPeak,
     rightArmPeak,
     leftFootPeak,
     rightFootPeak,
     sameSidePeriod,
+    anchorOffset: s.armKickOffset,
+    leftAnchorPeak: mod(leftArmPeak + s.armKickOffset),
+    rightAnchorPeak: unevenFour(s) ? mod(rightArmPeak + s.armKickOffset) : null,
+    cycleIndex,
+    ...patternFor(s, cycleIndex),
   };
+}
+// C2 phase progression between actual same-leg downbeat events. Long gaps
+// have a recovery hold. Uniform 2/6/even retains its original linear clock.
+function unequalLegPhase(cycles, events) {
+  let index = 0;
+  while (index < events.length - 2 && events[index + 1].absolutePeak <= cycles) index++;
+  const current = events[index],
+    next = events[index + 1];
+  const prior = events[Math.max(0, index - 1)],
+    after = events[Math.min(events.length - 1, index + 2)];
+  const gap = next.absolutePeak - current.absolutePeak;
+  const before = index > 0 ? current.absolutePeak - prior.absolutePeak : gap;
+  const following = index + 2 < events.length ? after.absolutePeak - next.absolutePeak : gap;
+  const out = Math.min(before, gap) / 2,
+    into = Math.min(gap, following) / 2,
+    elapsed = cycles - current.absolutePeak;
+  const ease = (u) => 2 * u - 2 * u ** 3 + u ** 4;
+  if (elapsed < out) return mod(0.08 + 0.5 * ease(elapsed / out));
+  if (elapsed > gap - into) return mod(0.58 + 0.5 * (1 - ease((gap - elapsed) / into)));
+  return 0.58;
+}
+function kickState(cycles, s, period) {
+  const cyclePhase = mod(cycles),
+    envelope = (phase, duty) =>
+      phase >= 0 && phase < duty ? (1 - Math.cos((TAU * phase) / duty)) / 2 : 0;
+  if (!unevenFour(s)) {
+    const start = kickStartPhase(s),
+      rightKickPhase = mod(((cyclePhase - start) * s.kickBeats) / 2),
+      leftKickPhase = mod(rightKickPhase + 0.5),
+      legPeriod = (period * 2) / s.kickBeats;
+    return {
+      leftKickPhase,
+      rightKickPhase,
+      leftKickForce: pulse(leftKickPhase, KICK_DUTY / 2, legPeriod, s.kickImpulse),
+      rightKickForce: pulse(rightKickPhase, KICK_DUTY / 2, legPeriod, s.kickImpulse),
+      leftKickEnvelope: envelope(leftKickPhase, KICK_DUTY / 2),
+      rightKickEnvelope: envelope(rightKickPhase, KICK_DUTY / 2),
+      kickStartPhase: start,
+      kickPhase: mod((cyclePhase - start) * s.kickBeats),
+    };
+  }
+  const index = Math.floor(cycles - s.leftCatchDelay - s.pullDuty / 2 - s.armKickOffset);
+  const events = [index - 2, index - 1, index, index + 1, index + 2].flatMap((i) =>
+    scheduleFor(s, i),
+  );
+  const result = {
+    leftKickPhase: unequalLegPhase(
+      cycles,
+      events.filter((e) => e.side === "left"),
+    ),
+    rightKickPhase: unequalLegPhase(
+      cycles,
+      events.filter((e) => e.side === "right"),
+    ),
+    leftKickForce: 0,
+    rightKickForce: 0,
+    leftKickEnvelope: 0,
+    rightKickEnvelope: 0,
+    kickStartPhase: mod(events[0].absolutePeak - events[0].width / 2),
+    kickPhase: 0,
+  };
+  for (let i = 0; i < events.length; i++) {
+    const event = events[i],
+      phase = cycles - event.absolutePeak + event.width / 2;
+    if (phase >= 0 && phase < event.width) {
+      result[`${event.side}KickForce`] += pulse(phase, event.width, period, s.kickImpulse);
+      result[`${event.side}KickEnvelope`] = Math.max(
+        result[`${event.side}KickEnvelope`],
+        envelope(phase, event.width),
+      );
+    }
+    if (event.absolutePeak <= cycles && events[i + 1]?.absolutePeak > cycles)
+      result.kickPhase =
+        (cycles - event.absolutePeak) / (events[i + 1].absolutePeak - event.absolutePeak);
+  }
+  return result;
 }
 
 /**
@@ -259,17 +451,12 @@ function forces(time, settings, period) {
     period,
     settings.armImpulse,
   );
-  const rightKickPhase = mod(((cyclePhase - kickStartPhase(settings)) * settings.kickBeats) / 2);
-  const leftKickPhase = mod(rightKickPhase + 0.5);
-  const legPeriod = (period * 2) / settings.kickBeats;
-  const leftKickForce = pulse(leftKickPhase, KICK_DUTY / 2, legPeriod, settings.kickImpulse);
-  const rightKickForce = pulse(rightKickPhase, KICK_DUTY / 2, legPeriod, settings.kickImpulse);
-  const kick = leftKickForce + rightKickForce;
+  const kicks = kickState(time / period, settings, period);
+  const kick = kicks.leftKickForce + kicks.rightKickForce;
   return {
     leftArmForce: left,
     rightArmForce: right,
-    leftKickForce,
-    rightKickForce,
+    ...kicks,
     arm: left + right,
     kick,
     total: left + right + kick,
@@ -317,8 +504,6 @@ function signals(time, settings, period) {
   );
   const leftArmPhase = cyclePhase;
   const rightArmPhase = mod(cyclePhase - rightEntryOffset);
-  const kickStart = kickStartPhase(settings);
-  const rightKickPhase = mod(((cyclePhase - kickStart) * settings.kickBeats) / 2);
   return {
     ...force,
     ...breathing(time / period, settings, rightEntryOffset),
@@ -330,17 +515,13 @@ function signals(time, settings, period) {
     rightPropulsionPhase: mod(rightArmPhase - settings.rightCatchDelay),
     leftStage: armStage(leftArmPhase, settings.leftCatchDelay, settings.pullDuty),
     rightStage: armStage(rightArmPhase, settings.rightCatchDelay, settings.pullDuty),
-    kickStartPhase: kickStart,
-    leftKickPhase: mod(rightKickPhase + 0.5),
-    rightKickPhase,
-    kickPhase: mod((cyclePhase - kickStart) * settings.kickBeats),
   };
 }
 
 /**
  * Forces in newtons; phases and breath amplitude in [0, 1]. Each left/right
- * kick phase is a complete same-leg cycle; its force pulse occupies [0,.16)
- * and peaks at .08. Aggregate kickPhase instead tracks successive downbeats.
+ * kick phase is a complete same-leg motion cycle, at .08 for each downbeat.
+ * Force envelopes use actual event widths independently of motion-phase warping.
  */
 export function instantSignals(time, input = DEFAULTS) {
   const settings = normalizeSettings(input);
@@ -351,8 +532,8 @@ export function instantSignals(time, input = DEFAULTS) {
 /**
  * Deterministic steady-rhythm integration. Measurements span 12 full cycles:
  * an integer number of breathing periods (including alternating sides) for
- * every supported setting. Fixed windowing also keeps breathing-only edits
- * exactly invariant in the numerical dynamics and reported metrics.
+ * every supported setting. Breathing-side four-beat timing can change the modeled dynamics;
+ * other rhythms retain their independent breathing animation.
  *
  * Returns speedCV as a fraction, pace25 in seconds, distancePerCycle in metres,
  * dragPower in mechanical watts. Drag power is not metabolic effort or calories.
@@ -362,7 +543,7 @@ export function simulate(input = DEFAULTS) {
   const period = 120 / settings.strokeRate;
   const stepsPerCycle = Math.ceil(period * INTEGRATION_HZ);
   const dt = period / stepsPerCycle;
-  const warmupCycles = Math.max(12, Math.ceil(40 / period));
+  const warmupCycles = Math.ceil(Math.max(12, Math.ceil(40 / period)) / 6) * 6;
   const warmupSteps = warmupCycles * stepsPerCycle;
   const measurementSteps = MEASUREMENT_CYCLES * stepsPerCycle;
   const measurementSeconds = MEASUREMENT_CYCLES * period;
@@ -379,9 +560,9 @@ export function simulate(input = DEFAULTS) {
     (force - settings.drag * velocity * velocity) / settings.mass;
 
   for (let step = 0; step <= warmupSteps + measurementSteps; step++) {
-    // The force pattern repeats each full cycle. Evaluating a bounded phase
-    // avoids accumulating floating-point phase drift over long warmups.
-    const phaseTime = (step % stepsPerCycle) * dt;
+    // Six full cycles cover the complete breathing-linked kick schedule.
+    // Keep this supercycle intact rather than restarting the kicks each cycle.
+    const phaseTime = (step % (6 * stepsPerCycle)) * dt;
     const measuring = step >= warmupSteps;
     const measurementStep = step - warmupSteps;
     if (

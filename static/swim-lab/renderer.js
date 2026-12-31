@@ -4,11 +4,12 @@
  * downbeats per complete left+right arm cycle. This is a kinematic display,
  * not a fluid solver. Speed/performance estimates are supplied by the app.
  */
-import { normalizeSettings } from "./model.js?v=1.4";
-import { swimmerPose } from "./pose.js?v=1.4";
-import { drawHand, drawFoot } from "./anatomy.js?v=1.4";
-import { drawHead } from "./head.js?v=1.4";
-import { drawNeck } from "./neck.js?v=1.4";
+import { normalizeSettings } from "./model.js?v=1.5";
+import { swimmerPose } from "./pose.js?v=1.5";
+import { drawHand, drawFoot } from "./anatomy.js?v=1.5";
+import { drawHead } from "./head.js?v=1.5";
+import { drawAthleteBody } from "./body.js?v=1.5";
+import { createSurfaceRenderer } from "./surface.js?v=1.5";
 
 const TAU = Math.PI * 2;
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
@@ -53,6 +54,7 @@ function settingsOf(s = {}) {
 export function createPoolRenderer(canvas) {
   const ctx = canvas.getContext("2d", { alpha: false });
   if (!ctx) throw new Error("This browser does not support a canvas drawing context.");
+  const surface = createSurfaceRenderer(canvas.ownerDocument);
   let width = 1,
     height = 1,
     pixelRatio = 1,
@@ -102,8 +104,8 @@ export function createPoolRenderer(canvas) {
       right = unit(cross(faceView ? [1, 0, 0] : [0, 1, 0], back)),
       up = cross(back, right);
     let scale = Math.min(
-      width / (view === "top" ? 3.5 : 3.8),
-      height / (view === "top" ? 2.5 : 2.6),
+      width / (view === "top" ? 3.3 : 3.4),
+      height / (view === "top" ? 1.65 : 1.55),
     );
     let target = [0, 0, 0];
     if (focus === "hands") {
@@ -173,9 +175,24 @@ export function createPoolRenderer(canvas) {
       rgb = mix(rgb, [52, 158, 184], clamp(-center[1] * 0.4, 0.04, 0.25));
     faces.push({
       points,
+      normal: n,
+      baseColor: color,
       depth: dot(center, camera.back),
       color: `rgb(${rgb.map(Math.round).join(",")})`,
     });
+  }
+
+  function paintFaces(items) {
+    items.sort((a, b) => a.depth - b.depth);
+    for (const f of items) {
+      path(f.points);
+      ctx.closePath();
+      ctx.fillStyle = f.color;
+      ctx.strokeStyle = f.color;
+      ctx.lineWidth = 0.45;
+      ctx.fill();
+      ctx.stroke();
+    }
   }
 
   function ellipsoid(center, radii, color, rotation = 0, rings = 7, slices = 12) {
@@ -216,12 +233,6 @@ export function createPoolRenderer(canvas) {
         add(n, m),
       );
     }
-  }
-
-  function limb(a, b, c, upper = 0.046, lower = 0.034, color = palette.skin) {
-    tube(a, b, upper, lower * 1.1, color);
-    ellipsoid(b, [lower * 1.2, lower * 1.2, lower * 1.2], color, 0, 4, 8);
-    tube(b, c, lower * 1.12, lower * 0.65, color);
   }
 
   function pool(time, distance) {
@@ -335,29 +346,13 @@ export function createPoolRenderer(canvas) {
   }
 
   function swimmer(time, s, pose) {
-    const { roll, hipRoll, headRoll, head, signals } = pose;
+    const { signals } = pose;
     const cycles = (time * s.strokeRate) / 120;
-    // Overlapping tapered forms provide shoulders, a narrower waist and pelvis.
-    // Upper chest, shoulder slope and neck share one continuous surface.
-    ellipsoid(
-      add(pose.thorax, [-0.18, -0.005, 0]),
-      [0.22, 0.102, 0.123],
-      palette.suit,
-      (roll + hipRoll) / 2,
-      8,
-      14,
-    );
-    ellipsoid(pose.pelvis, [0.17, 0.106, 0.135], palette.shorts, hipRoll, 8, 14);
-    drawNeck({ face, ellipsoid, tube }, pose, palette);
+    drawAthleteBody({ face, ellipsoid, tube }, pose, palette);
     drawHead({ ellipsoid, tube, face }, pose, palette);
     for (const side of ["left", "right"]) {
-      const arm = pose.arms[side],
-        leg = pose.legs[side];
-      ellipsoid(arm.shoulder, [0.067, 0.06, 0.06], palette.skin, roll, 6, 10);
-      limb(arm.shoulder, arm.elbow, arm.wrist, 0.05, 0.033);
-      drawHand({ ellipsoid, tube }, arm, side, palette);
-      limb(leg.hip, leg.knee, leg.ankle, 0.069, 0.044);
-      drawFoot({ ellipsoid, tube }, leg, side, palette);
+      drawHand({ ellipsoid, tube, face }, pose.arms[side], side, palette);
+      drawFoot({ ellipsoid, tube, face }, pose.legs[side], side, palette);
     }
     metrics = {
       armStrokes: Math.floor(cycles * 2 + 1e-8),
@@ -410,16 +405,15 @@ export function createPoolRenderer(canvas) {
     makeCamera(pose);
     faces = [];
     pool(time, distance);
+    paintFaces(faces);
+    faces = [];
     swimmer(time, s, pose);
-    faces.sort((a, b) => a.depth - b.depth);
-    for (const f of faces) {
-      path(f.points);
-      ctx.closePath();
-      ctx.fillStyle = f.color;
-      ctx.strokeStyle = f.color;
-      ctx.lineWidth = 0.45;
-      ctx.fill();
-      ctx.stroke();
+    const smooth = surface?.draw(faces, camera, width, height, pixelRatio);
+    canvas.dataset.renderer = smooth ? "webgl" : "canvas";
+    if (smooth) {
+      ctx.drawImage(surface.canvas, 0, 0, width, height);
+    } else {
+      paintFaces(faces);
     }
     if (focus === "body") wake(time, speed, args.running !== false);
     if (view === "top" && focus === "body") {
@@ -458,6 +452,7 @@ export function createPoolRenderer(canvas) {
 
   function dispose() {
     disposed = true;
+    surface?.dispose();
     lastArgs = null;
     faces = [];
   }

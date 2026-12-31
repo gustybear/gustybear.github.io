@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { drawHead } from "./head.js";
+import { drawHead, headSurfacePoint } from "./head.js";
 
 function recorder() {
   let faces = 0;
@@ -38,7 +38,7 @@ test("head renders finite geometry throughout body roll and breathing rotation",
         .filter((x) => typeof x === "number")
         .every(Number.isFinite),
     );
-    assert.ok(draw.faces < 1500, `head face count ${draw.faces}`);
+    assert.ok(draw.faces < 2500, `head face count ${draw.faces}`);
     assert.ok(
       result.crown[0] > result.eyes.right[0] &&
         result.eyes.right[0] > result.mouth[0] &&
@@ -54,4 +54,19 @@ test("eyes are symmetric about the face midline and remain visible in front of t
   assert.equal(p.eyes.left[1], p.eyes.right[1]);
   assert.equal(p.eyes.left[2], -p.eyes.right[2]);
   assert.ok(p.eyes.right[1] < -0.07 && p.nose[1] < p.eyes.right[1]);
+});
+
+test("facial surface has a continuous nose and smooth jaw/forehead contours", () => {
+  const nose = headSurfacePoint(-0.024, Math.PI);
+  const cheek = headSurfacePoint(-0.024, Math.PI + 0.48);
+  assert.ok(nose[1] < cheek[1] - 0.012, "nose protrudes from the continuous face");
+  const step = 1e-6;
+  for (const x of [-0.088, -0.051, -0.012, 0.027, 0.067, 0.104]) {
+    const before = headSurfacePoint(x - step, Math.PI);
+    const center = headSurfacePoint(x, Math.PI);
+    const after = headSurfacePoint(x + step, Math.PI);
+    const incoming = (center[1] - before[1]) / step;
+    const outgoing = (after[1] - center[1]) / step;
+    assert.ok(Math.abs(incoming - outgoing) < 0.005, `surface tangent at ${x}`);
+  }
 });

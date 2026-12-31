@@ -1,4 +1,4 @@
-import { COORDINATION_PRESETS, normalizeSettings } from "./model.js?v=1.4";
+import { COORDINATION_PRESETS, normalizeSettings } from "./model.js?v=1.5";
 
 // Constructed teaching examples, not fitted athlete data.
 export const TIMING_FIELDS = Object.freeze([

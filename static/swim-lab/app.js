@@ -7,17 +7,28 @@ import {
   coordinationMetrics,
   kickOffsetBounds,
   kickCoordinationMetrics,
-} from "./model.js?v=1.4";
-import { createPoolRenderer } from "./renderer.js?v=1.4";
-import { handPathMetrics } from "./pose.js?v=1.4";
-import { classifyCoordination } from "./coordination-view.js?v=1.4";
-import { PROFILES, applyProfile, matchingProfile, mirrorTiming } from "./profiles.js?v=1.4";
+} from "./model.js?v=1.5";
+import { createPoolRenderer } from "./renderer.js?v=1.5";
+import { handPathMetrics } from "./pose.js?v=1.5";
+import { classifyCoordination } from "./coordination-view.js?v=1.5";
+import { renderKickSummary } from "./kick-timing-view.js?v=1.5";
+import { PROFILES, applyProfile, matchingProfile, mirrorTiming } from "./profiles.js?v=1.5";
 
 const $ = (id) => document.getElementById(id);
 const fields = Object.keys(DEFAULTS);
 const format = (n, digits = 2) => Number(n).toFixed(digits);
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-let settings = normalizeSettings(Object.fromEntries(new URLSearchParams(location.hash.slice(1))));
+const sharedSettings = Object.fromEntries(new URLSearchParams(location.hash.slice(1)));
+// Old shared links explicitly described the v1.4 even four-beat rhythm.
+if (sharedSettings.kickBeats === "4" && !sharedSettings.fourBeatPattern) {
+  sharedSettings.fourBeatPattern = "even";
+} else if (
+  sharedSettings.fourBeatPattern &&
+  !["breathing", "even"].includes(sharedSettings.fourBeatPattern)
+) {
+  sharedSettings.fourBeatPattern = "breathing";
+}
+let settings = normalizeSettings(sharedSettings);
 let result;
 let reference;
 let renderer;
@@ -31,6 +42,7 @@ let needsRender = true;
 let visible = true;
 let previousFrame = 0;
 let chartWindow = -1;
+let kickSummaryCycle = NaN;
 let recomputeTimer;
 let toastTimer;
 let lastProfile = null;
@@ -117,9 +129,18 @@ function updateLabels() {
   const kickSync = kickCoordinationMetrics(settings);
   $("kick-sync-left").textContent = signedMs(kickSync.leftMs);
   $("kick-sync-right").textContent = signedMs(kickSync.rightMs);
+  $("four-beat-options").hidden = settings.kickBeats !== 4;
+  $("kick-pattern-note").textContent =
+    settings.kickBeats === 4
+      ? settings.fourBeatPattern === "even"
+        ? "Four evenly spaced downbeats per full cycle · comparison pattern."
+        : "Four downbeats per full cycle · two extra kicks follow the breathing side."
+      : "Downbeats remain evenly spaced through the full cycle.";
   $("kick-sync-note").textContent =
     settings.kickBeats === 4
-      ? "Even 4-beat (2 + 2): aligning one same-side peak does not align the other with evenly spaced arm strokes. Both actual offsets are shown."
+      ? settings.fourBeatPattern === "even"
+        ? "Even 2 + 2: with symmetric arm peaks, aligning one same-side pair does not align the other."
+        : "Breathing-side 3 + 1: two extra kicks during the breathing-side arm interval; one kick on the other interval. Zero offset aligns both same-side peaks. The side follows your breathing pattern."
       : `${settings.kickBeats === 2 ? "2-beat (1 + 1)" : "6-beat (3 + 3)"}: evenly alternating kicks continue across cycles. Unequal arm peak spacing can leave different left/right offsets.`;
   $("handPathAngle-value").textContent =
     `${settings.handPathAngle > 0 ? "+" : ""}${settings.handPathAngle}°`;
@@ -144,10 +165,21 @@ function updateLabels() {
   $("kickImpulse-value").textContent = `${settings.kickImpulse} N·s`;
   $("breathing-note").textContent =
     settings.breathEvery % 2
-      ? "Alternates left and right. Animation only."
-      : `Breathes to the ${settings.breathSide}. Animation only.`;
+      ? "Alternates left and right; breathing-side four-beat timing follows the turn."
+      : `Breathes to the ${settings.breathSide}; breathing-side four-beat timing follows that side.`;
   $("cycle-info").textContent = `${format(settings.strokeRate / 2, 1)} full cycles/min`;
   updateProfileState();
+  updateKickReadout(true);
+}
+
+function updateKickReadout(force = false) {
+  const cycle = Math.floor(
+    (time * settings.strokeRate) / 120 - settings.leftCatchDelay - settings.pullDuty / 2,
+  );
+  if (force || cycle !== kickSummaryCycle) {
+    renderKickSummary($("kick-interval-summary"), settings, time);
+    kickSummaryCycle = cycle;
+  }
 }
 
 function syncControls() {
@@ -236,7 +268,10 @@ function renderComparison() {
     const timing = coordinationMetrics(s);
     cell(row, `${handoffText(timing.leftToRight, s)} / ${handoffText(timing.rightToLeft, s)}`);
     cell(row, format(s.strokeRate, 0));
-    cell(row, `${s.kickBeats}-beat`);
+    cell(
+      row,
+      `${s.kickBeats}-beat${s.kickBeats === 4 ? (s.fourBeatPattern === "even" ? " · even" : " · breath side") : ""}`,
+    );
     cell(row, `${s.breathEvery} / ${s.breathEvery % 2 ? "alt." : s.breathSide}`);
     cell(row, `${s.handPathAngle}°`);
     const geometry = handPathMetrics(s);
@@ -509,9 +544,9 @@ function drawChart() {
     const envelope = (phase, duty) =>
       phase < duty ? (1 - Math.cos((Math.PI * 2 * phase) / duty)) / 2 : 0;
     values[0].push(envelope(signal.leftPropulsionPhase, settings.pullDuty));
-    values[1].push(envelope(signal.leftKickPhase, 0.16));
+    values[1].push(signal.leftKickEnvelope);
     values[2].push(envelope(signal.rightPropulsionPhase, settings.pullDuty));
-    values[3].push(envelope(signal.rightKickPhase, 0.16));
+    values[3].push(signal.rightKickEnvelope);
     values[4].push(signal.breath);
   }
   rows.forEach((row, index) => {
@@ -570,6 +605,7 @@ function frame(timestamp) {
     renderer.render({ time, settings, speed, distance, running });
     needsRender = false;
     updatePhaseReadout();
+    updateKickReadout();
     $("live-speed").textContent = `${format(speed)} m/s`;
     drawChart();
     const phase = (time / (240 / settings.strokeRate)) % 1;

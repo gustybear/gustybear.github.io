@@ -9,8 +9,8 @@
       content="Explore freestyle stroke, kick, and breathing rhythms in the SwimCoach AI virtual pool. An interactive, illustrative model."
     />
     <title>Freestyle Rhythm Lab · SwimCoach AI</title>
-    <link rel="stylesheet" href="./style.css?v=1.4" />
-    <script type="module" src="./app.js?v=1.4"></script>
+    <link rel="stylesheet" href="./style.css?v=1.5" />
+    <script type="module" src="./app.js?v=1.5"></script>
   </head>
   <body>
     <main id="app">
@@ -35,12 +35,12 @@
             Change the timing. Watch the motion. Compare what the model predicts.
           </p>
         </div>
-        <span class="model-badge"><span aria-hidden="true"></span>Exploratory model · v1.4</span>
+        <span class="model-badge"><span aria-hidden="true"></span>Exploratory model · v1.5</span>
       </section>
       <p class="model-note">
         <strong>A place to explore, not a performance forecast.</strong> Results use adjustable,
-        uncalibrated assumptions. Breathing and hand-path angle change the animation only; this
-        model does not estimate oxygen demand or fatigue.
+        uncalibrated assumptions. Hand-path angle changes the animation only; this model does not
+        estimate oxygen demand or fatigue.
       </p>
       <noscript
         >This interactive lab needs JavaScript. Its model estimates motion from illustrative thrust
@@ -122,12 +122,22 @@
             <div class="segments">
               <label><input type="radio" name="kickBeats" value="2" /><span>2-beat</span></label
               ><label
-                ><input type="radio" name="kickBeats" value="4" checked /><span
-                  >4-beat · even</span
-                ></label
+                ><input type="radio" name="kickBeats" value="4" checked /><span>4-beat</span></label
               ><label><input type="radio" name="kickBeats" value="6" /><span>6-beat</span></label>
             </div>
-            <p>Downbeats remain evenly spaced through the full cycle.</p>
+            <p id="kick-pattern-note">
+              Four downbeats per full cycle, with two extra kicks on the breathing side.
+            </p>
+            <div id="four-beat-options">
+              <label for="fourBeatPattern">Four-beat coordination · 四次腿配合</label>
+              <select id="fourBeatPattern">
+                <option value="breathing" selected>Follow breathing side · 跟随换气侧</option>
+                <option value="even">Even 2 + 2 · 均匀分配（比较）</option>
+              </select>
+              <p>
+                The breathing-side arm interval gets two extra kicks. The other interval keeps one kick; zero offset aligns both same-side peaks. Bilateral breathing switches the pattern.
+              </p>
+            </div>
           </fieldset>
           <div class="control arm-kick-control">
             <label for="armKickOffset"
@@ -256,7 +266,9 @@
               <option value="right">Right</option>
               <option value="left">Left</option>
             </select>
-            <p id="breathing-note">Alternates left and right. Animation only.</p>
+            <p id="breathing-note">
+              Alternates left and right; four-beat timing follows the breathing side.
+            </p>
           </div>
         </section>
         <div class="pool-column">
@@ -297,7 +309,7 @@
                 <option value="0.5">½× slow</option>
                 <option value="0.25">¼× slow</option>
               </select>
-              <span class="motion-caption">Articulated motion · generic swimmer</span>
+              <span class="motion-caption">Athlete anatomy · articulated motion</span>
             </div>
           </section>
           <section class="coordination-panel panel" aria-labelledby="coordination-title">
@@ -396,6 +408,26 @@
             <div class="trace-footer">
               <span id="distancePerCycle">— m per full cycle</span
               ><span>2 full cycles · gold line = next cycle · no kick reset</span>
+            </div>
+            <div
+              id="kick-interval-summary"
+              class="kick-interval-summary"
+              aria-live="polite"
+              aria-atomic="true"
+            >
+              <p id="kick-cycle-count" class="kick-cycle-count">—</p>
+              <p id="kick-between-left-right">—</p>
+              <p id="kick-between-right-left">—</p>
+              <details>
+                <summary>Boundary kicks &amp; exact sequence</summary>
+                <p id="kick-boundary-summary">—</p>
+                <p>
+                  Between counts exclude kicks exactly at arm peaks. Total includes the first L arm
+                  boundary, excluding the repeated next L boundary. L / R = foot side; milliseconds
+                  start at the L arm peak.
+                </p>
+                <p id="kick-alternation-sequence">—</p>
+              </details>
             </div>
           </section>
         </div>
@@ -510,9 +542,10 @@
             <div>
               <h3>What is still missing</h3>
               <p>
-                Breathing affects the pose only. There is no oxygen, fatigue, lift, body-alignment
-                feedback, joint mechanics or fluid simulation. More kicks add assumed thrust; that
-                does not establish which rhythm is best for a real swimmer.
+                Breathing affects the pose and, in four-beat mode, the extra-kick interval. There is
+                no oxygen, fatigue, lift, body-alignment feedback, joint mechanics or fluid
+                simulation. More kicks add assumed thrust; that does not establish which rhythm is
+                best for a real swimmer.
               </p>
               <p>
                 Personalized evaluation will need synchronized motion sensors, video and timed
@@ -548,6 +581,22 @@
           </p>
           <h3>Arm–kick timing and cycle continuity</h3>
           <p>
+            Breathing-side four-beat timing follows the asymmetric 3 + 1 coaching examples in
+            <a
+              href="https://www.usms.org/fitness-and-training/articles-and-videos/articles/kick-timing-101"
+              target="_blank"
+              rel="noopener"
+              >USMS Kick Timing 101</a
+            >
+            and
+            <a
+              href="https://effortlessswimming.com/which-freestyle-kick-is-best-with-brenton-ford/"
+              target="_blank"
+              rel="noopener"
+              >Effortless Swimming's kick-timing lesson</a
+            >. Exact event spacing and breathing-side assignment are adjustable model choices.
+          </p>
+          <p>
             A continuous alternating kick clock runs through every cycle boundary: 2, 4 or 6 total
             downbeats per left–right arm cycle. The offset shifts the complete kick rhythm relative
             to the left arm's modeled propulsion peak. Positive milliseconds mean the left foot's
@@ -555,12 +604,13 @@
             same-side downbeat. The foot animation and timing waves use the same clock.
           </p>
           <p>
-            With evenly spaced arm peaks, 2-beat and 6-beat can align both same-side peaks. Uniform
-            4-beat uses 2 + 2 kicks and cannot align both pairs at once: two intervening downbeats
-            bring the same foot back at the next arm peak. This prototype intentionally uses uniform
-            spacing; it does not reproduce a coached 1 + 3 four-beat pattern. Asymmetric arm timing
-            can also produce unequal offsets. Coaching cues often refer to the same-side catch or
-            opposite-hand entry; those events differ from the force-peak reference used here.
+            With evenly spaced arm peaks, 2-beat and 6-beat can align both same-side peaks. The
+            default four-beat pattern follows the breathing side: one same-side kick aligned with each arm peak at zero offset, with two extra alternating kicks in the breathing-side interval. The side is held
+            for one full arm cycle and switches with bilateral breathing. The optional even 2 + 2
+            pattern is available for comparison; it cannot align both same-side pairs with symmetric
+            arm peaks. Coaching cues usually refer to the catch or opposite-hand entry, which differ
+            from this model's force-peak reference. These are illustrative timing patterns, not an
+            individual prescription.
           </p>
           <ul class="sources">
             <li>
@@ -707,7 +757,9 @@
               rel="noopener"
               >flutter-kick guidance</a
             >. Natural recovery styles vary between swimmers. Use slow playback to inspect the
-            motion; it does not change the performance estimates.
+            motion; it does not change the performance estimates. The athlete has a sculpted
+            shoulder and back, continuous muscle contours, detailed hands and feet, and smooth
+            lighting. The generic model is not a body scan or a personalized digital twin.
           </p>
         </div>
       </details>

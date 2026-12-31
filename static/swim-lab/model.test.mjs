@@ -9,6 +9,8 @@ import {
   kickOffsetBounds,
   kickCoordinationMetrics,
   instantSignals,
+  kickEvents,
+  kickPatternForCycle,
   simulate,
 } from "./model.js";
 
@@ -121,11 +123,11 @@ test("each event preserves its specified impulse across timing and cadence chang
   }
 });
 
-test("breathing changes the animation but leaves dynamics exactly invariant", () => {
-  const baseline = simulate();
+test("breathing leaves independent even-kick dynamics exactly invariant", () => {
+  const baseline = simulate({ fourBeatPattern: "even" });
   for (const breathEvery of [2, 3, 4]) {
     for (const breathSide of ["left", "right"]) {
-      const result = simulate({ breathEvery, breathSide });
+      const result = simulate({ breathEvery, breathSide, fourBeatPattern: "even" });
       assert.deepEqual(result.metrics, baseline.metrics);
       assert.equal(result.measurementSeconds, baseline.measurementSeconds);
       assert.deepEqual(
@@ -255,7 +257,13 @@ test("hand-path angle is bounded geometry and does not invent a performance effe
 test("independent peak timing preserves impulse and matches each arm's animated phase", () => {
   for (const pullDuty of [0.3, 0.45, 0.65])
     for (const peakGap of [0.15, 0.22, 0.5, 0.78, 0.85]) {
-      const s = normalizeSettings({ pullDuty, peakGap, leftCatchDelay: 0.45, rightCatchDelay: 0 });
+      const s = normalizeSettings({
+        pullDuty,
+        peakGap,
+        leftCatchDelay: 0.45,
+        rightCatchDelay: 0,
+        fourBeatPattern: "even",
+      });
       const period = 120 / s.strokeRate;
       const timing = coordinationMetrics(s);
       for (const name of ["left", "right"]) {
@@ -369,7 +377,13 @@ test("asymmetric breathing peaks at each selected arm's finish and stays smooth 
           );
         }
       }
-  const rhythm = { peakGap: 0.22, leftCatchDelay: 0.44, rightCatchDelay: 0.16, pullDuty: 0.38 };
+  const rhythm = {
+    fourBeatPattern: "even",
+    peakGap: 0.22,
+    leftCatchDelay: 0.44,
+    rightCatchDelay: 0.16,
+    pullDuty: 0.38,
+  };
   const baseline = simulate(rhythm);
   for (const breathEvery of [2, 3, 4]) {
     const result = simulate({ ...rhythm, breathEvery, breathSide: "left" });
@@ -383,15 +397,27 @@ test("asymmetric breathing peaks at each selected arm's finish and stays smooth 
 
 test("signed arm-kick offsets track actual nearest same-side downbeats", () => {
   for (const kickBeats of [2, 4, 6]) {
-    const bounds = kickOffsetBounds({ kickBeats });
+    const bounds = kickOffsetBounds({ kickBeats, fourBeatPattern: "even" });
     close(bounds.min, -1 / kickBeats, 1e-12, "lead bound");
     close(bounds.max, 1 / kickBeats, 1e-12, "lag bound");
-    assert.equal(normalizeSettings({ kickBeats, armKickOffset: -2 }).armKickOffset, bounds.min);
-    assert.equal(normalizeSettings({ kickBeats, armKickOffset: 2 }).armKickOffset, bounds.max);
+    assert.equal(
+      normalizeSettings({ fourBeatPattern: "even", kickBeats, armKickOffset: -2 }).armKickOffset,
+      bounds.min,
+    );
+    assert.equal(
+      normalizeSettings({ fourBeatPattern: "even", kickBeats, armKickOffset: 2 }).armKickOffset,
+      bounds.max,
+    );
     for (const strokeRate of [30, 60, 100])
       for (const peakGap of [0.15, 0.35, 0.5, 0.65, 0.85])
         for (const armKickOffset of [bounds.min, -0.05, 0, 0.05, bounds.max]) {
-          const s = normalizeSettings({ kickBeats, strokeRate, peakGap, armKickOffset });
+          const s = normalizeSettings({
+            fourBeatPattern: "even",
+            kickBeats,
+            strokeRate,
+            peakGap,
+            armKickOffset,
+          });
           const m = kickCoordinationMetrics(s);
           const period = 120 / strokeRate;
           close(m.leftOffset, armKickOffset, 1e-12, "left requested offset");
@@ -422,11 +448,15 @@ test("signed arm-kick offsets track actual nearest same-side downbeats", () => {
         }
   }
   for (const kickBeats of [2, 6]) {
-    const symmetric = kickCoordinationMetrics({ kickBeats, armKickOffset: 0 });
+    const symmetric = kickCoordinationMetrics({
+      fourBeatPattern: "even",
+      kickBeats,
+      armKickOffset: 0,
+    });
     close(symmetric.leftOffset, 0, 1e-12, "left symmetric alignment");
     close(symmetric.rightOffset, 0, 1e-12, "right symmetric alignment");
   }
-  const four = kickCoordinationMetrics({ kickBeats: 4, armKickOffset: 0 });
+  const four = kickCoordinationMetrics({ fourBeatPattern: "even", kickBeats: 4, armKickOffset: 0 });
   close(
     Math.abs(four.rightOffset),
     0.25,
@@ -441,7 +471,7 @@ test("signed arm-kick offsets track actual nearest same-side downbeats", () => {
 test("arm-kick offsets preserve impulses and leave arm-force timing unchanged", () => {
   for (const kickBeats of [2, 4, 6])
     for (const armKickOffset of [-1 / kickBeats, 0, 1 / kickBeats]) {
-      const s = normalizeSettings({ kickBeats, armKickOffset });
+      const s = normalizeSettings({ fourBeatPattern: "even", kickBeats, armKickOffset });
       const integral = integrateForces(s);
       close(integral.kick, kickBeats * s.kickImpulse, 0.0001, "fixed per-kick impulse");
       close(
@@ -497,7 +527,12 @@ test("kick peaks remain evenly spaced and alternate through the cycle boundary",
   const mod = (x) => ((x % 1) + 1) % 1;
   for (const kickBeats of [2, 4, 6])
     for (const armKickOffset of [-1 / kickBeats, -0.05, 0, 0.05, 1 / kickBeats]) {
-      const s = normalizeSettings({ kickBeats, armKickOffset, ...COORDINATION_PRESETS.mixedLeft });
+      const s = normalizeSettings({
+        fourBeatPattern: "even",
+        kickBeats,
+        armKickOffset,
+        ...COORDINATION_PRESETS.mixedLeft,
+      });
       const start = instantSignals(0, s).kickStartPhase;
       const peaks = Array.from({ length: kickBeats }, (_, i) => ({
         phase: mod(start + (0.16 + i) / kickBeats),
@@ -529,4 +564,136 @@ test("kick peaks remain evenly spaced and alternate through the cycle boundary",
         close(a.rightKickForce, b.rightKickForce, 1e-8, "right force periodicity");
       }
     }
+});
+
+test("four-beat schedules keep alternating primary anchors and place two extras on the selected side", () => {
+  for (const fourBeatPattern of ["3+1", "1+3", "breathing"])
+    for (const peakGap of [0.15, 0.35, 0.5, 0.65, 0.85])
+      for (const breathEvery of [2, 3, 4]) {
+        const s = normalizeSettings({ kickBeats: 4, fourBeatPattern, peakGap, breathEvery });
+        const bound = kickOffsetBounds(s);
+        close(bound.max, Math.min(peakGap, 1 - peakGap) / 6, 1e-12, "bounded global shift");
+        for (let index = -2; index < 7; index++) {
+          const events = kickEvents(s, index),
+            pattern = kickPatternForCycle(s, index);
+          assert.deepEqual(
+            events.map((e) => e.side),
+            ["left", "right", "left", "right"],
+          );
+          close(
+            events[0].absolutePeak,
+            index + s.leftCatchDelay + s.pullDuty / 2,
+            1e-12,
+            "left anchor",
+          );
+          const right = events.find((e) => e.anchor && e.side === "right");
+          close(right.absolutePeak - events[0].absolutePeak, peakGap, 1e-12, "right anchor");
+          const extraBefore = events.filter(
+            (e) => !e.anchor && e.absolutePeak < right.absolutePeak,
+          ).length;
+          assert.equal(extraBefore, pattern.pattern === "3+1" ? 2 : 0);
+          for (const event of events) {
+            const signal = instantSignals(2 * event.absolutePeak, s);
+            close(signal[`${event.side}KickEnvelope`], 1, 1e-10, "normalized peak");
+            close(
+              signal[`${event.side}KickForce`],
+              s.kickImpulse / event.width,
+              1e-7,
+              "fixed impulse pulse height",
+            );
+            close(signal[`${event.side}KickPhase`], 0.08, 1e-10, "motion phase at downbeat");
+          }
+          const next = kickEvents(s, index + 1)[0];
+          assert.notEqual(events.at(-1).side, next.side);
+          assert.ok(next.absolutePeak > events.at(-1).absolutePeak);
+          const metrics = kickCoordinationMetrics(
+            s,
+            2 * (index + s.leftCatchDelay + s.pullDuty / 2 + 0.1),
+          );
+          close(metrics.leftOffset, 0, 1e-10, "left same-side anchor sync");
+          close(metrics.rightOffset, 0, 1e-10, "right same-side anchor sync");
+        }
+      }
+});
+
+test("breathing-linked four-beat changes with real breath sides and preserves complete supercycle impulse", () => {
+  for (const breathSide of ["left", "right"])
+    for (const breathEvery of [2, 3, 4]) {
+      const s = normalizeSettings({
+        kickBeats: 4,
+        fourBeatPattern: "breathing",
+        breathSide,
+        breathEvery,
+        peakGap: 0.35,
+        armKickOffset: 0.02,
+      });
+      const sides = new Set(Array.from({ length: 6 }, (_, i) => kickPatternForCycle(s, i).side));
+      assert.equal(sides.size, breathEvery === 3 ? 2 : 1);
+      if (breathEvery !== 3) assert.equal([...sides][0], breathSide);
+      let left = 0,
+        right = 0;
+      const steps = 36000,
+        dt = 12 / steps;
+      for (let i = 0; i < steps; i++) {
+        const t = (i + 0.5) * dt,
+          v = instantSignals(t, s);
+        left += v.leftKickForce * dt;
+        right += v.rightKickForce * dt;
+        if (i % 211 === 0) {
+          const next = instantSignals(t + 12, s);
+          close(v.leftKickForce, next.leftKickForce, 1e-8, "left supercycle seam");
+          close(v.rightKickForce, next.rightKickForce, 1e-8, "right supercycle seam");
+          const zero = instantSignals(t, { ...s, kickImpulse: 0 });
+          close(
+            zero.leftKickEnvelope,
+            v.leftKickEnvelope,
+            1e-12,
+            "zero impulse preserves display timing",
+          );
+        }
+      }
+      close(left, 12 * s.kickImpulse, 0.0002, "12 left impulses in six cycles");
+      close(right, 12 * s.kickImpulse, 0.0002, "12 right impulses in six cycles");
+      for (let index = -1; index < 5; index++) {
+        const metrics = kickCoordinationMetrics(
+          s,
+          2 * (index + s.leftCatchDelay + s.pullDuty / 2 + 0.1),
+        );
+        close(metrics.leftOffset, s.armKickOffset, 1e-10, "left shifted anchor");
+        close(metrics.rightOffset, s.armKickOffset, 1e-10, "right shifted anchor");
+      }
+    }
+});
+
+test("narrow four-beat offset range keeps four real downbeats in each arm cycle even at side changes", () => {
+  for (const peakGap of [0.15, 0.5, 0.85])
+    for (const sign of [-1, 1]) {
+      const s = normalizeSettings({
+        kickBeats: 4,
+        fourBeatPattern: "breathing",
+        peakGap,
+        armKickOffset: sign,
+        breathEvery: 3,
+      });
+      const left = s.leftCatchDelay + s.pullDuty / 2;
+      for (let index = -2; index < 6; index++) {
+        const events = [index - 1, index, index + 1]
+          .flatMap((i) => kickEvents(s, i))
+          .filter((e) => e.absolutePeak >= index + left && e.absolutePeak < index + left + 1);
+        assert.equal(events.length, 4);
+        assert.equal(events.filter((e) => e.side === "left").length, 2);
+        assert.equal(events.filter((e) => e.side === "right").length, 2);
+      }
+      const roundtrip = normalizeSettings(JSON.parse(JSON.stringify(s)));
+      assert.deepEqual(roundtrip, s);
+    }
+});
+
+test("mixed-era phase links remain bounded and normalize idempotently", () => {
+  for (const fourBeatPattern of ["breathing", "3+1", "1+3", "even"]) {
+    const s = normalizeSettings({ kickBeats: 4, fourBeatPattern, kickPhase: 0 });
+    const bounds = kickOffsetBounds(s);
+    assert.ok(s.armKickOffset >= bounds.min && s.armKickOffset <= bounds.max);
+    assert.deepEqual(normalizeSettings(s), s);
+  }
 });
