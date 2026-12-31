@@ -1,7 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { swimmerPose, handPathMetrics, SEGMENTS } from "./pose.js";
-import { DEFAULTS, instantSignals } from "./model.js";
+import {
+  DEFAULTS,
+  normalizeSettings,
+  maxCatchDelay,
+  coordinationMetrics,
+  instantSignals,
+} from "./model.js";
 
 const distance = (a, b) => Math.hypot(...a.map((v, i) => v - b[i]));
 const close = (a, b, tolerance = 1e-9) => assert.ok(Math.abs(a - b) < tolerance, `${a} vs ${b}`);
@@ -65,43 +71,57 @@ test("all supported rhythms preserve segment lengths and finite joints", () => {
 });
 
 test("hand paths and elbow motion are continuous in position and velocity at phase boundaries", () => {
-  const epsilon = 1e-5;
   for (const pullDuty of [0.3, 0.45, 0.65]) {
-    const phases = [
-      0,
-      0.19 * pullDuty,
-      0.46 * pullDuty,
-      0.75 * pullDuty,
-      pullDuty,
-      ...[0.13, 0.38, 0.68, 0.88].map((p) => pullDuty + p * (1 - pullDuty)),
-      1,
-    ];
-    const period = 2;
-    for (const phase of phases)
-      for (const handPathAngle of [-15, 0, 30]) {
-        const left = swimmerPose((phase - epsilon) * period, { pullDuty, handPathAngle }).arms.left;
-        const mid = swimmerPose(phase * period, { pullDuty, handPathAngle }).arms.left;
-        const right = swimmerPose((phase + epsilon) * period, { pullDuty, handPathAngle }).arms
-          .left;
-        for (const joint of ["shoulder", "elbow", "wrist", "fingertip"]) {
-          assert.ok(distance(left[joint], right[joint]) < 0.001);
-          const backward = mid[joint].map((v, i) => (v - left[joint][i]) / (epsilon * period));
-          const forward = right[joint].map((v, i) => (v - mid[joint][i]) / (epsilon * period));
-          assert.ok(
-            distance(backward, forward) < 0.025,
-            `${joint} velocity at ${phase}: ${distance(backward, forward)}`,
-          );
+    const maximum = maxCatchDelay({ pullDuty });
+    for (const leftCatchDelay of [0, 0.0001, maximum / 2, maximum])
+      for (const peakGap of [0.15, 0.5, 0.85])
+        for (const handPathAngle of [-15, 0, 30]) {
+          const s = normalizeSettings({
+            pullDuty,
+            leftCatchDelay,
+            rightCatchDelay: maximum - leftCatchDelay,
+            peakGap,
+            handPathAngle,
+          });
+          const offset = coordinationMetrics(s).rightEntryOffset;
+          for (const name of ["left", "right"]) {
+            const delay = s[`${name}CatchDelay`];
+            const epsilon = Math.min(1e-6, delay > 0 ? delay * 0.001 : 1e-6);
+            const entry = name === "right" ? offset : 0;
+            const finish = delay + pullDuty;
+            const phases = [
+              0,
+              ...(delay > 0 ? [0.45 * delay] : []),
+              ...[0, 0.19, 0.46, 0.75, 1].map((p) => delay + p * pullDuty),
+              ...[0.13, 0.38, 0.68, 0.88].map((p) => finish + p * (1 - finish)),
+              1,
+            ];
+            for (const phase of phases) {
+              const left = swimmerPose(2 * (entry + phase - epsilon), s).arms[name];
+              const mid = swimmerPose(2 * (entry + phase), s).arms[name];
+              const right = swimmerPose(2 * (entry + phase + epsilon), s).arms[name];
+              for (const joint of ["shoulder", "elbow", "wrist", "fingertip", "palmNormal"]) {
+                assert.ok(distance(left[joint], right[joint]) < 0.001);
+                const backward = mid[joint].map((v, i) => (v - left[joint][i]) / (2 * epsilon));
+                const forward = right[joint].map((v, i) => (v - mid[joint][i]) / (2 * epsilon));
+                assert.ok(
+                  distance(backward, forward) < 0.025,
+                  `${name} ${joint} velocity at ${phase}, delay ${delay}: ${distance(backward, forward)}`,
+                );
+              }
+            }
+          }
         }
-      }
   }
 });
 
 test("recovery leads with elbow, entry reaches forward and pull finishes at hip", () => {
   for (const pullDuty of [0.3, 0.45, 0.65]) {
-    const s = { pullDuty };
+    const s = normalizeSettings({ pullDuty });
+    const finishPhase = s.leftCatchDelay + pullDuty;
     const entry = swimmerPose(0, s).arms.left;
-    const finish = swimmerPose(2 * pullDuty, s).arms.left;
-    const recovery = swimmerPose(2 * (pullDuty + 0.38 * (1 - pullDuty)), s).arms.left;
+    const finish = swimmerPose(2 * finishPhase, s).arms.left;
+    const recovery = swimmerPose(2 * (finishPhase + 0.38 * (1 - finishPhase)), s).arms.left;
     assert.ok(entry.wrist[0] > entry.shoulder[0] + 0.53);
     assert.ok(finish.wrist[0] < finish.shoulder[0] - 0.47);
     assert.ok(recovery.elbow[1] > recovery.wrist[1] + 0.07);
@@ -159,17 +179,21 @@ test("flutter kick stays narrow, opposes legs and releases knee flexion on retur
 
 test("palm faces backward during the catch and pull, with a relaxed recovery hand", () => {
   for (const duty of [0.3, 0.45, 0.65]) {
+    const settings = normalizeSettings({ pullDuty: duty });
     for (const side of ["left", "right"]) {
       const offset = side === "right" ? 0.5 : 0;
-      const entry = swimmerPose(2 * offset, { pullDuty: duty }).arms[side];
+      const delay = settings[`${side}CatchDelay`];
+      const entry = swimmerPose(2 * offset, settings).arms[side];
       assert.ok(entry.fingertip[0] > entry.wrist[0] + 0.17);
       assert.ok(entry.fingertip[1] < entry.wrist[1]);
       for (const progress of [0.19, 0.46, 0.75]) {
-        const arm = swimmerPose(2 * (offset + duty * progress), { pullDuty: duty }).arms[side];
+        const arm = swimmerPose(2 * (offset + delay + duty * progress), settings).arms[side];
         assert.ok(arm.palmNormal[0] < -0.65);
       }
-      const recovering = swimmerPose(2 * (offset + duty + 0.38 * (1 - duty)), { pullDuty: duty })
-        .arms[side];
+      const recovering = swimmerPose(
+        2 * (offset + delay + duty + 0.38 * (1 - delay - duty)),
+        settings,
+      ).arms[side];
       assert.ok(recovering.fingerCurl > entry.fingerCurl + 0.2);
     }
   }
@@ -225,5 +249,72 @@ test("rhythm phases and breathing use the model clock; head has no breathing lif
         const a = swimmerPose(0.1, s),
           b = swimmerPose(0.1 + (6 * 120) / strokeRate, s);
         positions(a).forEach((point, i) => close(distance(point, positions(b)[i]), 0, 1e-8));
+      }
+});
+
+test("mixed timing keeps fixed anatomy and aligns backward motion with the individual pull", () => {
+  for (const pullDuty of [0.3, 0.45, 0.65])
+    for (const peakGap of [0.15, 0.5, 0.85])
+      for (const leftCatchDelay of [0, 0.45]) {
+        const settings = normalizeSettings({
+          pullDuty,
+          peakGap,
+          leftCatchDelay,
+          rightCatchDelay: 0.45 - leftCatchDelay,
+          handPathAngle: 15,
+        });
+        const offset = coordinationMetrics(settings).rightEntryOffset;
+        for (let i = 0; i < 180; i++) {
+          const pose = swimmerPose(i / 90, settings);
+          assert.ok(positions(pose).flat().every(Number.isFinite));
+          for (const arm of Object.values(pose.arms)) {
+            close(distance(arm.shoulder, arm.elbow), SEGMENTS.upperArm);
+            close(distance(arm.elbow, arm.wrist), SEGMENTS.forearm);
+            close(distance(arm.wrist, arm.fingertip), SEGMENTS.hand);
+            assert.ok(arm.fingerCurl >= 0.04 && arm.fingerCurl <= 0.36);
+          }
+        }
+        for (const name of ["left", "right"]) {
+          const entry = name === "right" ? offset : 0;
+          const delay = settings[`${name}CatchDelay`];
+          const start = swimmerPose(2 * entry, settings);
+          const arm = start.arms[name];
+          const localWrist = inBody(start, arm.wrist);
+          assert.ok(localWrist[0] > 0.83, "entry is a forward reach");
+          if (delay > 0.1) {
+            const hold = swimmerPose(2 * (entry + 0.45 * delay), settings);
+            assert.ok(
+              inBody(hold, hold.arms[name].wrist)[0] > 0.83,
+              "entry delay holds a forward extension",
+            );
+            assert.equal(hold.signals[`${name}Stage`], "entry");
+          }
+          const epsilon = 1e-5;
+          for (const fraction of [0.19, 0.46, 0.75]) {
+            const q = entry + delay + fraction * pullDuty;
+            const before = swimmerPose(2 * (q - epsilon), settings);
+            const after = swimmerPose(2 * (q + epsilon), settings);
+            assert.ok(
+              inBody(after, after.arms[name].wrist)[0] < inBody(before, before.arms[name].wrist)[0],
+              "propulsive wrist travels backward",
+            );
+            assert.ok(before.signals[`${name}ArmForce`] > 0);
+            assert.equal(before.arms[name].stage, "pull");
+          }
+          const finish = swimmerPose(2 * (entry + delay + pullDuty), settings);
+          assert.ok(inBody(finish, finish.arms[name].wrist)[0] < -0.17, "pull finishes beside hip");
+        }
+        const left = swimmerPose(0, settings);
+        const right = swimmerPose(2 * offset, settings);
+        const a = inBody(left, left.arms.left.fingertip),
+          b = inBody(right, right.arms.right.fingertip);
+        close(a[0], b[0]);
+        close(a[1], b[1]);
+        close(a[2], -b[2]);
+        const metrics = handPathMetrics(settings);
+        close(metrics.entrySpacing, b[2] - a[2]);
+        assert.equal(metrics.crossesMidline, true);
+        const later = swimmerPose(12, settings);
+        positions(left).forEach((point, i) => close(distance(point, positions(later)[i]), 0, 1e-8));
       }
 });

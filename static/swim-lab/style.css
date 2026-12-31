@@ -996,3 +996,164 @@ noscript {
     gap: 35px;
   }
 }
+
+.coordination-controls {
+  margin-top: 20px;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+.coordination-controls > p,
+.timing-adjustments p {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+  margin: 8px 0;
+}
+.timing-adjustments summary {
+  cursor: pointer;
+  font-size: 11px;
+  color: var(--mint);
+  margin-top: 12px;
+}
+.timing-adjustments .control {
+  margin-top: 12px;
+}
+.coordination-panel {
+  padding: 16px 17px;
+}
+.coordination-panel .section-heading {
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+.coordination-panel h2 {
+  font-size: 14px;
+}
+#coordination-name {
+  font-size: 10px;
+  color: var(--mint);
+}
+#coordination-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 180px;
+}
+.stage-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  font-size: 10px;
+  color: var(--muted);
+}
+.stage-legend span::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 5px;
+  border-radius: 2px;
+}
+.stage-legend .forward::before {
+  background: #e8b960;
+}
+.stage-legend .propulsive::before {
+  background: #65cbb6;
+}
+.stage-legend .recovering::before {
+  background: #719dcc;
+}
+.phase-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 13px;
+}
+.phase-controls button {
+  font-size: 10px;
+  padding: 7px 9px;
+}
+.phase-controls label {
+  font-size: 10px;
+  color: var(--muted);
+  margin-left: auto;
+}
+.phase-controls input {
+  width: 100%;
+  accent-color: var(--mint);
+}
+.stage-status,
+.coordination-coverage {
+  font-size: 11px;
+  color: #b9d9dc;
+  margin: 8px 0;
+  line-height: 1.5;
+}
+.handoff-values {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+  padding: 12px 0 4px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 10px;
+}
+.handoff-values strong {
+  display: block;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 550;
+  margin-top: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.coordination-explainer {
+  font-size: 10px;
+  color: var(--muted);
+  line-height: 1.5;
+  margin: 8px 0 0;
+}
+@media (max-width: 680px) {
+  .coordination-controls {
+    grid-column: 1/-1;
+  }
+  .handoff-values {
+    gap: 7px;
+  }
+  .handoff-values strong {
+    font-size: 13px;
+  }
+}
+
+.coordination-reference {
+  margin: 12px 0;
+  padding: 11px 13px;
+  border-radius: 8px;
+  background: #123b40;
+  border: 1px solid #2b595b;
+}
+.coordination-reference > span {
+  font-size: 10px;
+  color: var(--muted);
+}
+.coordination-reference strong {
+  display: block;
+  font-size: 16px;
+  color: var(--mint);
+  margin-top: 5px;
+  font-weight: 550;
+}
+.coordination-reference p {
+  margin: 6px 0 0;
+  font-size: 10px;
+  color: #c1d9dd;
+  line-height: 1.5;
+}
+.peak-control {
+  margin-top: 0;
+}
+
+.waveform-note {
+  font-size: 10px;
+  color: var(--muted);
+  margin: 0 0 9px;
+}

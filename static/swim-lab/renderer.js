@@ -4,10 +4,11 @@
  * downbeats per complete left+right arm cycle. This is a kinematic display,
  * not a fluid solver. Speed/performance estimates are supplied by the app.
  */
-import { normalizeSettings } from "./model.js?v=1.2";
-import { swimmerPose } from "./pose.js?v=1.2";
-import { drawHand, drawFoot } from "./anatomy.js?v=1.2";
-import { drawHead } from "./head.js?v=1.2";
+import { normalizeSettings } from "./model.js?v=1.3";
+import { swimmerPose } from "./pose.js?v=1.3";
+import { drawHand, drawFoot } from "./anatomy.js?v=1.3";
+import { drawHead } from "./head.js?v=1.3";
+import { drawNeck } from "./neck.js?v=1.3";
 
 const TAU = Math.PI * 2;
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
@@ -337,7 +338,7 @@ export function createPoolRenderer(canvas) {
     const { roll, hipRoll, headRoll, head, signals } = pose;
     const cycles = (time * s.strokeRate) / 120;
     // Overlapping tapered forms provide shoulders, a narrower waist and pelvis.
-    ellipsoid(add(pose.thorax, [0.105, 0, 0]), [0.265, 0.117, 0.164], palette.suit, roll, 9, 16);
+    // Upper chest, shoulder slope and neck share one continuous surface.
     ellipsoid(
       add(pose.thorax, [-0.18, -0.005, 0]),
       [0.22, 0.102, 0.123],
@@ -347,7 +348,7 @@ export function createPoolRenderer(canvas) {
       14,
     );
     ellipsoid(pose.pelvis, [0.17, 0.106, 0.135], palette.shorts, hipRoll, 8, 14);
-    ellipsoid(add(pose.neck, [0.03, 0, 0]), [0.07, 0.052, 0.055], palette.skin, roll, 7, 12);
+    drawNeck({ face, ellipsoid, tube }, pose, palette);
     drawHead({ ellipsoid, tube, face }, pose, palette);
     for (const side of ["left", "right"]) {
       const arm = pose.arms[side],

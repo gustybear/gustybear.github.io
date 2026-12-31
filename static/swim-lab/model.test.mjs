@@ -1,6 +1,14 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { DEFAULTS, normalizeSettings, instantSignals, simulate } from "./model.js";
+import {
+  DEFAULTS,
+  COORDINATION_PRESETS,
+  normalizeSettings,
+  maxCatchDelay,
+  coordinationMetrics,
+  instantSignals,
+  simulate,
+} from "./model.js";
 
 const close = (actual, expected, tolerance, message) =>
   assert.ok(Math.abs(actual - expected) <= tolerance, `${message}: ${actual} vs ${expected}`);
@@ -11,14 +19,18 @@ function integrateForces(input) {
   const steps = 24000;
   const dt = period / steps;
   let arm = 0;
+  let left = 0;
+  let right = 0;
   let kick = 0;
   for (let i = 0; i < steps; i++) {
     const signal = instantSignals((i + 0.5) * dt, settings);
     assert.ok(signal.arm >= 0 && signal.kick >= 0);
     arm += signal.arm * dt;
+    left += signal.leftArmForce * dt;
+    right += signal.rightArmForce * dt;
     kick += signal.kick * dt;
   }
-  return { arm, kick };
+  return { arm, left, right, kick };
 }
 
 test("normalization is bounded, deterministic and does not mutate input", () => {
@@ -32,6 +44,19 @@ test("normalization is bounded, deterministic and does not mutate input", () => 
   assert.equal(input.mass, -2);
   assert.deepEqual(normalizeSettings(), DEFAULTS);
   assert.deepEqual(normalizeSettings(null), DEFAULTS);
+  const extreme = normalizeSettings({
+    pullDuty: 0.65,
+    leftCatchDelay: 1,
+    rightCatchDelay: -1,
+    peakGap: 0,
+  });
+  close(extreme.leftCatchDelay, 0.2, 1e-12, "minimum recovery retained");
+  assert.equal(extreme.rightCatchDelay, 0);
+  assert.equal(extreme.peakGap, 0.15);
+  assert.equal(normalizeSettings({ peakGap: 1 }).peakGap, 0.85);
+  close(maxCatchDelay({ pullDuty: 0.65 }), 0.2, 1e-12, "dynamic maximum");
+  close(maxCatchDelay({ pullDuty: 0.3 }), 0.45, 1e-12, "absolute maximum");
+  assert.ok(normalizeSettings({ pullDuty: 0.65, leftCatchDelay: NaN }).leftCatchDelay <= 0.2);
 });
 
 test("each event preserves its specified impulse across timing and cadence changes", () => {
@@ -48,6 +73,8 @@ test("each event preserves its specified impulse across timing and cadence chang
         };
         const integral = integrateForces(settings);
         close(integral.arm, 2 * 67, 0.0001, "two arm impulses per full cycle");
+        close(integral.left, 67, 0.0001, "left arm impulse");
+        close(integral.right, 67, 0.0001, "right arm impulse");
         close(integral.kick, kickBeats * 7, 0.0001, "kick impulses per full cycle");
       }
     }
@@ -68,7 +95,7 @@ test("breathing changes the animation but leaves dynamics exactly invariant", ()
     }
   }
   const period = 120 / DEFAULTS.strokeRate;
-  const peak = 0.5 + DEFAULTS.pullDuty;
+  const peak = 0.5 + DEFAULTS.rightCatchDelay + DEFAULTS.pullDuty;
   const first = instantSignals(period * peak, { breathEvery: 3, breathSide: "right" });
   const next = instantSignals(period * (peak + 1.5), { breathEvery: 3, breathSide: "right" });
   assert.ok(first.breath > 0.99 && next.breath > 0.99);
@@ -182,5 +209,134 @@ test("hand-path angle is bounded geometry and does not invent a performance effe
     const result = simulate({ handPathAngle });
     assert.deepEqual(result.metrics, baseline.metrics);
     assert.deepEqual(result.samples, baseline.samples);
+  }
+});
+
+test("independent peak timing preserves impulse and matches each arm's animated phase", () => {
+  for (const pullDuty of [0.3, 0.45, 0.65])
+    for (const peakGap of [0.15, 0.22, 0.5, 0.78, 0.85]) {
+      const s = normalizeSettings({ pullDuty, peakGap, leftCatchDelay: 0.45, rightCatchDelay: 0 });
+      const period = 120 / s.strokeRate;
+      const timing = coordinationMetrics(s);
+      for (const name of ["left", "right"]) {
+        const delay = s[`${name}CatchDelay`];
+        const entry = name === "left" ? 0 : timing.rightEntryOffset;
+        const peak = instantSignals(period * (entry + delay + s.pullDuty / 2), s);
+        close(
+          peak[`${name}ArmForce`],
+          (2 * s.armImpulse) / (period * s.pullDuty),
+          1e-9,
+          `${name} peak`,
+        );
+        close(peak[`${name}PropulsionPhase`], s.pullDuty / 2, 1e-12, `${name} propulsive phase`);
+        assert.equal(peak[`${name}Stage`], "pull");
+        const recovery = instantSignals(period * (entry + (delay + s.pullDuty + 1) / 2), s);
+        assert.equal(recovery[`${name}Stage`], "recovery");
+        close(recovery[`${name}ArmForce`], 0, 1e-12, "recovery is nonpropulsive");
+        if (delay > 0) {
+          const extension = instantSignals(period * (entry + delay / 2), s);
+          assert.equal(extension[`${name}Stage`], "entry");
+          close(extension[`${name}ArmForce`], 0, 1e-12, "extension is nonpropulsive");
+        }
+      }
+      const integral = integrateForces(s);
+      close(integral.left, s.armImpulse, 0.0001, "left impulse is invariant");
+      close(integral.right, s.armImpulse, 0.0001, "right impulse is invariant");
+      close(integral.kick, s.kickBeats * s.kickImpulse, 0.0001, "kick impulse is invariant");
+      const leftPeak = s.leftCatchDelay + s.pullDuty / 2;
+      const atRightPeak = instantSignals(period * (leftPeak + peakGap), s);
+      close(
+        atRightPeak.rightArmForce,
+        (2 * s.armImpulse) / (period * s.pullDuty),
+        1e-9,
+        "requested peak separation",
+      );
+    }
+});
+
+test("handoff and union gap/overlap metrics agree with actual propulsion windows", () => {
+  for (const pullDuty of [0.3, 0.5, 0.65])
+    for (const peakGap of [0.15, 0.22, 0.5, 0.78, 0.85]) {
+      const s = normalizeSettings({ pullDuty, peakGap, leftCatchDelay: 0, rightCatchDelay: 0.45 });
+      const m = coordinationMetrics(s);
+      close(m.leftToRight, pullDuty - peakGap, 1e-12, "left to right handoff");
+      close(m.rightToLeft, pullDuty - (1 - peakGap), 1e-12, "right to left handoff");
+      close(m.idc, pullDuty - 0.5, 1e-12, "mean signed handoff");
+      close(m.gapFraction - m.overlapFraction, 1 - 2 * pullDuty, 1e-12, "union accounting");
+      let gap = 0,
+        overlap = 0;
+      const count = 12000;
+      for (let i = 0; i < count; i++) {
+        const signal = instantSignals((2 * (i + 0.5)) / count, s);
+        const active = Number(signal.leftArmForce > 1e-8) + Number(signal.rightArmForce > 1e-8);
+        gap += active === 0;
+        overlap += active === 2;
+      }
+      close(gap / count, m.gapFraction, 2 / count, "zero-arm union");
+      close(overlap / count, m.overlapFraction, 2 / count, "two-arm union");
+    }
+  const mixed = coordinationMetrics(COORDINATION_PRESETS.mixedLeft);
+  assert.ok(
+    mixed.gapFraction > 0 && mixed.overlapFraction > 0,
+    "one rhythm can contain both gap and overlap",
+  );
+});
+
+test("asymmetric breathing peaks at each selected arm's finish and stays smooth and periodic", () => {
+  const mod = (x, n = 1) => ((x % n) + n) % n;
+  const signedBreath = (signal) => signal.breath * (signal.breathSide === "right" ? 1 : -1);
+  const epsilon = 1e-6;
+  for (const peakGap of [0.15, 0.5, 0.85])
+    for (const breathEvery of [2, 3, 4])
+      for (const breathSide of ["left", "right"]) {
+        const s = normalizeSettings({
+          peakGap,
+          breathEvery,
+          breathSide,
+          leftCatchDelay: 0.44,
+          rightCatchDelay: 0.08,
+          pullDuty: 0.38,
+        });
+        const offset = coordinationMetrics(s).rightEntryOffset;
+        for (let index = -2; index <= 3; index++) {
+          const stroke = (breathSide === "right" ? 1 : 0) + index * breathEvery;
+          const side = mod(stroke, 2) === 1 ? "right" : "left";
+          const entry = Math.floor(stroke / 2) + (side === "right" ? offset : 0);
+          const delay = s[`${side}CatchDelay`];
+          const peak = entry + delay + s.pullDuty;
+          const signal = instantSignals(2 * peak, s);
+          close(signal.breath, 1, 1e-12, "breath peak at hip finish");
+          assert.equal(signal.breathSide, side);
+          for (const q of [
+            entry + delay + 0.45 * s.pullDuty,
+            peak,
+            peak + 0.55 * (1 - delay - s.pullDuty),
+          ]) {
+            const a = signedBreath(instantSignals(2 * (q - epsilon), s));
+            const b = signedBreath(instantSignals(2 * q, s));
+            const c = signedBreath(instantSignals(2 * (q + epsilon), s));
+            close((b - a) / epsilon, (c - b) / epsilon, 0.005, "continuous breathing velocity");
+          }
+        }
+        for (let i = -60; i <= 120; i++) {
+          const signal = instantSignals(i * 0.071, s);
+          assert.ok(signal.breath >= 0 && signal.breath <= 1);
+          close(
+            signedBreath(signal),
+            signedBreath(instantSignals(i * 0.071 + 12, s)),
+            1e-11,
+            "six-cycle periodicity",
+          );
+        }
+      }
+  const rhythm = { peakGap: 0.22, leftCatchDelay: 0.44, rightCatchDelay: 0.16, pullDuty: 0.38 };
+  const baseline = simulate(rhythm);
+  for (const breathEvery of [2, 3, 4]) {
+    const result = simulate({ ...rhythm, breathEvery, breathSide: "left" });
+    assert.deepEqual(result.metrics, baseline.metrics);
+    assert.deepEqual(
+      result.samples.map((s) => s.v),
+      baseline.samples.map((s) => s.v),
+    );
   }
 });

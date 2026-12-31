@@ -3,7 +3,7 @@
  * they are not motion capture or a personalized biomechanical measurement.
  * +X is forward, +Y is up, +Z is the swimmer's right side.
  */
-import { instantSignals, normalizeSettings } from "./model.js?v=1.2";
+import { instantSignals, normalizeSettings } from "./model.js?v=1.3";
 
 const TAU = 2 * Math.PI;
 const mod = (x) => ((x % 1) + 1) % 1;
@@ -44,7 +44,8 @@ export const SEGMENTS = Object.freeze({
 });
 
 // One continuous cycle: extension/catch, pull, push to hip, exit, relaxed
-// elbow-led recovery, forward entry. The knots are retimed around pullDuty.
+// elbow-led recovery, forward entry. Catch delay and pullDuty independently
+// retime the forward extension, propulsive pull and remaining recovery.
 // Each row is [phase fraction, wrist, elbow pole, finger aim,
 // finger curl in radians, palm rotation about the hand axis].
 const PULL = [
@@ -61,14 +62,28 @@ const RECOVERY = [
   [0.88, [0.475, 0.05, 0.065], [0.0, 0.7, 0.7], [0.96, -0.28, 0], 0.1, 0.06],
 ];
 
-function knots(duty) {
+function knots(duty, delay) {
+  const first = PULL[0].slice(1).flat();
+  const extension = first.slice();
+  // A shallow, forward extension precedes the backward pull. The additional
+  // reach vanishes smoothly for very short delays, avoiding a fast jab as
+  // entry and catch approach the same instant.
+  const reach = smoothStep(delay / 0.08);
+  extension[0] += 0.012 * reach;
+  extension[1] -= 0.005 * reach;
   return [
+    ...(delay > 0
+      ? [
+          { t: 0, value: first },
+          { t: 0.45 * delay, value: extension },
+        ]
+      : []),
     ...PULL.map(([p, wrist, pole, fingers, curl, twist]) => ({
-      t: p * duty,
+      t: delay + p * duty,
       value: [...wrist, ...pole, ...fingers, curl, twist],
     })),
     ...RECOVERY.map(([p, wrist, pole, fingers, curl, twist]) => ({
-      t: duty + p * (1 - duty),
+      t: delay + duty + p * (1 - delay - duty),
       value: [...wrist, ...pole, ...fingers, curl, twist],
     })),
   ];
@@ -125,11 +140,14 @@ export function swimmerPose(time, input = {}) {
   const t = Number.isFinite(Number(time)) ? Number(time) : 0;
   const signals = instantSignals(t, s);
   const cycles = (t * s.strokeRate) / 120;
-  const phase = mod(cycles);
   // A shoulder rises through the finish and early recovery. Pelvis follows
   // with less rotation and a small lag, avoiding a rigid rotating cylinder.
-  const roll = 0.4 * Math.cos(TAU * (phase - s.pullDuty - 0.08));
-  const hipRoll = 0.17 * Math.cos(TAU * (phase - s.pullDuty - 0.125));
+  const rotation = (lag) =>
+    (Math.cos(TAU * (signals.leftArmPhase - s.leftCatchDelay - s.pullDuty - lag)) -
+      Math.cos(TAU * (signals.rightArmPhase - s.rightCatchDelay - s.pullDuty - lag))) /
+    2;
+  const roll = 0.4 * rotation(0.08);
+  const hipRoll = 0.17 * rotation(0.125);
   const origin = BODY_ORIGIN;
   const bodyAt = (p) => add(rx(p, roll), origin);
   const hipAt = (p) => add(rx(p, hipRoll), origin);
@@ -142,15 +160,16 @@ export function swimmerPose(time, input = {}) {
     thorax: bodyAt([0.035, 0, 0]),
     pelvis: hipAt([-0.32, -0.005, 0]),
     neck: bodyAt([0.4, 0.003, 0]),
-    head: bodyAt([0.575, 0.025, 0]),
+    head: bodyAt([0.545, 0.018, 0]),
     arms: {},
     legs: {},
     signals,
   };
-  const keys = knots(s.pullDuty);
   for (const side of [-1, 1]) {
     const name = side === 1 ? "right" : "left";
     const q = side === 1 ? signals.rightArmPhase : signals.leftArmPhase;
+    const delay = side === 1 ? s.rightCatchDelay : s.leftCatchDelay;
+    const keys = knots(s.pullDuty, delay);
     const values = periodicCurve(keys, q);
     const localShoulder = [0.3, 0.01, side * 0.165];
     const shoulder = bodyAt(localShoulder);
@@ -198,6 +217,7 @@ export function swimmerPose(time, input = {}) {
       palmNormal,
       fingerCurl: values[9],
       phase: q,
+      stage: side === 1 ? signals.rightStage : signals.leftStage,
     };
 
     // The hip initiates the wave before the propulsive foot downbeat. This
@@ -252,18 +272,22 @@ export function handPathMetrics(input = {}) {
   const period = 120 / settings.strokeRate;
   const inBody = (pose, point) => rx(sub(point, BODY_ORIGIN), -pose.roll);
   const leftEntry = swimmerPose(0, settings);
-  const rightEntry = swimmerPose(period / 2, settings);
+  const rightEntryOffset = instantSignals(0, settings).rightEntryOffset;
+  const rightEntry = swimmerPose(period * rightEntryOffset, settings);
   const leftZ = inBody(leftEntry, leftEntry.arms.left.fingertip)[2];
   const rightZ = inBody(rightEntry, rightEntry.arms.right.fingertip)[2];
   let crossesMidline = false;
-  for (let i = 0; i <= 120 && !crossesMidline; i++) {
-    const q = (settings.pullDuty * i) / 120;
-    const pose = swimmerPose(period * q, settings);
-    const tip = inBody(pose, pose.arms.left.fingertip);
-    // Both arm paths are mirror-symmetric in the torso frame, so checking one
-    // path suffices. A tip ahead of the shoulder belongs to the forward path.
-    if (tip[0] >= 0.3 && tip[2] > 1e-6) crossesMidline = true;
-  }
+  for (const name of ["left", "right"])
+    for (let i = 0; i <= 120 && !crossesMidline; i++) {
+      const delay = name === "left" ? settings.leftCatchDelay : settings.rightCatchDelay;
+      const offset = name === "left" ? 0 : rightEntryOffset;
+      const q = offset + ((delay + settings.pullDuty) * i) / 120;
+      const pose = swimmerPose(period * q, settings);
+      const tip = inBody(pose, pose.arms[name].fingertip);
+      // Mixed coordination can retime each trajectory differently. Check both
+      // complete forward underwater paths in the torso frame.
+      if (tip[0] >= 0.3 && (name === "left" ? tip[2] : -tip[2]) > 1e-6) crossesMidline = true;
+    }
   return {
     angle: settings.handPathAngle ?? 0,
     entrySpacing: rightZ - leftZ,

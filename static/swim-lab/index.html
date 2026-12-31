@@ -9,8 +9,8 @@
       content="Explore freestyle stroke, kick, and breathing rhythms in the SwimCoach AI virtual pool. An interactive, illustrative model."
     />
     <title>Freestyle Rhythm Lab · SwimCoach AI</title>
-    <link rel="stylesheet" href="./style.css?v=1.2" />
-    <script type="module" src="./app.js?v=1.2.1"></script>
+    <link rel="stylesheet" href="./style.css?v=1.3" />
+    <script type="module" src="./app.js?v=1.3"></script>
   </head>
   <body>
     <main id="app">
@@ -35,7 +35,7 @@
             Change the timing. Watch the motion. Compare what the model predicts.
           </p>
         </div>
-        <span class="model-badge"><span aria-hidden="true"></span>Exploratory model · v1.2</span>
+        <span class="model-badge"><span aria-hidden="true"></span>Exploratory model · v1.3</span>
       </section>
       <p class="model-note">
         <strong>A place to explore, not a performance forecast.</strong> Results use adjustable,
@@ -53,13 +53,6 @@
             <h2 id="rhythm-title">Build a rhythm</h2>
             <button id="reset" class="quiet" type="button">Reset</button>
           </div>
-          <label class="select-label" for="preset">Start with a pattern</label>
-          <select id="preset">
-            <option value="balanced">Steady / 4-beat</option>
-            <option value="two">Light kick / 2-beat</option>
-            <option value="six">Frequent kick / 6-beat</option>
-            <option value="custom">Custom rhythm</option>
-          </select>
           <div class="control">
             <label for="strokeRate"
               >Arm cadence
@@ -85,11 +78,62 @@
             ><input id="kickPhase" type="range" min="0" max="360" step="10" value="0" />
             <p>Shift kick pulses relative to the arm cycle.</p>
           </div>
+          <div class="coordination-controls">
+            <div class="control peak-control">
+              <label for="peakGap"
+                >Arm peak timing · 波峰时差 <output id="peakGap-value">50% · 1000 ms</output></label
+              >
+              <input
+                id="peakGap"
+                type="range"
+                min="0.15"
+                max="0.85"
+                step="0.001"
+                value="0.5"
+                aria-describedby="peak-help"
+              />
+              <div class="range-labels"><span>15% closer</span><span>85% farther</span></div>
+              <p id="peak-help">
+                Left propulsion peak is the reference. Move the right peak to change their timing;
+                50% means evenly spaced peaks.
+              </p>
+            </div>
+            <details class="timing-adjustments">
+              <summary>Fine-tune left / right timing</summary>
+              <div class="control">
+                <label for="leftCatchDelay"
+                  >Left entry → pull <output id="leftCatchDelay-value">25%</output></label
+                ><input
+                  id="leftCatchDelay"
+                  type="range"
+                  min="0"
+                  max="0.4"
+                  step="0.005"
+                  value="0.25"
+                />
+              </div>
+              <div class="control">
+                <label for="rightCatchDelay"
+                  >Right entry → pull <output id="rightCatchDelay-value">25%</output></label
+                ><input
+                  id="rightCatchDelay"
+                  type="range"
+                  min="0"
+                  max="0.4"
+                  step="0.005"
+                  value="0.25"
+                />
+              </div>
+              <p id="timing-limit">
+                Percent of one full arm cycle. At least 15% remains for recovery.
+              </p>
+            </details>
+          </div>
           <div class="control">
             <label for="pullDuty"
-              >Pull duration <output id="pullDuty-value" for="pullDuty">45%</output></label
-            ><input id="pullDuty" type="range" min="0.3" max="0.65" step="0.01" value="0.45" />
-            <p>Propulsive fraction of each arm's full cycle.</p>
+              >Pull + push duration <output id="pullDuty-value" for="pullDuty">45%</output></label
+            ><input id="pullDuty" type="range" min="0.3" max="0.65" step="0.005" value="0.45" />
+            <p>Propulsive fraction of each arm's full cycle, after the entry/catch delay.</p>
           </div>
           <div class="control hand-path-control">
             <label for="handPathAngle"
@@ -167,6 +211,57 @@
               <span class="motion-caption">Articulated motion · generic swimmer</span>
             </div>
           </section>
+          <section class="coordination-panel panel" aria-labelledby="coordination-title">
+            <div class="section-heading">
+              <h2 id="coordination-title">See the hand-off</h2>
+              <span id="coordination-name">Reference from the current motion</span>
+            </div>
+            <svg
+              id="coordination-chart"
+              viewBox="0 0 700 152"
+              role="img"
+              aria-label="Left and right propulsion waves over two cycles. Drag the first blue peak or use the arm peak timing slider to adjust their separation."
+            ></svg>
+            <p class="waveform-note">
+              Two full cycles · normalized wave height · blue peak is draggable
+            </p>
+            <div class="stage-legend">
+              <span class="propulsive">Left arm</span
+              ><span class="recovering">Right arm · drag blue peak</span
+              ><span class="forward">Overlap shading</span>
+            </div>
+            <div class="phase-controls">
+              <button type="button" id="left-entry">Left entry</button
+              ><button type="button" id="right-entry">Right entry</button
+              ><label for="motion-phase">Cycle <output id="motion-phase-value">0%</output></label
+              ><input
+                id="motion-phase"
+                type="range"
+                min="0"
+                max="100"
+                step="0.5"
+                value="0"
+                aria-label="Inspect motion phase in one full cycle"
+              />
+            </div>
+            <p id="stage-status" class="stage-status">Left: entry · Right: pull</p>
+            <div class="coordination-reference">
+              <span>Current motion resembles · 当前配合参考</span
+              ><strong id="coordination-class">—</strong>
+              <p id="entry-reference">—</p>
+            </div>
+            <div class="handoff-values">
+              <span>Left → right <strong id="handoff-lr">—</strong></span
+              ><span>Right → left <strong id="handoff-rl">—</strong></span
+              ><span>Mean IdC <strong id="idc-value">—</strong></span>
+            </div>
+            <p id="coordination-coverage" class="coordination-coverage"></p>
+            <p class="coordination-explainer">
+              Entry snapshots define front / mid / rear coordination. IdC measures propulsion gaps
+              or overlaps instead. Reference labels come from the current entry snapshots, with
+              approximate boundaries; they do not identify the best technique for you.
+            </p>
+          </section>
           <section class="geometry-panel panel" aria-labelledby="geometry-title">
             <div>
               <h2 id="geometry-title">Hand-path geometry</h2>
@@ -239,6 +334,8 @@
             <thead>
               <tr>
                 <th scope="col">Rhythm</th>
+                <th scope="col">Coordination</th>
+                <th scope="col">L→R / R→L</th>
                 <th scope="col">Arms / min</th>
                 <th scope="col">Kick</th>
                 <th scope="col">Breath</th>
@@ -335,6 +432,53 @@
               </p>
             </div>
           </div>
+          <h3>Coordination timing</h3>
+          <p>
+            The left propulsion peak is the timing reference. Peak separation and the common
+            pull-and-push duration control the two force waves. Separate entry/catch delays
+            determine when each arm enters before its propulsion, and the remaining time is
+            recovery. Changing timing moves the same assumed impulse in time; it does not add force
+            per stroke. There are no technique presets: the reference label is calculated from the
+            resulting motion.
+          </p>
+          <p>
+            Positive hand-off values mean overlapping propulsion; negative values mean a gap. Mean
+            IdC is the average of the two signed intervals as a percentage of a full cycle. The two
+            individual intervals remain visible because their average can hide asymmetry. These
+            model events are not measurements from a swimmer. The front/middle/rear reference uses
+            the opposite arm’s sagittal shoulder-to-fingertip angle at each entry, with approximate
+            60° and 120° boundaries. Recovery at entry and near-simultaneous entry are identified
+            separately. Mixed means the two entry snapshots fall into different regions.
+          </p>
+          <ul class="sources">
+            <li>
+              <a
+                href="https://sport.nuaa.edu.cn/2007/0704/c3676a60245/page.htm"
+                target="_blank"
+                rel="noopener"
+                >NUAA physical-education guidance</a
+              >
+              — front, middle and rear coordination at the opposite hand's entry.
+            </li>
+            <li>
+              <a
+                href="https://theraceclub.com/aqua_note/3-styles-of-freestyle-hybrid-technique/"
+                target="_blank"
+                rel="noopener"
+                >Gary Hall Sr., The Race Club</a
+              >
+              — asymmetric hybrid freestyle.
+            </li>
+            <li>
+              <a
+                href="https://www.jssm.org/volume08/iss2/cap/jssm-08-203.pdf"
+                target="_blank"
+                rel="noopener"
+                >Schnitzler et al. (2009)</a
+              >
+              — stroke phases and Index of Coordination.
+            </li>
+          </ul>
           <h3>Motion references</h3>
           <p>
             The articulated swimmer uses qualitative technique cues, not motion capture or

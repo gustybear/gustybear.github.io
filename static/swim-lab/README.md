@@ -45,3 +45,13 @@ The avatar now has a generic East Asian appearance with short black hair and vis
 Qualitative references: [Pan Zhanle analysis, Propulsion Swimming](https://www.youtube.com/watch?v=_KxaReYoBBw), [David Popovici analysis, Fares Ksebati](https://www.youtube.com/watch?v=3oZo0I4oLfU), MySwimPro [catch/pull](https://blog.myswimpro.com/2021/03/17/how-to-improve-your-freestyle-pull-catch/) and [hip-led flutter kick](https://blog.myswimpro.com/2023/02/21/how-to-improve-your-freestyle-kick/). The source videos are linked, not redistributed. Exact trajectories, timing, and proportions are animation choices, not extracted athlete measurements.
 
 Run all checks with `node --test static/swim-lab/*.test.mjs`.
+
+## v1.3: direct timing controls and coordination references
+
+The primary timing parameter is `peakGap`, the interval from the left propulsion peak to the right one in fractions of a full cycle (0.15–0.85; default 0.5). `pullDuty` controls the common pulse duration. `leftCatchDelay` and `rightCatchDelay` specify each hand’s non-propulsive entry/catch interval and remain available under fine-tuning. There are no technique preset controls. The right peak can be dragged on the two-cycle waveform; the range slider offers the same adjustment in 0.1% steps. Moving peaks preserves impulse per arm stroke.
+
+Right entry offset is derived from the peak gap and the difference between entry/catch delays. The visual pull, force pulse, chart and breath timing use the same event schedule. Both directional propulsion hand-offs are shown, together with mean IdC and total arm-propulsion gap/overlap coverage. These quantitative timing outputs describe assumed model events, not measured biomechanics.
+
+The automatic front/middle/rear/mixed label is a separate geometric reference based on the opposite arm at each hand’s entry. Approximate sagittal angle boundaries (60°/120°) distinguish forward, under-shoulder and rearward positions; recovery and near-synchronous entries are identified separately. They are heuristic reference labels, not validated technique diagnoses. See [NUAA teaching guidance](https://sport.nuaa.edu.cn/2007/0704/c3676a60245/page.htm), [The Race Club’s hybrid explanation](https://theraceclub.com/aqua_note/3-styles-of-freestyle-hybrid-technique/), and [Schnitzler et al. 2009](https://www.jssm.org/volume08/iss2/cap/jssm-08-203.pdf). The terminology is not an exact translation of IdC catch-up/opposition/superposition.
+
+The previous separate neck and upper-chest ellipsoids are replaced by a continuous shoulder-to-neck mesh, with a shorter and broader chin and a lower head attachment. The surface blends torso and head roll to remain attached during breathing.

@@ -24,9 +24,9 @@ const rotateX = (p, a) => [
 // A tapered jaw, full cheek plane, temple, forehead and rounded crown.
 // x, forward face depth, back depth, half width.
 const PROFILE = [
-  [-0.117, 0.026, 0.007, 0.016],
-  [-0.093, 0.053, 0.036, 0.047],
-  [-0.055, 0.067, 0.064, 0.068],
+  [-0.108, 0.03, 0.012, 0.025],
+  [-0.088, 0.054, 0.038, 0.05],
+  [-0.051, 0.067, 0.064, 0.07],
   [-0.012, 0.076, 0.08, 0.081],
   [0.027, 0.081, 0.085, 0.083],
   [0.067, 0.077, 0.087, 0.079],
@@ -84,7 +84,7 @@ export function drawHead(draw, pose, palette) {
   const slices = 16;
   const hairline = (theta) =>
     -0.007 - 0.075 * Math.cos(theta) + 0.004 * Math.sin(theta * 3) + 0.0025 * Math.cos(theta * 5);
-  const skinPoint = (u, theta) => scalpPoint(-0.117 * (1 - u) + hairline(theta) * u, theta);
+  const skinPoint = (u, theta) => scalpPoint(-0.108 * (1 - u) + hairline(theta) * u, theta);
   const hairPoint = (u, theta) => {
     const x = hairline(theta) * (1 - u) + 0.136 * u;
     const lift = Math.sin(Math.PI * u) * (0.0045 + 0.002 * Math.sin(theta * 4 + u * 2));
@@ -211,6 +211,6 @@ export function drawHead(draw, pose, palette) {
     nose: at([-0.022, -0.103, 0]),
     mouth: at([-0.063, -0.075, 0]),
     crown: at([0.136, 0, 0]),
-    chin: at([-0.117, -0.026, 0]),
+    chin: at([-0.108, -0.03, 0]),
   };
 }

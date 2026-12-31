@@ -10,7 +10,7 @@
  * A kick beat is one downbeat; 2/4/6 beats occur in one left-right arm cycle.
  */
 
-export const MODEL_VERSION = "1.2.0";
+export const MODEL_VERSION = "1.3.0";
 
 export const SOURCES = Object.freeze([
   Object.freeze({
@@ -37,11 +37,45 @@ export const DEFAULTS = Object.freeze({
   breathEvery: 3,
   breathSide: "right",
   pullDuty: 0.45,
+  leftCatchDelay: 0.25,
+  rightCatchDelay: 0.25,
+  peakGap: 0.5,
   handPathAngle: 0,
   mass: 60,
   drag: 30,
   armImpulse: 60,
   kickImpulse: 4,
+});
+
+// Illustrative hand-position coordination examples, not athlete presets.
+// Front/middle/rear describe the other hand at entry, whereas IdC below
+// measures the timing gap/overlap between the propulsive intervals.
+export const COORDINATION_PRESETS = Object.freeze({
+  front: Object.freeze({
+    pullDuty: 0.36,
+    leftCatchDelay: 0.445,
+    rightCatchDelay: 0.445,
+    peakGap: 0.5,
+  }),
+  middle: Object.freeze({
+    pullDuty: 0.45,
+    leftCatchDelay: 0.25,
+    rightCatchDelay: 0.25,
+    peakGap: 0.5,
+  }),
+  rear: Object.freeze({ pullDuty: 0.56, leftCatchDelay: 0, rightCatchDelay: 0, peakGap: 0.5 }),
+  mixedLeft: Object.freeze({
+    pullDuty: 0.38,
+    leftCatchDelay: 0.44,
+    rightCatchDelay: 0.16,
+    peakGap: 0.22,
+  }),
+  mixedRight: Object.freeze({
+    pullDuty: 0.38,
+    leftCatchDelay: 0.16,
+    rightCatchDelay: 0.44,
+    peakGap: 0.78,
+  }),
 });
 
 const TAU = 2 * Math.PI;
@@ -60,8 +94,15 @@ const bounded = (value, fallback, min, max) => {
 const option = (value, allowed, fallback) =>
   allowed.includes(Number(value)) ? Number(value) : fallback;
 
+/** Maximum entry-to-pull delay, leaving at least 15% of a cycle for recovery. */
+export function maxCatchDelay(input = {}) {
+  const duty = bounded(input?.pullDuty, DEFAULTS.pullDuty, 0.3, 0.65);
+  return Math.min(0.45, 0.85 - duty);
+}
+
 export function normalizeSettings(input = {}) {
   const source = input && typeof input === "object" ? input : {};
+  const delayMax = maxCatchDelay(source);
   return {
     strokeRate: bounded(source.strokeRate, DEFAULTS.strokeRate, 30, 100),
     kickBeats: option(source.kickBeats, [2, 4, 6], DEFAULTS.kickBeats),
@@ -69,11 +110,47 @@ export function normalizeSettings(input = {}) {
     breathEvery: option(source.breathEvery, [2, 3, 4], DEFAULTS.breathEvery),
     breathSide: source.breathSide === "left" ? "left" : "right",
     pullDuty: bounded(source.pullDuty, DEFAULTS.pullDuty, 0.3, 0.65),
+    leftCatchDelay: bounded(
+      source.leftCatchDelay,
+      Math.min(DEFAULTS.leftCatchDelay, delayMax),
+      0,
+      delayMax,
+    ),
+    rightCatchDelay: bounded(
+      source.rightCatchDelay,
+      Math.min(DEFAULTS.rightCatchDelay, delayMax),
+      0,
+      delayMax,
+    ),
+    peakGap: bounded(source.peakGap, DEFAULTS.peakGap, 0.15, 0.85),
     handPathAngle: bounded(source.handPathAngle, DEFAULTS.handPathAngle, -15, 30),
     mass: bounded(source.mass, DEFAULTS.mass, 35, 100),
     drag: bounded(source.drag, DEFAULTS.drag, 15, 70),
     armImpulse: bounded(source.armImpulse, DEFAULTS.armImpulse, 30, 100),
     kickImpulse: bounded(source.kickImpulse, DEFAULTS.kickImpulse, 0, 12),
+  };
+}
+
+/**
+ * All values are fractions of a full left-right cycle. A signed handoff is
+ * positive when the outgoing arm still propels as the incoming arm starts;
+ * negative when a gap separates them. peakGap is the right force peak's
+ * forward circular separation from the left peak. Equal pulse widths make
+ * this also the separation of propulsive onsets.
+ * gapFraction and overlapFraction measure the union of zero-arm and two-arm
+ * propulsion intervals respectively, including intervals crossing the seam.
+ */
+export function coordinationMetrics(input = {}) {
+  const s = normalizeSettings(input);
+  const leftToRight = s.pullDuty - s.peakGap;
+  const rightToLeft = s.pullDuty - (1 - s.peakGap);
+  return {
+    leftToRight,
+    rightToLeft,
+    idc: (leftToRight + rightToLeft) / 2,
+    gapFraction: Math.max(0, -leftToRight) + Math.max(0, -rightToLeft),
+    overlapFraction: Math.max(0, leftToRight) + Math.max(0, rightToLeft),
+    rightEntryOffset: mod(s.peakGap + s.leftCatchDelay - s.rightCatchDelay),
   };
 }
 
@@ -86,47 +163,81 @@ function pulse(phase, duty, period, impulse) {
 
 function forces(time, settings, period) {
   const cyclePhase = mod(time / period);
-  const left = pulse(cyclePhase, settings.pullDuty, period, settings.armImpulse);
-  const right = pulse(mod(cyclePhase - 0.5), settings.pullDuty, period, settings.armImpulse);
+  const left = pulse(
+    mod(cyclePhase - settings.leftCatchDelay),
+    settings.pullDuty,
+    period,
+    settings.armImpulse,
+  );
+  const right = pulse(
+    mod(cyclePhase - settings.leftCatchDelay - settings.peakGap),
+    settings.pullDuty,
+    period,
+    settings.armImpulse,
+  );
   const kickPhase = mod((cyclePhase - settings.kickPhase / 360) * settings.kickBeats);
   const kick = pulse(kickPhase, KICK_DUTY, period / settings.kickBeats, settings.kickImpulse);
-  return { arm: left + right, kick, total: left + right + kick };
+  return {
+    leftArmForce: left,
+    rightArmForce: right,
+    arm: left + right,
+    kick,
+    total: left + right + kick,
+  };
+}
+
+function armStage(phase, delay, duty) {
+  return phase < delay ? "entry" : phase < delay + duty ? "pull" : "recovery";
+}
+
+function breathing(cycles, settings, rightEntryOffset) {
+  const firstStroke = settings.breathSide === "right" ? 1 : 0;
+  const entryIndex = Math.floor((2 * cycles - firstStroke) / settings.breathEvery);
+  let breath = 0;
+  let breathSide = settings.breathSide;
+  // Schedule by the breathing arm's entry index, then use that arm's actual
+  // pull finish. With mixed timing, alternating breaths are not equally spaced
+  // in time. Each envelope is C1 and closes before the next breath can open.
+  for (let index = entryIndex - 2; index <= entryIndex + 1; index++) {
+    const stroke = firstStroke + index * settings.breathEvery;
+    const side = mod(stroke, 2) === 1 ? "right" : "left";
+    const delay = side === "left" ? settings.leftCatchDelay : settings.rightCatchDelay;
+    const entry = Math.floor(stroke / 2) + (side === "right" ? rightEntryOffset : 0);
+    const onset = entry + delay + 0.45 * settings.pullDuty;
+    const peak = entry + delay + settings.pullDuty;
+    const end = peak + 0.55 * (1 - delay - settings.pullDuty);
+    if (cycles < onset || cycles >= end) continue;
+    const amplitude =
+      cycles <= peak
+        ? (1 - Math.cos((Math.PI * (cycles - onset)) / (peak - onset))) / 2
+        : (1 + Math.cos((Math.PI * (cycles - peak)) / (end - peak))) / 2;
+    if (amplitude >= breath) {
+      breath = amplitude;
+      breathSide = side;
+    }
+  }
+  return { breath, breathSide };
 }
 
 function signals(time, settings, period) {
   const force = forces(time, settings, period);
   const cyclePhase = mod(time / period);
-  const breathInterval = (period * settings.breathEvery) / 2;
-  // Turn during the latter pull, breathe near hip finish, then return the face
-  // before the recovering hand reaches the head. This is visual timing only.
-  const onset = settings.pullDuty * 0.45;
-  const peak = settings.pullDuty;
-  const end = settings.pullDuty + (1 - settings.pullDuty) * 0.55;
-  const firstBreathOffset = ((settings.breathSide === "right" ? 0.5 : 0) + onset) * period;
-  const breathPosition = (time - firstBreathOffset) / breathInterval;
-  const breathIndex = Math.floor(breathPosition);
-  const elapsed = mod(breathPosition) * breathInterval;
-  const rise = (peak - onset) * period;
-  const breathDuration = (end - onset) * period;
-  const breath =
-    elapsed < rise
-      ? (1 - Math.cos((Math.PI * elapsed) / rise)) / 2
-      : elapsed < breathDuration
-        ? (1 + Math.cos((Math.PI * (elapsed - rise)) / (breathDuration - rise))) / 2
-        : 0;
-  const alternating = settings.breathEvery % 2 === 1 && mod(breathIndex, 2) === 1;
-  const breathSide = alternating
-    ? settings.breathSide === "right"
-      ? "left"
-      : "right"
-    : settings.breathSide;
+  const rightEntryOffset = mod(
+    settings.peakGap + settings.leftCatchDelay - settings.rightCatchDelay,
+  );
+  const leftArmPhase = cyclePhase;
+  const rightArmPhase = mod(cyclePhase - rightEntryOffset);
   return {
     ...force,
-    breath,
-    breathSide,
+    ...breathing(time / period, settings, rightEntryOffset),
     cyclePhase,
-    leftArmPhase: cyclePhase,
-    rightArmPhase: mod(cyclePhase - 0.5),
+    rightEntryOffset,
+    leftArmPhase,
+    rightArmPhase,
+    leftPropulsionPhase: mod(leftArmPhase - settings.leftCatchDelay),
+    rightPropulsionPhase: mod(rightArmPhase - settings.rightCatchDelay),
+    leftStage: armStage(leftArmPhase, settings.leftCatchDelay, settings.pullDuty),
+    rightStage: armStage(rightArmPhase, settings.rightCatchDelay, settings.pullDuty),
     kickPhase: mod((cyclePhase - settings.kickPhase / 360) * settings.kickBeats),
   };
 }
