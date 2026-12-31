@@ -27,6 +27,14 @@ SwimCoach AI is a family project by **Yao Zheng and Aaron Zheng**. Its objective
 
 The project combines a practical swimming goal with learning together about sensors, electronics, signal processing, and AI. Aaron's experience in the pool will help guide what we build and which feedback is useful.
 
+# Try the Freestyle Rhythm Lab
+
+Explore stroke, kick, and breathing rhythms in our interactive virtual pool. Change the arm cadence, choose a 2-, 4-, or 6-beat kick, shift the kick timing, and watch the swimmer respond. Save different settings to compare modeled speed, 25-metre cruising time, speed variation, and mechanical drag power.
+
+**This is an exploratory prototype with uncalibrated assumptions.** The results are not predictions of Aaron's performance or personalized training advice. Breathing changes the animation only; oxygen demand, fatigue, starts, and turns are not modeled. Open **Inside the model** in the app to inspect the assumptions, adjust them, and read the scientific context.
+
+{{< swim-lab >}}
+
 # Objective
 
 Our central question is: **Can synchronized movement and physiological measurements help Aaron make more consistent, effective technique changes?**
@@ -72,4 +80,4 @@ Aaron H. Zheng received this award for the poster *SwimCoachAI: A Three-Point We
 
 # Current Status
 
-This family project is in the design and prototyping stage. Initial work focuses on a comfortable wearable setup, synchronized sensor collection, and clear session summaries. Personalized feedback and any improvement in Aaron's swimming will be evaluated through future practice sessions.
+The public Freestyle Rhythm Lab is available above as an initial browser-based prototype. The wearable work continues to focus on a comfortable setup, synchronized sensor collection, and clear session summaries. A next step is to calibrate and validate the virtual model against timed swimming trials, synchronized motion data, and video. Personalized feedback and any improvement in Aaron's swimming will be evaluated through future practice sessions.

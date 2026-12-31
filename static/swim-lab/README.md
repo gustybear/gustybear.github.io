@@ -1,0 +1,33 @@
+# Freestyle Rhythm Lab
+
+Browser-only prototype for the SwimCoach AI family project. The project page embeds `/swim-lab/?embed=1` with the `swim-lab` Hugo shortcode. `/swim-lab/` opens the standalone application. The application uses plain JavaScript modules, CSS, SVG and a dependency-free Canvas 2D renderer with 3D geometry projection. It needs no API key, server computation or external JavaScript library.
+
+## Controls and units
+
+- Cadence counts individual arm strokes per minute. Two arm strokes form one complete cycle.
+- A 2-, 4- or 6-beat kick counts total alternating kick downbeats per complete arm cycle.
+- Kick offset is measured in degrees of the full arm cycle.
+- Pull duration is the propulsive fraction of one arm's cycle, not a measured index of coordination.
+- Breath interval counts individual arm strokes. Odd intervals alternate sides.
+
+## Model
+
+`m_eff * dv/dt = F_arms(t) + F_kicks(t) - k*v^2`.
+
+Thrust uses raised-cosine pulses with a fixed impulse per arm stroke or kick. The mass, drag coefficient, impulses, pulse shapes and visual trajectories are assumed rather than fitted. Increasing cadence or kick frequency adds input; any apparent advantage cannot be interpreted as a physiological optimum. The visual mannequin is generic and does not generate the forces. No original swimming video, sensor recordings, portraits or vital-sign data are included.
+
+The model integrates with RK4 at at least 240 steps/second. A settling interval of at least 40 seconds precedes a 12-cycle measurement window. Outputs are mean speed, 25 m cruising equivalent, distance per full cycle, coefficient of speed variation and mean mechanical drag power. Drag power is `mean(k*v^3)`, not total muscle power, metabolic effort or calories. Speed variation is not efficiency. Breathing settings affect only animation; oxygen supply, fatigue and breath-related resistance are absent. Starts, turns, three-dimensional fluid dynamics, body alignment feedback, lift and joint dynamics are absent.
+
+Default parameters are illustrative: 60 arm strokes/min, four kicks/cycle, 45% pull duration, 60 kg effective mass, k=30 N/(m/s)^2, 60 N·s per arm stroke and 4 N·s per kick. The literature links within the app provide conceptual context, not subject-specific coefficients. A calibrated model would require repeated clean-swim trials, synchronized event labels and validation on separate sessions.
+
+## Use and verification
+
+Serve this directory as static files over HTTP(S); ES modules do not generally work with `file://`. A URL fragment can hold normalized model settings. Saved comparisons are held in memory for the current tab. CSV export includes the model version, all assumptions and output units. The iframe uses an origin-checked height message so its content expands with the controls and comparisons. Reduced-motion preferences pause animation initially.
+
+Run the model checks with:
+
+```sh
+node --test static/swim-lab/model.test.mjs
+```
+
+The tests check pulse impulse integrals, parameter bounds, breathing invariance, force balance, mass/drag/impulse responses, kick phase, and parameter extremes. Browser QA should cover live rendering, all controls, view selection, pause/reset, comparison loading, share links, CSV export and the embedded page.

@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#081b28" />
+    <meta
+      name="description"
+      content="Explore freestyle stroke, kick, and breathing rhythms in the SwimCoach AI virtual pool. An interactive, illustrative model."
+    />
+    <title>Freestyle Rhythm Lab · SwimCoach AI</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <main id="app">
+      <header class="masthead">
+        <div class="identity">
+          <span class="brand-mark" aria-hidden="true">≈</span>
+          <div>
+            <a class="project-link" href="../projects/swimcoach-ai/" target="_top">SWIMCOACH AI</a
+            ><span class="family-tag">A family project</span>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="share" type="button">Copy rhythm link</button
+          ><a id="expand" href="./" target="_blank" rel="noopener">Open full view ↗</a>
+        </div>
+      </header>
+      <section class="intro">
+        <div>
+          <p class="eyebrow">THE VIRTUAL POOL / FREESTYLE</p>
+          <h1>Find your rhythm.</h1>
+          <p class="intro-copy">
+            Change the timing. Watch the motion. Compare what the model predicts.
+          </p>
+        </div>
+        <span class="model-badge"><span aria-hidden="true"></span>Exploratory model · v1</span>
+      </section>
+      <p class="model-note">
+        <strong>A place to explore, not a performance forecast.</strong> Results use adjustable,
+        uncalibrated assumptions. Breathing changes the animation only; this model does not estimate
+        oxygen demand or fatigue.
+      </p>
+      <noscript
+        >This interactive lab needs JavaScript. Its model estimates motion from illustrative thrust
+        and drag assumptions, not measured swimmer performance.</noscript
+      >
+      <div id="load-error" class="error" role="alert" hidden></div>
+      <div class="lab-grid">
+        <section class="controls panel" aria-labelledby="rhythm-title">
+          <div class="section-heading">
+            <h2 id="rhythm-title">Build a rhythm</h2>
+            <button id="reset" class="quiet" type="button">Reset</button>
+          </div>
+          <label class="select-label" for="preset">Start with a pattern</label>
+          <select id="preset">
+            <option value="balanced">Steady / 4-beat</option>
+            <option value="two">Light kick / 2-beat</option>
+            <option value="six">Frequent kick / 6-beat</option>
+            <option value="custom">Custom rhythm</option>
+          </select>
+          <div class="control">
+            <label for="strokeRate"
+              >Arm cadence
+              <output id="strokeRate-value" for="strokeRate"
+                >60 <small>strokes/min</small></output
+              ></label
+            ><input id="strokeRate" type="range" min="30" max="100" step="1" value="60" />
+            <div class="range-labels"><span>30</span><span>100</span></div>
+            <p>One stroke = one arm. Two strokes = one full cycle.</p>
+          </div>
+          <fieldset class="control">
+            <legend>Kick pattern <span>beats / full cycle</span></legend>
+            <div class="segments">
+              <label><input type="radio" name="kickBeats" value="2" /><span>2-beat</span></label
+              ><label
+                ><input type="radio" name="kickBeats" value="4" checked /><span>4-beat</span></label
+              ><label><input type="radio" name="kickBeats" value="6" /><span>6-beat</span></label>
+            </div>
+          </fieldset>
+          <div class="control">
+            <label for="kickPhase"
+              >Kick timing offset <output id="kickPhase-value" for="kickPhase">0°</output></label
+            ><input id="kickPhase" type="range" min="0" max="360" step="10" value="0" />
+            <p>Shift kick pulses relative to the arm cycle.</p>
+          </div>
+          <div class="control">
+            <label for="pullDuty"
+              >Pull duration <output id="pullDuty-value" for="pullDuty">45%</output></label
+            ><input id="pullDuty" type="range" min="0.3" max="0.65" step="0.01" value="0.45" />
+            <p>Propulsive fraction of each arm's full cycle.</p>
+          </div>
+          <div class="control breathing">
+            <label for="breathEvery">Take a breath</label
+            ><select id="breathEvery">
+              <option value="2">Every 2 arm strokes</option>
+              <option value="3" selected>Every 3 arm strokes</option>
+              <option value="4">Every 4 arm strokes</option></select
+            ><label class="select-label" for="breathSide">First breathing side</label
+            ><select id="breathSide">
+              <option value="right">Right</option>
+              <option value="left">Left</option>
+            </select>
+            <p id="breathing-note">Alternates left and right. Animation only.</p>
+          </div>
+        </section>
+        <div class="pool-column">
+          <section class="pool-panel panel" aria-label="Animated virtual swimming pool">
+            <div class="pool-toolbar">
+              <span class="pool-label"
+                ><span class="status-dot" aria-hidden="true"></span>VIRTUAL LANE
+                <span id="play-state">LIVE</span></span
+              >
+              <div class="view-buttons" aria-label="Camera view">
+                <button type="button" data-view="angle" aria-pressed="true">Angle</button
+                ><button type="button" data-view="side" aria-pressed="false">Side</button
+                ><button type="button" data-view="top" aria-pressed="false">Top</button>
+              </div>
+            </div>
+            <canvas
+              id="pool"
+              role="img"
+              aria-label="A generic freestyle swimmer showing the selected arm, kick and breathing rhythms in a virtual lane."
+            ></canvas>
+            <div class="pool-overlay">
+              <span id="live-speed">— m/s</span><small>instantaneous model speed</small>
+            </div>
+            <div class="playback">
+              <button id="play" type="button" aria-pressed="true">Pause</button
+              ><button id="restart" class="quiet" type="button">Restart motion</button
+              ><span class="motion-caption">Schematic motion · continuous clean swimming</span>
+            </div>
+          </section>
+          <section class="metrics" aria-label="Simulated performance">
+            <div class="metric">
+              <span>Mean speed</span><strong id="meanSpeed">—</strong><small>metres / second</small>
+            </div>
+            <div class="metric">
+              <span>25 m equivalent</span><strong id="pace25">—</strong
+              ><small>seconds · no start or turn</small>
+            </div>
+            <div class="metric">
+              <span>Speed variation</span><strong id="speedCV">—</strong
+              ><small>CV · lower = smoother</small>
+            </div>
+            <div class="metric">
+              <span>Drag power</span><strong id="dragPower">—</strong
+              ><small>watts · mechanical model</small>
+            </div>
+          </section>
+          <section class="trace-panel panel" aria-labelledby="trace-title">
+            <div class="section-heading">
+              <h2 id="trace-title">The rhythm underneath</h2>
+              <span id="cycle-info">—</span>
+            </div>
+            <svg
+              id="rhythm-chart"
+              viewBox="0 0 700 156"
+              role="img"
+              aria-label="Two full arm cycles, showing left and right arm propulsion, kick propulsion and breathing events."
+            ></svg>
+            <div class="trace-footer">
+              <span id="distancePerCycle">— m per full cycle</span
+              ><span>2 full cycles shown · same motion clock</span>
+            </div>
+          </section>
+        </div>
+      </div>
+      <section class="comparison panel" aria-labelledby="compare-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">CHANGE ONE THING. COMPARE.</p>
+            <h2 id="compare-title">Your experiment</h2>
+          </div>
+          <div class="compare-actions">
+            <button id="save" class="primary" type="button">Save this rhythm</button
+            ><button id="download" type="button">Export CSV</button>
+          </div>
+        </div>
+        <p class="section-copy">
+          The reference uses the default rhythm. Save up to four alternatives to compare timing and
+          assumptions. Results stay in this tab.
+        </p>
+        <div class="table-scroll">
+          <table>
+            <caption class="sr-only">
+              Comparison of modeled swimming rhythms and outputs
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Rhythm</th>
+                <th scope="col">Arms / min</th>
+                <th scope="col">Kick</th>
+                <th scope="col">Breath</th>
+                <th scope="col">Speed</th>
+                <th scope="col">25 m</th>
+                <th scope="col">Variation</th>
+                <th scope="col">Drag power</th>
+                <th scope="col"><span class="sr-only">Actions</span></th>
+              </tr>
+            </thead>
+            <tbody id="comparisons"></tbody>
+          </table>
+        </div>
+        <p class="comparison-note" id="comparison-note"></p>
+      </section>
+      <details class="assumptions panel" id="assumptions">
+        <summary>
+          <span>Inside the model</span
+          ><span class="summary-hint">Assumptions, controls & sources</span>
+        </summary>
+        <div class="details-body">
+          <p>
+            We model forward motion with <code>m · dv/dt = arm thrust + kick thrust − k · v²</code>.
+            Each stroke or kick applies a smooth force pulse with a fixed impulse. These
+            coefficients are illustrative inputs, not measurements of Aaron or any other swimmer.
+          </p>
+          <div class="assumption-controls">
+            <div>
+              <label for="mass">Effective mass <output id="mass-value">60 kg</output></label
+              ><input id="mass" type="range" min="35" max="100" step="1" value="60" /><small
+                >Swimmer plus an assumed water contribution.</small
+              >
+            </div>
+            <div>
+              <label for="drag"
+                >Drag coefficient k <output id="drag-value">30 N/(m/s)²</output></label
+              ><input id="drag" type="range" min="15" max="70" step="1" value="30" /><small
+                >Constant effective resistance across the cycle.</small
+              >
+            </div>
+            <div>
+              <label for="armImpulse"
+                >Impulse per arm stroke <output id="armImpulse-value">60 N·s</output></label
+              ><input id="armImpulse" type="range" min="30" max="100" step="1" value="60" /><small
+                >Changing cadence keeps each stroke's impulse fixed.</small
+              >
+            </div>
+            <div>
+              <label for="kickImpulse"
+                >Impulse per kick <output id="kickImpulse-value">4 N·s</output></label
+              ><input id="kickImpulse" type="range" min="0" max="12" step="0.5" value="4" /><small
+                >Changing kick frequency changes total input.</small
+              >
+            </div>
+          </div>
+          <div class="model-explanation">
+            <div>
+              <h3>How to read the results</h3>
+              <ul>
+                <li>
+                  <strong>Speed variation</strong> is standard deviation divided by mean speed. It
+                  describes smoothness, not efficiency.
+                </li>
+                <li>
+                  <strong>Drag power</strong> averages <code>k · v³</code>. It is modeled power
+                  dissipated against drag, not metabolic effort, calories or total muscle power.
+                </li>
+                <li>
+                  <strong>25 m equivalent</strong> is 25 divided by mean cruising speed. No
+                  push-off, turn or fatigue is included.
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h3>What is still missing</h3>
+              <p>
+                Breathing affects the pose only. There is no oxygen, fatigue, lift, body-alignment
+                feedback, joint mechanics or fluid simulation. More kicks add assumed thrust; that
+                does not establish which rhythm is best for a real swimmer.
+              </p>
+              <p>
+                Personalized evaluation will need synchronized motion sensors, video and timed
+                clean-swim trials, then validation on separate sessions. Vital signals alone cannot
+                determine metabolic efficiency.
+              </p>
+            </div>
+          </div>
+          <p class="numerics" id="numerics"></p>
+          <h3>Scientific context</h3>
+          <p>
+            The studies below inform the model's structure and limitations. Their results are not
+            used as fitted coefficients.
+          </p>
+          <ul class="sources">
+            <li>
+              <a href="https://doi.org/10.1016/j.humov.2014.06.010" target="_blank" rel="noopener"
+                >Gatta et al. (2015)</a
+              >
+              — frontal area and drag in swimming.
+            </li>
+            <li>
+              <a href="https://doi.org/10.1123/ijspp.2016-0322" target="_blank" rel="noopener"
+                >Morris et al. (2017)</a
+              >
+              — velocity and metabolic cost of pull, kick and whole-body swimming.
+            </li>
+            <li>
+              <a href="https://doi.org/10.1016/j.humov.2005.05.003" target="_blank" rel="noopener"
+                >Seifert et al. (2005)</a
+              >
+              — breathing and arm coordination.
+            </li>
+            <li>
+              <a href="https://pubmed.ncbi.nlm.nih.gov/2381310/" target="_blank" rel="noopener"
+                >Toussaint et al. (1990)</a
+              >
+              — mechanical efficiency and its measurement.
+            </li>
+          </ul>
+        </div>
+      </details>
+      <footer>
+        <span>SwimCoach AI · A family project with Aaron Zheng</span
+        ><span>Runs in your browser · No uploads required</span>
+      </footer>
+      <p id="status" class="sr-only" role="status" aria-live="polite"></p>
+      <div id="toast" role="status" hidden></div>
+    </main>
+  </body>
+</html>
