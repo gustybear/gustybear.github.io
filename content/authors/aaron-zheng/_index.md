@@ -7,6 +7,7 @@ url: "/author/aaron-zheng/"
 first_name: "Aaron"
 last_name: "Zheng"
 role: "Family Project Collaborator"
+bio_title: "About"
 organization: "SwimCoach AI"
 avatar: "avatar.jpg"
 superuser: false

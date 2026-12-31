@@ -1,7 +1,7 @@
 {{/* Load component CSS before the shared design tokens and layout rules. */}}
 {{ $styles := slice (resources.Get "css/article.css") }}
 {{ $styleVariant := "" }}
-{{ if and (eq .Section "team") .IsPage }}
+{{ if and .IsPage (or (eq .Section "team") (eq .Type "team")) }}
   {{ $styles = $styles | append (resources.Get "css/profile.css") }}
 {{ else if eq .Section "team" }}
   {{ $styles = $styles | append (resources.Get "css/team.css") }}

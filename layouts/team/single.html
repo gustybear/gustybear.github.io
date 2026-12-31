@@ -83,7 +83,7 @@
           <!-- Main Content -->
           {{ with .Content }}
             <div class="main-content mb-5">
-              <h2 class="section-title">Curriculum Vitae</h2>
+              <h2 class="section-title">{{ $.Params.bio_title | default "Curriculum Vitae" }}</h2>
               <div class="content-text">
                 {{ . }}
               </div>
