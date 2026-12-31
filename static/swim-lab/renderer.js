@@ -347,7 +347,7 @@ export function createPoolRenderer(canvas) {
       14,
     );
     ellipsoid(pose.pelvis, [0.17, 0.106, 0.135], palette.shorts, hipRoll, 8, 14);
-    ellipsoid(pose.neck, [0.105, 0.063, 0.073], palette.skin, roll, 7, 12);
+    ellipsoid(add(pose.neck, [0.03, 0, 0]), [0.07, 0.052, 0.055], palette.skin, roll, 7, 12);
     drawHead({ ellipsoid, tube, face }, pose, palette);
     for (const side of ["left", "right"]) {
       const arm = pose.arms[side],

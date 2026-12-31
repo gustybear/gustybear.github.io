@@ -5,7 +5,7 @@ import {
   simulate,
   instantSignals,
 } from "./model.js?v=1.2";
-import { createPoolRenderer } from "./renderer.js?v=1.2";
+import { createPoolRenderer } from "./renderer.js?v=1.2.1";
 import { handPathMetrics } from "./pose.js?v=1.2";
 
 const $ = (id) => document.getElementById(id);
