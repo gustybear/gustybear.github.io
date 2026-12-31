@@ -96,6 +96,10 @@ This offering starts with **[OpenISAC Lab][openisac-site] development**: a progr
 | $ \geq $ 3 H/W | $ \geq $ 3 H/W | $ \geq $ 6 H/W | $ \geq $ 8 H/W | {{< spoiler text="One per group">}} Indicate the authors of the appropriate sections.{{< /spoiler >}} |
 
 
+## ECE 496 Senior Capstone Instructions
+
+Students enrolled in ECE 496 must follow the department's [ECE 496 Senior Capstone Design instructions](https://ece.hawaii.edu/student/undergrad/instructions-for-ece-496), including registration and safety procedures, written report requirements, oral presentations and the poster session, and final submission requirements.
+
 ---
 
 # Grading
