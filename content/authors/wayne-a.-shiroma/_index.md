@@ -1,5 +1,5 @@
 ---
-title: Wayne A. Shoiroma
+title: Wayne A. Shiroma
 
 superuser: false
 

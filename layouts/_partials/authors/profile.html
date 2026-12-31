@@ -1,0 +1,158 @@
+{{ $person := partial "authors/identity.html" . }}
+{{ $profile := $person.page }}
+{{ $record := $person.record }}
+{{ $related := partialCached "authors/related.html" $person.key $person.key }}
+<article class="author-profile-page">
+  <a class="author-back" href="{{ "/authors/" | relURL }}">← Authors &amp; Collaborators</a>
+  <header class="author-profile-header">
+    {{ with $person.avatar }}
+      {{ $image := .Fill "320x320 Center webp" }}
+      <img
+        class="author-portrait"
+        src="{{ $image.RelPermalink }}"
+        width="160"
+        height="160"
+        alt="{{ $person.name }}"
+        decoding="async"
+      />
+    {{ else }}
+      <span class="author-portrait author-initials" aria-hidden="true">{{ $person.initials }}</span>
+    {{ end }}
+    <div class="author-profile-intro">
+      <h1>{{ $person.name }}</h1>
+      {{ with $profile.Params.role | default $record.role }}
+        <p class="author-role">{{ . }}</p>
+      {{ end }}
+      {{ with $profile.Params.organization | default $record.organization }}<p>{{ . }}</p>{{ end }}
+      {{ with $profile.Params.organizations }}{{ range . }}<p>{{ .name }}</p>{{ end }}{{ end }}
+      {{ with $profile.Params.department }}<p>{{ . }}</p>{{ end }}
+      {{ $links := slice }}
+      {{ $social := $profile.Params.social | default dict }}
+      {{ if reflect.IsSlice $social }}{{ $social = index $social 0 }}{{ end }}
+      {{ range $key, $label := dict "website" "Website" "google_scholar" "Google Scholar" "google scholar" "Google Scholar" "github" "GitHub" "linkedin" "LinkedIn" "cv" "CV" "email_link" "Contact" }}
+        {{ with index $social $key }}
+          {{ $links = $links | append (dict "label" $label "url" .) }}
+        {{ end }}
+      {{ end }}
+      {{ with $record.website }}
+        {{ $links = $links | append (dict "label" "Professional profile" "url" .) }}
+      {{ end }}
+      {{ range $profile.Params.profiles }}
+        {{ $label := "Profile" }}
+        {{ if in .icon "scholar" }}
+          {{ $label = "Google Scholar" }}
+        {{ else if in .icon "orcid" }}
+          {{ $label = "ORCID" }}
+        {{ else if in .icon "calender" }}
+          {{ $label = "Schedule a meeting" }}
+        {{ else if in .icon "github" }}
+          {{ $label = "GitHub" }}
+        {{ else if eq .icon "at-symbol" }}
+          {{ $label = "Contact" }}
+        {{ end }}
+        {{ if not (strings.HasPrefix .link "mailto:") }}
+          {{ $links = $links | append (dict "label" $label "url" .link) }}
+        {{ end }}
+      {{ end }}
+      {{ if $links }}
+        <nav class="author-profile-links" aria-label="{{ $person.name }} links">
+          {{ $seen := slice }}
+          {{ range $links }}
+            {{ if not (in $seen .url) }}
+              <a href="{{ .url }}">{{ .label }}</a>{{ $seen = $seen | append .url }}
+            {{ end }}
+          {{ end }}
+        </nav>
+      {{ end }}
+    </div>
+  </header>
+  {{ with $record.source }}
+    <p class="portrait-credit">
+      Photo: {{ with $record.photo_credit }}{{ . }} ·{{ end }}<a href="{{ . }}"
+        >{{ $record.source_label | default "professional profile" }}</a
+      >
+    </p>
+  {{ end }}
+  {{ with $profile.Content }}
+    <section class="author-bio">
+      {{ if not (findRE "(?i)<h[1-3][ >]" .) }}
+        <h2>{{ $profile.Params.bio_title | default "About" }}</h2>
+      {{ end }}
+      {{ . }}
+    </section>
+  {{ end }}
+  <div class="author-details">
+    {{ with $profile.Params.interests }}
+      <section>
+        <h2>Research interests</h2>
+        <ul>
+          {{ range . }}<li>{{ . }}</li>{{ end }}
+        </ul>
+      </section>
+    {{ end }}
+    {{ with $profile.Params.education }}
+      {{ $education := . }}
+      {{ if not (reflect.IsSlice $education) }}{{ $education = $education.courses }}{{ end }}
+      {{ with $education }}
+        <section>
+          <h2>Education</h2>
+          <ul class="author-education">
+            {{ range . }}
+              <li>
+                <strong>{{ .degree | default .area | default .course }}</strong
+                >{{ with .institution }}<span>{{ . }}</span>{{ end }}{{ with .year }}
+                  {{ if ge (len (printf "%v" .)) 4 }}<span>{{ . }}</span>{{ end }}
+                {{ end }}
+              </li>
+            {{ end }}
+          </ul>
+        </section>
+      {{ end }}
+    {{ end }}
+  </div>
+  {{ with $profile.Params.experience }}
+    <section class="author-experience">
+      <h2>Experience</h2>
+      <ul>
+        {{ range . }}
+          <li>
+            <h3>{{ .position | default .title }}</h3>
+            <p>
+              {{ .company | default .institute | default .organization }}{{ with .duration | default .period }}
+                ·
+                {{ . }}
+              {{ end }}
+            </p>
+            {{ with .description }}<p>{{ . }}</p>{{ end }}
+          </li>
+        {{ end }}
+      </ul>
+    </section>
+  {{ end }}
+  {{ with $profile.Params.skills }}
+    <section>
+      <h2>Skills</h2>
+      <ul class="author-skills">
+        {{ range . }}<li>{{ . }}</li>{{ end }}
+      </ul>
+    </section>
+  {{ end }}
+  {{ with $related }}
+    <section class="author-contributions">
+      <h2>Contributions on this site</h2>
+      <ul>
+        {{ range sort . "Date" "desc" }}
+          <li>
+            <a href="{{ .RelPermalink }}">{{ .Title }}</a
+            ><span
+              >{{ .Section | humanize }}{{ if and (eq .Section "publication") (not .Date.IsZero) }}
+                ·
+                {{ .Date.Format "2006" }}
+              {{ end }}</span
+            >
+          </li>
+        {{ end }}
+      </ul>
+    </section>
+  {{ end }}
+</article>

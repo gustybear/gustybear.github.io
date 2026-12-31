@@ -9,6 +9,9 @@
   {{ $styles = $styles | append (resources.Get "css/directory.css") }}
 {{ end }}
 {{ $styles = $styles | append (resources.Get "css/site.css") }}
+{{ if eq .Section "authors" }}
+  {{ $styles = $styles | append (resources.Get "css/authors.css") }}
+{{ end }}
 {{ $styles = $styles | append (resources.Get "css/course-code-folding.css") }}
 {{ $styles = $styles | append (resources.Get "css/course-workspace.css") }}
 {{/* Keep the SpiderX table labels readable without changing other pages. */}}

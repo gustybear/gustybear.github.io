@@ -1,0 +1,12 @@
+{{- $key := . -}} {{- $related := slice -}}
+{{- range site.Taxonomies.authors -}}
+  {{- $identity :=
+    partial "authors/identity.html" .Page
+  -}}
+  {{- if eq $identity.key $key -}}
+    {{- $related = $related |
+      append .Pages
+    -}}
+  {{- end -}}
+{{- end -}}
+{{- return ($related | collections.Uniq) -}}

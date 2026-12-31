@@ -256,7 +256,8 @@
               {{ if $authorTerm }}
                 {{/* Author page exists - show avatar or default icon */}}
                 <div class="relative h-6 w-6 flex-shrink-0">
-                  {{ $avatar := ($authorTerm.Resources.ByType "image").GetMatch "*avatar*" }}
+                  {{ $person := partial "authors/identity.html" $authorTerm }}
+                  {{ $avatar := $person.avatar }}
                   {{ if $avatar }}
                     {{ $avatar_48 := $avatar.Process "Fill 48x48 Center webp" }}
                     <img

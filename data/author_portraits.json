@@ -1,0 +1,419 @@
+{
+  "assad-moini": {
+    "name": "Assad Moini",
+    "image": "media/collaborators/assad-moini.jpg",
+    "source": "https://revolutional.com/leadership/",
+    "source_label": "Revolutional leadership",
+    "website": "https://revolutional.com/leadership/"
+  },
+  "benjamin-blakely": {
+    "name": "Benjamin Blakely",
+    "image": "media/collaborators/benjamin-blakely.jpg",
+    "source": "https://www.anl.gov/profile/benjamin-a-blakely",
+    "source_label": "Argonne National Laboratory",
+    "website": "https://www.anl.gov/profile/benjamin-a-blakely"
+  },
+  "boyang-hu": {
+    "name": "Boyang Hu",
+    "image": "media/collaborators/boyang-hu.jpg",
+    "source": "https://seit.egr.msu.edu/research/satc2016.html",
+    "source_label": "Michigan State SEIT lab",
+    "website": "https://seit.egr.msu.edu/research/satc2016.html"
+  },
+  "dong-li": {
+    "name": "Dong Li",
+    "image": "media/collaborators/dong-li.jpg",
+    "source": "https://leetton.github.io/",
+    "source_label": "Dong Li personal academic website",
+    "website": "https://leetton.github.io/"
+  },
+  "euodia-lan": {
+    "name": "Euodia Lan",
+    "image": "media/collaborators/euodia-lan.jpg",
+    "source": "https://texlab.science/team/",
+    "source_label": "Rice TEX Lab",
+    "website": "https://texlab.science/team/"
+  },
+  "hanqing-guo": {
+    "name": "Hanqing Guo",
+    "image": "media/collaborators/hanqing-guo.jpg",
+    "source": "https://hanqingguo.github.io/",
+    "source_label": "Hanqing Guo personal academic website",
+    "website": "https://hanqingguo.github.io/"
+  },
+  "hiroki-nishiyama": {
+    "name": "Hiroki Nishiyama",
+    "image": "media/collaborators/hiroki-nishiyama.jpg",
+    "source": "https://www.r-info.tohoku.ac.jp/en/142a0326d86a887185cfdca639f6df2e.html",
+    "source_label": "Tohoku University",
+    "website": "https://www.r-info.tohoku.ac.jp/en/142a0326d86a887185cfdca639f6df2e.html"
+  },
+  "il-yong-chun": {
+    "name": "Il Yong Chun",
+    "image": "media/collaborators/il-yong-chun.jpg",
+    "source": "https://www.ee.hawaii.edu/faculty/profile?usr=105",
+    "source_label": "University of Hawaii ECE",
+    "website": "https://www.ee.hawaii.edu/faculty/profile?usr=105"
+  },
+  "james-maskrey": {
+    "name": "James Maskrey",
+    "image": "media/collaborators/james-maskrey.jpg",
+    "source": "https://royerstudiosproductionservices.com/hnei/administrative-team/energy-efficiency-and-transportation/",
+    "source_label": "Hawaii Natural Energy Institute video profile",
+    "website": "https://royerstudiosproductionservices.com/hnei/administrative-team/energy-efficiency-and-transportation/"
+  },
+  "jinwen-wang": {
+    "name": "Jinwen Wang",
+    "image": "media/collaborators/jinwen-wang.jpg",
+    "source": "https://j1nwenwang.github.io/homepage/",
+    "source_label": "Jinwen Wang personal academic website",
+    "website": "https://j1nwenwang.github.io/homepage/"
+  },
+  "jordan-melcher": {
+    "name": "Jordan Melcher",
+    "image": "media/collaborators/jordan-melcher.jpg",
+    "source": "https://academiclaborunited.org/2020-ec",
+    "source_label": "Public UH graduate student profile",
+    "website": "https://academiclaborunited.org/2020-ec"
+  },
+  "khaldoon-ishmael": {
+    "name": "Khaldoon Ishmael",
+    "image": "media/collaborators/khaldoon-ishmael.jpg",
+    "source": "https://navalstem.us/smart-scholar-mentor/",
+    "source_label": "Naval STEM",
+    "website": "https://navalstem.us/smart-scholar-mentor/"
+  },
+  "kui-ren": {
+    "name": "Kui Ren",
+    "image": "media/collaborators/kui-ren.jpg",
+    "source": "https://person.zju.edu.cn/en/kuiren/",
+    "source_label": "Zhejiang University",
+    "website": "https://person.zju.edu.cn/en/kuiren/"
+  },
+  "kun-sun": {
+    "name": "Kun Sun",
+    "image": "media/collaborators/kun-sun.jpg",
+    "source": "https://csis.gmu.edu/ksun/",
+    "source_label": "George Mason University",
+    "website": "https://csis.gmu.edu/ksun/"
+  },
+  "kyle-caires": {
+    "name": "Kyle Caires",
+    "image": "media/collaborators/kyle-caires.jpg",
+    "source": "https://cms.ctahr.hawaii.edu/ce/NewsEvents/PgrID/58818/PageID/20/ArtMID/58601/ArticleID/1130",
+    "source_label": "University of Hawaii CTAHR",
+    "website": "https://cms.ctahr.hawaii.edu/ce/NewsEvents/PgrID/58818/PageID/20/ArtMID/58601/ArticleID/1130",
+    "anchor": "Right"
+  },
+  "lana-c.-lubecke": {
+    "name": "Lana C. Lubecke",
+    "image": "media/collaborators/lana-c.-lubecke.jpg",
+    "source": "https://gocaltech.com/sports/womens-water-polo/roster/lana-lubecke/6102",
+    "source_label": "Caltech Athletics",
+    "website": "https://gocaltech.com/sports/womens-water-polo/roster/lana-lubecke/6102"
+  },
+  "liuwan-zhu": {
+    "name": "Liuwan Zhu",
+    "image": "media/collaborators/liuwan-zhu.jpg",
+    "source": "https://liuwan95.github.io/",
+    "source_label": "Liuwan Zhu personal academic website",
+    "website": "https://liuwan95.github.io/"
+  },
+  "marla-fergerstrom": {
+    "name": "Marla Fergerstrom",
+    "image": "media/collaborators/marla-fergerstrom.jpg",
+    "source": "https://manoa.hawaii.edu/president/awards/2014-recipients/",
+    "source_label": "University of Hawaiʻi at Mānoa",
+    "website": "https://manoa.hawaii.edu/president/awards/2014-recipients/"
+  },
+  "matthew-s.-siderhurst": {
+    "name": "Matthew S. Siderhurst",
+    "image": "media/collaborators/matthew-s.-siderhurst.jpg",
+    "source": "https://www.ars.usda.gov/pacific-west-area/hilo-hi/daniel-k-inouye-us-pacific-basin-agricultural-research-center/tropical-crop-and-commodity-protection-research/people/matthew-siderhurst/",
+    "source_label": "USDA Agricultural Research Service",
+    "website": "https://www.ars.usda.gov/pacific-west-area/hilo-hi/daniel-k-inouye-us-pacific-basin-agricultural-research-center/tropical-crop-and-commodity-protection-research/people/matthew-siderhurst/"
+  },
+  "matthias-hollick": {
+    "name": "Matthias Hollick",
+    "image": "media/collaborators/matthias-hollick.jpg",
+    "source": "https://www.seemoo.tu-darmstadt.de/team/mhollick/",
+    "source_label": "TU Darmstadt SEEMOO",
+    "website": "https://www.seemoo.tu-darmstadt.de/team/mhollick/"
+  },
+  "ming-li": {
+    "name": "Ming Li",
+    "image": "media/collaborators/ming-li.jpg",
+    "source": "https://ecse.engineering.arizona.edu/faculty-staff/faculty/ming-li",
+    "source_label": "University of Arizona",
+    "website": "https://ecse.engineering.arizona.edu/faculty-staff/faculty/ming-li"
+  },
+  "michael-melzer": {
+    "name": "Michael Melzer",
+    "image": "media/collaborators/michael-melzer.jpg",
+    "source": "https://agrosecurityhawaii.com/melzer",
+    "source_label": "Agrosecurity Hawaii",
+    "website": "https://agrosecurityhawaii.com/melzer"
+  },
+  "narayana-santhanam": {
+    "name": "Narayana Santhanam",
+    "image": "media/collaborators/narayana-santhanam.jpg",
+    "source": "https://simons.berkeley.edu/people/narayana-santhanam",
+    "source_label": "Simons Institute, UC Berkeley",
+    "website": "https://simons.berkeley.edu/people/narayana-santhanam"
+  },
+  "ning-zhang": {
+    "name": "Ning Zhang",
+    "image": "media/collaborators/ning-zhang.jpg",
+    "source": "https://cybersecurity.seas.wustl.edu/ning/index.html",
+    "source_label": "Washington University in St. Louis",
+    "website": "https://cybersecurity.seas.wustl.edu/ning/index.html"
+  },
+  "qi-li": {
+    "name": "Qi Li",
+    "image": "media/collaborators/qi-li.jpg",
+    "source": "https://netsec.ccert.edu.cn/people/qli/",
+    "source_label": "Tsinghua University NISL",
+    "website": "https://netsec.ccert.edu.cn/people/qli/"
+  },
+  "nei-kato": {
+    "name": "Nei Kato",
+    "image": "media/collaborators/nei-kato.jpg",
+    "source": "https://www.comsoc.org/about/board-governors/2026/nei-kato",
+    "source_label": "IEEE Communications Society",
+    "website": "https://www.comsoc.org/about/board-governors/2026/nei-kato"
+  },
+  "qiben-yan": {
+    "name": "Qiben Yan",
+    "image": "media/collaborators/qiben-yan.jpg",
+    "source": "https://engineering.msu.edu/directory/faculty/qyan",
+    "source_label": "Michigan State University",
+    "website": "https://engineering.msu.edu/directory/faculty/qyan"
+  },
+  "qingyang-wang": {
+    "name": "Qingyang Wang",
+    "image": "media/collaborators/qingyang-wang.jpg",
+    "source": "https://www.csc.lsu.edu/~qywang/",
+    "source_label": "Louisiana State University",
+    "website": "https://www.csc.lsu.edu/~qywang/"
+  },
+  "reza-ghorbani": {
+    "name": "Reza Ghorbani",
+    "image": "media/collaborators/reza-ghorbani.jpg",
+    "source": "https://me.hawaii.edu/people/ghorbani/",
+    "source_label": "University of Hawaiʻi at Mānoa",
+    "website": "https://me.hawaii.edu/people/ghorbani/"
+  },
+  "rui-ning": {
+    "name": "Rui Ning",
+    "image": "media/collaborators/rui-ning.jpg",
+    "source": "https://www.lions.odu.edu/~rning/",
+    "source_label": "Old Dominion University",
+    "website": "https://www.lions.odu.edu/~rning/"
+  },
+  "saurabh-parkar": {
+    "name": "Saurabh Parkar",
+    "image": "media/collaborators/saurabh-parkar.jpg",
+    "source": "https://srparkar.github.io/",
+    "source_label": "Personal academic website",
+    "website": "https://srparkar.github.io/"
+  },
+  "shekh-md-mahmudul-islam": {
+    "name": "Shekh Md Mahmudul Islam",
+    "image": "media/collaborators/shekh-md-mahmudul-islam.jpg",
+    "source": "https://www.du.ac.bd/body/faculty_details/EEE/1431",
+    "source_label": "University of Dhaka",
+    "website": "https://www.du.ac.bd/body/faculty_details/EEE/1431"
+  },
+  "shiwen-mao": {
+    "name": "Shiwen Mao",
+    "image": "media/collaborators/shiwen-mao.jpg",
+    "source": "https://eng.auburn.edu/directory/szm0001.html",
+    "source_label": "Auburn University",
+    "website": "https://eng.auburn.edu/directory/szm0001.html"
+  },
+  "shucheng-yu": {
+    "name": "Shucheng Yu",
+    "image": "media/collaborators/shucheng-yu.jpg",
+    "source": "https://www.yu.edu/katz/faculty/shucheng.yu",
+    "source_label": "Yeshiva University",
+    "website": "https://www.yu.edu/katz/faculty/shucheng.yu"
+  },
+  "shuqiong-wu": {
+    "name": "Shuqiong Wu",
+    "image": "media/collaborators/shuqiong-wu.jpg",
+    "source": "https://www.nakamura.bpe.es.osaka-u.ac.jp/en/members/index.html",
+    "source_label": "University of Osaka",
+    "website": "https://www.nakamura.bpe.es.osaka-u.ac.jp/en/members/index.html"
+  },
+  "ruofeng-liu": {
+    "name": "Ruofeng Liu",
+    "image": "media/collaborators/ruofeng-liu.jpg",
+    "source": "https://liux4189.github.io/",
+    "source_label": "Personal academic website",
+    "website": "https://liux4189.github.io/"
+  },
+  "richard-ordonez": {
+    "name": "Richard Ordonez",
+    "image": "media/collaborators/richard-ordonez.jpg",
+    "source": "https://www.dvidshub.net/image/7014706/four-niwc-pacific-smart-scholars-receive-scholar-and-mentor-year-awards",
+    "source_label": "NIWC Pacific via DVIDS",
+    "website": "https://www.dvidshub.net/image/7014706/four-niwc-pacific-smart-scholars-receive-scholar-and-mentor-year-awards",
+    "crop": [
+      "260x550 TopRight",
+      "260x280 Bottom"
+    ]
+  },
+  "saige-dacuycuy": {
+    "name": "Saige Dacuycuy",
+    "image": "media/collaborators/saige-dacuycuy.jpg",
+    "source": "https://sites.google.com/a/hawaii.edu/uh-mnm-lab/members",
+    "source_label": "UH Micro and Nanofabrication Laboratory",
+    "website": "https://sites.google.com/a/hawaii.edu/uh-mnm-lab/members"
+  },
+  "sonam-kharade": {
+    "name": "Sonam Kharade",
+    "image": "media/collaborators/sonam-kharade.jpg",
+    "source": "https://pooyanjamshidi.github.io/AISys/",
+    "source_label": "University of South Carolina AISys Lab",
+    "website": "https://pooyanjamshidi.github.io/AISys/",
+    "crop": [
+      "550x500 TopRight",
+      "470x470 TopLeft"
+    ]
+  },
+  "tyler-ray": {
+    "name": "Tyler Ray",
+    "image": "media/collaborators/tyler-ray.jpg",
+    "source": "https://me.hawaii.edu/people/ray/",
+    "source_label": "UH Mānoa Mechanical Engineering",
+    "website": "https://me.hawaii.edu/people/ray/",
+    "organization": "University of Hawaiʻi at Mānoa"
+  },
+  "victor-lubecke": {
+    "name": "Victor M. Lubecke",
+    "image": "media/collaborators/victor-lubecke.jpg",
+    "source": "https://ece.hawaii.edu/faculty/profile?usr=20",
+    "source_label": "UH Mānoa ECE",
+    "website": "https://ece.hawaii.edu/faculty/profile?usr=20",
+    "organization": "University of Hawaiʻi at Mānoa"
+  },
+  "wenhai-sun": {
+    "name": "Wenhai Sun",
+    "image": "media/collaborators/wenhai-sun.jpg",
+    "source": "https://whsun.org/",
+    "source_label": "Wenhai Sun’s research website",
+    "website": "https://whsun.org/",
+    "organization": "Purdue University"
+  },
+  "wenjing-lou": {
+    "name": "Wenjing Lou",
+    "image": "media/collaborators/wenjing-lou.jpg",
+    "source": "https://cs.vt.edu/people/faculty/wenjing-lou.html",
+    "source_label": "Virginia Tech Computer Science",
+    "website": "https://cs.vt.edu/people/faculty/wenjing-lou.html",
+    "organization": "Virginia Tech",
+    "photo_credit": "Craig Newcomb for Virginia Tech"
+  },
+  "xuyu-wang": {
+    "name": "Xuyu Wang",
+    "image": "media/collaborators/xuyu-wang.jpg",
+    "source": "https://users.cs.fiu.edu/~xuywang/",
+    "source_label": "Xuyu Wang’s faculty website",
+    "website": "https://users.cs.fiu.edu/~xuywang/",
+    "organization": "Florida International University"
+  },
+  "yili-ren": {
+    "name": "Yili Ren",
+    "image": "media/collaborators/yili-ren.jpg",
+    "source": "https://yiliren.github.io/",
+    "source_label": "Yili Ren’s research website",
+    "website": "https://yiliren.github.io/",
+    "organization": "University of South Florida"
+  },
+  "yizhu-wen": {
+    "name": "Yizhu Wen",
+    "image": "media/collaborators/yizhu-wen.jpg",
+    "source": "https://yizhu-wen.github.io/",
+    "source_label": "Yizhu Wen’s research website",
+    "website": "https://yizhu-wen.github.io/",
+    "organization": "Indiana University Bloomington"
+  },
+  "y-thomas-hou": {
+    "name": "Y. Thomas Hou",
+    "image": "media/collaborators/y-thomas-hou.jpg",
+    "source": "https://ece.vt.edu/people/profile/hou.html",
+    "source_label": "Virginia Tech ECE",
+    "website": "https://ece.vt.edu/people/profile/hou.html",
+    "organization": "Virginia Tech"
+  },
+  "xiaoxue-zhang": {
+    "name": "Xiaoxue Zhang",
+    "image": "media/collaborators/xiaoxue-zhang.jpg",
+    "source": "https://xzhan330z.github.io/",
+    "source_label": "Xiaoxue Zhang’s research website",
+    "website": "https://xzhan330z.github.io/",
+    "organization": "University of Nevada, Reno"
+  },
+  "xiaohan-zhang": {
+    "name": "Xiaohan Zhang",
+    "image": "media/collaborators/xiaohan-zhang.jpg",
+    "source": "https://www.cs.sjtu.edu.cn/jiaoshiml/zhangxiaohan.html",
+    "source_label": "Shanghai Jiao Tong University",
+    "website": "https://www.cs.sjtu.edu.cn/jiaoshiml/zhangxiaohan.html",
+    "organization": "Shanghai Jiao Tong University"
+  },
+  "xinghua-li": {
+    "name": "Xinghua Li",
+    "image": "media/collaborators/xinghua-li.jpg",
+    "source": "https://faculty.xidian.edu.cn/LXH5/",
+    "source_label": "Xidian University",
+    "website": "https://faculty.xidian.edu.cn/LXH5/",
+    "organization": "Xidian University"
+  },
+  "yuichi-kawamoto": {
+    "name": "Yuichi Kawamoto",
+    "image": "media/collaborators/yuichi-kawamoto.jpg",
+    "source": "https://fw.is.tohoku.ac.jp/en/member/",
+    "source_label": "Kawamoto–Rodrigues Lab, Tohoku University",
+    "website": "https://fw.is.tohoku.ac.jp/en/member/",
+    "organization": "Tohoku University"
+  },
+  "yingfei-dong": {
+    "name": "Yingfei Dong",
+    "image": "media/collaborators/yingfei-dong.jpg",
+    "source": "https://ece.hawaii.edu/faculty/profile?usr=12",
+    "source_label": "UH Mānoa ECE",
+    "website": "https://ece.hawaii.edu/faculty/profile?usr=12",
+    "organization": "University of Hawaiʻi at Mānoa"
+  },
+  "xiaomeng-gao": {
+    "name": "Xiaomeng Gao",
+    "image": "media/collaborators/xiaomeng-gao.jpg",
+    "source": "https://www.researchgate.net/profile/Xiaomeng-Gao",
+    "source_label": "Xiaomeng Gao’s ResearchGate profile",
+    "website": "https://www.researchgate.net/profile/Xiaomeng-Gao"
+  },
+  "ziyu-chen": {
+    "name": "Ziyu Chen",
+    "image": "media/collaborators/ziyu-chen.jpg",
+    "source": "https://hanqingguo.github.io/lab/people/",
+    "source_label": "ASPIRE Lab",
+    "website": "https://hanqingguo.github.io/lab/people/",
+    "organization": "University of Hawaiʻi at Mānoa"
+  },
+  "yanghua-he": {
+    "name": "Yanghua He",
+    "image": "media/collaborators/yanghua-he.jpg",
+    "source": "https://sites.google.com/view/yanghua-he/people",
+    "source_label": "Yanghua He’s lab",
+    "website": "https://sites.google.com/view/yanghua-he/people",
+    "organization": "University of Hawaiʻi at Mānoa"
+  },
+  "yueqiang-cheng": {
+    "name": "Yueqiang Cheng",
+    "image": "media/collaborators/yueqiang-cheng.jpg",
+    "source": "https://sites.google.com/site/strongerwillcheng/",
+    "source_label": "Yueqiang Cheng’s website",
+    "website": "https://sites.google.com/site/strongerwillcheng/"
+  }
+}

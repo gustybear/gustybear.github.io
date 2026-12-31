@@ -1,0 +1,48 @@
+{{- $page := . -}}
+{{- $key := path.Base (strings.TrimSuffix "/" $page.RelPermalink) -}}
+{{- $key =
+  index site.Data.author_aliases $key | default $key
+-}}
+{{- with site.GetPage (printf "/authors/%s"
+  $key)
+-}}
+  {{- $page = . -}}
+{{- end -}}
+{{- $record := index site.Data.author_portraits $key | default
+  dict
+-}}
+{{- $name := $record.name | default $page.Title -}}
+{{- if eq $key "wayne-a.-shiroma" -}}{{- $name = "Wayne A. Shiroma" -}}{{- end -}}
+{{- $avatar := $page.Resources.GetMatch "avatar.*" -}}
+{{- if not $avatar -}}
+  {{- with site.GetPage (printf "/team/%s" $key) -}}
+    {{- $avatar =
+      .Resources.GetMatch "avatar.*"
+    -}}
+  {{- end -}}
+{{- end -}}
+{{- if not $avatar -}}
+  {{- with
+    $record.image
+  -}}
+    {{- $avatar = resources.Get . -}}
+  {{- end -}}
+{{- end -}}
+{{ with $avatar }}
+  {{ range $record.crop }}{{ $avatar = $avatar.Crop . }}{{ end }}
+  {{ with $record.anchor }}
+    {{ $side := math.Min $avatar.Width $avatar.Height | int }}
+    {{ $avatar = $avatar.Crop (printf "%dx%d %s" $side $side .) }}
+  {{ end }}
+{{ end }}
+{{ $words := split $name " " }}
+{{- $initials := substr (index $words 0) 0 1 -}}
+{{- if gt (len $words) 1 -}}
+  {{- $initials =
+    printf "%s%s" $initials (substr (index $words (sub (len $words) 1)) 0 1)
+  -}}
+{{- end -}}
+{{- return
+  (dict "key" $key "page" $page "name" $name "avatar" $avatar "initials" $initials "record" $record
+  "url" $page.RelPermalink)
+-}}

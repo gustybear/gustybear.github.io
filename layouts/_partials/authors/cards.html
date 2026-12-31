@@ -1,0 +1,34 @@
+{{ with .GetTerms "authors" }}
+  <footer class="article-author-section">
+    <h3>Authors</h3>
+    <div class="author-list">
+      {{ range . }}
+        {{ $person := partial "authors/identity.html" . }}
+        <div class="author-card">
+          <a href="{{ $person.url }}" class="author-link">
+            {{ with $person.avatar }}
+              {{ $image := .Fill "160x160 Center webp" }}
+              <img
+                src="{{ $image.RelPermalink }}"
+                alt="{{ $person.name }}"
+                class="author-avatar"
+                width="80"
+                height="80"
+                loading="lazy"
+                decoding="async"
+              />
+            {{ else }}
+              <div class="author-avatar-placeholder" aria-hidden="true">{{ $person.initials }}</div>
+            {{ end }}
+            <div class="author-info">
+              <div class="author-name">{{ $person.name }}</div>
+              {{ with $person.page.Params.role | default $person.record.role }}
+                <div class="author-role">{{ . }}</div>
+              {{ end }}
+            </div>
+          </a>
+        </div>
+      {{ end }}
+    </div>
+  </footer>
+{{ end }}

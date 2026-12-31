@@ -1,0 +1,90 @@
+{{ define "main" }}
+  {{ $people := slice }}
+  {{ $seen := slice }}
+  {{ range .Data.Terms.Alphabetical }}
+    {{ $person := partial "authors/identity.html" .Page }}
+    {{ if not (in $seen $person.key) }}
+      {{ $people = $people | append $person }}
+      {{ $seen = $seen | append $person.key }}
+    {{ end }}
+  {{ end }}
+  <section class="authors-directory" aria-labelledby="authors-heading">
+    <header class="authors-heading">
+      <h1 id="authors-heading">{{ .Title }}</h1>
+      {{ .Content }}
+    </header>
+    <div class="authors-toolbar" hidden>
+      <label for="author-search">Find a collaborator</label>
+      <input
+        id="author-search"
+        type="search"
+        placeholder="Search by name or affiliation"
+        autocomplete="off"
+      />
+      <p id="author-count" role="status" aria-live="polite">{{ len $people }} collaborators</p>
+    </div>
+    <div class="authors-grid">
+      {{ range sort $people "name" }}
+        {{ $person := . }}
+        {{ $profile := .page }}
+        {{ $organization := $profile.Params.organization | default .record.organization }}
+        {{ if not $organization }}
+          {{ with $profile.Params.organizations }}{{ $organization = (index . 0).name }}{{ end }}
+        {{ end }}
+        {{ $related := partialCached "authors/related.html" .key .key }}
+        <a
+          class="collaborator-card"
+          href="{{ .url }}"
+          data-author-search="{{ printf "%s %s" .name ($organization | default "") | lower }}"
+        >
+          {{ with .avatar }}
+            {{ $image := .Fill "160x160 Center webp" }}
+            <img
+              src="{{ $image.RelPermalink }}"
+              width="80"
+              height="80"
+              alt="{{ $person.name }}"
+              loading="lazy"
+              decoding="async"
+            />
+          {{ else }}
+            <span class="author-initials" aria-hidden="true">{{ .initials }}</span>
+          {{ end }}
+          <div>
+            <h2>{{ .name }}</h2>
+            {{ with $organization }}<p class="collaborator-affiliation">{{ . }}</p>{{ end }}
+            <p class="collaborator-count">
+              {{ len $related }}
+              {{ if eq (len $related) 1 }}contribution{{ else }}contributions{{ end }}
+            </p>
+          </div>
+        </a>
+      {{ end }}
+    </div>
+    <p id="author-empty" hidden>No collaborators match your search.</p>
+  </section>
+  <script>
+    (() => {
+      const input = document.getElementById("author-search");
+      const cards = [...document.querySelectorAll("[data-author-search]")];
+      const count = document.getElementById("author-count");
+      const normalize = (value) =>
+        value
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .toLowerCase();
+      document.querySelector(".authors-toolbar").hidden = false;
+      input.addEventListener("input", () => {
+        const query = normalize(input.value.trim());
+        let visible = 0;
+        cards.forEach((card) => {
+          const matches = normalize(card.dataset.authorSearch).includes(query);
+          card.hidden = !matches;
+          if (matches) visible++;
+        });
+        count.textContent = `${visible} ${visible === 1 ? "collaborator" : "collaborators"}`;
+        document.getElementById("author-empty").hidden = visible !== 0;
+      });
+    })();
+  </script>
+{{ end }}
