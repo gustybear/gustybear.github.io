@@ -4,12 +4,15 @@ title: "SwimCoach AI"
 subtext: "Family Project with Aaron Zheng"
 summary: "A family project with Aaron Zheng exploring wearable sensors, vital-sign collection, and AI to improve his swimming technique."
 date: 2026-12-30T00:00:00-10:00
+authors:
+  - aaron-zheng
+  - yao-zheng
 project_type: "Family"
 image:
   filename: featured.jpg
   filename_top: featured.jpg
   focal_point: Center
-  alt: "Concept illustration of swimming with goggle, wrist, and ankle sensors, with a family reviewing swimming signals."
+  alt: "Anime-style concept illustration of a swimmer wearing goggle, wrist, and ankle sensors linked to a futuristic coaching display."
 tags:
   - family-project
   - active project
