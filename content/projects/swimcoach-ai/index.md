@@ -1,12 +1,18 @@
 ---
-draft: true
+draft: false
 title: "SwimCoach AI"
 subtext: "Family Project with Aaron Zheng"
 summary: "A family project with Aaron Zheng exploring wearable sensors, vital-sign collection, and AI to improve his swimming technique."
 date: 2026-12-30T00:00:00-10:00
 project_type: "Family"
+image:
+  filename: featured.jpg
+  filename_top: featured.jpg
+  focal_point: Center
+  alt: "Concept illustration of swimming with goggle, wrist, and ankle sensors, with a family reviewing swimming signals."
 tags:
   - family-project
+  - active project
   - swimming
   - wearable sensors
   - artificial intelligence
@@ -44,6 +50,22 @@ Breathing-related events would be inferred from movement and submersion signals 
 4. **Compare and refine.** Repeat similar swimming sets and review changes in coordination, consistency, and effort.
 
 The first goal is useful feedback after a session. A later direction is to explore simple visual or vibration cues during swimming, once sensing and interpretation are reliable enough.
+
+# Related Publication
+
+The broader SwimCoachAI sensing and coaching concept is described in:
+
+**[SwimCoachAI: A Multimodal Wearable System for Swimming Rhythm Sensing and Coaching]({{< relref "publication/xue-swimcoachai-multimodal-wearable-swimming-2026/index.md" >}})**
+
+Xiaochan Xue, Haofan Cai, Yanjun Pan, Shuqiong Wu, and Yao Zheng. *2026 IEEE Annual Congress on Artificial Intelligence of Things (AIoT).* Accepted; DOI pending publication.
+
+The paper presents the three-point wearable design and initial feasibility studies that inform this family project's planned sensing and feedback.
+
+# Recognition
+
+**Best K–12 Poster Award — Young Researcher Symposium (YRS), IEEE HealthCom 2026**
+
+Aaron H. Zheng received this award for the poster *SwimCoachAI: A Three-Point Wearable Framework for Swimming Rhythm Coordination*. The award certificate is dated **October 21, 2026**, in **New York, New York, USA**.
 
 # Current Status
 
