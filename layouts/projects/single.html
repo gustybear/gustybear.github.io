@@ -1,3 +1,19 @@
 {{ define "main" }}
+  {{ if eq .Params.project_type "Family" }}
+    <style>
+      .article-single-page .article-header .article-subtext {
+        display: inline-block;
+        margin: 0 0 0.5rem;
+        padding: 0.35rem 0.8rem;
+        border: 1px solid currentColor;
+        border-radius: 999px;
+        background: var(--site-bg);
+        color: var(--site-accent);
+        font-size: 0.875rem;
+        font-weight: 700;
+        line-height: 1.4;
+      }
+    </style>
+  {{ end }}
   {{ partial "article.html" . }}
 {{ end }}
