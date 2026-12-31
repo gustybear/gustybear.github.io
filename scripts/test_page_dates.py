@@ -12,6 +12,16 @@ from prepare_page_dates import DatePreparationError, prepare
 
 
 class PageDatesTest(unittest.TestCase):
+    def test_chinese_standalone_date_uses_document_language(self):
+        self.write("static/swim-lab/zh/index.html", self.static_original.replace("<html>", '<html lang="zh-CN">'))
+        self.commit("Chinese page", "2026-12-02T14:00:00Z")
+        prepare(self.root)
+        page = self.read("static/swim-lab/zh/index.html")
+        self.assertIn("最后更新：", page)
+        self.assertIn("2026年12月2日 04:00 HST", page)
+        self.assertIn('datetime="2026-12-02T04:00:00-10:00"', page)
+        self.assertIn("Last updated:", self.read("static/isac2-2027/index.html"))
+
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)

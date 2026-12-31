@@ -10,6 +10,7 @@ import { drawHand, drawFoot } from "./anatomy.js?v=1.5";
 import { drawHead } from "./head.js?v=1.5";
 import { drawAthleteBody } from "./body.js?v=1.5";
 import { createSurfaceRenderer } from "./surface.js?v=1.5";
+import { tr } from "./i18n.js?v=1.6";
 
 const TAU = Math.PI * 2;
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
@@ -53,7 +54,7 @@ function settingsOf(s = {}) {
  */
 export function createPoolRenderer(canvas) {
   const ctx = canvas.getContext("2d", { alpha: false });
-  if (!ctx) throw new Error("This browser does not support a canvas drawing context.");
+  if (!ctx) throw new Error(tr("This browser does not support a canvas drawing context.", "此浏览器不支持 Canvas 绘图。"));
   const surface = createSurfaceRenderer(canvas.ownerDocument);
   let width = 1,
     height = 1,
@@ -299,7 +300,7 @@ export function createPoolRenderer(canvas) {
         ctx.fillStyle = "rgba(192,247,250,.65)";
         ctx.font = "600 10px system-ui, sans-serif";
         ctx.textAlign = "center";
-        ctx.fillText(`${((world % 25) + 25) % 25 || 25} m`, p[0], p[1]);
+        ctx.fillText(`${((world % 25) + 25) % 25 || 25} ${tr("m", "米")}`, p[0], p[1]);
         ctx.restore();
       }
     }

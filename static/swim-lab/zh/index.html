@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#081b28" />
+    <meta
+      name="description"
+      content="在 SwimCoach AI 虚拟泳池中探索自由泳划臂、打腿与换气节奏。这是一个可交互的示意模型。"
+    />
+    <title>自由泳节奏实验室 · SwimCoach AI</title>
+    <link rel="stylesheet" href="../style.css?v=1.6" />
+    <script type="module" src="../app.js?v=1.6"></script>
+  </head>
+  <body>
+    <main id="app">
+      <header class="masthead">
+        <div class="identity">
+          <span class="brand-mark" aria-hidden="true">≈</span>
+          <div>
+            <a class="project-link" href="/zh/projects/swimcoach-ai/" target="_top">SWIMCOACH AI</a
+            ><span class="family-tag">家庭项目</span>
+          </div>
+        </div>
+        <a id="language-switch" class="language-switch" href="/swim-lab/" lang="en" hreflang="en" aria-label="切换为英文">English</a>
+        <div class="header-actions">
+          <button id="share" type="button">复制节奏链接</button
+          ><a id="expand" href="/swim-lab/zh/" target="_blank" rel="noopener">打开完整视图 ↗</a>
+        </div>
+      </header>
+      <section class="intro">
+        <div>
+          <p class="eyebrow">虚拟泳池 / 自由泳</p>
+          <h1>找到适合你的节奏</h1>
+          <p class="intro-copy">
+            调整时序，观察动作，对比模型结果。
+          </p>
+        </div>
+        <span class="model-badge"><span aria-hidden="true"></span>探索性模型 · v1.6</span>
+      </section>
+      <p class="model-note">
+        <strong>用于探索动作与节奏，不代表实际成绩预测。</strong> 结果基于可调但尚未经实测校准的假设。手部路径角度仅改变动画；本模型不估算耗氧需求或疲劳。
+      </p>
+      <noscript
+        >此交互实验室需要启用 JavaScript。模型通过示意性的推进力与阻力假设估算运动，并非基于游泳者的实测成绩。</noscript
+      >
+      <div id="load-error" class="error" role="alert" hidden></div>
+      <div class="lab-grid">
+        <section class="controls panel" aria-labelledby="rhythm-title">
+          <div class="section-heading">
+            <h2 id="rhythm-title">设置游泳节奏</h2>
+            <button id="reset" class="quiet" type="button">重置</button>
+          </div>
+          <fieldset class="coordination-profiles" aria-describedby="profile-description">
+            <legend>交叉配合预设</legend>
+            <div class="profile-buttons">
+              <button
+                id="profile-front"
+                type="button"
+                data-coordination-profile="front"
+                aria-pressed="false"
+              >
+                <span lang="zh">前交叉</span><small>前部配合</small>
+              </button>
+              <button
+                id="profile-middle"
+                type="button"
+                data-coordination-profile="middle"
+                aria-pressed="false"
+              >
+                <span lang="zh">中交叉</span><small>中部配合</small>
+              </button>
+              <button
+                id="profile-rear"
+                type="button"
+                data-coordination-profile="rear"
+                aria-pressed="false"
+              >
+                <span lang="zh">后交叉</span><small>后部配合</small>
+              </button>
+              <button
+                id="profile-mixed"
+                type="button"
+                data-coordination-profile="mixed"
+                aria-pressed="false"
+              >
+                <span lang="zh">混合交叉</span><small>交替配合</small>
+              </button>
+            </div>
+            <div id="mixed-options" hidden>
+              <label for="mixed-variant">混合组合</label>
+              <select id="mixed-variant">
+                <option value="front-middle" selected>前交叉—中交叉</option>
+                <option value="front-rear">前交叉—后交叉</option>
+              </select>
+            </div>
+            <div class="profile-actions">
+              <p id="profile-status" role="status" aria-live="polite">可继续精调时序</p>
+              <button id="profile-mirror" type="button" class="quiet" hidden>
+                互换左右侧
+              </button>
+            </div>
+            <p id="profile-description">
+              可从前交叉、中交叉、后交叉或混合交叉开始。混合交叉可在前／中或前／后之间交替。选择预设后，仍可用下方控件精调。
+            </p>
+          </fieldset>
+          <div class="control">
+            <label for="strokeRate"
+              >划臂频率
+              <output id="strokeRate-value" for="strokeRate"
+                >60 <small>次／分钟</small></output
+              ></label
+            ><input id="strokeRate" type="range" min="30" max="100" step="1" value="60" />
+            <div class="range-labels"><span>30</span><span>100</span></div>
+            <p>单臂划水算一次；左右臂各划一次构成一个完整周期。</p>
+          </div>
+          <fieldset class="control">
+            <legend>打腿节奏 <span>次／完整周期</span></legend>
+            <div class="segments">
+              <label><input type="radio" name="kickBeats" value="2" /><span>二次腿</span></label
+              ><label
+                ><input type="radio" name="kickBeats" value="4" checked /><span>四次腿</span></label
+              ><label><input type="radio" name="kickBeats" value="6" /><span>六次腿</span></label>
+            </div>
+            <p id="kick-pattern-note">
+              每个完整周期向下打腿四次，其中换气侧划臂区间多打两次。
+            </p>
+            <div id="four-beat-options">
+              <label for="fourBeatPattern">四次腿配合</label>
+              <select id="fourBeatPattern">
+                <option value="breathing" selected>跟随换气侧</option>
+                <option value="even">均匀分配 2＋2（用于比较）</option>
+              </select>
+              <p>
+                换气侧划臂区间多打两次，另一侧区间保留一次。时差为零时，两侧的同侧手脚波峰分别对齐。双侧换气时，打腿分配随换气侧切换。
+              </p>
+            </div>
+          </fieldset>
+          <div class="control arm-kick-control">
+            <label for="armKickOffset"
+              ><span>同侧手脚配合 · <span lang="zh">同侧手脚时差</span></span>
+              <output id="armKickOffset-value" for="armKickOffset">0 毫秒</output></label
+            ><input
+              id="armKickOffset"
+              type="range"
+              min="-0.25"
+              max="0.25"
+              step="any"
+              value="0"
+              aria-describedby="arm-kick-help kick-sync-note"
+            />
+            <div class="range-labels">
+              <span id="armKickOffset-min">−500 毫秒</span><span id="armKickOffset-max">+500 毫秒</span>
+            </div>
+            <p id="arm-kick-help">
+              参考点：左臂模型推进力峰值 → 最近的左脚向下打腿峰值。正值让全部打腿延后。右侧最近一次打腿的实际时差可能不同。零时差表示左侧参考波峰对齐，并非人人适用的目标。
+            </p>
+            <div class="kick-sync-values" aria-live="polite">
+              <div>
+                <span>左臂 → 最近一次左脚打腿</span><output id="kick-sync-left">—</output>
+              </div>
+              <div>
+                <span>右臂 → 最近一次右脚打腿</span><output id="kick-sync-right">—</output>
+              </div>
+            </div>
+            <p id="kick-sync-note"></p>
+          </div>
+          <div class="coordination-controls">
+            <div class="control peak-control">
+              <label for="peakGap"
+                >双臂波峰时差 <output id="peakGap-value">50% · 1000 毫秒</output></label
+              >
+              <input
+                id="peakGap"
+                type="range"
+                min="0.15"
+                max="0.85"
+                step="0.001"
+                value="0.5"
+                aria-describedby="peak-help"
+              />
+              <div class="range-labels"><span>15% 较近</span><span>85% 较远</span></div>
+              <p id="peak-help">
+                以左臂推进力峰值为参考，移动右臂波峰调整时差；50% 表示两侧波峰等间隔。前交叉还需要设置入水到拉水的延迟，仅调整波峰间隔并不足够。
+              </p>
+            </div>
+            <div class="control">
+              <label for="pullDuty"
+                >拉水与推水时长 <output id="pullDuty-value" for="pullDuty">45%</output></label
+              ><input id="pullDuty" type="range" min="0.3" max="0.65" step="0.005" value="0.45" />
+              <p>入水／抓水延迟之后，推进阶段占单臂完整周期的比例。</p>
+            </div>
+            <details id="timing-adjustments" class="timing-adjustments" open>
+              <summary>精调左右臂时序</summary>
+              <div class="control">
+                <label for="leftCatchDelay"
+                  >左臂入水 → 拉水 <output id="leftCatchDelay-value">25%</output></label
+                ><input
+                  id="leftCatchDelay"
+                  type="range"
+                  min="0"
+                  max="0.4"
+                  step="0.005"
+                  value="0.25"
+                  aria-describedby="front-timing-hint timing-limit"
+                />
+              </div>
+              <div class="control">
+                <label for="rightCatchDelay"
+                  >右臂入水 → 拉水 <output id="rightCatchDelay-value">25%</output></label
+                ><input
+                  id="rightCatchDelay"
+                  type="range"
+                  min="0"
+                  max="0.4"
+                  step="0.005"
+                  value="0.25"
+                  aria-describedby="front-timing-hint timing-limit"
+                />
+              </div>
+              <p id="front-timing-hint">
+                前交叉：先增加双臂从入水到拉水的延迟。查看“左手入水”和“右手入水”时的姿态，再精调波峰间隔与划水时长。
+              </p>
+              <p id="timing-limit">
+                数值为单臂完整周期的百分比，至少保留 15% 用于空中移臂。
+              </p>
+            </details>
+          </div>
+          <div class="control hand-path-control">
+            <label for="handPathAngle"
+              >手部路径内收角
+              <output id="handPathAngle-value" for="handPathAngle">0°</output></label
+            >
+            <input
+              id="handPathAngle"
+              type="range"
+              min="-15"
+              max="30"
+              step="1"
+              value="0"
+              aria-describedby="hand-angle-help"
+            />
+            <div class="range-labels"><span>−15° 向外</span><span>30° 向内</span></div>
+            <p id="hand-angle-help">
+              0° 表示双手分别伸向各自肩膀正前方。正角度使前伸方向向头部中线内收。此设置仅用于几何观察。
+            </p>
+            <button id="inspect-path" type="button" class="quiet">从俯视角度查看 ↗</button>
+          </div>
+          <div class="control breathing">
+            <label for="breathEvery">换气频率</label
+            ><select id="breathEvery">
+              <option value="2">每划 2 次换气</option>
+              <option value="3" selected>每划 3 次换气</option>
+              <option value="4">每划 4 次换气</option></select
+            ><label class="select-label" for="breathSide">首次换气侧</label
+            ><select id="breathSide">
+              <option value="right">右侧</option>
+              <option value="left">左侧</option>
+            </select>
+            <p id="breathing-note">
+              左右交替换气；四次腿时序随换气侧变化。
+            </p>
+          </div>
+        </section>
+        <div class="pool-column">
+          <section class="pool-panel panel" aria-label="虚拟泳池动画">
+            <div class="pool-toolbar">
+              <span class="pool-label"
+                ><span class="status-dot" aria-hidden="true"></span>虚拟泳道
+                <span id="play-state">播放中</span></span
+              >
+              <div class="view-buttons" aria-label="观察视角">
+                <button type="button" data-view="angle" aria-pressed="true">斜视</button
+                ><button type="button" data-view="side" aria-pressed="false">侧视</button
+                ><button type="button" data-view="top" aria-pressed="false">俯视</button>
+              </div>
+            </div>
+            <div class="focus-toolbar">
+              <label for="focus">观察部位</label>
+              <select id="focus">
+                <option value="body">全身</option>
+                <option value="hands">右手 · 跟随</option>
+                <option value="feet">右脚 · 跟随</option>
+                <option value="face">面部 · 水下</option>
+              </select>
+            </div>
+            <canvas
+              id="pool"
+              role="img"
+              aria-label="通用自由泳模型在虚拟泳道中演示所选的划臂、打腿与换气节奏。"
+            ></canvas>
+            <div class="pool-overlay" id="speed-overlay">
+              <span id="live-speed">— 米／秒</span><small>模型瞬时速度</small>
+            </div>
+            <div class="playback">
+              <button id="play" type="button" aria-pressed="true">暂停</button
+              ><button id="restart" class="quiet" type="button">重新播放</button>
+              <select id="playback-rate" aria-label="动画播放速度">
+                <option value="1">1 倍速</option>
+                <option value="0.5">½ 倍慢放</option>
+                <option value="0.25">¼ 倍慢放</option>
+              </select>
+              <span class="motion-caption">运动员体态 · 关节联动</span>
+            </div>
+          </section>
+          <section class="coordination-panel panel" aria-labelledby="coordination-title">
+            <div class="section-heading">
+              <h2 id="coordination-title">观察双臂衔接</h2>
+              <span id="coordination-name">根据当前动作给出参考</span>
+            </div>
+            <svg
+              id="coordination-chart"
+              viewBox="0 0 700 152"
+              role="img"
+              aria-label="两个完整周期内左右臂的推进力曲线。拖动第一个蓝色波峰，或使用双臂波峰时差滑块调整间隔。"
+            ></svg>
+            <p class="waveform-note">
+              两个完整周期 · 波高已归一化 · 可拖动蓝色波峰
+            </p>
+            <div class="stage-legend">
+              <span class="propulsive">左臂</span
+              ><span class="recovering">右臂 · 拖动蓝色波峰</span
+              ><span class="forward">阴影表示推进重叠</span>
+            </div>
+            <div class="phase-controls">
+              <button type="button" id="left-entry">左手入水</button
+              ><button type="button" id="right-entry">右手入水</button
+              ><label for="motion-phase">周期位置 <output id="motion-phase-value">0%</output></label
+              ><input
+                id="motion-phase"
+                type="range"
+                min="0"
+                max="100"
+                step="0.5"
+                value="0"
+                aria-label="查看一个完整周期中的动作阶段"
+              />
+            </div>
+            <p id="stage-status" class="stage-status">左臂：入水 · 右臂：拉水</p>
+            <div class="coordination-reference">
+              <span>当前动作的配合类型参考</span
+              ><strong id="coordination-class">—</strong>
+              <p id="entry-reference">—</p>
+            </div>
+            <div class="handoff-values">
+              <span>左 → 右 <strong id="handoff-lr">—</strong></span
+              ><span>右 → 左 <strong id="handoff-rl">—</strong></span
+              ><span>平均配合指数 IdC <strong id="idc-value">—</strong></span>
+            </div>
+            <p id="coordination-coverage" class="coordination-coverage"></p>
+            <p class="coordination-explainer">
+              前／中／后交叉按入水瞬间的手臂位置划分；配合指数 IdC 则衡量推进阶段的间断或重叠。参考标签来自当前入水姿态，分类边界为近似值，不能据此判断最适合你的技术。
+            </p>
+          </section>
+          <section class="geometry-panel panel" aria-labelledby="geometry-title">
+            <div>
+              <h2 id="geometry-title">手部路径几何</h2>
+              <p>相对身体测量 · 分别取每只手入水时的位置</p>
+            </div>
+            <div class="geometry-values">
+              <span>双手入水间距 <strong id="entry-spacing">—</strong></span
+              ><span>是否越过中线 <strong id="midline-crossing">—</strong></span>
+            </div>
+            <p class="geometry-note">
+              可用俯视图对比位置。此角度对速度和能量消耗的影响尚未校准，因此仅改变角度时，这些估算值保持不变。
+            </p>
+          </section>
+          <section class="metrics" aria-label="模型表现估算">
+            <div class="metric">
+              <span>平均速度</span><strong id="meanSpeed">—</strong><small>米／秒</small>
+            </div>
+            <div class="metric">
+              <span>25 米等效用时</span><strong id="pace25">—</strong
+              ><small>秒 · 不含出发或转身</small>
+            </div>
+            <div class="metric">
+              <span>速度波动</span><strong id="speedCV">—</strong
+              ><small>变异系数 · 越低越平稳</small>
+            </div>
+            <div class="metric">
+              <span>克服阻力的功率</span><strong id="dragPower">—</strong
+              ><small>瓦 · 力学模型</small>
+            </div>
+          </section>
+          <section class="trace-panel panel" aria-labelledby="trace-title">
+            <div class="section-heading">
+              <h2 id="trace-title">动作背后的节奏</h2>
+              <span id="cycle-info">—</span>
+            </div>
+            <svg
+              id="rhythm-chart"
+              viewBox="0 0 700 190"
+              role="img"
+              aria-label="两个连续划臂周期，分别显示左右臂、左右脚打腿及换气的时序。"
+            ></svg>
+            <div class="trace-footer">
+              <span id="distancePerCycle">— 米／完整周期</span
+              ><span>两个完整周期 · 金线为下一周期起点 · 打腿连续衔接</span>
+            </div>
+            <div
+              id="kick-interval-summary"
+              class="kick-interval-summary"
+              aria-live="polite"
+              aria-atomic="true"
+            >
+              <p id="kick-cycle-count" class="kick-cycle-count">—</p>
+              <p id="kick-between-left-right">—</p>
+              <p id="kick-between-right-left">—</p>
+              <details>
+                <summary>边界打腿与详细顺序</summary>
+                <p id="kick-boundary-summary">—</p>
+                <p>
+                  区间计数不包括恰好落在划臂波峰上的打腿。总数包含起始左臂边界，不包含重复的下一次左臂边界。左／右表示打腿侧；毫秒数以左臂波峰为起点。
+                </p>
+                <p id="kick-alternation-sequence">—</p>
+              </details>
+            </div>
+          </section>
+        </div>
+      </div>
+      <section class="comparison panel" aria-labelledby="compare-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">改变一个参数，比较结果</p>
+            <h2 id="compare-title">你的对比实验</h2>
+          </div>
+          <div class="compare-actions">
+            <button id="save" class="primary" type="button">保存当前节奏</button
+            ><button id="download" type="button">导出 CSV</button>
+          </div>
+        </div>
+        <p class="section-copy">
+          参考组使用默认节奏。最多保存四组方案，对比时序与模型假设。结果仅保留在当前标签页。
+        </p>
+        <div class="table-scroll">
+          <table>
+            <caption class="sr-only">
+              模型游泳节奏与结果对比
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">节奏</th>
+                <th scope="col">配合类型</th>
+                <th scope="col">左→右／右→左</th>
+                <th scope="col">划臂／分钟</th>
+                <th scope="col">打腿</th>
+                <th scope="col">换气</th>
+                <th scope="col">内收角</th>
+                <th scope="col">双手入水间距</th>
+                <th scope="col">速度</th>
+                <th scope="col">25 米</th>
+                <th scope="col">波动</th>
+                <th scope="col">克服阻力的功率</th>
+                <th scope="col"><span class="sr-only">操作</span></th>
+              </tr>
+            </thead>
+            <tbody id="comparisons"></tbody>
+          </table>
+        </div>
+        <p class="comparison-note" id="comparison-note"></p>
+      </section>
+      <details class="assumptions panel" id="assumptions">
+        <summary>
+          <span>了解模型</span
+          ><span class="summary-hint">假设、参数与资料来源</span>
+        </summary>
+        <div class="details-body">
+          <p>
+            前进运动采用以下模型： <code>m · dv/dt = 划臂推进力 + 打腿推进力 − k · v²</code>。每次划臂或打腿施加一个平滑的力脉冲，冲量固定。这些系数仅为示意输入，并非 Aaron 或其他游泳者的实测值。
+          </p>
+          <div class="assumption-controls">
+            <div>
+              <label for="mass">等效质量 <output id="mass-value">60 千克</output></label
+              ><input id="mass" type="range" min="35" max="100" step="1" value="60" /><small
+                >游泳者质量与假设的附加水体质量之和。</small
+              >
+            </div>
+            <div>
+              <label for="drag"
+                >阻力系数 k <output id="drag-value">30 N/(m/s)²</output></label
+              ><input id="drag" type="range" min="15" max="70" step="1" value="30" /><small
+                >整个周期内采用恒定的等效阻力系数。</small
+              >
+            </div>
+            <div>
+              <label for="armImpulse"
+                >每次划臂冲量 <output id="armImpulse-value">60 N·s</output></label
+              ><input id="armImpulse" type="range" min="30" max="100" step="1" value="60" /><small
+                >改变划臂频率时，每次划臂的冲量保持不变。</small
+              >
+            </div>
+            <div>
+              <label for="kickImpulse"
+                >每次打腿冲量 <output id="kickImpulse-value">4 N·s</output></label
+              ><input id="kickImpulse" type="range" min="0" max="12" step="0.5" value="4" /><small
+                >改变打腿频率会改变总输入。</small
+              >
+            </div>
+          </div>
+          <p>
+            手部路径角度让每只手的前伸路径绕同侧肩膀，在躯干水平面内转动。角度的影响在手到达髋部、结束划水时逐渐消退；它不代表肘部弯曲角度或手掌入水倾角。入水间距保留正负号，负值表示两条入水路径已交叉。中线指标还会检查前方的水下路径。这是几何探索，不能据此推荐内收角度。
+          </p>
+          <div class="model-explanation">
+            <div>
+              <h3>如何理解结果</h3>
+              <ul>
+                <li>
+                  <strong>速度波动</strong> 等于速度标准差除以平均速度，描述的是平稳程度，而非效率。
+                </li>
+                <li>
+                  <strong>克服阻力的功率</strong> 取下式的平均值： <code>k · v³</code>。它表示模型中克服阻力所耗散的功率，不代表代谢强度、热量消耗或肌肉总功率。
+                </li>
+                <li>
+                  <strong>25 米等效用时</strong> 等于 25 米除以平均巡航速度，不包含蹬壁、转身或疲劳的影响。
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h3>模型尚未涵盖的因素</h3>
+              <p>
+                换气会影响姿态，并在四次腿模式下决定额外打腿所在的区间。本模型未模拟耗氧、疲劳、升力、身体姿态反馈、关节力学或流体运动。增加打腿会增加假设推进力，但这不能说明哪种节奏最适合真实游泳者。
+              </p>
+              <p>
+                个性化评估需要同步的动作传感器、视频，以及不含出发和转身的稳定游进计时试验，再用独立训练场次进行验证。仅凭生命体征信号无法确定代谢效率。
+              </p>
+            </div>
+          </div>
+          <h3>双臂配合时序</h3>
+          <p>
+            时序以左臂推进力峰值为参考。波峰间隔和两侧共用的拉水／推水时长控制两条力曲线；左右独立的入水／抓水延迟决定每只手在推进前何时入水，其余时间用于空中移臂。调整时序仅改变同一假设冲量的发生时间，不增加每次划臂的总冲量。四种预设提供可编辑的起始时序：前交叉、中交叉、后交叉和混合交叉。混合交叉可按前／中或前／后交替，任一侧均可先行。这些是教学示例，并非根据某位运动员拟合的时序；参考标签仍由实际生成的动作计算。手动探索前交叉时，需要同时调整入水到拉水的延迟、波峰间隔和划水时长，再检查两侧入水姿态。
+          </p>
+          <p>
+            前、中、后交叉是按入水时手部位置划分的基础教学类别，与基于推进时段的配合指数 IdC 不同。衔接值为正表示推进重叠，为负表示推进间断。平均 IdC 是两个带正负号的衔接时段所占完整周期百分比的平均值。由于平均值可能掩盖左右不对称，两个时段仍分别显示。这些事件来自模型，并非游泳者实测。前／中／后交叉参考使用每次入水时另一侧手臂从肩到指尖在矢状面内的角度，以约 60° 和 120° 为分类边界；入水时另一臂仍在移臂，以及双手近乎同时入水的情况，会单独标识。混合交叉区分前—中与前—后交替，其他不同的组合标为非对称配合。
+          </p>
+          <h3>手脚时序与跨周期衔接</h3>
+          <p>
+            跟随换气侧的四次腿时序参考了以下资料中的非对称 3＋1 教学示例：
+            <a
+              href="https://www.usms.org/fitness-and-training/articles-and-videos/articles/kick-timing-101"
+              target="_blank"
+              rel="noopener"
+              >美国成人游泳协会（USMS）《打腿时序入门》</a
+            >
+            与
+            <a
+              href="https://effortlessswimming.com/which-freestyle-kick-is-best-with-brenton-ford/"
+              target="_blank"
+              rel="noopener"
+              >Effortless Swimming 打腿时序课程</a
+            >。具体的动作间隔与换气侧分配属于可调整的模型设置。
+          </p>
+          <p>
+            左右交替的打腿节奏连续跨过每个周期边界；每个左右臂完整周期共向下打腿 2、4 或 6 次。时差参数使整套打腿节奏相对左臂模型推进力峰值平移。正毫秒数表示左脚向下打腿峰值晚于左臂波峰；右侧读数则报告实际最近一次同侧打腿的时差。脚部动画与时序曲线使用同一时钟。
+          </p>
+          <p>
+            两臂波峰等间隔时，二次腿与六次腿可使两侧同侧手脚波峰分别对齐。默认四次腿跟随换气侧：零时差下，每个划臂波峰均与一次同侧打腿对齐，并在换气侧区间增加两次交替打腿。换气侧分配在一个完整划臂周期内保持不变，双侧换气时随之切换。还可选择均匀 2＋2 模式进行比较；在两臂波峰对称时，这种模式无法同时使两侧同侧手脚峰值对齐。教学口令通常以抓水或对侧手入水为参考，与本模型的力峰值参考不同。这些节奏为示意模式，不是个体化训练处方。
+          </p>
+          <ul class="sources">
+            <li>
+              <a
+                href="https://www.youtube.com/watch?v=IjfJpg4g1ig"
+                target="_blank"
+                rel="noopener"
+                lang="zh"
+                >梦觉教游泳《20.各种交叉模式》</a
+              >
+              ——前、中、后及混合交叉的教学示例。
+            </li>
+            <li>
+              <a
+                href="https://sport.nuaa.edu.cn/2007/0704/c3676a60245/page.htm"
+                target="_blank"
+                rel="noopener"
+                >南京航空航天大学体育教学资料</a
+              >
+              ——对侧手入水时的前、中、后交叉配合。
+            </li>
+            <li>
+              <a
+                href="https://theraceclub.com/aqua_note/3-styles-of-freestyle-hybrid-technique/"
+                target="_blank"
+                rel="noopener"
+                >Gary Hall Sr., The Race Club</a
+              >
+              ——非对称混合自由泳。
+            </li>
+            <li>
+              <a
+                href="https://theraceclub.com/aqua_note/freestyle-technique-why-the-hybrid-freestyle-works-for-middle-distance-swims/"
+                target="_blank"
+                rel="noopener"
+                >The Race Club——中距离游泳的混合自由泳技术</a
+              >
+              ——关于非对称划臂时序的教学讨论。
+            </li>
+            <li>
+              <a
+                href="https://www.jssm.org/volume08/iss2/cap/jssm-08-203.pdf"
+                target="_blank"
+                rel="noopener"
+                >Schnitzler et al. (2009)</a
+              >
+              ——划臂阶段与配合指数。
+            </li>
+          </ul>
+          <h3>动作参考资料</h3>
+          <p>
+            关节联动的游泳模型参考了定性的技术要点，并未使用这些运动员的动作捕捉或实测数据。形象为通用游泳者模型，不是任何运动员的肖像。
+          </p>
+          <ul class="sources">
+            <li>
+              <a
+                href="https://www.usms.org/fitness-and-training/guides/freestyle/kick"
+                target="_blank"
+                rel="noopener"
+                >USMS——自由泳打腿指南</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://effortlessswimming.com/the-5-core-principles-of-fast-freestyle-5-find-your-rhythm-and-timing/"
+                target="_blank"
+                rel="noopener"
+                >Effortless Swimming——找到你的节奏与时序</a
+              >
+            </li>
+            <li>
+              <a href="https://www.youtube.com/watch?v=_KxaReYoBBw" target="_blank" rel="noopener"
+                >潘展乐——Propulsion Swimming 技术分析</a
+              >
+              （打腿 5:27；拉水 6:59）。
+            </li>
+            <li>
+              <a href="https://www.youtube.com/watch?v=3oZo0I4oLfU" target="_blank" rel="noopener"
+                >大卫·波波维奇——Fares Ksebati 技术分析</a
+              >
+              （入水 0:57；移臂 4:20）。
+            </li>
+            <li>
+              MySwimPro：
+              <a
+                href="https://blog.myswimpro.com/2021/03/17/how-to-improve-your-freestyle-pull-catch/"
+                target="_blank"
+                rel="noopener"
+                >拉水与抓水</a
+              >;
+              <a
+                href="https://blog.myswimpro.com/2023/02/21/how-to-improve-your-freestyle-kick/"
+                target="_blank"
+                rel="noopener"
+                >以髋部带动的交替打腿</a
+              >.
+            </li>
+          </ul>
+          <p class="numerics" id="numerics"></p>
+          <h3>科学研究背景</h3>
+          <p>
+            以下研究用于理解模型结构及其局限，研究结果并未作为拟合系数使用。
+          </p>
+          <ul class="sources">
+            <li>
+              <a href="https://doi.org/10.1016/j.humov.2014.06.010" target="_blank" rel="noopener"
+                >Gatta et al. (2015)</a
+              >
+              ——游泳中的迎水面积与阻力。
+            </li>
+            <li>
+              <a href="https://doi.org/10.1123/ijspp.2016-0322" target="_blank" rel="noopener"
+                >Morris et al. (2017)</a
+              >
+              ——划臂、打腿及全身游泳的速度与代谢消耗。
+            </li>
+            <li>
+              <a href="https://doi.org/10.1016/j.humov.2005.05.003" target="_blank" rel="noopener"
+                >Seifert et al. (2005)</a
+              >
+              ——换气与双臂配合。
+            </li>
+            <li>
+              <a href="https://pubmed.ncbi.nlm.nih.gov/2381310/" target="_blank" rel="noopener"
+                >Toussaint et al. (1990)</a
+              >
+              ——机械效率及其测量。
+            </li>
+          </ul>
+          <p>
+            关节动画是通用动作示意，参考了
+            <a
+              href="https://www.usms.org/fitness-and-training/articles-and-videos/articles/five-ways-to-improve-your-freestyle"
+              target="_blank"
+              rel="noopener"
+              >USMS 自由泳技术指南</a
+            >
+            与
+            <a
+              href="https://www.usms.org/fitness-and-training/guides/freestyle/kick"
+              target="_blank"
+              rel="noopener"
+              >交替打腿指南</a
+            >。不同游泳者的自然移臂方式可能不同。可使用慢放检查动作；播放速度不会改变表现估算。模型具有塑形的肩背、连贯的肌肉轮廓、精细的手脚和柔和光照。此通用模型并非人体扫描结果或个性化数字孪生。
+          </p>
+        </div>
+      </details>
+      <footer>
+        <span>SwimCoach AI · 与 Aaron Zheng 共同开展的家庭项目</span
+        ><span>在浏览器中运行 · 无需上传数据</span>
+      </footer>
+      <p id="status" class="sr-only" role="status" aria-live="polite"></p>
+      <div id="toast" role="status" hidden></div>
+    </main>
+  </body>
+</html>

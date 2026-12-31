@@ -10,13 +10,14 @@
  */
 import { normalizeSettings, coordinationMetrics } from "./model.js?v=1.5";
 import { swimmerPose } from "./pose.js?v=1.5";
+import { tr, language } from "./i18n.js?v=1.6";
 
 const DEG = 180 / Math.PI;
 const POSITION_REGIONS = new Set(["front", "middle", "rear"]);
 const LABELS = Object.freeze({
-  front: "前交叉 / Front coordination",
-  middle: "中交叉 / Middle coordination",
-  rear: "后交叉 / Rear coordination",
+  front: ["前交叉 / Front coordination", "前交叉"],
+  middle: ["中交叉 / Middle coordination", "中交叉"],
+  rear: ["后交叉 / Rear coordination", "后交叉"],
 });
 
 function oppositeArmAtEntry(time, enteringSide, settings) {
@@ -51,7 +52,7 @@ function oppositeArmAtEntry(time, enteringSide, settings) {
  * A recovery/above-plane vector may have a negative angle; its region, not
  * that angle, determines whether a front/middle/rear reference is applicable.
  */
-export function classifyCoordination(input = {}) {
+export function classifyCoordination(input = {}, locale = language()) {
   const settings = normalizeSettings(input);
   const offset = coordinationMetrics(settings).rightEntryOffset;
   const period = 120 / settings.strokeRate;
@@ -62,13 +63,13 @@ export function classifyCoordination(input = {}) {
   if (offset < 0.03 || offset > 0.97)
     return {
       key: "synchronized",
-      label: "同步入水 / Synchronized",
+      label: tr("同步入水 / Synchronized", "同步入水", locale),
       ...observations,
     };
 
   if (POSITION_REGIONS.has(leftEntry.region) && POSITION_REGIONS.has(rightEntry.region)) {
     if (leftEntry.region === rightEntry.region)
-      return { key: leftEntry.region, label: LABELS[leftEntry.region], ...observations };
+      return { key: leftEntry.region, label: tr(...LABELS[leftEntry.region], locale), ...observations };
     // Name the actual pairing, so front-middle and front-rear teaching
     // examples cannot silently substitute for one another.
     const regions = new Set([leftEntry.region, rightEntry.region]);
@@ -77,17 +78,17 @@ export function classifyCoordination(input = {}) {
     return {
       key: frontMiddle ? "mixed" : frontRear ? "mixedRear" : "asymmetric",
       label: frontMiddle
-        ? "混合交叉（前—中） / Front–middle"
+        ? tr("混合交叉（前—中） / Front–middle", "混合交叉（前—中）", locale)
         : frontRear
-          ? "混合交叉（前—后） / Front–rear"
-          : "不对称配合 / Asymmetric",
+          ? tr("混合交叉（前—后） / Front–rear", "混合交叉（前—后）", locale)
+          : tr("不对称配合 / Asymmetric", "不对称配合", locale),
       ...observations,
     };
   }
 
   return {
     key: "other",
-    label: "其他配合 / Other",
+    label: tr("其他配合 / Other", "其他配合", locale),
     ...observations,
   };
 }

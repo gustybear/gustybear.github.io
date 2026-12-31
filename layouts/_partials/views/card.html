@@ -8,6 +8,11 @@
   {{ else if in $tags "current semester" }}
     {{ $card_status = "Current semester" }}
   {{ end }}
+{{ else if and (eq $item.Section "projects") (or (eq $item.Params.project_type "Family") (in $tags "family-project")) }}
+  {{ $card_status = "Family Project" }}
+  {{ if eq $item.Params.swimcoach_language "zh" }}
+    {{ $card_status = "家庭项目" }}
+  {{ end }}
 {{ else if and (eq $item.Section "event") (in $tags "proposed workshop") }}
   {{ $card_status = "Proposed workshop" }}
 {{ end }}

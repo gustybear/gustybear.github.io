@@ -1,3 +1,4 @@
+import { tr, language, languageURL } from "./i18n.js?v=1.6";
 import {
   DEFAULTS,
   MODEL_VERSION,
@@ -8,10 +9,10 @@ import {
   kickOffsetBounds,
   kickCoordinationMetrics,
 } from "./model.js?v=1.5";
-import { createPoolRenderer } from "./renderer.js?v=1.5";
+import { createPoolRenderer } from "./renderer.js?v=1.6";
 import { handPathMetrics } from "./pose.js?v=1.5";
-import { classifyCoordination } from "./coordination-view.js?v=1.5";
-import { renderKickSummary } from "./kick-timing-view.js?v=1.5";
+import { classifyCoordination } from "./coordination-view.js?v=1.6";
+import { renderKickSummary } from "./kick-timing-view.js?v=1.6";
 import { PROFILES, applyProfile, matchingProfile, mirrorTiming } from "./profiles.js?v=1.5";
 
 const $ = (id) => document.getElementById(id);
@@ -48,24 +49,24 @@ let toastTimer;
 let lastProfile = null;
 
 const profileNames = {
-  front: "前交叉 / Front",
-  middle: "中交叉 / Middle",
-  rear: "后交叉 / Rear",
-  mixed: "混合交叉（前—中） / Front–middle",
-  mixedMirror: "混合交叉（前—中） / Front–middle · mirrored",
-  mixedRear: "混合交叉（前—后） / Front–rear",
-  mixedRearMirror: "混合交叉（前—后） / Front–rear · mirrored",
+  front: tr("前交叉 / Front", "前交叉"),
+  middle: tr("中交叉 / Middle", "中交叉"),
+  rear: tr("后交叉 / Rear", "后交叉"),
+  mixed: tr("混合交叉（前—中） / Front–middle", "混合交叉（前—中）"),
+  mixedMirror: tr("混合交叉（前—中） / Front–middle · mirrored", "混合交叉（前—中）· 左右对调"),
+  mixedRear: tr("混合交叉（前—后） / Front–rear", "混合交叉（前—后）"),
+  mixedRearMirror: tr("混合交叉（前—后） / Front–rear · mirrored", "混合交叉（前—后）· 左右对调"),
 };
 const profileDescriptions = {
   front:
-    "Both entry snapshots show the other hand forward in early pull. Longer forward extension creates the waiting rhythm.",
+    tr("Both entry snapshots show the other hand forward in early pull. Longer forward extension creates the waiting rhythm.", "左右手分别入水时，另一只手都位于身体前方、处于划水初段。较长的前伸停留形成等待节奏。"),
   middle:
-    "Both entry snapshots show the other hand beneath the shoulder, midway through the underwater pull.",
-  rear: "Both entry snapshots show the other hand farther aft, still pushing underwater before recovery.",
+    tr("Both entry snapshots show the other hand beneath the shoulder, midway through the underwater pull.", "左右手分别入水时，另一只手都在肩部下方，处于水下划水中段。"),
+  rear: tr("Both entry snapshots show the other hand farther aft, still pushing underwater before recovery.", "左右手分别入水时，另一只手都位于身体后方，仍在水下推水、尚未开始移臂。"),
   mixed:
-    "Alternates a forward hand at one entry and a hand under the shoulder at the other. Swap sides to reverse the pattern.",
+    tr("Alternates a forward hand at one entry and a hand under the shoulder at the other. Swap sides to reverse the pattern.", "一侧入水时另一只手在身体前方；另一侧入水时另一只手在肩部下方。可对调左右侧。"),
   mixedRear:
-    "Alternates a forward hand at one entry and an aft hand at the other. This differs from front–middle.",
+    tr("Alternates a forward hand at one entry and an aft hand at the other. This differs from front–middle.", "两侧入水时，另一只手的位置分别为身体前方和后方；这与前—中混合不同。"),
 };
 
 function updateProfileState() {
@@ -78,17 +79,17 @@ function updateProfileState() {
     button.setAttribute("aria-pressed", String(Boolean(active)));
   });
   $("profile-status").textContent = matched
-    ? `${profileNames[matched]} · editable preset`
-    : "Custom timing · 自定义精调";
+    ? tr(`${profileNames[matched]} · editable preset`, `${profileNames[matched]} · 可精调预设`)
+    : tr("Custom timing · 自定义精调", "自定义时序 · 可精调");
   $("profile-description").textContent =
-    (profileDescriptions[base] || "Choose a teaching example, then adjust the raw timings.") +
-    (matched ? "" : " The reference below follows the actual motion.");
+    (profileDescriptions[base] || tr("Choose a teaching example, then adjust the raw timings.", "先选择教学示例，再精调各项时序参数。")) +
+    (matched ? "" : tr(" The reference below follows the actual motion.", "下方参考分类根据当前实际动画动作计算。"));
   $("mixed-options").hidden = !mixed;
   $("profile-mirror").hidden = !mixed;
   if (mixed) $("mixed-variant").value = base === "mixedRear" ? "front-rear" : "front-middle";
   const front = PROFILES.front;
   $("front-timing-hint").textContent =
-    `Try front: peak gap ${front.peakGap * 100}%, pull ${front.pullDuty * 100}%, left/right entry → pull ${front.leftCatchDelay * 100}% each. Peak spacing alone cannot produce both forward snapshots.`;
+    tr(`Try front: peak gap ${front.peakGap * 100}%, pull ${front.pullDuty * 100}%, left/right entry → pull ${front.leftCatchDelay * 100}% each. Peak spacing alone cannot produce both forward snapshots.`, `前交叉示例：波峰间隔 ${front.peakGap * 100}%，划水时长 ${front.pullDuty * 100}%，左右手从入水到划水各延迟 ${front.leftCatchDelay * 100}%。仅改变波峰间隔，无法让两侧入水时另一只手都处于前方。`);
 }
 
 function loadProfile(name) {
@@ -96,7 +97,7 @@ function loadProfile(name) {
   applySettings(applyProfile(settings, name));
   $("timing-adjustments").open = true;
   inspectPhase(0, true);
-  notify(`${profileNames[name]} loaded. Paused at left entry; inspect right entry or press Play.`);
+  notify(tr(`${profileNames[name]} loaded. Paused at left entry; inspect right entry or press Play.`, `已载入${profileNames[name]}。动画暂停于左手入水时刻；可查看右手入水，或点击播放。`));
 }
 
 function notify(message) {
@@ -112,20 +113,20 @@ function notify(message) {
 function signedMs(ms) {
   const rounded = Math.round(ms);
   return rounded === 0
-    ? "0 ms · aligned"
-    : `${rounded > 0 ? "+" : "−"}${Math.abs(rounded)} ms · ${rounded > 0 ? "later" : "earlier"}`;
+    ? tr("0 ms · aligned", "0 毫秒 · 对齐")
+    : tr(`${rounded > 0 ? "+" : "−"}${Math.abs(rounded)} ms · ${rounded > 0 ? "later" : "earlier"}`, `${rounded > 0 ? "+" : "−"}${Math.abs(rounded)} 毫秒 · ${rounded > 0 ? "滞后" : "提前"}`);
 }
 
 function updateLabels() {
-  $("strokeRate-value").textContent = `${settings.strokeRate} strokes/min`;
+  $("strokeRate-value").textContent = tr(`${settings.strokeRate} strokes/min`, `${settings.strokeRate} 次划手/分`);
   const kickBounds = kickOffsetBounds(settings);
   const periodMs = 120000 / settings.strokeRate;
   $("armKickOffset").min = kickBounds.min;
   $("armKickOffset").max = kickBounds.max;
   $("armKickOffset").value = settings.armKickOffset;
   $("armKickOffset-value").textContent = signedMs(settings.armKickOffset * periodMs);
-  $("armKickOffset-min").textContent = `${Math.round(-kickBounds.min * periodMs)} ms earlier`;
-  $("armKickOffset-max").textContent = `${Math.round(kickBounds.max * periodMs)} ms later`;
+  $("armKickOffset-min").textContent = tr(`${Math.round(-kickBounds.min * periodMs)} ms earlier`, `提前 ${Math.round(-kickBounds.min * periodMs)} 毫秒`);
+  $("armKickOffset-max").textContent = tr(`${Math.round(kickBounds.max * periodMs)} ms later`, `滞后 ${Math.round(kickBounds.max * periodMs)} 毫秒`);
   const kickSync = kickCoordinationMetrics(settings);
   $("kick-sync-left").textContent = signedMs(kickSync.leftMs);
   $("kick-sync-right").textContent = signedMs(kickSync.rightMs);
@@ -133,41 +134,49 @@ function updateLabels() {
   $("kick-pattern-note").textContent =
     settings.kickBeats === 4
       ? settings.fourBeatPattern === "even"
-        ? "Four evenly spaced downbeats per full cycle · comparison pattern."
-        : "Four downbeats per full cycle · two extra kicks follow the breathing side."
-      : "Downbeats remain evenly spaced through the full cycle.";
+        ? tr("Four evenly spaced downbeats per full cycle · comparison pattern.", "每个完整周期均匀向下打腿四次，用于对比。")
+        : tr("Four downbeats per full cycle · two extra kicks follow the breathing side.", "每个完整周期向下打腿四次；两次额外打腿跟随换气侧。")
+      : tr("Downbeats remain evenly spaced through the full cycle.", "向下打腿在整个周期内保持均匀间隔。");
   $("kick-sync-note").textContent =
     settings.kickBeats === 4
       ? settings.fourBeatPattern === "even"
-        ? "Even 2 + 2: with symmetric arm peaks, aligning one same-side pair does not align the other."
-        : "Breathing-side 3 + 1: two extra kicks during the breathing-side arm interval; one kick on the other interval. Zero offset aligns both same-side peaks. The side follows your breathing pattern."
-      : `${settings.kickBeats === 2 ? "2-beat (1 + 1)" : "6-beat (3 + 3)"}: evenly alternating kicks continue across cycles. Unequal arm peak spacing can leave different left/right offsets.`;
+        ? tr("Even 2 + 2: with symmetric arm peaks, aligning one same-side pair does not align the other.", "均匀 2＋2：两臂波峰间隔对称时，对齐一侧手脚，并不意味着另一侧也对齐。")
+        : tr("Breathing-side 3 + 1: two extra kicks during the breathing-side arm interval; one kick on the other interval. Zero offset aligns both same-side peaks. The side follows your breathing pattern.", "跟随换气侧的 3＋1：换气侧对应的划手间隔增加两次打腿，另一间隔保留一次打腿。零时差时，两侧同侧手脚的波峰都对齐；分配侧随换气节奏切换。")
+      : tr(`${settings.kickBeats === 2 ? "2-beat (1 + 1)" : "6-beat (3 + 3)"}: evenly alternating kicks continue across cycles. Unequal arm peak spacing can leave different left/right offsets.`, `${settings.kickBeats === 2 ? "二次腿（1＋1）" : "六次腿（3＋3）"}：打腿均匀交替，并连续衔接下一周期。若两臂波峰间隔不对称，左右侧的同侧手脚时差可能不同。`);
   $("handPathAngle-value").textContent =
     `${settings.handPathAngle > 0 ? "+" : ""}${settings.handPathAngle}°`;
   $("pullDuty-value").textContent =
-    `${format(settings.pullDuty * 100, 1)}% · ${Math.round((settings.pullDuty * 120000) / settings.strokeRate)} ms`;
+    `${format(settings.pullDuty * 100, 1)}% · ${Math.round((settings.pullDuty * 120000) / settings.strokeRate)} ${tr("ms", "毫秒")}`;
   const maxDelay = Math.min(0.45, 0.85 - settings.pullDuty);
   for (const side of ["left", "right"]) {
     const field = `${side}CatchDelay`;
     $(field).max = maxDelay.toFixed(3);
     $(field).value = settings[field];
     $(`${field}-value`).textContent =
-      `${format(settings[field] * 100, 1)}% · ${Math.round(settings[field] * periodMs)} ms`;
+      `${format(settings[field] * 100, 1)}% · ${Math.round(settings[field] * periodMs)} ${tr("ms", "毫秒")}`;
   }
   $("peakGap-value").textContent =
-    `${format(settings.peakGap * 100, 1)}% · ${Math.round((settings.peakGap * 120000) / settings.strokeRate)} ms`;
-  $("coordination-name").textContent = "Adjust the waveform, then inspect the motion";
+    `${format(settings.peakGap * 100, 1)}% · ${Math.round((settings.peakGap * 120000) / settings.strokeRate)} ${tr("ms", "毫秒")}`;
+  $("coordination-name").textContent = tr("Adjust the waveform, then inspect the motion", "调整波形，再观察动作");
   $("timing-limit").textContent =
-    `Percent of one full cycle. Delays are capped at ${format(maxDelay * 100, 1)}% to leave at least 15% for recovery.`;
+    tr(`Percent of one full cycle. Delays are capped at ${format(maxDelay * 100, 1)}% to leave at least 15% for recovery.`, `百分比以一个完整划臂周期为基准。延迟上限为 ${format(maxDelay * 100, 1)}%，以保留至少 15% 的移臂时间。`);
   $("mass-value").textContent = `${settings.mass} kg`;
   $("drag-value").textContent = `${settings.drag} N/(m/s)²`;
   $("armImpulse-value").textContent = `${settings.armImpulse} N·s`;
   $("kickImpulse-value").textContent = `${settings.kickImpulse} N·s`;
   $("breathing-note").textContent =
     settings.breathEvery % 2
-      ? "Alternates left and right; breathing-side four-beat timing follows the turn."
-      : `Breathes to the ${settings.breathSide}; breathing-side four-beat timing follows that side.`;
-  $("cycle-info").textContent = `${format(settings.strokeRate / 2, 1)} full cycles/min`;
+      ? tr("Alternates left and right; breathing-side four-beat timing follows the turn.", "左右交替换气；跟随换气侧的四次腿随转头方向切换。")
+      : tr(`Breathes to the ${settings.breathSide}; breathing-side four-beat timing follows that side.`, `向${settings.breathSide === "left" ? "左" : "右"}侧换气；跟随换气侧的四次腿采用该侧时序。`);
+  $("cycle-info").textContent = tr(`${format(settings.strokeRate / 2, 1)} full cycles/min`, `${format(settings.strokeRate / 2, 1)} 个完整周期/分`);
+  const languageSwitch = $("language-switch");
+  if (languageSwitch) {
+    const targetLanguage = language() === "zh" ? "en" : "zh";
+    languageSwitch.textContent = targetLanguage === "zh" ? "中文" : "English";
+    languageSwitch.href = languageURL(location.href, settings, targetLanguage, window.parent !== window);
+    languageSwitch.hreflang = targetLanguage === "zh" ? "zh-CN" : "en";
+    languageSwitch.target = "_self";
+  }
   updateProfileState();
   updateKickReadout(true);
 }
@@ -212,23 +221,23 @@ function applySettings(next, announce = false) {
   distance = 0;
   chartWindow = -1;
   const geometry = handPathMetrics(settings);
-  $("entry-spacing").textContent = `${format(geometry.entrySpacing * 100, 1)} cm`;
-  $("midline-crossing").textContent = geometry.crossesMidline ? "Yes" : "No";
+  $("entry-spacing").textContent = `${format(geometry.entrySpacing * 100, 1)} ${tr("cm", "厘米")}`;
+  $("midline-crossing").textContent = geometry.crossesMidline ? tr("Yes", "是") : tr("No", "否");
   $("midline-crossing").classList.toggle("crossing", geometry.crossesMidline);
   const m = result.metrics;
   $("meanSpeed").textContent = format(m.meanSpeed);
   $("pace25").textContent = format(m.pace25, 1);
   $("speedCV").textContent = `${format(m.speedCV * 100, 1)}%`;
   $("dragPower").textContent = format(m.dragPower, 0);
-  $("distancePerCycle").textContent = `${format(m.distancePerCycle)} m per full cycle`;
+  $("distancePerCycle").textContent = tr(`${format(m.distancePerCycle)} m per full cycle`, `每个完整周期 ${format(m.distancePerCycle)} 米`);
   $("numerics").textContent =
-    `Model ${MODEL_VERSION}. RK4 integration at ≥240 steps/s; ${format(result.warmupSeconds, 1)} s settling, then ${format(result.measurementSeconds, 1)} s measured across 12 full cycles. This is a steady-rhythm comparison, not a simulated race start. The mannequin illustrates event timing; its geometry does not generate the model forces.`;
+    tr(`Model ${MODEL_VERSION}. RK4 integration at ≥240 steps/s; ${format(result.warmupSeconds, 1)} s settling, then ${format(result.measurementSeconds, 1)} s measured across 12 full cycles. This is a steady-rhythm comparison, not a simulated race start. The mannequin illustrates event timing; its geometry does not generate the model forces.`, `模型 ${MODEL_VERSION}。使用 RK4 积分，每秒至少 240 步；先经过 ${format(result.warmupSeconds, 1)} 秒稳定过程，再测量 ${format(result.measurementSeconds, 1)} 秒，共 12 个完整周期。这里比较的是稳定节奏，并非模拟比赛出发。人体模型用于演示动作时序，其几何形状并不参与模型力的计算。`);
   renderComparison();
   drawCoordination();
   drawChart();
   if (announce)
     $("status").textContent =
-      `Rhythm updated. Modeled mean speed ${format(m.meanSpeed)} metres per second; 25 metre equivalent ${format(m.pace25, 1)} seconds.`;
+      tr(`Rhythm updated. Modeled mean speed ${format(m.meanSpeed)} metres per second; 25 metre equivalent ${format(m.pace25, 1)} seconds.`, `节奏已更新。模型平均速度为每秒 ${format(m.meanSpeed)} 米；折算 25 米用时 ${format(m.pace25, 1)} 秒。`);
 }
 
 function readControls() {
@@ -252,9 +261,9 @@ function renderComparison() {
   const body = $("comparisons");
   body.replaceChildren();
   const rows = [
-    { label: "Reference", ...reference },
+    { label: tr("Reference", "参考节奏"), ...reference },
     ...saved,
-    { label: "Current", ...result, current: true },
+    { label: tr("Current", "当前节奏"), ...result, current: true },
   ];
   for (const item of rows) {
     const row = document.createElement("tr");
@@ -263,21 +272,21 @@ function renderComparison() {
     const m = item.metrics;
     const name = cell(row, item.label, "th");
     name.scope = "row";
-    name.title = `Peak gap ${format(s.peakGap * 100, 1)}%; pull ${format(s.pullDuty * 100, 1)}%; entry delays L/R ${format(s.leftCatchDelay * 100, 1)}% / ${format(s.rightCatchDelay * 100, 1)}%; left kick ${signedMs(kickCoordinationMetrics(s).leftMs)}; mass ${s.mass} kg; drag ${s.drag}.`;
+    name.title = tr(`Peak gap ${format(s.peakGap * 100, 1)}%; pull ${format(s.pullDuty * 100, 1)}%; entry delays L/R ${format(s.leftCatchDelay * 100, 1)}% / ${format(s.rightCatchDelay * 100, 1)}%; left kick ${signedMs(kickCoordinationMetrics(s).leftMs)}; mass ${s.mass} kg; drag ${s.drag}.`, `波峰间隔 ${format(s.peakGap * 100, 1)}%；划水时长 ${format(s.pullDuty * 100, 1)}%；左右入水延迟 ${format(s.leftCatchDelay * 100, 1)}% / ${format(s.rightCatchDelay * 100, 1)}%；左腿时差 ${signedMs(kickCoordinationMetrics(s).leftMs)}；质量 ${s.mass} kg；阻力系数 ${s.drag}。`);
     cell(row, classifyCoordination(s).label);
     const timing = coordinationMetrics(s);
     cell(row, `${handoffText(timing.leftToRight, s)} / ${handoffText(timing.rightToLeft, s)}`);
     cell(row, format(s.strokeRate, 0));
     cell(
       row,
-      `${s.kickBeats}-beat${s.kickBeats === 4 ? (s.fourBeatPattern === "even" ? " · even" : " · breath side") : ""}`,
+      tr(`${s.kickBeats}-beat${s.kickBeats === 4 ? (s.fourBeatPattern === "even" ? " · even" : " · breath side") : ""}`, `${s.kickBeats} 次腿${s.kickBeats === 4 ? (s.fourBeatPattern === "even" ? " · 均匀" : " · 跟随换气侧") : ""}`),
     );
-    cell(row, `${s.breathEvery} / ${s.breathEvery % 2 ? "alt." : s.breathSide}`);
+    cell(row, tr(`${s.breathEvery} / ${s.breathEvery % 2 ? "alt." : s.breathSide}`, `${s.breathEvery} / ${s.breathEvery % 2 ? "交替" : s.breathSide === "left" ? "左侧" : "右侧"}`));
     cell(row, `${s.handPathAngle}°`);
     const geometry = handPathMetrics(s);
     cell(
       row,
-      `${format(geometry.entrySpacing * 100, 1)} cm${geometry.crossesMidline ? " · crosses" : ""}`,
+      tr(`${format(geometry.entrySpacing * 100, 1)} cm${geometry.crossesMidline ? " · crosses" : ""}`, `${format(geometry.entrySpacing * 100, 1)} 厘米${geometry.crossesMidline ? " · 越过中线" : ""}`),
     );
     cell(row, `${format(m.meanSpeed)} m/s`);
     cell(row, `${format(m.pace25, 1)} s`);
@@ -287,11 +296,11 @@ function renderComparison() {
     if (!item.current) {
       const restore = document.createElement("button");
       restore.type = "button";
-      restore.textContent = "Load";
-      restore.setAttribute("aria-label", `Load ${item.label}`);
+      restore.textContent = tr("Load", "载入");
+      restore.setAttribute("aria-label", tr(`Load ${item.label}`, `载入${item.label}`));
       restore.addEventListener("click", () => {
         applySettings(item.settings, true);
-        notify(`${item.label} loaded.`);
+        notify(tr(`${item.label} loaded.`, `已载入${item.label}。`));
       });
       actions.append(restore);
       if (item.id) {
@@ -299,11 +308,11 @@ function renderComparison() {
         remove.type = "button";
         remove.className = "delete";
         remove.textContent = "×";
-        remove.setAttribute("aria-label", `Remove ${item.label}`);
+        remove.setAttribute("aria-label", tr(`Remove ${item.label}`, `移除${item.label}`));
         remove.addEventListener("click", () => {
           saved = saved.filter((value) => value.id !== item.id);
           renderComparison();
-          notify(`${item.label} removed.`);
+          notify(tr(`${item.label} removed.`, `已移除${item.label}。`));
         });
         actions.append(remove);
       }
@@ -314,9 +323,9 @@ function renderComparison() {
   const powerChange = (result.metrics.dragPower / reference.metrics.dragPower - 1) * 100;
   const sign = (value) => `${value >= 0 ? "+" : ""}${format(value, 1)}%`;
   $("comparison-note").textContent =
-    `Current versus reference: ${sign(speedChange)} mean speed; ${sign(powerChange)} modeled drag power. A faster result may require more input. This is not an energy-efficiency score.`;
+    tr(`Current versus reference: ${sign(speedChange)} mean speed; ${sign(powerChange)} modeled drag power. A faster result may require more input. This is not an energy-efficiency score.`, `当前节奏相较参考节奏：平均速度 ${sign(speedChange)}；模型阻力功率 ${sign(powerChange)}。更快的结果可能需要更多投入，此处不代表能量效率评分。`);
   $("save").disabled = saved.length >= 4;
-  $("save").textContent = saved.length >= 4 ? "Four rhythms saved" : "Save this rhythm";
+  $("save").textContent = saved.length >= 4 ? tr("Four rhythms saved", "已保存四组节奏") : tr("Save this rhythm", "保存当前节奏");
 }
 
 const svgNS = "http://www.w3.org/2000/svg";
@@ -329,7 +338,7 @@ function svgElement(tag, attributes, text) {
 
 function handoffText(fraction, s = settings) {
   const ms = Math.abs(fraction) * (120 / s.strokeRate) * 1000;
-  return ms < 0.01 ? "continuous" : `${Math.round(ms)} ms ${fraction > 0 ? "overlap" : "gap"}`;
+  return ms < 0.01 ? tr("continuous", "连续衔接") : tr(`${Math.round(ms)} ms ${fraction > 0 ? "overlap" : "gap"}`, `${Math.round(ms)} 毫秒${fraction > 0 ? "重叠" : "间隙"}`);
 }
 function drawCoordination() {
   const chart = $("coordination-chart");
@@ -395,8 +404,8 @@ function drawCoordination() {
   const leftX = x0 + (w * 0.25) / 2,
     rightX = x0 + (w * (0.25 + settings.peakGap)) / 2;
   for (const [x, label, color] of [
-    [leftX, "Left peak", "#78eed2"],
-    [rightX, "Right peak ↔", "#78bcff"],
+    [leftX, tr("Left peak", "左臂波峰"), "#78eed2"],
+    [rightX, tr("Right peak ↔", "右臂波峰 ↔"), "#78bcff"],
   ]) {
     chart.append(
       svgElement("line", {
@@ -446,19 +455,20 @@ function drawCoordination() {
   $("handoff-rl").textContent = handoffText(t.rightToLeft);
   $("idc-value").textContent = `${t.idc >= 0 ? "+" : ""}${format(t.idc * 100, 1)}%`;
   $("coordination-coverage").textContent =
-    `No arm propulsion: ${format(t.gapFraction * 100, 1)}% of cycle · Both arms propelling: ${format(t.overlapFraction * 100, 1)}%. Kick thrust is separate.`;
+    tr(`No arm propulsion: ${format(t.gapFraction * 100, 1)}% of cycle · Both arms propelling: ${format(t.overlapFraction * 100, 1)}%. Kick thrust is separate.`, `双臂均不推进：占周期 ${format(t.gapFraction * 100, 1)}% · 双臂同时推进：${format(t.overlapFraction * 100, 1)}%。打腿推力另行计算。`);
   const reference = classifyCoordination(settings);
   $("coordination-class").textContent = reference.label;
   const regionNames = {
-    front: "forward",
-    middle: "under shoulder",
-    rear: "aft",
-    recovery: "recovering",
-    entry: "entering",
-    other: "other",
+    front: tr("forward", "在前方"),
+    middle: tr("under shoulder", "在肩部下方"),
+    rear: tr("aft", "在后方"),
+    recovery: tr("recovering", "正在移臂"),
+    entry: tr("entering", "正在入水"),
+    above: tr("above shoulder plane", "在肩部平面上方"),
+    other: tr("other", "处于其他位置"),
   };
   $("entry-reference").textContent =
-    `At left entry: right arm ${regionNames[reference.leftEntry.region] || reference.leftEntry.region}. At right entry: left arm ${regionNames[reference.rightEntry.region] || reference.rightEntry.region}.`;
+    tr(`At left entry: right arm ${regionNames[reference.leftEntry.region] || reference.leftEntry.region}. At right entry: left arm ${regionNames[reference.rightEntry.region] || reference.rightEntry.region}.`, `左手入水时：右臂${regionNames[reference.leftEntry.region] || reference.leftEntry.region}。右手入水时：左臂${regionNames[reference.rightEntry.region] || reference.rightEntry.region}。`);
   updatePhaseReadout();
 }
 function updatePhaseReadout() {
@@ -471,9 +481,9 @@ function updatePhaseReadout() {
   if (document.activeElement !== $("motion-phase")) $("motion-phase").value = phase * 100;
   $("motion-phase-value").textContent = `${format(phase * 100, 1)}%`;
   const signal = instantSignals(time, settings);
-  const stageNames = { entry: "forward / catch", pull: "pull + push", recovery: "recovery" };
+  const stageNames = { entry: tr("forward / catch", "前伸／抓水"), pull: tr("pull + push", "划水＋推水"), recovery: tr("recovery", "移臂") };
   $("stage-status").textContent =
-    `Left: ${stageNames[signal.leftStage]} · Right: ${stageNames[signal.rightStage]}`;
+    tr(`Left: ${stageNames[signal.leftStage]} · Right: ${stageNames[signal.rightStage]}`, `左臂：${stageNames[signal.leftStage]} · 右臂：${stageNames[signal.rightStage]}`);
 }
 function inspectPhase(fraction, sideView = false) {
   running = false;
@@ -506,7 +516,7 @@ function drawChart() {
     svgElement(
       "title",
       {},
-      "Timing envelopes across two full arm cycles. Each row is scaled independently; heights do not compare force between arms and kicks.",
+      tr("Timing envelopes across two full arm cycles. Each row is scaled independently; heights do not compare force between arms and kicks.", "两个完整划臂周期的时序波形。各行独立归一化，波高不可用于比较划手与打腿的力大小。"),
     ),
   );
   const plotX = 78,
@@ -532,11 +542,11 @@ function drawChart() {
     );
   }
   const rows = [
-    { label: "Left arm", color: "#78eed2", y: 30 },
-    { label: "Left kick", color: "#c2f198", y: 62 },
-    { label: "Right arm", color: "#78bcff", y: 94 },
-    { label: "Right kick", color: "#c4a1ff", y: 126 },
-    { label: "Breath", color: "#ffc879", y: 158 },
+    { label: tr("Left arm", "左臂"), color: "#78eed2", y: 30 },
+    { label: tr("Left kick", "左腿"), color: "#c2f198", y: 62 },
+    { label: tr("Right arm", "右臂"), color: "#78bcff", y: 94 },
+    { label: tr("Right kick", "右腿"), color: "#c4a1ff", y: 126 },
+    { label: tr("Breath", "换气"), color: "#ffc879", y: 158 },
   ];
   const values = rows.map(() => []);
   for (let i = 0; i <= 360; i++) {
@@ -619,13 +629,13 @@ function frame(timestamp) {
 
 function updatePlayback() {
   needsRender = true;
-  $("play").textContent = running ? "Pause" : "Play";
+  $("play").textContent = running ? tr("Pause", "暂停") : tr("Play", "播放");
   $("play").setAttribute("aria-pressed", String(running));
   $("play-state").textContent = running
     ? playbackRate === 1
-      ? "LIVE"
-      : `${playbackRate}× SLOW`
-    : "PAUSED";
+      ? tr("LIVE", "播放中")
+      : tr(`${playbackRate}× SLOW`, `${playbackRate}× 慢动作`)
+    : tr("PAUSED", "已暂停");
 }
 
 async function share() {
@@ -634,7 +644,7 @@ async function share() {
   url.hash = new URLSearchParams(settings).toString();
   try {
     await navigator.clipboard.writeText(url.href);
-    notify("Rhythm link copied. It includes all model settings.");
+    notify(tr("Rhythm link copied. It includes all model settings.", "节奏链接已复制，包含全部模型设置。"));
   } catch {
     const existing = $("copy-link-field");
     if (existing) existing.remove();
@@ -643,13 +653,13 @@ async function share() {
     field.type = "text";
     field.readOnly = true;
     field.value = url.href;
-    field.setAttribute("aria-label", "Rhythm link. Select and copy this URL.");
+    field.setAttribute("aria-label", tr("Rhythm link. Select and copy this URL.", "节奏链接，请选中并复制此网址。"));
     field.style.cssText =
       "width:100%;padding:12px;margin-bottom:12px;background:#123142;color:white;border:1px solid #78eed2;border-radius:8px";
     $("app").insertBefore(field, $("app").children[1]);
     field.focus();
     field.select();
-    notify("Copy the selected link to share this rhythm.");
+    notify(tr("Copy the selected link to share this rhythm.", "复制已选中的链接，即可分享当前节奏。"));
   }
 }
 
@@ -676,7 +686,7 @@ function exportCSV() {
     "speedCV_fraction",
     "dragPower_W",
   ];
-  const items = [{ label: "Reference", ...reference }, ...saved, { label: "Current", ...result }];
+  const items = [{ label: tr("Reference", "参考节奏"), ...reference }, ...saved, { label: tr("Current", "当前节奏"), ...result }];
   const rows = items.map((item) => [
     item.label,
     MODEL_VERSION,
@@ -698,7 +708,7 @@ function exportCSV() {
   const csv = [columns, ...rows]
     .map((row) => row.map((value) => `"${String(value).replaceAll('"', '""')}"`).join(","))
     .join("\r\n");
-  const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
+  const url = URL.createObjectURL(new Blob(["\uFEFF", csv], { type: "text/csv;charset=utf-8;" }));
   const link = document.createElement("a");
   link.href = url;
   link.download = "SwimCoachAI_Rhythm_Comparison.csv";
@@ -706,7 +716,7 @@ function exportCSV() {
   link.click();
   link.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
-  notify("Exported modeled results and all input assumptions.");
+  notify(tr("Exported modeled results and all input assumptions.", "已导出模型结果和全部输入假设。"));
 }
 
 function bind() {
@@ -728,7 +738,7 @@ function bind() {
     else {
       applySettings(next);
       inspectPhase(0, true);
-      notify("Left/right arm timings swapped. Custom values retained.");
+      notify(tr("Left/right arm timings swapped. Custom values retained.", "左右臂时序已对调，自定义参数已保留。"));
     }
   });
   let draggingPeak = false;
@@ -783,7 +793,7 @@ function bind() {
   }
   $("reset").addEventListener("click", () => {
     applySettings(DEFAULTS, true);
-    notify("Default rhythm restored. Saved comparisons are retained.");
+    notify(tr("Default rhythm restored. Saved comparisons are retained.", "已恢复默认节奏，保存的对比方案仍保留。"));
   });
   $("play").addEventListener("click", () => {
     running = !running;
@@ -794,15 +804,15 @@ function bind() {
     distance = 0;
     chartWindow = -1;
     needsRender = true;
-    notify("Motion restarted. Metrics represent steady swimming.");
+    notify(tr("Motion restarted. Metrics represent steady swimming.", "动画已重新开始；指标描述稳定游进状态。"));
   });
   $("playback-rate").addEventListener("change", () => {
     playbackRate = Number($("playback-rate").value);
     updatePlayback();
     notify(
       playbackRate === 1
-        ? "Normal playback speed."
-        : "Slow motion. Performance estimates are unchanged.",
+        ? tr("Normal playback speed.", "正常播放速度。")
+        : tr("Slow motion. Performance estimates are unchanged.", "慢动作播放；模型表现估计值不变。"),
     );
   });
   window.addEventListener("resize", () => {
@@ -840,12 +850,12 @@ function bind() {
     serial++;
     saved.push({
       id: serial,
-      label: `Rhythm ${serial}`,
+      label: tr(`Rhythm ${serial}`, `节奏 ${serial}`),
       settings: { ...result.settings },
       metrics: { ...result.metrics },
     });
     renderComparison();
-    notify(`Rhythm ${serial} saved for comparison.`);
+    notify(tr(`Rhythm ${serial} saved for comparison.`, `节奏 ${serial} 已保存，可用于对比。`));
   });
   $("share").addEventListener("click", share);
   $("download").addEventListener("click", exportCSV);
@@ -893,6 +903,6 @@ try {
 } catch (error) {
   $("load-error").hidden = false;
   $("load-error").textContent =
-    "The virtual pool could not start in this browser. Please reload, or try a current browser with JavaScript and Canvas enabled.";
+    tr("The virtual pool could not start in this browser. Please reload, or try a current browser with JavaScript and Canvas enabled.", "当前浏览器无法启动虚拟泳池。请刷新页面，或使用已启用 JavaScript 和 Canvas 的新版浏览器。");
   console.error("SwimCoach AI initialization failed:", error);
 }

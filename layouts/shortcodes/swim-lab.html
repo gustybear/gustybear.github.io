@@ -1,16 +1,19 @@
-{{ $labURL := "swim-lab/" | relURL }}
-{{ $embedURL := "swim-lab/?embed=1" | relURL }}
+{{ $isZh := eq (.Get "lang" | default .Page.Params.swimcoach_language) "zh" }}
+{{ $labPath := "swim-lab/" }}
+{{ if $isZh }}{{ $labPath = "swim-lab/zh/" }}{{ end }}
+{{ $labURL := $labPath | relURL }}
+{{ $embedURL := printf "%s?embed=1" $labPath | relURL }}
 <div class="swim-lab-embed" style="margin:1.5rem 0;">
   <p style="font-size:.9rem;margin-bottom:.75rem;">
-    Adjust the controls below, or
+    {{ if $isZh }}可以直接调整下方的设置，或{{ else }}Adjust the controls below, or{{ end }}
     <a href="{{ $labURL }}" target="_blank" rel="noopener"
-      >open the Freestyle Rhythm Lab in a full window ↗</a
-    >.
+      >{{ if $isZh }}在独立窗口中打开自由泳节奏实验室 ↗{{ else }}open the Freestyle Rhythm Lab in a full window ↗{{ end }}</a
+    >{{ if $isZh }}。{{ else }}.{{ end }}
   </p>
   <iframe
     id="swimcoach-rhythm-lab"
     src="{{ $embedURL }}"
-    title="SwimCoach AI Freestyle Rhythm Lab — interactive virtual swimming pool"
+    title="{{ if $isZh }}SwimCoach AI 自由泳节奏实验室——交互式虚拟泳道{{ else }}SwimCoach AI Freestyle Rhythm Lab — interactive virtual swimming pool{{ end }}"
     loading="lazy"
     allow="clipboard-write; fullscreen"
     allowfullscreen

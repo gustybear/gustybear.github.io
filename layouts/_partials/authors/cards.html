@@ -1,6 +1,7 @@
+{{ $chinese := eq .Params.swimcoach_language "zh" }}
 {{ with .GetTerms "authors" }}
   <footer class="article-author-section">
-    <h3>Authors</h3>
+    <h3>{{ if $chinese }}项目成员{{ else }}Authors{{ end }}</h3>
     <div class="author-list">
       {{ range . }}
         {{ $person := partial "authors/identity.html" . }}
@@ -23,7 +24,12 @@
             <div class="author-info">
               <div class="author-name">{{ $person.name }}</div>
               {{ with $person.page.Params.role | default $person.record.role }}
-                <div class="author-role">{{ . }}</div>
+                {{ $role := . }}
+                {{ if $chinese }}
+                  {{ if eq $role "Family Project Collaborator" }}{{ $role = "家庭项目合作者" }}{{ end }}
+                  {{ if eq $role "Associate Professor" }}{{ $role = "副教授" }}{{ end }}
+                {{ end }}
+                <div class="author-role">{{ $role }}</div>
               {{ end }}
             </div>
           </a>

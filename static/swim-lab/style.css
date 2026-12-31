@@ -110,10 +110,12 @@ footer,
 .masthead {
   padding-bottom: 23px;
   border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
 }
 .identity {
   justify-content: flex-start;
   gap: 10px;
+  margin-right: auto;
 }
 .brand-mark {
   color: var(--mint);
@@ -141,6 +143,33 @@ footer,
 }
 .header-actions a {
   text-decoration: none;
+}
+.language-switch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--mint);
+  border-radius: 8px;
+  background: #123d46;
+  color: var(--mint);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.language-switch:hover {
+  background: #1b5159;
+}
+html:lang(zh) {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+}
+html:lang(zh) .eyebrow,
+html:lang(zh) .pool-label {
+  letter-spacing: 0.04em;
 }
 .intro {
   padding: 25px 0 15px;
@@ -881,6 +910,8 @@ noscript {
   .header-actions {
     font-size: 10px;
     gap: 8px;
+    width: 100%;
+    justify-content: flex-end;
   }
   .header-actions button {
     font-size: 10px;

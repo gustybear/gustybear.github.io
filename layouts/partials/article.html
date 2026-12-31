@@ -8,7 +8,7 @@
   <!-- Table of Contents -->
   {{ if .TableOfContents }}
     <aside class="article-toc">
-      <h4>On this page</h4>
+      <h4>{{ if eq .Params.swimcoach_language "zh" }}本页内容{{ else }}On this page{{ end }}</h4>
       {{ .TableOfContents }}
     </aside>
   {{ end }}
@@ -17,6 +17,12 @@
   <div class="article-content-container">
     <!-- Page Header -->
     <header class="article-header">
+      {{ if .Params.swimcoach_language }}
+        {{ partial "swimcoach-language.html" . }}
+      {{ end }}
+      {{ if and (eq .Section "projects") (eq .Params.project_type "Family") }}
+        <span class="project-status-badge">{{ if eq .Params.swimcoach_language "zh" }}家庭项目{{ else }}Family Project{{ end }}</span>
+      {{ end }}
       <h1 class="article-title">{{ .Title }}</h1>
       {{/* Lecture handouts use a course subtitle without changing other article headers. */}}
       {{ if eq .Type "book" }}
@@ -38,12 +44,17 @@
     {{ with .Params.image.filename_top }}
       <div class="article-featured-image article-featured-top">
         {{ $image := $.Resources.GetMatch . }}
+        {{ if and (not $image) $.Params.image.source_page }}
+          {{ with site.GetPage $.Params.image.source_page }}
+            {{ $image = .Resources.GetMatch $.Params.image.filename_top }}
+          {{ end }}
+        {{ end }}
         {{ if not $image }}
           {{ $image = resources.Get (printf "media/%s" .) }}
         {{ end }}
         {{ with $image }}
           {{ $processed := .Resize "1200x" }}
-          <img src="{{ $processed.RelPermalink }}" alt="{{ $.Title }}" loading="lazy" />
+          <img src="{{ $processed.RelPermalink }}" alt="{{ $.Params.image.alt | default $.Title }}" loading="lazy" />
         {{ end }}
       </div>
     {{ end }}

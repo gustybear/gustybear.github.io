@@ -1,6 +1,6 @@
 <!doctype html>
 <html
-  lang="{{ site.Language.Lang }}"
+  lang="{{ if eq .Params.swimcoach_language "zh" }}zh-CN{{ else }}{{ site.Language.Lang }}{{ end }}"
   dir="{{ if in site.Language.Lang "ar" }}
     rtl
   {{ else }}
@@ -8,9 +8,25 @@
   {{ end }}"
   data-wc-theme-default="{{ site.Params.appearance.mode | default "system" }}"
 >
-  {{ partial "site_head" . }}
+  {{/* This paired project page keeps the site's single-language configuration. */}}
+  {{ if eq .Params.swimcoach_language "zh" }}
+    {{ $head := partial "site_head" . }}
+    {{ $siteLanguage := site.LanguageCode | default "en-us" }}
+    {{ $head = replace $head (printf "<link rel=\"alternate\" hreflang=\"%s\" href=\"%s\" />" $siteLanguage .Permalink) "" }}
+    {{ $head = replace $head (printf "property=\"og:locale\" content=\"%s\"" $siteLanguage) "property=\"og:locale\" content=\"zh_CN\"" }}
+    {{ with site.GetPage .Params.image.source_page }}
+      {{ with .Resources.GetMatch "featured.*" }}
+        {{ $head = replaceRE `<meta property="og:image"[^>]*>` (printf `<meta property="og:image" content="%s" />` .Permalink) $head }}
+        {{ $head = replaceRE `<meta property="twitter:image"[^>]*>` (printf `<meta property="twitter:image" content="%s" />` .Permalink) $head }}
+        {{ $head = replaceRE `<meta property="twitter:card"[^>]*>` `<meta property="twitter:card" content="summary_large_image" />` $head }}
+      {{ end }}
+    {{ end }}
+    {{ $head | safeHTML }}
+  {{ else }}
+    {{ partial "site_head" . }}
+  {{ end }}
   <body class="page-wrapper" id="top">
-    <a class="skip-link" href="#main-content">Skip to content</a>
+    <a class="skip-link" href="#main-content">{{ if eq .Params.swimcoach_language "zh" }}跳至正文{{ else }}Skip to content{{ end }}</a>
     <div id="page-bg"></div>
     <div
       class="page-header {{ if site.Params.header.navbar.fixed_to_top }}sticky top-0 z-30{{ end }}"
@@ -36,7 +52,7 @@
     {{ partial "course-code-folding.html" . }}
     <link rel="stylesheet" href="{{ "css/email-compose.css" | relURL }}" />
     <script src="{{ "js/email-contact.js" | relURL }}" defer></script>
-    <noscript><p class="text-center">Email contact links require JavaScript.</p></noscript>
+    <noscript><p class="text-center">{{ if eq .Params.swimcoach_language "zh" }}电子邮件联系链接需要启用 JavaScript。{{ else }}Email contact links require JavaScript.{{ end }}</p></noscript>
     {{ partial "functions/get_hook" (dict "hook" "body-end" "context" .) }}
   </body>
 </html>

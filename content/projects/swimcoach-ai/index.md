@@ -8,6 +8,7 @@ authors:
   - aaron-zheng
   - yao-zheng
 project_type: "Family"
+swimcoach_language: en
 image:
   filename: featured.jpg
   filename_top: featured.jpg
@@ -72,7 +73,7 @@ The broader SwimCoachAI sensing and coaching concept is described in:
 
 **[SwimCoachAI: A Multimodal Wearable System for Swimming Rhythm Sensing and Coaching]({{< relref "publication/xue-swimcoachai-multimodal-wearable-swimming-2026/index.md" >}})**
 
-Xiaochan Xue, Haofan Cai, Yanjun Pan, Shuqiong Wu, and Yao Zheng. *2026 IEEE Annual Congress on Artificial Intelligence of Things (AIoT).* Accepted; DOI pending publication.
+Xiaochan Xue, Haofan Cai, Yanjun Pan, Shuqiong Wu, and Yao Zheng. Presented at the *2026 IEEE Annual Congress on Artificial Intelligence of Things (AIoT).* DOI pending publication.
 
 The paper presents the three-point wearable design and initial feasibility studies that inform this family project's planned sensing and feedback.
 

@@ -178,7 +178,11 @@ def standalone_html(source: str, updated: datetime) -> str:
     hour = local.hour % 12 or 12
     period = "AM" if local.hour < 12 else "PM"
     label = f"{MONTHS[local.month]} {local.day}, {local.year} at {hour}:{local.minute:02d} {period} HST"
-    footer = (f'<p class="page-last-updated frame">Last updated: '
+    prefix = "Last updated: "
+    if re.search(r'<html\b[^>]*\blang\s*=\s*[\"\x27]zh(?:-[a-z0-9]+)*[\"\x27]', source, flags=re.I):
+        prefix = "最后更新："
+        label = f"{local.year}年{local.month}月{local.day}日 {local.hour:02d}:{local.minute:02d} HST"
+    footer = (f'<p class="page-last-updated frame">{prefix}'
               f'<time datetime="{local.isoformat(timespec="seconds")}">{label}</time></p>')
     if not re.search(r"</footer\s*>", source, flags=re.I):
         source = re.sub(r"</body\s*>",
