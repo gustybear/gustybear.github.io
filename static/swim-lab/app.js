@@ -1,5 +1,11 @@
-import { DEFAULTS, MODEL_VERSION, normalizeSettings, simulate, instantSignals } from "./model.js";
-import { createPoolRenderer } from "./renderer.js";
+import {
+  DEFAULTS,
+  MODEL_VERSION,
+  normalizeSettings,
+  simulate,
+  instantSignals,
+} from "./model.js?v=1.1";
+import { createPoolRenderer } from "./renderer.js?v=1.1";
 
 const $ = (id) => document.getElementById(id);
 const fields = Object.keys(DEFAULTS);
@@ -19,6 +25,8 @@ let serial = 0;
 let time = 0;
 let distance = 0;
 let running = !reduceMotion;
+let playbackRate = 1;
+let needsRender = true;
 let visible = true;
 let previousFrame = 0;
 let chartWindow = -1;
@@ -74,6 +82,7 @@ function applySettings(next, announce = false) {
   fullView.hash = new URLSearchParams(settings).toString();
   $("expand").href = fullView.href;
   result = simulate(settings);
+  needsRender = true;
   time = 0;
   distance = 0;
   chartWindow = -1;
@@ -274,15 +283,16 @@ function speedAt(t) {
 }
 
 function frame(timestamp) {
-  const dt = previousFrame ? Math.min(0.05, (timestamp - previousFrame) / 1000) : 0;
+  const dt = previousFrame ? Math.min(0.05, (timestamp - previousFrame) / 1000) * playbackRate : 0;
   previousFrame = timestamp;
-  if (visible && result) {
+  if (visible && result && (running || needsRender)) {
     if (running) {
       distance += speedAt(time) * dt;
       time += dt;
     }
     const speed = speedAt(time);
     renderer.render({ time, settings, speed, distance, running });
+    needsRender = false;
     $("live-speed").textContent = `${format(speed)} m/s`;
     drawChart();
     const phase = (time / (240 / settings.strokeRate)) % 1;
@@ -295,9 +305,14 @@ function frame(timestamp) {
 }
 
 function updatePlayback() {
+  needsRender = true;
   $("play").textContent = running ? "Pause" : "Play";
   $("play").setAttribute("aria-pressed", String(running));
-  $("play-state").textContent = running ? "LIVE" : "PAUSED";
+  $("play-state").textContent = running
+    ? playbackRate === 1
+      ? "LIVE"
+      : `${playbackRate}× SLOW`
+    : "PAUSED";
 }
 
 async function share() {
@@ -391,7 +406,20 @@ function bind() {
     time = 0;
     distance = 0;
     chartWindow = -1;
+    needsRender = true;
     notify("Motion restarted. Metrics represent steady swimming.");
+  });
+  $("playback-rate").addEventListener("change", () => {
+    playbackRate = Number($("playback-rate").value);
+    updatePlayback();
+    notify(
+      playbackRate === 1
+        ? "Normal playback speed."
+        : "Slow motion. Performance estimates are unchanged.",
+    );
+  });
+  window.addEventListener("resize", () => {
+    needsRender = true;
   });
   document.querySelectorAll("[data-view]").forEach((button) =>
     button.addEventListener("click", () => {
@@ -421,11 +449,13 @@ function bind() {
   document.addEventListener("visibilitychange", () => {
     visible = !document.hidden;
     previousFrame = 0;
+    needsRender = true;
   });
   if ("IntersectionObserver" in window)
     new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting && !document.hidden;
       previousFrame = 0;
+      needsRender = true;
     }).observe($("app"));
 }
 

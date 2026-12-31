@@ -4,7 +4,8 @@
  * downbeats per complete left+right arm cycle. This is a kinematic display,
  * not a fluid solver. Speed/performance estimates are supplied by the app.
  */
-import { instantSignals, normalizeSettings } from "./model.js";
+import { normalizeSettings } from "./model.js?v=1.1";
+import { swimmerPose } from "./pose.js?v=1.1";
 
 const TAU = Math.PI * 2;
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
@@ -85,8 +86,8 @@ export function createPoolRenderer(canvas) {
       right = unit(cross([0, 1, 0], back)),
       up = cross(back, right);
     const scale = Math.min(
-      width / (view === "top" ? 4.4 : 4.6),
-      height / (view === "top" ? 2.9 : 3.1),
+      width / (view === "top" ? 3.5 : 3.8),
+      height / (view === "top" ? 2.5 : 2.6),
     );
     camera = {
       back,
@@ -146,7 +147,10 @@ export function createPoolRenderer(canvas) {
   }
 
   function ellipsoid(center, radii, color, rotation = 0, rings = 7, slices = 12) {
-    const transform = (p) => add(center, rx(p, rotation));
+    const orient = Array.isArray(rotation)
+      ? (p) => add(add(mul(rotation[0], p[0]), mul(rotation[1], p[1])), mul(rotation[2], p[2]))
+      : (p) => rx(p, rotation);
+    const transform = (p) => add(center, orient(p));
     for (let j = 0; j < rings; j++) {
       const a = -Math.PI / 2 + (j * Math.PI) / rings,
         b = -Math.PI / 2 + ((j + 1) * Math.PI) / rings;
@@ -160,14 +164,7 @@ export function createPoolRenderer(canvas) {
         ];
         const points = [point(a, c), point(b, c), point(b, d), point(a, d)];
         const mid = point((a + b) / 2, (c + d) / 2);
-        face(
-          points.map(transform),
-          color,
-          rx(
-            mid.map((v, i) => v / (radii[i] * radii[i])),
-            rotation,
-          ),
-        );
+        face(points.map(transform), color, orient(mid.map((v, i) => v / (radii[i] * radii[i]))));
       }
     }
   }
@@ -195,17 +192,13 @@ export function createPoolRenderer(canvas) {
     tube(b, c, lower * 1.12, lower * 0.65, color);
   }
 
-  function armIK(shoulder, target, side) {
-    const direction = unit(sub(target, shoulder));
-    const distance = clamp(Math.hypot(...sub(target, shoulder)), 0.04, 0.585);
-    const hand = add(shoulder, mul(direction, distance));
-    const upper = 0.29,
-      lower = 0.3;
-    const along = (upper * upper - lower * lower + distance * distance) / (2 * distance);
-    const lift = Math.sqrt(Math.max(0, upper * upper - along * along));
-    const preference = [0, 0.85, side * 0.68];
-    const bend = unit(sub(preference, mul(direction, dot(preference, direction))));
-    return [add(add(shoulder, mul(direction, along)), mul(bend, lift)), hand];
+  function paddle(start, tip, normal, width, thickness, color) {
+    const axis = unit(sub(tip, start));
+    const palmNormal = unit(sub(normal, mul(axis, dot(normal, axis))));
+    const across = unit(cross(axis, palmNormal));
+    const length = Math.hypot(...sub(tip, start));
+    const center = mix(start, tip, 0.52);
+    ellipsoid(center, [length * 0.53, thickness, width], color, [axis, palmNormal, across], 7, 12);
   }
 
   function pool(time, distance) {
@@ -319,116 +312,91 @@ export function createPoolRenderer(canvas) {
   }
 
   function swimmer(time, s) {
-    const cycles = (time * s.strokeRate) / 120,
-      phase = fract(cycles),
-      beats = cycles * 2;
-    const signals = instantSignals(time, s);
-    const roll = 0.3 * Math.sin(TAU * phase);
-    const envelope = signals.breath;
-    const breathSign = signals.breathSide === "right" ? 1 : -1;
-    // Face points down (-Y); negative rotation turns it toward +Z (right).
-    const headRoll = roll - breathSign * 1.1 * envelope;
-    const bodyAt = (p) => add(rx(p, roll), [0, -0.095, 0]);
-    ellipsoid(bodyAt([0.03, 0, 0]), [0.4, 0.125, 0.185], palette.suit, roll, 9, 16);
-    ellipsoid(bodyAt([-0.32, -0.003, 0]), [0.18, 0.115, 0.148], palette.shorts, roll, 7, 14);
-    ellipsoid(bodyAt([0.39, 0.008, 0]), [0.13, 0.078, 0.09], palette.skin, roll, 6, 12);
-    const head = add(bodyAt([0.58, 0.025, 0]), [0, envelope * 0.035, 0]);
-    ellipsoid(head, [0.145, 0.115, 0.103], palette.skin, headRoll, 8, 14);
+    const pose = swimmerPose(time, s);
+    const { roll, hipRoll, headRoll, head, signals } = pose;
+    const cycles = (time * s.strokeRate) / 120;
+    // Overlapping tapered forms provide shoulders, a narrower waist and pelvis.
+    ellipsoid(add(pose.thorax, [0.105, 0, 0]), [0.265, 0.117, 0.164], palette.suit, roll, 9, 16);
     ellipsoid(
-      add(head, rx([-0.038, 0.025, 0], headRoll)),
-      [0.126, 0.107, 0.107],
-      palette.cap,
-      headRoll,
-      7,
+      add(pose.thorax, [-0.18, -0.005, 0]),
+      [0.22, 0.102, 0.123],
+      palette.suit,
+      (roll + hipRoll) / 2,
+      8,
       14,
     );
-    // A simple cap stripe and goggles keep the mannequin readable at small sizes.
+    ellipsoid(pose.pelvis, [0.17, 0.106, 0.135], palette.shorts, hipRoll, 8, 14);
+    ellipsoid(pose.neck, [0.105, 0.063, 0.073], palette.skin, roll, 7, 12);
+    ellipsoid(head, [0.137, 0.105, 0.097], palette.skin, headRoll, 9, 16);
+    ellipsoid(
+      add(head, rx([-0.033, 0.025, 0], headRoll)),
+      [0.119, 0.097, 0.1],
+      palette.cap,
+      headRoll,
+      8,
+      16,
+    );
+    // Goggles and a small nose make breathing rotation legible without a head lift.
     for (const side of [-1, 1]) {
       ellipsoid(
-        add(head, rx([0.067, -0.079, side * 0.054], headRoll)),
-        [0.038, 0.025, 0.04],
+        add(head, rx([0.062, -0.073, side * 0.05], headRoll)),
+        [0.034, 0.024, 0.037],
         palette.glass,
+        headRoll,
+        6,
+        10,
+      );
+      ellipsoid(
+        add(head, rx([0.067, -0.093, side * 0.051], headRoll)),
+        [0.023, 0.008, 0.024],
+        [107, 218, 228],
         headRoll,
         5,
         10,
       );
-      ellipsoid(
-        add(head, rx([0.073, -0.099, side * 0.055], headRoll)),
-        [0.023, 0.009, 0.025],
-        [107, 218, 228],
-        headRoll,
-        4,
-        8,
-      );
     }
+    ellipsoid(
+      add(head, rx([0.087, -0.092, 0], headRoll)),
+      [0.027, 0.024, 0.018],
+      palette.skin,
+      headRoll,
+      5,
+      8,
+    );
     tube(
-      add(head, rx([0.07, -0.08, -0.06], headRoll)),
-      add(head, rx([0.07, -0.08, 0.06], headRoll)),
-      0.009,
-      0.009,
+      add(head, rx([0.065, -0.076, -0.055], headRoll)),
+      add(head, rx([0.065, -0.076, 0.055], headRoll)),
+      0.008,
+      0.008,
       palette.glass,
       6,
     );
-    const armPhases = {},
-      kickPhases = {};
-    for (const side of [-1, 1]) {
-      const sideName = side === 1 ? "right" : "left";
-      const q = side === 1 ? signals.rightArmPhase : signals.leftArmPhase;
-      armPhases[sideName] = q;
-      const shoulder = bodyAt([0.29, 0.006, side * 0.165]);
-      const underwater = q < s.pullDuty;
-      const u = underwater ? q / s.pullDuty : (q - s.pullDuty) / (1 - s.pullDuty);
-      const target = add(shoulder, [
-        underwater ? 0.555 - 1.11 * u : -0.555 + 1.11 * u,
-        -0.055 + (underwater ? -0.34 : 0.35) * Math.sin(Math.PI * u),
-        side * (0.065 + (underwater ? 0.02 : 0.13) * Math.sin(Math.PI * u)),
-      ]);
-      const [elbow, hand] = armIK(shoulder, target, side);
-      ellipsoid(shoulder, [0.075, 0.065, 0.062], palette.skin, roll, 5, 10);
-      limb(shoulder, elbow, hand, 0.052, 0.034);
-      const palmDirection = unit(sub(hand, elbow));
-      const palmEnd = add(hand, mul(palmDirection, 0.1));
-      tube(hand, palmEnd, 0.032, 0.026, palette.skin, 8);
-      ellipsoid(palmEnd, [0.032, 0.02, 0.031], palette.skin, 0, 4, 8);
-      const kick = ((cycles - s.kickPhase / 360) * s.kickBeats) / 2 + (side === 1 ? 0 : 0.5);
-      kickPhases[sideName] = fract(kick);
-      const k = TAU * kick,
-        hip = bodyAt([-0.35, -0.003, side * 0.087]);
-      const thighAngle = 0.17 * Math.cos(k) - 0.015;
-      const knee = add(hip, [
-        -0.41 * Math.cos(thighAngle),
-        0.41 * Math.sin(thighAngle),
-        side * 0.008,
-      ]);
-      const shinAngle = thighAngle + 0.075 + 0.15 * Math.pow(0.5 + 0.5 * Math.cos(k - 0.3), 2);
-      const ankle = add(knee, [
-        -0.39 * Math.cos(shinAngle),
-        0.39 * Math.sin(shinAngle),
-        side * 0.004,
-      ]);
-      limb(hip, knee, ankle, 0.071, 0.045);
-      // Slightly pointed feet, following the shin rather than separate tracks.
-      const toe = add(ankle, [
-        -0.18 * Math.cos(shinAngle - 0.13),
-        0.18 * Math.sin(shinAngle - 0.13),
-        side * 0.007,
-      ]);
-      tube(ankle, toe, 0.035, 0.022, palette.skin, 8);
-      ellipsoid(toe, [0.044, 0.022, 0.036], palette.skin, 0, 4, 8);
+    for (const side of ["left", "right"]) {
+      const arm = pose.arms[side],
+        leg = pose.legs[side];
+      ellipsoid(arm.shoulder, [0.067, 0.06, 0.06], palette.skin, roll, 6, 10);
+      limb(arm.shoulder, arm.elbow, arm.wrist, 0.05, 0.033);
+      paddle(arm.wrist, arm.fingertip, arm.palmNormal, 0.039, 0.014, palette.skin);
+      // A small thumb follows the palm's moving frame instead of a round hand tip.
+      const handAxis = unit(sub(arm.fingertip, arm.wrist));
+      const across = unit(cross(handAxis, arm.palmNormal));
+      const thumb = add(
+        mix(arm.wrist, arm.fingertip, 0.33),
+        mul(across, side === "right" ? 0.036 : -0.036),
+      );
+      ellipsoid(thumb, [0.019, 0.016, 0.017], palette.skin, 0, 4, 8);
+      limb(leg.hip, leg.knee, leg.ankle, 0.069, 0.044);
+      paddle(leg.ankle, leg.toe, leg.footNormal, 0.044, 0.023, palette.skin);
     }
     metrics = {
-      armStrokes: Math.floor(beats + 1e-8),
+      armStrokes: Math.floor(cycles * 2 + 1e-8),
       kickCount: Math.floor(cycles * s.kickBeats + 1e-8),
       fullCycles: cycles,
-      breathCount: Math.max(
-        0,
-        Math.floor((beats - (s.breathSide === "right" ? 1 : 0)) / s.breathEvery) + 1,
-      ),
-      breathing: envelope > 0.18,
-      breathSide: breathSign === 1 ? "right" : "left",
-      breathEnvelope: envelope,
-      armPhase: armPhases,
-      kickPhase: kickPhases,
+      breathing: signals.breath > 0.18,
+      breathSide: signals.breathSide,
+      breathEnvelope: signals.breath,
+      armPhase: { left: pose.arms.left.phase, right: pose.arms.right.phase },
+      kickPhase: { left: pose.legs.left.phase, right: pose.legs.right.phase },
       strokeRate: s.strokeRate,
       kickBeats: s.kickBeats,
     };

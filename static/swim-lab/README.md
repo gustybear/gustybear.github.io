@@ -24,10 +24,14 @@ Default parameters are illustrative: 60 arm strokes/min, four kicks/cycle, 45% p
 
 Serve this directory as static files over HTTP(S); ES modules do not generally work with `file://`. A URL fragment can hold normalized model settings. Saved comparisons are held in memory for the current tab. CSV export includes the model version, all assumptions and output units. The iframe uses an origin-checked height message so its content expands with the controls and comparisons. Reduced-motion preferences pause animation initially.
 
-Run the model checks with:
+The articulated animation uses smooth periodic wrist trajectories with fixed arm-segment lengths, elbow-led recovery, a bent-arm underwater pull, rotating palms, hip-led flutter kicks, delayed knee flexion and ankle follow-through. Shoulders and hips roll with different amplitudes; the head turns near pull finish without a separate lift. These are generic animation choices, not a universally prescribed stroke. Motion is informed by [USMS freestyle technique guidance](https://www.usms.org/fitness-and-training/articles-and-videos/articles/five-ways-to-improve-your-freestyle), [flutter-kick guidance](https://www.usms.org/fitness-and-training/guides/freestyle/kick), and [the variation in freestyle recoveries](https://www.usms.org/fitness-and-training/articles-and-videos/articles/freestyle-recovery-drills-for-your-swimmers).
+
+Half- and quarter-speed playback slow the motion clock and its rhythm chart together. They do not change performance estimates. Model 1.1 changes breathing-animation timing, not the thrust/drag equations or their coefficients.
+
+Run the model and articulation checks with:
 
 ```sh
-node --test static/swim-lab/model.test.mjs
+node --test static/swim-lab/model.test.mjs static/swim-lab/pose.test.mjs
 ```
 
 The tests check pulse impulse integrals, parameter bounds, breathing invariance, force balance, mass/drag/impulse responses, kick phase, and parameter extremes. Browser QA should cover live rendering, all controls, view selection, pause/reset, comparison loading, share links, CSV export and the embedded page.

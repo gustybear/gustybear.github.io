@@ -426,6 +426,12 @@ select {
   font-size: 11px;
   padding: 7px 12px;
 }
+.playback select {
+  width: auto;
+  padding: 6px 8px;
+  font-size: 10px;
+  flex-shrink: 0;
+}
 .motion-caption {
   margin-left: auto;
   font-size: 9px;

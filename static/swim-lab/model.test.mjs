@@ -68,12 +68,13 @@ test("breathing changes the animation but leaves dynamics exactly invariant", ()
     }
   }
   const period = 120 / DEFAULTS.strokeRate;
-  const first = instantSignals(period * 0.64, { breathEvery: 3, breathSide: "right" });
-  const next = instantSignals(period * 2.14, { breathEvery: 3, breathSide: "right" });
+  const peak = 0.5 + DEFAULTS.pullDuty;
+  const first = instantSignals(period * peak, { breathEvery: 3, breathSide: "right" });
+  const next = instantSignals(period * (peak + 1.5), { breathEvery: 3, breathSide: "right" });
   assert.ok(first.breath > 0.99 && next.breath > 0.99);
   assert.equal(first.breathSide, "right");
   assert.equal(next.breathSide, "left");
-  const sameSide = instantSignals(period * 1.64, { breathEvery: 2, breathSide: "right" });
+  const sameSide = instantSignals(period * (peak + 1), { breathEvery: 2, breathSide: "right" });
   assert.equal(sameSide.breathSide, "right");
 });
 

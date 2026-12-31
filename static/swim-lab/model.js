@@ -10,7 +10,7 @@
  * A kick beat is one downbeat; 2/4/6 beats occur in one left-right arm cycle.
  */
 
-export const MODEL_VERSION = "1.0.0";
+export const MODEL_VERSION = "1.1.0";
 
 export const SOURCES = Object.freeze([
   Object.freeze({
@@ -95,13 +95,23 @@ function signals(time, settings, period) {
   const force = forces(time, settings, period);
   const cyclePhase = mod(time / period);
   const breathInterval = (period * settings.breathEvery) / 2;
-  const firstBreathOffset = settings.breathSide === "right" ? period / 2 : 0;
+  // Turn during the latter pull, breathe near hip finish, then return the face
+  // before the recovering hand reaches the head. This is visual timing only.
+  const onset = settings.pullDuty * 0.45;
+  const peak = settings.pullDuty;
+  const end = settings.pullDuty + (1 - settings.pullDuty) * 0.55;
+  const firstBreathOffset = ((settings.breathSide === "right" ? 0.5 : 0) + onset) * period;
   const breathPosition = (time - firstBreathOffset) / breathInterval;
   const breathIndex = Math.floor(breathPosition);
   const elapsed = mod(breathPosition) * breathInterval;
-  const breathDuration = period * 0.28;
+  const rise = (peak - onset) * period;
+  const breathDuration = (end - onset) * period;
   const breath =
-    elapsed < breathDuration ? (1 - Math.cos((TAU * elapsed) / breathDuration)) / 2 : 0;
+    elapsed < rise
+      ? (1 - Math.cos((Math.PI * elapsed) / rise)) / 2
+      : elapsed < breathDuration
+        ? (1 + Math.cos((Math.PI * (elapsed - rise)) / (breathDuration - rise))) / 2
+        : 0;
   const alternating = settings.breathEvery % 2 === 1 && mod(breathIndex, 2) === 1;
   const breathSide = alternating
     ? settings.breathSide === "right"

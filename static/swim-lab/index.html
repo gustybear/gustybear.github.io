@@ -9,8 +9,8 @@
       content="Explore freestyle stroke, kick, and breathing rhythms in the SwimCoach AI virtual pool. An interactive, illustrative model."
     />
     <title>Freestyle Rhythm Lab · SwimCoach AI</title>
-    <link rel="stylesheet" href="./style.css" />
-    <script type="module" src="./app.js"></script>
+    <link rel="stylesheet" href="./style.css?v=1.1" />
+    <script type="module" src="./app.js?v=1.1"></script>
   </head>
   <body>
     <main id="app">
@@ -35,7 +35,7 @@
             Change the timing. Watch the motion. Compare what the model predicts.
           </p>
         </div>
-        <span class="model-badge"><span aria-hidden="true"></span>Exploratory model · v1</span>
+        <span class="model-badge"><span aria-hidden="true"></span>Exploratory model · v1.1</span>
       </section>
       <p class="model-note">
         <strong>A place to explore, not a performance forecast.</strong> Results use adjustable,
@@ -128,8 +128,13 @@
             </div>
             <div class="playback">
               <button id="play" type="button" aria-pressed="true">Pause</button
-              ><button id="restart" class="quiet" type="button">Restart motion</button
-              ><span class="motion-caption">Schematic motion · continuous clean swimming</span>
+              ><button id="restart" class="quiet" type="button">Restart motion</button>
+              <select id="playback-rate" aria-label="Animation playback speed">
+                <option value="1">1× speed</option>
+                <option value="0.5">½× slow</option>
+                <option value="0.25">¼× slow</option>
+              </select>
+              <span class="motion-caption">Schematic motion · continuous clean swimming</span>
             </div>
           </section>
           <section class="metrics" aria-label="Simulated performance">
@@ -309,6 +314,23 @@
               — mechanical efficiency and its measurement.
             </li>
           </ul>
+          <p>
+            The articulated motion is a generic illustration, guided by
+            <a
+              href="https://www.usms.org/fitness-and-training/articles-and-videos/articles/five-ways-to-improve-your-freestyle"
+              target="_blank"
+              rel="noopener"
+              >USMS freestyle technique</a
+            >
+            and
+            <a
+              href="https://www.usms.org/fitness-and-training/guides/freestyle/kick"
+              target="_blank"
+              rel="noopener"
+              >flutter-kick guidance</a
+            >. Natural recovery styles vary between swimmers. Use slow playback to inspect the
+            motion; it does not change the performance estimates.
+          </p>
         </div>
       </details>
       <footer>
