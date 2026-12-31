@@ -6,7 +6,7 @@ Browser-only prototype for the SwimCoach AI family project. The project page emb
 
 - Cadence counts individual arm strokes per minute. Two arm strokes form one complete cycle.
 - A 2-, 4- or 6-beat kick counts total alternating kick downbeats per complete arm cycle.
-- Kick offset is measured in degrees of the full arm cycle.
+- Arm–kick offset is a signed fraction of a full arm cycle, displayed in milliseconds relative to the left arm propulsion peak.
 - Pull duration is the propulsive fraction of one arm's cycle, not a measured index of coordination.
 - Breath interval counts individual arm strokes. Odd intervals alternate sides.
 
@@ -48,10 +48,23 @@ Run all checks with `node --test static/swim-lab/*.test.mjs`.
 
 ## v1.3: direct timing controls and coordination references
 
-The primary timing parameter is `peakGap`, the interval from the left propulsion peak to the right one in fractions of a full cycle (0.15–0.85; default 0.5). `pullDuty` controls the common pulse duration. `leftCatchDelay` and `rightCatchDelay` specify each hand’s non-propulsive entry/catch interval and remain available under fine-tuning. There are no technique preset controls. The right peak can be dragged on the two-cycle waveform; the range slider offers the same adjustment in 0.1% steps. Moving peaks preserves impulse per arm stroke.
+The primary timing parameter is `peakGap`, the interval from the left propulsion peak to the right one in fractions of a full cycle (0.15–0.85; default 0.5). `pullDuty` controls the common pulse duration. `leftCatchDelay` and `rightCatchDelay` specify each hand’s non-propulsive entry/catch interval and remain available under fine-tuning. Version 1.3 introduced raw timing controls; version 1.4 also supplies editable teaching profiles. The right peak can be dragged on the two-cycle waveform; the range slider offers the same adjustment in 0.1% steps. Moving peaks preserves impulse per arm stroke.
 
 Right entry offset is derived from the peak gap and the difference between entry/catch delays. The visual pull, force pulse, chart and breath timing use the same event schedule. Both directional propulsion hand-offs are shown, together with mean IdC and total arm-propulsion gap/overlap coverage. These quantitative timing outputs describe assumed model events, not measured biomechanics.
 
 The automatic front/middle/rear/mixed label is a separate geometric reference based on the opposite arm at each hand’s entry. Approximate sagittal angle boundaries (60°/120°) distinguish forward, under-shoulder and rearward positions; recovery and near-synchronous entries are identified separately. They are heuristic reference labels, not validated technique diagnoses. See [NUAA teaching guidance](https://sport.nuaa.edu.cn/2007/0704/c3676a60245/page.htm), [The Race Club’s hybrid explanation](https://theraceclub.com/aqua_note/3-styles-of-freestyle-hybrid-technique/), and [Schnitzler et al. 2009](https://www.jssm.org/volume08/iss2/cap/jssm-08-203.pdf). The terminology is not an exact translation of IdC catch-up/opposition/superposition.
 
 The previous separate neck and upper-chest ellipsoids are replaced by a continuous shoulder-to-neck mesh, with a shorter and broader chin and a lower head attachment. The surface blends torso and head roll to remain attached during breathing.
+
+
+## v1.4: teaching profiles and continuous arm–kick synchronization
+
+Four buttons initialize front, middle, rear, and mixed arm timing while keeping fine-tuning available. Mixed has explicit front–middle and front–rear variants plus mirroring. Profile application sets all four timing inputs atomically, before updating dynamic slider limits. The preset status is based on exact raw timing matches, while the motion reference is independently derived from both entry snapshots. Selecting a preset pauses at left entry in side view for inspection.
+
+Front uses pull duration .38, entry delays .44/.44 and peak spacing .50. It produces about 30° at both entry snapshots; moving only the peak spacing from default cannot create bilateral front coordination. Middle is about 90°, rear about 147°. The front–middle variant uses .38/.44/.29/.35 (pull/left delay/right delay/peak gap), with approximately 90°/30° observations. Front–rear uses .40/.22/.35/.41. These are constructed examples fitted to this animation's teaching poses, not athlete measurements or motion capture.
+
+References reviewed: [梦觉教游泳《20.各种交叉模式》](https://www.youtube.com/watch?v=IjfJpg4g1ig) (visual samples at 2:06 front, 3:09 middle, 5:15 rear, and 5:45 mixed); [NUAA teaching definitions](https://sport.nuaa.edu.cn/2007/0704/c3676a60245/page.htm); [The Race Club on asymmetric hybrid timing](https://theraceclub.com/aqua_note/freestyle-technique-why-the-hybrid-freestyle-works-for-middle-distance-swims/). Categories vary between coaching systems and are distinct from IdC.
+
+`armKickOffset` replaces the degree-based UI. It is bounded to ±1/kickBeats cycles and shifts one continuous, alternating 2/4/6-beat clock relative to the left arm force peak. `kickCoordinationMetrics()` reports each side's nearest same-side downbeat offset in fractions and milliseconds. Symmetric two- and six-beat rhythms can align both same-side peaks; uniform four-beat cannot, because the second arm peak coincides with the same foot again. Four-beat remains explicitly uniform 2+2, not a coached 1+3 variant. No kick clock is restarted at a hand entry or cycle boundary.
+
+Left and right foot force waves are shown separately across two continuous arm cycles; the gold line marks the cycle boundary. The pose's maximum downward toe motion is aligned with the model's per-foot force peak in the hip frame. Coaching cues about same-side catch or opposite-hand entry are not equated with the modeled arm force peak. See [Effortless Swimming's timing explanation](https://effortlessswimming.com/the-5-core-principles-of-fast-freestyle-5-find-your-rhythm-and-timing/) and [USMS kick guidance](https://www.usms.org/fitness-and-training/guides/freestyle/kick). Legacy shared links using `kickPhase` retain their alternating force schedule through conversion; new links and CSV export use `armKickOffset` and include both side offsets.

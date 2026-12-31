@@ -3,7 +3,7 @@
  * they are not motion capture or a personalized biomechanical measurement.
  * +X is forward, +Y is up, +Z is the swimmer's right side.
  */
-import { instantSignals, normalizeSettings } from "./model.js?v=1.3";
+import { instantSignals, normalizeSettings } from "./model.js?v=1.4";
 
 const TAU = 2 * Math.PI;
 const mod = (x) => ((x % 1) + 1) % 1;
@@ -33,6 +33,11 @@ const smoothStep = (value) => {
   return x * x * (3 - 2 * x);
 };
 const BODY_ORIGIN = [0, -0.085, 0];
+// For this generic articulated leg curve, maximum downward toe velocity
+// relative to the rotating hip frame is at wave phase .35670965. This lead
+// puts it at leg phase .08, coinciding
+// with the model's raised-cosine downbeat-force peak (.16 of one beat).
+const KICK_WAVE_LEAD = 0.27670965155813393;
 
 export const SEGMENTS = Object.freeze({
   upperArm: 0.29,
@@ -139,7 +144,6 @@ export function swimmerPose(time, input = {}) {
   const s = normalizeSettings(input);
   const t = Number.isFinite(Number(time)) ? Number(time) : 0;
   const signals = instantSignals(t, s);
-  const cycles = (t * s.strokeRate) / 120;
   // A shoulder rises through the finish and early recovery. Pelvis follows
   // with less rotation and a small lag, avoiding a rigid rotating cylinder.
   const rotation = (lag) =>
@@ -224,10 +228,8 @@ export function swimmerPose(time, input = {}) {
     // phase lead aligns the visible toe descent with the model's assumed kick
     // pulse; it is not a force trace fitted to an athlete. Flexion then releases
     // into a straighter upbeat, without hyperextending the knee.
-    const kickPhase = mod(
-      ((cycles - s.kickPhase / 360) * s.kickBeats) / 2 + (side === 1 ? 0 : 0.5),
-    );
-    const wavePhase = mod(kickPhase + 0.245);
+    const kickPhase = side === 1 ? signals.rightKickPhase : signals.leftKickPhase;
+    const wavePhase = mod(kickPhase + KICK_WAVE_LEAD);
     const k = TAU * wavePhase;
     const thighAngle = 0.135 * Math.cos(k) - 0.012;
     const flexion = 0.025 + 0.25 * Math.max(0, Math.sin(k)) ** 2;

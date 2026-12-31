@@ -8,8 +8,8 @@
  * are not validated thresholds or measurements of a real swimmer.
  * https://sport.nuaa.edu.cn/2007/0704/c3676a60245/page.htm
  */
-import { normalizeSettings, coordinationMetrics } from "./model.js?v=1.3";
-import { swimmerPose } from "./pose.js?v=1.3";
+import { normalizeSettings, coordinationMetrics } from "./model.js?v=1.4";
+import { swimmerPose } from "./pose.js?v=1.4";
 
 const DEG = 180 / Math.PI;
 const POSITION_REGIONS = new Set(["front", "middle", "rear"]);
@@ -69,9 +69,18 @@ export function classifyCoordination(input = {}) {
   if (POSITION_REGIONS.has(leftEntry.region) && POSITION_REGIONS.has(rightEntry.region)) {
     if (leftEntry.region === rightEntry.region)
       return { key: leftEntry.region, label: LABELS[leftEntry.region], ...observations };
+    // Name the actual pairing, so front-middle and front-rear teaching
+    // examples cannot silently substitute for one another.
+    const regions = new Set([leftEntry.region, rightEntry.region]);
+    const frontMiddle = regions.has("front") && regions.has("middle");
+    const frontRear = regions.has("front") && regions.has("rear");
     return {
-      key: "mixed",
-      label: "混合交叉 / Mixed",
+      key: frontMiddle ? "mixed" : frontRear ? "mixedRear" : "asymmetric",
+      label: frontMiddle
+        ? "混合交叉（前—中） / Front–middle"
+        : frontRear
+          ? "混合交叉（前—后） / Front–rear"
+          : "不对称配合 / Asymmetric",
       ...observations,
     };
   }

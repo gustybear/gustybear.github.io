@@ -10,7 +10,7 @@
  * A kick beat is one downbeat; 2/4/6 beats occur in one left-right arm cycle.
  */
 
-export const MODEL_VERSION = "1.3.0";
+export const MODEL_VERSION = "1.4.0";
 
 export const SOURCES = Object.freeze([
   Object.freeze({
@@ -33,7 +33,7 @@ export const SOURCES = Object.freeze([
 export const DEFAULTS = Object.freeze({
   strokeRate: 60,
   kickBeats: 4,
-  kickPhase: 0,
+  armKickOffset: 0,
   breathEvery: 3,
   breathSide: "right",
   pullDuty: 0.45,
@@ -52,9 +52,9 @@ export const DEFAULTS = Object.freeze({
 // measures the timing gap/overlap between the propulsive intervals.
 export const COORDINATION_PRESETS = Object.freeze({
   front: Object.freeze({
-    pullDuty: 0.36,
-    leftCatchDelay: 0.445,
-    rightCatchDelay: 0.445,
+    pullDuty: 0.38,
+    leftCatchDelay: 0.44,
+    rightCatchDelay: 0.44,
     peakGap: 0.5,
   }),
   middle: Object.freeze({
@@ -67,14 +67,14 @@ export const COORDINATION_PRESETS = Object.freeze({
   mixedLeft: Object.freeze({
     pullDuty: 0.38,
     leftCatchDelay: 0.44,
-    rightCatchDelay: 0.16,
-    peakGap: 0.22,
+    rightCatchDelay: 0.29,
+    peakGap: 0.35,
   }),
   mixedRight: Object.freeze({
     pullDuty: 0.38,
-    leftCatchDelay: 0.16,
+    leftCatchDelay: 0.29,
     rightCatchDelay: 0.44,
-    peakGap: 0.78,
+    peakGap: 0.65,
   }),
 });
 
@@ -94,6 +94,20 @@ const bounded = (value, fallback, min, max) => {
 const option = (value, allowed, fallback) =>
   allowed.includes(Number(value)) ? Number(value) : fallback;
 
+/** One signed nearest same-side kick offset, in fractions of a full cycle. */
+export function kickOffsetBounds(input = {}) {
+  const beats = option(input?.kickBeats, [2, 4, 6], DEFAULTS.kickBeats);
+  return { min: -1 / beats, max: 1 / beats };
+}
+
+function nearestKickOffset(value, sameSidePeriod) {
+  const half = sameSidePeriod / 2;
+  const wrapped = mod(value + half, sameSidePeriod) - half;
+  // At an exact half-period there are two equally near kicks. Keep a positive
+  // input positive, so a slider's +limit does not read back as its -limit.
+  return Math.abs(wrapped + half) < 1e-12 && value > 0 ? half : wrapped;
+}
+
 /** Maximum entry-to-pull delay, leaving at least 15% of a cycle for recovery. */
 export function maxCatchDelay(input = {}) {
   const duty = bounded(input?.pullDuty, DEFAULTS.pullDuty, 0.3, 0.65);
@@ -103,10 +117,9 @@ export function maxCatchDelay(input = {}) {
 export function normalizeSettings(input = {}) {
   const source = input && typeof input === "object" ? input : {};
   const delayMax = maxCatchDelay(source);
-  return {
+  const settings = {
     strokeRate: bounded(source.strokeRate, DEFAULTS.strokeRate, 30, 100),
     kickBeats: option(source.kickBeats, [2, 4, 6], DEFAULTS.kickBeats),
-    kickPhase: bounded(source.kickPhase, DEFAULTS.kickPhase, 0, 360),
     breathEvery: option(source.breathEvery, [2, 3, 4], DEFAULTS.breathEvery),
     breathSide: source.breathSide === "left" ? "left" : "right",
     pullDuty: bounded(source.pullDuty, DEFAULTS.pullDuty, 0.3, 0.65),
@@ -128,6 +141,77 @@ export function normalizeSettings(input = {}) {
     drag: bounded(source.drag, DEFAULTS.drag, 15, 70),
     armImpulse: bounded(source.armImpulse, DEFAULTS.armImpulse, 30, 100),
     kickImpulse: bounded(source.kickImpulse, DEFAULTS.kickImpulse, 0, 12),
+  };
+  const bounds = kickOffsetBounds(settings);
+  settings.armKickOffset = bounded(
+    source.armKickOffset,
+    DEFAULTS.armKickOffset,
+    bounds.min,
+    bounds.max,
+  );
+  // Old shared links used absolute kick phase in degrees. Convert only when
+  // the new explicit offset is absent, preserving the old alternating force
+  // schedule. New links serialize the arm-relative offset alone.
+  if (
+    source.armKickOffset === undefined &&
+    source.kickPhase !== undefined &&
+    source.kickPhase !== "" &&
+    source.kickPhase !== null &&
+    typeof source.kickPhase !== "boolean" &&
+    Number.isFinite(Number(source.kickPhase))
+  ) {
+    const legacyStart = bounded(source.kickPhase, 0, 0, 360) / 360;
+    const leftArmPeak = settings.leftCatchDelay + settings.pullDuty / 2;
+    settings.armKickOffset = nearestKickOffset(
+      legacyStart + (1 + KICK_DUTY / 2) / settings.kickBeats - leftArmPeak,
+      2 / settings.kickBeats,
+    );
+  }
+  return settings;
+}
+
+function kickStartPhase(settings) {
+  // A right downbeat is followed by a left downbeat. Its raised-cosine pulse
+  // peaks KICK_DUTY/2 of one beat after onset. Anchor that left peak to the
+  // left arm peak plus the signed requested offset.
+  return mod(
+    settings.leftCatchDelay +
+      settings.pullDuty / 2 +
+      settings.armKickOffset -
+      (1 + KICK_DUTY / 2) / settings.kickBeats,
+  );
+}
+
+/**
+ * Positive offsets mean the foot peak follows the same-side arm force peak;
+ * negative offsets mean it leads. Peaks are normalized cycle phases, offsets
+ * and sameSidePeriod are full-cycle fractions, and leftMs/rightMs are ms.
+ * Only the left pair is directly controlled: a single alternating kick clock
+ * cannot in general align both pairs, particularly for four-beat/mixed timing.
+ */
+export function kickCoordinationMetrics(input = {}) {
+  const s = normalizeSettings(input);
+  const sameSidePeriod = 2 / s.kickBeats;
+  const leftArmPeak = mod(s.leftCatchDelay + s.pullDuty / 2);
+  const rightArmPeak = mod(leftArmPeak + s.peakGap);
+  const leftOffset = s.armKickOffset;
+  const leftFootPeak = mod(leftArmPeak + leftOffset);
+  const rightOffset = nearestKickOffset(
+    leftFootPeak + 1 / s.kickBeats - rightArmPeak,
+    sameSidePeriod,
+  );
+  const rightFootPeak = mod(rightArmPeak + rightOffset);
+  const cycleMs = 120000 / s.strokeRate;
+  return {
+    leftOffset,
+    rightOffset,
+    leftMs: leftOffset * cycleMs,
+    rightMs: rightOffset * cycleMs,
+    leftArmPeak,
+    rightArmPeak,
+    leftFootPeak,
+    rightFootPeak,
+    sameSidePeriod,
   };
 }
 
@@ -175,11 +259,17 @@ function forces(time, settings, period) {
     period,
     settings.armImpulse,
   );
-  const kickPhase = mod((cyclePhase - settings.kickPhase / 360) * settings.kickBeats);
-  const kick = pulse(kickPhase, KICK_DUTY, period / settings.kickBeats, settings.kickImpulse);
+  const rightKickPhase = mod(((cyclePhase - kickStartPhase(settings)) * settings.kickBeats) / 2);
+  const leftKickPhase = mod(rightKickPhase + 0.5);
+  const legPeriod = (period * 2) / settings.kickBeats;
+  const leftKickForce = pulse(leftKickPhase, KICK_DUTY / 2, legPeriod, settings.kickImpulse);
+  const rightKickForce = pulse(rightKickPhase, KICK_DUTY / 2, legPeriod, settings.kickImpulse);
+  const kick = leftKickForce + rightKickForce;
   return {
     leftArmForce: left,
     rightArmForce: right,
+    leftKickForce,
+    rightKickForce,
     arm: left + right,
     kick,
     total: left + right + kick,
@@ -227,6 +317,8 @@ function signals(time, settings, period) {
   );
   const leftArmPhase = cyclePhase;
   const rightArmPhase = mod(cyclePhase - rightEntryOffset);
+  const kickStart = kickStartPhase(settings);
+  const rightKickPhase = mod(((cyclePhase - kickStart) * settings.kickBeats) / 2);
   return {
     ...force,
     ...breathing(time / period, settings, rightEntryOffset),
@@ -238,11 +330,18 @@ function signals(time, settings, period) {
     rightPropulsionPhase: mod(rightArmPhase - settings.rightCatchDelay),
     leftStage: armStage(leftArmPhase, settings.leftCatchDelay, settings.pullDuty),
     rightStage: armStage(rightArmPhase, settings.rightCatchDelay, settings.pullDuty),
-    kickPhase: mod((cyclePhase - settings.kickPhase / 360) * settings.kickBeats),
+    kickStartPhase: kickStart,
+    leftKickPhase: mod(rightKickPhase + 0.5),
+    rightKickPhase,
+    kickPhase: mod((cyclePhase - kickStart) * settings.kickBeats),
   };
 }
 
-/** Force in newtons; phases and breath amplitude in [0, 1]. */
+/**
+ * Forces in newtons; phases and breath amplitude in [0, 1]. Each left/right
+ * kick phase is a complete same-leg cycle; its force pulse occupies [0,.16)
+ * and peaks at .08. Aggregate kickPhase instead tracks successive downbeats.
+ */
 export function instantSignals(time, input = DEFAULTS) {
   const settings = normalizeSettings(input);
   const safeTime = Number.isFinite(Number(time)) ? Number(time) : 0;

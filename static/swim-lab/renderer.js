@@ -4,11 +4,11 @@
  * downbeats per complete left+right arm cycle. This is a kinematic display,
  * not a fluid solver. Speed/performance estimates are supplied by the app.
  */
-import { normalizeSettings } from "./model.js?v=1.3";
-import { swimmerPose } from "./pose.js?v=1.3";
-import { drawHand, drawFoot } from "./anatomy.js?v=1.3";
-import { drawHead } from "./head.js?v=1.3";
-import { drawNeck } from "./neck.js?v=1.3";
+import { normalizeSettings } from "./model.js?v=1.4";
+import { swimmerPose } from "./pose.js?v=1.4";
+import { drawHand, drawFoot } from "./anatomy.js?v=1.4";
+import { drawHead } from "./head.js?v=1.4";
+import { drawNeck } from "./neck.js?v=1.4";
 
 const TAU = Math.PI * 2;
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));

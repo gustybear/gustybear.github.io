@@ -6,6 +6,7 @@ import {
   normalizeSettings,
   maxCatchDelay,
   coordinationMetrics,
+  kickCoordinationMetrics,
   instantSignals,
 } from "./model.js";
 
@@ -199,35 +200,54 @@ test("palm faces backward during the catch and pull, with a relaxed recovery han
   }
 });
 
-test("foot downbeat overlaps the assumed kick pulse and remains continuous at wave seams", () => {
+test("maximum downward toe velocity aligns with each same-side force peak", () => {
   const epsilon = 1e-5;
   const localY = (pose, name) => {
     const leg = pose.legs[name];
     const d = leg.toe.map((v, i) => v - leg.hip[i]);
     return d[1] * Math.cos(pose.hipRoll) + d[2] * Math.sin(pose.hipRoll);
   };
-  for (const kickBeats of [2, 4, 6]) {
-    const legPeriod = 4 / kickBeats;
-    for (const name of ["right", "left"]) {
-      // Raised-cosine force peaks at .16 of a downbeat interval, i.e. .08
-      // of the same leg's complete up/down period.
-      const peak = (0.08 + (name === "left" ? 0.5 : 0)) * legPeriod;
-      const before = swimmerPose(peak - epsilon, { kickBeats });
-      const after = swimmerPose(peak + epsilon, { kickBeats });
-      assert.ok((localY(after, name) - localY(before, name)) / (2 * epsilon) < -0.5);
-      for (const phase of [0, 0.255, 0.755, 1]) {
-        const t = phase * legPeriod;
-        const a = swimmerPose(t - epsilon, { kickBeats }).legs[name];
-        const b = swimmerPose(t, { kickBeats }).legs[name];
-        const c = swimmerPose(t + epsilon, { kickBeats }).legs[name];
-        for (const joint of ["hip", "knee", "ankle", "toe"]) {
-          const backward = b[joint].map((v, i) => (v - a[joint][i]) / epsilon);
-          const forward = c[joint].map((v, i) => (v - b[joint][i]) / epsilon);
-          assert.ok(distance(backward, forward) < 0.03, `${name} ${joint} discontinuity`);
+  for (const kickBeats of [2, 4, 6])
+    for (const armKickOffset of [-1 / kickBeats, 0, 1 / kickBeats]) {
+      const settings = { kickBeats, armKickOffset, peakGap: 0.35 };
+      const metrics = kickCoordinationMetrics(settings);
+      const legPeriod = 4 / kickBeats;
+      for (const name of ["right", "left"]) {
+        const peak = metrics[`${name}FootPeak`] * 2;
+        const velocity = (t) =>
+          (localY(swimmerPose(t + epsilon, settings), name) -
+            localY(swimmerPose(t - epsilon, settings), name)) /
+          (2 * epsilon);
+        const peakVelocity = velocity(peak);
+        assert.ok(peakVelocity < -0.5);
+        const pose = swimmerPose(peak, settings);
+        close(pose.legs[name].phase, 0.08, 1e-10);
+        close(
+          pose.signals[`${name}KickForce`],
+          (2 * DEFAULTS.kickImpulse) / ((0.32 * 2) / kickBeats),
+          1e-8,
+        );
+        for (const shift of [-0.02, -0.01, -0.005, 0.005, 0.01, 0.02]) {
+          assert.ok(
+            peakVelocity < velocity(peak + shift * legPeriod),
+            "foot velocity has its downward maximum at the force peak",
+          );
+        }
+        const legOrigin = peak - 0.08 * legPeriod;
+        const lead = pose.legs[name].wavePhase - pose.legs[name].phase;
+        for (const phase of [0, 0.5 - lead, 1 - lead, 1]) {
+          const t = legOrigin + phase * legPeriod;
+          const a = swimmerPose(t - epsilon, settings).legs[name];
+          const b = swimmerPose(t, settings).legs[name];
+          const c = swimmerPose(t + epsilon, settings).legs[name];
+          for (const joint of ["hip", "knee", "ankle", "toe"]) {
+            const backward = b[joint].map((v, i) => (v - a[joint][i]) / epsilon);
+            const forward = c[joint].map((v, i) => (v - b[joint][i]) / epsilon);
+            assert.ok(distance(backward, forward) < 0.03, `${name} ${joint} discontinuity`);
+          }
         }
       }
     }
-  }
 });
 
 test("rhythm phases and breathing use the model clock; head has no breathing lift", () => {

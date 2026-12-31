@@ -1,18 +1,17 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { classifyCoordination } from "./coordination-view.js";
-import { normalizeSettings, coordinationMetrics } from "./model.js";
+import { normalizeSettings, coordinationMetrics, COORDINATION_PRESETS } from "./model.js";
 import { swimmerPose } from "./pose.js";
 
-// These raw timing fixtures exercise entry snapshots. They are deliberately
-// independent of any named controls/presets exported by the model.
-const FRONT = { pullDuty: 0.36, leftCatchDelay: 0.445, rightCatchDelay: 0.445, peakGap: 0.5 };
-const MIDDLE = { pullDuty: 0.45, leftCatchDelay: 0.25, rightCatchDelay: 0.25, peakGap: 0.5 };
-const REAR = { pullDuty: 0.56, leftCatchDelay: 0, rightCatchDelay: 0, peakGap: 0.5 };
-const MIXED = { pullDuty: 0.38, leftCatchDelay: 0.44, rightCatchDelay: 0.16, peakGap: 0.22 };
+// Check the actual selectable profiles against their geometric meaning.
+const FRONT = COORDINATION_PRESETS.front;
+const MIDDLE = COORDINATION_PRESETS.middle;
+const REAR = COORDINATION_PRESETS.rear;
+const MIXED = COORDINATION_PRESETS.mixedLeft;
 const close = (a, b, tolerance = 1e-9) => assert.ok(Math.abs(a - b) < tolerance, `${a} vs ${b}`);
 
-test("raw timing yields front, middle and rear references from the opposite-arm pose", () => {
+test("front, middle and rear profiles match the opposite-arm pose", () => {
   for (const [input, key, low, high] of [
     [FRONT, "front", 0, 60],
     [MIDDLE, "middle", 60, 120],
@@ -29,23 +28,58 @@ test("raw timing yields front, middle and rear references from the opposite-arm 
   }
 });
 
-test("mixed timing retains both entry observations and mirrors with the arms", () => {
+test("mixed profiles alternate front and middle snapshots and mirror with the arms", () => {
   const first = classifyCoordination(MIXED);
-  const mirrored = classifyCoordination({
-    ...MIXED,
-    leftCatchDelay: MIXED.rightCatchDelay,
-    rightCatchDelay: MIXED.leftCatchDelay,
-    peakGap: 1 - MIXED.peakGap,
-  });
+  const mirrored = classifyCoordination(COORDINATION_PRESETS.mixedRight);
   assert.equal(first.key, "mixed");
-  assert.equal(first.leftEntry.region, "rear");
+  assert.equal(first.leftEntry.region, "middle");
   assert.equal(first.rightEntry.region, "front");
   assert.equal(mirrored.key, "mixed");
   assert.equal(mirrored.leftEntry.region, first.rightEntry.region);
   assert.equal(mirrored.rightEntry.region, first.leftEntry.region);
   close(mirrored.leftEntry.angle, first.rightEntry.angle);
   close(mirrored.rightEntry.angle, first.leftEntry.angle);
-  assert.equal(first.label, "混合交叉 / Mixed");
+  assert.equal(first.label, "混合交叉（前—中） / Front–middle");
+});
+
+test("front-rear timings are distinguished from the default front-middle mixed profile", () => {
+  const candidates = [
+    // Earlier links/configurations may still contain this original timing.
+    { pullDuty: 0.38, leftCatchDelay: 0.44, rightCatchDelay: 0.16, peakGap: 0.22 },
+    { pullDuty: 0.4, leftCatchDelay: 0.22, rightCatchDelay: 0.35, peakGap: 0.41 },
+  ];
+  for (const input of candidates) {
+    const first = classifyCoordination(input);
+    const mirrored = classifyCoordination({
+      ...input,
+      leftCatchDelay: input.rightCatchDelay,
+      rightCatchDelay: input.leftCatchDelay,
+      peakGap: 1 - input.peakGap,
+    });
+    assert.equal(first.key, "mixedRear");
+    assert.equal(first.label, "混合交叉（前—后） / Front–rear");
+    assert.deepEqual([first.leftEntry.region, first.rightEntry.region], ["rear", "front"]);
+    assert.equal(first.leftEntry.stage, "pull");
+    assert.equal(first.rightEntry.stage, "pull");
+    assert.equal(mirrored.key, "mixedRear");
+    assert.deepEqual([mirrored.leftEntry.region, mirrored.rightEntry.region], ["front", "rear"]);
+    close(mirrored.leftEntry.angle, first.rightEntry.angle);
+    close(mirrored.rightEntry.angle, first.leftEntry.angle);
+  }
+});
+
+test("middle-rear timing remains an explicit asymmetric case", () => {
+  const result = classifyCoordination({
+    pullDuty: 0.56,
+    leftCatchDelay: 0.25,
+    rightCatchDelay: 0,
+    peakGap: 0.25,
+  });
+  assert.equal(result.key, "asymmetric");
+  assert.equal(result.label, "不对称配合 / Asymmetric");
+  assert.deepEqual([result.leftEntry.region, result.rightEntry.region], ["rear", "middle"]);
+  assert.equal(result.leftEntry.stage, "pull");
+  assert.equal(result.rightEntry.stage, "pull");
 });
 
 test("right-hand entry uses its actual offset; an aft recovery is not rear coordination", () => {

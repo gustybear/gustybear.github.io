@@ -9,8 +9,8 @@
       content="Explore freestyle stroke, kick, and breathing rhythms in the SwimCoach AI virtual pool. An interactive, illustrative model."
     />
     <title>Freestyle Rhythm Lab · SwimCoach AI</title>
-    <link rel="stylesheet" href="./style.css?v=1.3" />
-    <script type="module" src="./app.js?v=1.3"></script>
+    <link rel="stylesheet" href="./style.css?v=1.4" />
+    <script type="module" src="./app.js?v=1.4"></script>
   </head>
   <body>
     <main id="app">
@@ -35,7 +35,7 @@
             Change the timing. Watch the motion. Compare what the model predicts.
           </p>
         </div>
-        <span class="model-badge"><span aria-hidden="true"></span>Exploratory model · v1.3</span>
+        <span class="model-badge"><span aria-hidden="true"></span>Exploratory model · v1.4</span>
       </section>
       <p class="model-note">
         <strong>A place to explore, not a performance forecast.</strong> Results use adjustable,
@@ -53,6 +53,60 @@
             <h2 id="rhythm-title">Build a rhythm</h2>
             <button id="reset" class="quiet" type="button">Reset</button>
           </div>
+          <fieldset class="coordination-profiles" aria-describedby="profile-description">
+            <legend>Coordination profiles · 交叉模式</legend>
+            <div class="profile-buttons">
+              <button
+                id="profile-front"
+                type="button"
+                data-coordination-profile="front"
+                aria-pressed="false"
+              >
+                <span lang="zh">前交叉</span><small>Front</small>
+              </button>
+              <button
+                id="profile-middle"
+                type="button"
+                data-coordination-profile="middle"
+                aria-pressed="false"
+              >
+                <span lang="zh">中交叉</span><small>Middle</small>
+              </button>
+              <button
+                id="profile-rear"
+                type="button"
+                data-coordination-profile="rear"
+                aria-pressed="false"
+              >
+                <span lang="zh">后交叉</span><small>Rear</small>
+              </button>
+              <button
+                id="profile-mixed"
+                type="button"
+                data-coordination-profile="mixed"
+                aria-pressed="false"
+              >
+                <span lang="zh">混合交叉</span><small>Mixed</small>
+              </button>
+            </div>
+            <div id="mixed-options" hidden>
+              <label for="mixed-variant">Mixed pairing · 混合组合</label>
+              <select id="mixed-variant">
+                <option value="front-middle" selected>前—中 · Front / middle</option>
+                <option value="front-rear">前—后 · Front / rear</option>
+              </select>
+            </div>
+            <div class="profile-actions">
+              <p id="profile-status" role="status" aria-live="polite">Editable timing</p>
+              <button id="profile-mirror" type="button" class="quiet" hidden>
+                Swap left / right
+              </button>
+            </div>
+            <p id="profile-description">
+              Start with front, middle, rear, or mixed timing. Mixed can alternate front/middle or
+              front/rear. Every profile stays editable with the controls below.
+            </p>
+          </fieldset>
           <div class="control">
             <label for="strokeRate"
               >Arm cadence
@@ -68,15 +122,43 @@
             <div class="segments">
               <label><input type="radio" name="kickBeats" value="2" /><span>2-beat</span></label
               ><label
-                ><input type="radio" name="kickBeats" value="4" checked /><span>4-beat</span></label
+                ><input type="radio" name="kickBeats" value="4" checked /><span
+                  >4-beat · even</span
+                ></label
               ><label><input type="radio" name="kickBeats" value="6" /><span>6-beat</span></label>
             </div>
+            <p>Downbeats remain evenly spaced through the full cycle.</p>
           </fieldset>
-          <div class="control">
-            <label for="kickPhase"
-              >Kick timing offset <output id="kickPhase-value" for="kickPhase">0°</output></label
-            ><input id="kickPhase" type="range" min="0" max="360" step="10" value="0" />
-            <p>Shift kick pulses relative to the arm cycle.</p>
+          <div class="control arm-kick-control">
+            <label for="armKickOffset"
+              ><span>Same-side arm / kick timing · <span lang="zh">同侧手脚时差</span></span>
+              <output id="armKickOffset-value" for="armKickOffset">0 ms</output></label
+            ><input
+              id="armKickOffset"
+              type="range"
+              min="-0.25"
+              max="0.25"
+              step="any"
+              value="0"
+              aria-describedby="arm-kick-help kick-sync-note"
+            />
+            <div class="range-labels">
+              <span id="armKickOffset-min">−500 ms</span><span id="armKickOffset-max">+500 ms</span>
+            </div>
+            <p id="arm-kick-help">
+              Reference: left arm modeled propulsion peak → nearest left kick downbeat peak.
+              Positive offset delays all kicks. The nearest right-side kick may have a different
+              offset. Zero aligns the left reference peaks; it is not a universal target.
+            </p>
+            <div class="kick-sync-values" aria-live="polite">
+              <div>
+                <span>Left arm → nearest left kick</span><output id="kick-sync-left">—</output>
+              </div>
+              <div>
+                <span>Right arm → nearest right kick</span><output id="kick-sync-right">—</output>
+              </div>
+            </div>
+            <p id="kick-sync-note"></p>
           </div>
           <div class="coordination-controls">
             <div class="control peak-control">
@@ -95,10 +177,17 @@
               <div class="range-labels"><span>15% closer</span><span>85% farther</span></div>
               <p id="peak-help">
                 Left propulsion peak is the reference. Move the right peak to change their timing;
-                50% means evenly spaced peaks.
+                50% means evenly spaced peaks. Front coordination also needs entry → pull delays;
+                peak spacing alone is not enough.
               </p>
             </div>
-            <details class="timing-adjustments">
+            <div class="control">
+              <label for="pullDuty"
+                >Pull + push duration <output id="pullDuty-value" for="pullDuty">45%</output></label
+              ><input id="pullDuty" type="range" min="0.3" max="0.65" step="0.005" value="0.45" />
+              <p>Propulsive fraction of each arm's full cycle, after the entry/catch delay.</p>
+            </div>
+            <details id="timing-adjustments" class="timing-adjustments" open>
               <summary>Fine-tune left / right timing</summary>
               <div class="control">
                 <label for="leftCatchDelay"
@@ -110,6 +199,7 @@
                   max="0.4"
                   step="0.005"
                   value="0.25"
+                  aria-describedby="front-timing-hint timing-limit"
                 />
               </div>
               <div class="control">
@@ -122,18 +212,17 @@
                   max="0.4"
                   step="0.005"
                   value="0.25"
+                  aria-describedby="front-timing-hint timing-limit"
                 />
               </div>
+              <p id="front-timing-hint">
+                Front: begin with longer entry → pull delays on both arms. Check Left entry and
+                Right entry, then fine-tune peak spacing and pull duration.
+              </p>
               <p id="timing-limit">
                 Percent of one full arm cycle. At least 15% remains for recovery.
               </p>
             </details>
-          </div>
-          <div class="control">
-            <label for="pullDuty"
-              >Pull + push duration <output id="pullDuty-value" for="pullDuty">45%</output></label
-            ><input id="pullDuty" type="range" min="0.3" max="0.65" step="0.005" value="0.45" />
-            <p>Propulsive fraction of each arm's full cycle, after the entry/catch delay.</p>
           </div>
           <div class="control hand-path-control">
             <label for="handPathAngle"
@@ -300,13 +389,13 @@
             </div>
             <svg
               id="rhythm-chart"
-              viewBox="0 0 700 156"
+              viewBox="0 0 700 190"
               role="img"
-              aria-label="Two full arm cycles, showing left and right arm propulsion, kick propulsion and breathing events."
+              aria-label="Two continuous arm cycles with separate left and right arm and kick timing, plus breathing."
             ></svg>
             <div class="trace-footer">
               <span id="distancePerCycle">— m per full cycle</span
-              ><span>2 full cycles shown · same motion clock</span>
+              ><span>2 full cycles · gold line = next cycle · no kick reset</span>
             </div>
           </section>
         </div>
@@ -438,19 +527,52 @@
             pull-and-push duration control the two force waves. Separate entry/catch delays
             determine when each arm enters before its propulsion, and the remaining time is
             recovery. Changing timing moves the same assumed impulse in time; it does not add force
-            per stroke. There are no technique presets: the reference label is calculated from the
-            resulting motion.
+            per stroke. Four profiles supply editable starting timings: front, middle, rear, and
+            mixed. Mixed timing can alternate front/middle or front/rear, with either side leading.
+            These are teaching examples, not timings fitted to an athlete. The reference label is
+            still calculated from the resulting motion. To explore front coordination manually,
+            adjust the entry-to-pull delays as well as peak spacing and pull duration, then inspect
+            both entry snapshots.
           </p>
           <p>
-            Positive hand-off values mean overlapping propulsion; negative values mean a gap. Mean
-            IdC is the average of the two signed intervals as a percentage of a full cycle. The two
-            individual intervals remain visible because their average can hide asymmetry. These
-            model events are not measurements from a swimmer. The front/middle/rear reference uses
-            the opposite arm’s sagittal shoulder-to-fingertip angle at each entry, with approximate
-            60° and 120° boundaries. Recovery at entry and near-simultaneous entry are identified
-            separately. Mixed means the two entry snapshots fall into different regions.
+            Front, middle and rear are basic teaching categories based on hand position at entry;
+            they are distinct from propulsion-based IdC. Positive hand-off values mean overlapping
+            propulsion; negative values mean a gap. Mean IdC is the average of the two signed
+            intervals as a percentage of a full cycle. The two individual intervals remain visible
+            because their average can hide asymmetry. These model events are not measurements from a
+            swimmer. The front/middle/rear reference uses the opposite arm’s sagittal
+            shoulder-to-fingertip angle at each entry, with approximate 60° and 120° boundaries.
+            Recovery at entry and near-simultaneous entry are identified separately. The mixed
+            reference distinguishes front–middle from front–rear alternation; other unequal
+            combinations are labeled asymmetric.
+          </p>
+          <h3>Arm–kick timing and cycle continuity</h3>
+          <p>
+            A continuous alternating kick clock runs through every cycle boundary: 2, 4 or 6 total
+            downbeats per left–right arm cycle. The offset shifts the complete kick rhythm relative
+            to the left arm's modeled propulsion peak. Positive milliseconds mean the left foot's
+            downbeat peak follows that arm peak; the right-side readout reports its actual nearest
+            same-side downbeat. The foot animation and timing waves use the same clock.
+          </p>
+          <p>
+            With evenly spaced arm peaks, 2-beat and 6-beat can align both same-side peaks. Uniform
+            4-beat uses 2 + 2 kicks and cannot align both pairs at once: two intervening downbeats
+            bring the same foot back at the next arm peak. This prototype intentionally uses uniform
+            spacing; it does not reproduce a coached 1 + 3 four-beat pattern. Asymmetric arm timing
+            can also produce unequal offsets. Coaching cues often refer to the same-side catch or
+            opposite-hand entry; those events differ from the force-peak reference used here.
           </p>
           <ul class="sources">
+            <li>
+              <a
+                href="https://www.youtube.com/watch?v=IjfJpg4g1ig"
+                target="_blank"
+                rel="noopener"
+                lang="zh"
+                >梦觉教游泳《20.各种交叉模式》</a
+              >
+              — teaching examples of front, middle, rear and mixed coordination.
+            </li>
             <li>
               <a
                 href="https://sport.nuaa.edu.cn/2007/0704/c3676a60245/page.htm"
@@ -471,6 +593,15 @@
             </li>
             <li>
               <a
+                href="https://theraceclub.com/aqua_note/freestyle-technique-why-the-hybrid-freestyle-works-for-middle-distance-swims/"
+                target="_blank"
+                rel="noopener"
+                >The Race Club — hybrid freestyle for middle-distance swims</a
+              >
+              — a coaching discussion of asymmetric arm timing.
+            </li>
+            <li>
+              <a
                 href="https://www.jssm.org/volume08/iss2/cap/jssm-08-203.pdf"
                 target="_blank"
                 rel="noopener"
@@ -485,6 +616,22 @@
             measurements of these athletes. The avatar is a generic swimmer, not a portrait.
           </p>
           <ul class="sources">
+            <li>
+              <a
+                href="https://www.usms.org/fitness-and-training/guides/freestyle/kick"
+                target="_blank"
+                rel="noopener"
+                >USMS — freestyle kick guide</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://effortlessswimming.com/the-5-core-principles-of-fast-freestyle-5-find-your-rhythm-and-timing/"
+                target="_blank"
+                rel="noopener"
+                >Effortless Swimming — Find Your Rhythm and Timing</a
+              >
+            </li>
             <li>
               <a href="https://www.youtube.com/watch?v=_KxaReYoBBw" target="_blank" rel="noopener"
                 >Pan Zhanle — Propulsion Swimming technique analysis</a

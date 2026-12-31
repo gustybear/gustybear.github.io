@@ -5,10 +5,13 @@ import {
   simulate,
   instantSignals,
   coordinationMetrics,
-} from "./model.js?v=1.3";
-import { createPoolRenderer } from "./renderer.js?v=1.3";
-import { handPathMetrics } from "./pose.js?v=1.3";
-import { classifyCoordination } from "./coordination-view.js?v=1.3";
+  kickOffsetBounds,
+  kickCoordinationMetrics,
+} from "./model.js?v=1.4";
+import { createPoolRenderer } from "./renderer.js?v=1.4";
+import { handPathMetrics } from "./pose.js?v=1.4";
+import { classifyCoordination } from "./coordination-view.js?v=1.4";
+import { PROFILES, applyProfile, matchingProfile, mirrorTiming } from "./profiles.js?v=1.4";
 
 const $ = (id) => document.getElementById(id);
 const fields = Object.keys(DEFAULTS);
@@ -30,6 +33,59 @@ let previousFrame = 0;
 let chartWindow = -1;
 let recomputeTimer;
 let toastTimer;
+let lastProfile = null;
+
+const profileNames = {
+  front: "前交叉 / Front",
+  middle: "中交叉 / Middle",
+  rear: "后交叉 / Rear",
+  mixed: "混合交叉（前—中） / Front–middle",
+  mixedMirror: "混合交叉（前—中） / Front–middle · mirrored",
+  mixedRear: "混合交叉（前—后） / Front–rear",
+  mixedRearMirror: "混合交叉（前—后） / Front–rear · mirrored",
+};
+const profileDescriptions = {
+  front:
+    "Both entry snapshots show the other hand forward in early pull. Longer forward extension creates the waiting rhythm.",
+  middle:
+    "Both entry snapshots show the other hand beneath the shoulder, midway through the underwater pull.",
+  rear: "Both entry snapshots show the other hand farther aft, still pushing underwater before recovery.",
+  mixed:
+    "Alternates a forward hand at one entry and a hand under the shoulder at the other. Swap sides to reverse the pattern.",
+  mixedRear:
+    "Alternates a forward hand at one entry and an aft hand at the other. This differs from front–middle.",
+};
+
+function updateProfileState() {
+  const matched = matchingProfile(settings);
+  const selected = matched || lastProfile;
+  const base = selected?.replace("Mirror", "");
+  const mixed = base?.startsWith("mixed");
+  document.querySelectorAll("[data-coordination-profile]").forEach((button) => {
+    const active = matched && button.dataset.coordinationProfile === (mixed ? "mixed" : base);
+    button.setAttribute("aria-pressed", String(Boolean(active)));
+  });
+  $("profile-status").textContent = matched
+    ? `${profileNames[matched]} · editable preset`
+    : "Custom timing · 自定义精调";
+  $("profile-description").textContent =
+    (profileDescriptions[base] || "Choose a teaching example, then adjust the raw timings.") +
+    (matched ? "" : " The reference below follows the actual motion.");
+  $("mixed-options").hidden = !mixed;
+  $("profile-mirror").hidden = !mixed;
+  if (mixed) $("mixed-variant").value = base === "mixedRear" ? "front-rear" : "front-middle";
+  const front = PROFILES.front;
+  $("front-timing-hint").textContent =
+    `Try front: peak gap ${front.peakGap * 100}%, pull ${front.pullDuty * 100}%, left/right entry → pull ${front.leftCatchDelay * 100}% each. Peak spacing alone cannot produce both forward snapshots.`;
+}
+
+function loadProfile(name) {
+  lastProfile = name;
+  applySettings(applyProfile(settings, name));
+  $("timing-adjustments").open = true;
+  inspectPhase(0, true);
+  notify(`${profileNames[name]} loaded. Paused at left entry; inspect right entry or press Play.`);
+}
 
 function notify(message) {
   $("toast").textContent = message;
@@ -41,9 +97,30 @@ function notify(message) {
   $("status").textContent = message;
 }
 
+function signedMs(ms) {
+  const rounded = Math.round(ms);
+  return rounded === 0
+    ? "0 ms · aligned"
+    : `${rounded > 0 ? "+" : "−"}${Math.abs(rounded)} ms · ${rounded > 0 ? "later" : "earlier"}`;
+}
+
 function updateLabels() {
   $("strokeRate-value").textContent = `${settings.strokeRate} strokes/min`;
-  $("kickPhase-value").textContent = `${settings.kickPhase}°`;
+  const kickBounds = kickOffsetBounds(settings);
+  const periodMs = 120000 / settings.strokeRate;
+  $("armKickOffset").min = kickBounds.min;
+  $("armKickOffset").max = kickBounds.max;
+  $("armKickOffset").value = settings.armKickOffset;
+  $("armKickOffset-value").textContent = signedMs(settings.armKickOffset * periodMs);
+  $("armKickOffset-min").textContent = `${Math.round(-kickBounds.min * periodMs)} ms earlier`;
+  $("armKickOffset-max").textContent = `${Math.round(kickBounds.max * periodMs)} ms later`;
+  const kickSync = kickCoordinationMetrics(settings);
+  $("kick-sync-left").textContent = signedMs(kickSync.leftMs);
+  $("kick-sync-right").textContent = signedMs(kickSync.rightMs);
+  $("kick-sync-note").textContent =
+    settings.kickBeats === 4
+      ? "Even 4-beat (2 + 2): aligning one same-side peak does not align the other with evenly spaced arm strokes. Both actual offsets are shown."
+      : `${settings.kickBeats === 2 ? "2-beat (1 + 1)" : "6-beat (3 + 3)"}: evenly alternating kicks continue across cycles. Unequal arm peak spacing can leave different left/right offsets.`;
   $("handPathAngle-value").textContent =
     `${settings.handPathAngle > 0 ? "+" : ""}${settings.handPathAngle}°`;
   $("pullDuty-value").textContent =
@@ -53,7 +130,8 @@ function updateLabels() {
     const field = `${side}CatchDelay`;
     $(field).max = maxDelay.toFixed(3);
     $(field).value = settings[field];
-    $(`${field}-value`).textContent = `${format(settings[field] * 100, 1)}%`;
+    $(`${field}-value`).textContent =
+      `${format(settings[field] * 100, 1)}% · ${Math.round(settings[field] * periodMs)} ms`;
   }
   $("peakGap-value").textContent =
     `${format(settings.peakGap * 100, 1)}% · ${Math.round((settings.peakGap * 120000) / settings.strokeRate)} ms`;
@@ -69,9 +147,15 @@ function updateLabels() {
       ? "Alternates left and right. Animation only."
       : `Breathes to the ${settings.breathSide}. Animation only.`;
   $("cycle-info").textContent = `${format(settings.strokeRate / 2, 1)} full cycles/min`;
+  updateProfileState();
 }
 
 function syncControls() {
+  const kickBounds = kickOffsetBounds(settings);
+  $("armKickOffset").min = kickBounds.min;
+  $("armKickOffset").max = kickBounds.max;
+  const maxDelay = Math.min(0.45, 0.85 - settings.pullDuty);
+  for (const side of ["left", "right"]) $(`${side}CatchDelay`).max = maxDelay.toFixed(3);
   for (const key of fields) {
     if (key === "kickBeats") {
       document.querySelectorAll('[name="kickBeats"]').forEach((radio) => {
@@ -147,7 +231,7 @@ function renderComparison() {
     const m = item.metrics;
     const name = cell(row, item.label, "th");
     name.scope = "row";
-    name.title = `Phase ${s.kickPhase}°; pull ${Math.round(s.pullDuty * 100)}%; mass ${s.mass} kg; drag ${s.drag}; arm impulse ${s.armImpulse} N·s; kick impulse ${s.kickImpulse} N·s.`;
+    name.title = `Peak gap ${format(s.peakGap * 100, 1)}%; pull ${format(s.pullDuty * 100, 1)}%; entry delays L/R ${format(s.leftCatchDelay * 100, 1)}% / ${format(s.rightCatchDelay * 100, 1)}%; left kick ${signedMs(kickCoordinationMetrics(s).leftMs)}; mass ${s.mass} kg; drag ${s.drag}.`;
     cell(row, classifyCoordination(s).label);
     const timing = coordinationMetrics(s);
     cell(row, `${handoffText(timing.leftToRight, s)} / ${handoffText(timing.rightToLeft, s)}`);
@@ -399,24 +483,25 @@ function drawChart() {
         x1: x,
         x2: x,
         y1: 9,
-        y2: 133,
-        stroke: "#274450",
-        "stroke-dasharray": "3 5",
+        y2: 165,
+        stroke: i === 2 ? "#e8b960" : "#274450",
+        "stroke-dasharray": i === 2 ? "none" : "3 5",
       }),
     );
     chart.append(
       svgElement(
         "text",
-        { x, y: 151, fill: "#9db7c4", "font-size": 9, "text-anchor": i === 4 ? "end" : "middle" },
+        { x, y: 183, fill: "#9db7c4", "font-size": 9, "text-anchor": i === 4 ? "end" : "middle" },
         `${format((i * period) / 2, 1)} s`,
       ),
     );
   }
   const rows = [
     { label: "Left arm", color: "#78eed2", y: 30 },
-    { label: "Right arm", color: "#78bcff", y: 62 },
-    { label: "Kick", color: "#c4a1ff", y: 94 },
-    { label: "Breath", color: "#ffc879", y: 126 },
+    { label: "Left kick", color: "#c2f198", y: 62 },
+    { label: "Right arm", color: "#78bcff", y: 94 },
+    { label: "Right kick", color: "#c4a1ff", y: 126 },
+    { label: "Breath", color: "#ffc879", y: 158 },
   ];
   const values = rows.map(() => []);
   for (let i = 0; i <= 360; i++) {
@@ -424,9 +509,10 @@ function drawChart() {
     const envelope = (phase, duty) =>
       phase < duty ? (1 - Math.cos((Math.PI * 2 * phase) / duty)) / 2 : 0;
     values[0].push(envelope(signal.leftPropulsionPhase, settings.pullDuty));
-    values[1].push(envelope(signal.rightPropulsionPhase, settings.pullDuty));
-    values[2].push(settings.kickImpulse > 0 ? envelope(signal.kickPhase, 0.32) : 0);
-    values[3].push(signal.breath);
+    values[1].push(envelope(signal.leftKickPhase, 0.16));
+    values[2].push(envelope(signal.rightPropulsionPhase, settings.pullDuty));
+    values[3].push(envelope(signal.rightKickPhase, 0.16));
+    values[4].push(signal.breath);
   }
   rows.forEach((row, index) => {
     chart.append(
@@ -454,7 +540,7 @@ function drawChart() {
       x1: plotX,
       x2: plotX,
       y1: 6,
-      y2: 134,
+      y2: 166,
       stroke: "#ffffff",
       "stroke-width": 1,
       opacity: 0.7,
@@ -544,6 +630,8 @@ function exportCSV() {
     "meanIdC_fraction",
     "armGap_fraction",
     "armOverlap_fraction",
+    "left_sameSideKickOffset_ms",
+    "right_sameSideKickOffset_ms",
     "entrySpacing_m",
     "crossesMidline",
     "meanSpeed_m_s",
@@ -563,6 +651,8 @@ function exportCSV() {
     ...["leftToRight", "rightToLeft", "idc", "gapFraction", "overlapFraction"].map(
       (key) => coordinationMetrics(item.settings)[key],
     ),
+    kickCoordinationMetrics(item.settings).leftMs,
+    kickCoordinationMetrics(item.settings).rightMs,
     handPathMetrics(item.settings).entrySpacing,
     handPathMetrics(item.settings).crossesMidline,
     ...["meanSpeed", "pace25", "distancePerCycle", "speedCV", "dragPower"].map(
@@ -584,6 +674,27 @@ function exportCSV() {
 }
 
 function bind() {
+  document.querySelectorAll("[data-coordination-profile]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const name = button.dataset.coordinationProfile;
+      loadProfile(
+        name === "mixed" && $("mixed-variant").value === "front-rear" ? "mixedRear" : name,
+      );
+    });
+  });
+  $("mixed-variant").addEventListener("change", () =>
+    loadProfile($("mixed-variant").value === "front-rear" ? "mixedRear" : "mixed"),
+  );
+  $("profile-mirror").addEventListener("click", () => {
+    const next = mirrorTiming(settings);
+    const name = matchingProfile(next);
+    if (name) loadProfile(name);
+    else {
+      applySettings(next);
+      inspectPhase(0, true);
+      notify("Left/right arm timings swapped. Custom values retained.");
+    }
+  });
   let draggingPeak = false;
   const peakChart = $("coordination-chart");
   const movePeak = (event) => {

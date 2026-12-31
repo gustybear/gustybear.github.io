@@ -6,6 +6,8 @@ import {
   normalizeSettings,
   maxCatchDelay,
   coordinationMetrics,
+  kickOffsetBounds,
+  kickCoordinationMetrics,
   instantSignals,
   simulate,
 } from "./model.js";
@@ -22,6 +24,8 @@ function integrateForces(input) {
   let left = 0;
   let right = 0;
   let kick = 0;
+  let leftKick = 0;
+  let rightKick = 0;
   for (let i = 0; i < steps; i++) {
     const signal = instantSignals((i + 0.5) * dt, settings);
     assert.ok(signal.arm >= 0 && signal.kick >= 0);
@@ -29,8 +33,10 @@ function integrateForces(input) {
     left += signal.leftArmForce * dt;
     right += signal.rightArmForce * dt;
     kick += signal.kick * dt;
+    leftKick += signal.leftKickForce * dt;
+    rightKick += signal.rightKickForce * dt;
   }
-  return { arm, left, right, kick };
+  return { arm, left, right, kick, leftKick, rightKick };
 }
 
 test("normalization is bounded, deterministic and does not mutate input", () => {
@@ -57,6 +63,40 @@ test("normalization is bounded, deterministic and does not mutate input", () => 
   close(maxCatchDelay({ pullDuty: 0.65 }), 0.2, 1e-12, "dynamic maximum");
   close(maxCatchDelay({ pullDuty: 0.3 }), 0.45, 1e-12, "absolute maximum");
   assert.ok(normalizeSettings({ pullDuty: 0.65, leftCatchDelay: NaN }).leftCatchDelay <= 0.2);
+});
+
+test("teaching presets retain their complete timing values without normalization clamps", () => {
+  const expected = {
+    front: { pullDuty: 0.38, leftCatchDelay: 0.44, rightCatchDelay: 0.44, peakGap: 0.5 },
+    middle: { pullDuty: 0.45, leftCatchDelay: 0.25, rightCatchDelay: 0.25, peakGap: 0.5 },
+    mixedLeft: { pullDuty: 0.38, leftCatchDelay: 0.44, rightCatchDelay: 0.29, peakGap: 0.35 },
+    mixedRight: { pullDuty: 0.38, leftCatchDelay: 0.29, rightCatchDelay: 0.44, peakGap: 0.65 },
+  };
+  for (const [key, timing] of Object.entries(expected)) {
+    assert.deepEqual(COORDINATION_PRESETS[key], timing);
+    const normalized = normalizeSettings({ ...DEFAULTS, ...timing });
+    for (const [field, value] of Object.entries(timing)) assert.equal(normalized[field], value);
+    close(
+      coordinationMetrics(normalized).rightEntryOffset,
+      0.5,
+      1e-12,
+      "alternating entry spacing",
+    );
+    for (const side of ["left", "right"]) {
+      assert.ok(1 - normalized[`${side}CatchDelay`] - normalized.pullDuty >= 0.15);
+      // Each entry sees the opposite arm underwater, rather than already in
+      // recovery. Pose-derived front/middle angles are tested by the view.
+      const time = side === "left" ? 0 : 1;
+      const opposite = side === "left" ? "right" : "left";
+      assert.equal(instantSignals(time, normalized)[`${opposite}Stage`], "pull");
+    }
+  }
+  const left = coordinationMetrics(COORDINATION_PRESETS.mixedLeft);
+  const right = coordinationMetrics(COORDINATION_PRESETS.mixedRight);
+  close(left.leftToRight, right.rightToLeft, 1e-12, "mirrored forward handoff");
+  close(left.rightToLeft, right.leftToRight, 1e-12, "mirrored return handoff");
+  close(left.gapFraction, right.gapFraction, 1e-12, "mirrored total gap");
+  close(left.overlapFraction, right.overlapFraction, 1e-12, "mirrored total overlap");
 });
 
 test("each event preserves its specified impulse across timing and cadence changes", () => {
@@ -339,4 +379,154 @@ test("asymmetric breathing peaks at each selected arm's finish and stays smooth 
       baseline.samples.map((s) => s.v),
     );
   }
+});
+
+test("signed arm-kick offsets track actual nearest same-side downbeats", () => {
+  for (const kickBeats of [2, 4, 6]) {
+    const bounds = kickOffsetBounds({ kickBeats });
+    close(bounds.min, -1 / kickBeats, 1e-12, "lead bound");
+    close(bounds.max, 1 / kickBeats, 1e-12, "lag bound");
+    assert.equal(normalizeSettings({ kickBeats, armKickOffset: -2 }).armKickOffset, bounds.min);
+    assert.equal(normalizeSettings({ kickBeats, armKickOffset: 2 }).armKickOffset, bounds.max);
+    for (const strokeRate of [30, 60, 100])
+      for (const peakGap of [0.15, 0.35, 0.5, 0.65, 0.85])
+        for (const armKickOffset of [bounds.min, -0.05, 0, 0.05, bounds.max]) {
+          const s = normalizeSettings({ kickBeats, strokeRate, peakGap, armKickOffset });
+          const m = kickCoordinationMetrics(s);
+          const period = 120 / strokeRate;
+          close(m.leftOffset, armKickOffset, 1e-12, "left requested offset");
+          close(m.sameSidePeriod, 2 / kickBeats, 1e-12, "same-side kick spacing");
+          for (const side of ["left", "right"]) {
+            const offset = m[`${side}Offset`];
+            assert.ok(Math.abs(offset) <= 1 / kickBeats + 1e-12);
+            close(m[`${side}Ms`], offset * period * 1000, 1e-9, "offset in milliseconds");
+            const peak = instantSignals(m[`${side}FootPeak`] * period, s);
+            close(peak[`${side}KickPhase`], 0.08, 1e-11, "same-side downbeat phase");
+            close(
+              peak[`${side}KickForce`],
+              (2 * s.kickImpulse) / ((0.32 * period) / kickBeats),
+              1e-8,
+              "same-side kick force peak",
+            );
+            close(peak.kick, peak.leftKickForce + peak.rightKickForce, 1e-12, "summed kick force");
+            const arm = instantSignals(m[`${side}ArmPeak`] * period, s);
+            close(
+              arm[`${side}ArmForce`],
+              (2 * s.armImpulse) / (s.pullDuty * period),
+              1e-8,
+              "same-side arm force peak",
+            );
+            for (const shift of [-1, 1])
+              assert.ok(Math.abs(offset) <= Math.abs(offset + shift * m.sameSidePeriod) + 1e-12);
+          }
+        }
+  }
+  for (const kickBeats of [2, 6]) {
+    const symmetric = kickCoordinationMetrics({ kickBeats, armKickOffset: 0 });
+    close(symmetric.leftOffset, 0, 1e-12, "left symmetric alignment");
+    close(symmetric.rightOffset, 0, 1e-12, "right symmetric alignment");
+  }
+  const four = kickCoordinationMetrics({ kickBeats: 4, armKickOffset: 0 });
+  close(
+    Math.abs(four.rightOffset),
+    0.25,
+    1e-12,
+    "even four-beat timing cannot align both same-side pairs",
+  );
+  const mixed = kickCoordinationMetrics({ ...COORDINATION_PRESETS.mixedLeft, kickBeats: 2 });
+  close(mixed.leftOffset, 0, 1e-12, "mixed left reference");
+  close(mixed.rightOffset, 0.15, 1e-12, "mixed right retains actual lag");
+});
+
+test("arm-kick offsets preserve impulses and leave arm-force timing unchanged", () => {
+  for (const kickBeats of [2, 4, 6])
+    for (const armKickOffset of [-1 / kickBeats, 0, 1 / kickBeats]) {
+      const s = normalizeSettings({ kickBeats, armKickOffset });
+      const integral = integrateForces(s);
+      close(integral.kick, kickBeats * s.kickImpulse, 0.0001, "fixed per-kick impulse");
+      close(
+        integral.leftKick,
+        (kickBeats * s.kickImpulse) / 2,
+        0.0001,
+        "left kicks retain their impulse",
+      );
+      close(
+        integral.rightKick,
+        (kickBeats * s.kickImpulse) / 2,
+        0.0001,
+        "right kicks retain their impulse",
+      );
+      close(integral.arm, 2 * s.armImpulse, 0.0001, "fixed arm impulse");
+      for (let i = 0; i < 100; i++) {
+        const a = instantSignals(i / 50, s);
+        const b = instantSignals(i / 50, { ...s, armKickOffset: 0.07 });
+        assert.equal(a.leftArmForce, b.leftArmForce);
+        assert.equal(a.rightArmForce, b.rightArmForce);
+      }
+    }
+});
+
+test("legacy degree phase links retain their alternating kick schedule", () => {
+  const mod = (x) => ((x % 1) + 1) % 1;
+  const phaseDistance = (a, b) => Math.min(mod(a - b), mod(b - a));
+  for (const kickBeats of [2, 4, 6])
+    for (const kickPhase of [0, 70, 180, 360]) {
+      const s = normalizeSettings({ kickBeats, kickPhase });
+      assert.equal("kickPhase" in s, false, "new links use the explicit arm-relative offset");
+      assert.deepEqual(normalizeSettings(s), s, "normalization is idempotent");
+      for (let i = 0; i < 300; i++) {
+        const cycle = (i + 0.37) / 150;
+        const signal = instantSignals(2 * cycle, s);
+        const oldBeat = mod((cycle - kickPhase / 360) * kickBeats);
+        const oldRight = mod(((cycle - kickPhase / 360) * kickBeats) / 2);
+        close(phaseDistance(signal.kickPhase, oldBeat), 0, 1e-11, "legacy force phase");
+        close(phaseDistance(signal.rightKickPhase, oldRight), 0, 1e-11, "legacy right foot phase");
+        close(
+          phaseDistance(signal.leftKickPhase, mod(oldRight + 0.5)),
+          0,
+          1e-11,
+          "legacy left foot phase",
+        );
+      }
+    }
+  assert.equal(normalizeSettings({ kickPhase: 90, armKickOffset: 0.07 }).armKickOffset, 0.07);
+  assert.equal(normalizeSettings({ kickPhase: NaN }).armKickOffset, 0);
+});
+
+test("kick peaks remain evenly spaced and alternate through the cycle boundary", () => {
+  const mod = (x) => ((x % 1) + 1) % 1;
+  for (const kickBeats of [2, 4, 6])
+    for (const armKickOffset of [-1 / kickBeats, -0.05, 0, 0.05, 1 / kickBeats]) {
+      const s = normalizeSettings({ kickBeats, armKickOffset, ...COORDINATION_PRESETS.mixedLeft });
+      const start = instantSignals(0, s).kickStartPhase;
+      const peaks = Array.from({ length: kickBeats }, (_, i) => ({
+        phase: mod(start + (0.16 + i) / kickBeats),
+        side: i % 2 ? "left" : "right",
+      })).sort((a, b) => a.phase - b.phase);
+      for (let i = 0; i < peaks.length; i++) {
+        const current = peaks[i],
+          next = peaks[(i + 1) % peaks.length];
+        close(
+          mod(next.phase - current.phase),
+          1 / kickBeats,
+          1e-12,
+          "uniform interval including seam",
+        );
+        assert.notEqual(current.side, next.side);
+        const signal = instantSignals(2 * current.phase, s);
+        assert.ok(signal[`${current.side}KickForce`] > 0);
+        close(
+          signal[current.side === "left" ? "rightKickForce" : "leftKickForce"],
+          0,
+          1e-12,
+          "alternate foot is inactive at this peak",
+        );
+      }
+      for (const t of [-0.00001, 0, 0.00001]) {
+        const a = instantSignals(t, s),
+          b = instantSignals(t + 2, s);
+        close(a.leftKickForce, b.leftKickForce, 1e-8, "left force periodicity");
+        close(a.rightKickForce, b.rightKickForce, 1e-8, "right force periodicity");
+      }
+    }
 });
