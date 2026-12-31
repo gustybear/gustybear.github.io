@@ -1,8 +1,8 @@
 ---
 draft: false
-title: "SwimCoach AI"
+title: "SwimCoach AI: Multimodal Sensing and Real-Time Coaching with an AI-Assisted Digital Twin"
 subtext: "Family Project with Aaron Zheng"
-summary: "A family project with Aaron Zheng exploring wearable sensors, vital-sign collection, and AI to improve his swimming technique."
+summary: "A family project with Aaron Zheng exploring multimodal sensing, real-time coaching, and an AI-assisted swimming digital twin."
 date: 2026-12-30T00:00:00-10:00
 authors:
   - aaron-zheng
@@ -26,6 +26,8 @@ tags:
 SwimCoach AI is a family project by **Yao Zheng and Aaron Zheng**. Its objective is to use wearable sensors, vital-sign collection, and AI to help Aaron understand and improve his swimming technique. We aim to connect what he feels in the water with measurable patterns in his strokes, kicks, breathing, and effort.
 
 The project combines a practical swimming goal with learning together about sensors, electronics, signal processing, and AI. Aaron's experience in the pool will help guide what we build and which feedback is useful.
+
+Our long-term direction brings together **multimodal sensing**, **real-time coaching**, and an **AI-assisted digital twin**: a virtual swimmer informed by synchronized movement and physiological data. The Freestyle Rhythm Lab below is an initial simulation for exploring coordination; connecting it to measured swimming sessions and live coaching remains part of the development plan.
 
 # Try the Freestyle Rhythm Lab
 
