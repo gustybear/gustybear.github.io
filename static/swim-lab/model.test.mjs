@@ -172,3 +172,15 @@ test("range corners produce finite positive outputs and ordered nonnegative samp
     }
   }
 });
+
+test("hand-path angle is bounded geometry and does not invent a performance effect", () => {
+  assert.equal(normalizeSettings({ handPathAngle: 90 }).handPathAngle, 30);
+  assert.equal(normalizeSettings({ handPathAngle: -90 }).handPathAngle, -15);
+  assert.equal(normalizeSettings({ handPathAngle: NaN }).handPathAngle, 0);
+  const baseline = simulate();
+  for (const handPathAngle of [-15, 10, 30]) {
+    const result = simulate({ handPathAngle });
+    assert.deepEqual(result.metrics, baseline.metrics);
+    assert.deepEqual(result.samples, baseline.samples);
+  }
+});

@@ -3,7 +3,7 @@
  * they are not motion capture or a personalized biomechanical measurement.
  * +X is forward, +Y is up, +Z is the swimmer's right side.
  */
-import { instantSignals, normalizeSettings } from "./model.js?v=1.1";
+import { instantSignals, normalizeSettings } from "./model.js?v=1.2";
 
 const TAU = 2 * Math.PI;
 const mod = (x) => ((x % 1) + 1) % 1;
@@ -23,42 +23,53 @@ const rx = (p, r) => [
   p[1] * Math.cos(r) - p[2] * Math.sin(r),
   p[1] * Math.sin(r) + p[2] * Math.cos(r),
 ];
+const ry = (p, r) => [
+  p[0] * Math.cos(r) + p[2] * Math.sin(r),
+  p[1],
+  -p[0] * Math.sin(r) + p[2] * Math.cos(r),
+];
+const smoothStep = (value) => {
+  const x = Math.min(1, Math.max(0, value));
+  return x * x * (3 - 2 * x);
+};
+const BODY_ORIGIN = [0, -0.085, 0];
 
 export const SEGMENTS = Object.freeze({
   upperArm: 0.29,
   forearm: 0.3,
-  hand: 0.155,
+  hand: 0.19,
   thigh: 0.41,
   shin: 0.39,
-  foot: 0.18,
+  foot: 0.22,
 });
 
 // One continuous cycle: extension/catch, pull, push to hip, exit, relaxed
 // elbow-led recovery, forward entry. The knots are retimed around pullDuty.
-// Each row is [phase fraction in its section, wrist, elbow pole, finger aim].
+// Each row is [phase fraction, wrist, elbow pole, finger aim,
+// finger curl in radians, palm rotation about the hand axis].
 const PULL = [
-  [0.0, [0.56, -0.025, 0.025], [0.0, 0.6, 0.8], [1.0, -0.1, 0]],
-  [0.19, [0.445, -0.195, 0.045], [0.12, 0.85, 0.65], [0.35, -0.94, 0]],
-  [0.46, [0.135, -0.39, 0.06], [0.22, 0.95, 0.48], [0.0, -1.0, 0]],
-  [0.75, [-0.19, -0.34, 0.07], [0.1, 0.8, 0.65], [-0.55, -0.83, 0]],
-  [1.0, [-0.495, -0.1, 0.07], [0.0, 0.85, 0.75], [-0.98, -0.15, 0]],
+  [0.0, [0.56, -0.025, 0.025], [0.0, 0.6, 0.8], [1.0, -0.16, 0], 0.05, 0.05],
+  [0.19, [0.445, -0.195, 0.045], [0.12, 0.85, 0.65], [0.22, -0.98, 0], 0.08, 0.0],
+  [0.46, [0.135, -0.39, 0.06], [0.22, 0.95, 0.48], [0.0, -1.0, 0], 0.1, 0.0],
+  [0.75, [-0.19, -0.34, 0.07], [0.1, 0.8, 0.65], [-0.55, -0.83, 0], 0.12, 0.12],
+  [1.0, [-0.495, -0.1, 0.07], [0.0, 0.85, 0.75], [-0.98, -0.15, 0], 0.14, 0.36],
 ];
 const RECOVERY = [
-  [0.13, [-0.465, 0.01, 0.13], [0.0, 1.0, 0.95], [-0.7, -0.7, 0]],
-  [0.38, [-0.17, 0.105, 0.235], [0.0, 1.0, 0.9], [-0.18, -0.98, 0]],
-  [0.68, [0.205, 0.145, 0.19], [0.02, 1.0, 0.8], [0.4, -0.92, 0]],
-  [0.88, [0.475, 0.05, 0.065], [0.0, 0.7, 0.7], [0.96, -0.28, 0]],
+  [0.13, [-0.465, 0.01, 0.13], [0.0, 1.0, 0.95], [-0.7, -0.7, 0], 0.22, 0.55],
+  [0.38, [-0.17, 0.105, 0.235], [0.0, 1.0, 0.9], [-0.18, -0.98, 0], 0.34, 0.62],
+  [0.68, [0.205, 0.145, 0.19], [0.02, 1.0, 0.8], [0.4, -0.92, 0], 0.28, 0.25],
+  [0.88, [0.475, 0.05, 0.065], [0.0, 0.7, 0.7], [0.96, -0.28, 0], 0.1, 0.06],
 ];
 
 function knots(duty) {
   return [
-    ...PULL.map(([p, wrist, pole, fingers]) => ({
+    ...PULL.map(([p, wrist, pole, fingers, curl, twist]) => ({
       t: p * duty,
-      value: [...wrist, ...pole, ...fingers],
+      value: [...wrist, ...pole, ...fingers, curl, twist],
     })),
-    ...RECOVERY.map(([p, wrist, pole, fingers]) => ({
+    ...RECOVERY.map(([p, wrist, pole, fingers, curl, twist]) => ({
       t: duty + p * (1 - duty),
-      value: [...wrist, ...pole, ...fingers],
+      value: [...wrist, ...pole, ...fingers, curl, twist],
     })),
   ];
 }
@@ -119,7 +130,7 @@ export function swimmerPose(time, input = {}) {
   // with less rotation and a small lag, avoiding a rigid rotating cylinder.
   const roll = 0.4 * Math.cos(TAU * (phase - s.pullDuty - 0.08));
   const hipRoll = 0.17 * Math.cos(TAU * (phase - s.pullDuty - 0.125));
-  const origin = [0, -0.085, 0];
+  const origin = BODY_ORIGIN;
   const bodyAt = (p) => add(rx(p, roll), origin);
   const hipAt = (p) => add(rx(p, hipRoll), origin);
   const breathSign = signals.breathSide === "right" ? 1 : -1;
@@ -141,34 +152,65 @@ export function swimmerPose(time, input = {}) {
     const name = side === 1 ? "right" : "left";
     const q = side === 1 ? signals.rightArmPhase : signals.leftArmPhase;
     const values = periodicCurve(keys, q);
-    const shoulder = bodyAt([0.3, 0.01, side * 0.165]);
-    const localWrist = [values[0], values[1], side * values[2]];
-    const pole = rx([values[3], values[4], side * values[5]], roll);
-    const { elbow, wrist } = solveArm(shoulder, add(shoulder, rx(localWrist, roll)), pole);
-    const forearm = unit(sub(wrist, elbow));
-    const aim = rx([values[6], values[7], side * values[8]], roll);
+    const localShoulder = [0.3, 0.01, side * 0.165];
+    const shoulder = bodyAt(localShoulder);
+    const forwardWeight = smoothStep(values[0] / 0.44);
+    // At neutral entry the hand reaches straight ahead of its own shoulder.
+    const localWrist = [values[0], values[1], side * (values[2] - 0.025 * forwardWeight)];
+    const pole = [values[3], values[4], side * values[5]];
+    const solved = solveArm([0, 0, 0], localWrist, pole);
+    const forearm = unit(sub(solved.wrist, solved.elbow));
+    const aim = [values[6], values[7], side * values[8]];
     // A relaxed wrist bends modestly relative to the forearm, rather than a
     // rigid stick or an independent hand rotation disconnected from the limb.
-    const fingerDirection = unit(add(mul(forearm, 0.68), mul(unit(aim), 0.32)));
-    const palmNormal = unit(cross(fingerDirection, rx([0, 0, 1], roll)));
+    const rawFinger = unit(add(mul(forearm, 0.55), mul(unit(aim), 0.45)));
+    // Fingers align with the forward reach at entry, then follow the relaxed
+    // forearm through the pull and recovery. This is body-relative rather than
+    // a world-Z clamp, so torso roll does not spuriously alter the hand path.
+    const fingerZ = rawFinger[2] * (1 - forwardWeight);
+    const xyScale = Math.sqrt((1 - fingerZ * fingerZ) / (rawFinger[0] ** 2 + rawFinger[1] ** 2));
+    const fingerDirection = [rawFinger[0] * xyScale, rawFinger[1] * xyScale, fingerZ];
+    const baseNormal = unit(cross(fingerDirection, [0, 0, 1]));
+    // Palm turns out of the water at release, then returns before entry. The
+    // normal always denotes the palmar surface, never an unsigned plane axis.
+    const twist = side * values[10];
+    const localPalmNormal = unit(
+      add(
+        mul(baseNormal, Math.cos(twist)),
+        mul(cross(fingerDirection, baseNormal), Math.sin(twist)),
+      ),
+    );
+    // This is a horizontal heading of the forward reach/catch about the
+    // shoulder, not elbow flexion. Positive angles converge toward the midline;
+    // negative angles spread outward. Smoothly release the yaw at the hip
+    // finish. Rotate the complete articulated arm to preserve all lengths.
+    const heading = side * (((s.handPathAngle ?? 0) * Math.PI) / 180) * forwardWeight;
+    const pointAt = (point) => bodyAt(add(localShoulder, ry(point, heading)));
+    const elbow = pointAt(solved.elbow);
+    const wrist = pointAt(solved.wrist);
+    const fingertip = pointAt(add(solved.wrist, mul(fingerDirection, SEGMENTS.hand)));
+    const palmNormal = rx(ry(localPalmNormal, heading), roll);
     pose.arms[name] = {
       shoulder,
       elbow,
       wrist,
-      fingertip: add(wrist, mul(fingerDirection, SEGMENTS.hand)),
+      fingertip,
       palmNormal,
+      fingerCurl: values[9],
       phase: q,
     };
 
-    // A downbeat starts with the hip moving down while the lower leg lags.
-    // Flexion rises then releases through that downbeat. The return is much
-    // straighter; the knee never bends through its anatomical extension limit.
+    // The hip initiates the wave before the propulsive foot downbeat. This
+    // phase lead aligns the visible toe descent with the model's assumed kick
+    // pulse; it is not a force trace fitted to an athlete. Flexion then releases
+    // into a straighter upbeat, without hyperextending the knee.
     const kickPhase = mod(
       ((cycles - s.kickPhase / 360) * s.kickBeats) / 2 + (side === 1 ? 0 : 0.5),
     );
-    const k = TAU * kickPhase;
-    const thighAngle = 0.125 * Math.cos(k) - 0.012;
-    const flexion = 0.025 + 0.29 * Math.max(0, Math.sin(k)) ** 2;
+    const wavePhase = mod(kickPhase + 0.245);
+    const k = TAU * wavePhase;
+    const thighAngle = 0.135 * Math.cos(k) - 0.012;
+    const flexion = 0.025 + 0.25 * Math.max(0, Math.sin(k)) ** 2;
     const shinAngle = thighAngle + flexion;
     const hip = hipAt([-0.35, -0.005, side * 0.082]);
     const knee = add(
@@ -182,7 +224,7 @@ export function swimmerPose(time, input = {}) {
       knee,
       rx([-SEGMENTS.shin * Math.cos(shinAngle), SEGMENTS.shin * Math.sin(shinAngle), 0], hipRoll),
     );
-    const footPitch = shinAngle - 0.08 + 0.045 * Math.sin(k - 0.35);
+    const footPitch = shinAngle - 0.105 + 0.055 * Math.sin(k - 0.38);
     const footDirection = rx([-Math.cos(footPitch), Math.sin(footPitch), 0], hipRoll);
     pose.legs[name] = {
       hip,
@@ -191,8 +233,40 @@ export function swimmerPose(time, input = {}) {
       toe: add(ankle, mul(footDirection, SEGMENTS.foot)),
       footNormal: unit(cross(footDirection, rx([0, 0, 1], hipRoll))),
       phase: kickPhase,
+      wavePhase,
       kneeFlexion: flexion,
     };
   }
   return pose;
+}
+
+/**
+ * Geometric feedback only; this does not modify thrust, drag or speed.
+ * entrySpacing is signed metres between right and left fingertips when each
+ * hand is at its own entry phase, expressed in the torso frame. Negative means
+ * that those entry paths have crossed. crossesMidline also checks the forward
+ * underwater path throughout the pull, not only its initial entry.
+ */
+export function handPathMetrics(input = {}) {
+  const settings = normalizeSettings(input);
+  const period = 120 / settings.strokeRate;
+  const inBody = (pose, point) => rx(sub(point, BODY_ORIGIN), -pose.roll);
+  const leftEntry = swimmerPose(0, settings);
+  const rightEntry = swimmerPose(period / 2, settings);
+  const leftZ = inBody(leftEntry, leftEntry.arms.left.fingertip)[2];
+  const rightZ = inBody(rightEntry, rightEntry.arms.right.fingertip)[2];
+  let crossesMidline = false;
+  for (let i = 0; i <= 120 && !crossesMidline; i++) {
+    const q = (settings.pullDuty * i) / 120;
+    const pose = swimmerPose(period * q, settings);
+    const tip = inBody(pose, pose.arms.left.fingertip);
+    // Both arm paths are mirror-symmetric in the torso frame, so checking one
+    // path suffices. A tip ahead of the shoulder belongs to the forward path.
+    if (tip[0] >= 0.3 && tip[2] > 1e-6) crossesMidline = true;
+  }
+  return {
+    angle: settings.handPathAngle ?? 0,
+    entrySpacing: rightZ - leftZ,
+    crossesMidline,
+  };
 }

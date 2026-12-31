@@ -10,7 +10,7 @@
  * A kick beat is one downbeat; 2/4/6 beats occur in one left-right arm cycle.
  */
 
-export const MODEL_VERSION = "1.1.0";
+export const MODEL_VERSION = "1.2.0";
 
 export const SOURCES = Object.freeze([
   Object.freeze({
@@ -37,6 +37,7 @@ export const DEFAULTS = Object.freeze({
   breathEvery: 3,
   breathSide: "right",
   pullDuty: 0.45,
+  handPathAngle: 0,
   mass: 60,
   drag: 30,
   armImpulse: 60,
@@ -68,6 +69,7 @@ export function normalizeSettings(input = {}) {
     breathEvery: option(source.breathEvery, [2, 3, 4], DEFAULTS.breathEvery),
     breathSide: source.breathSide === "left" ? "left" : "right",
     pullDuty: bounded(source.pullDuty, DEFAULTS.pullDuty, 0.3, 0.65),
+    handPathAngle: bounded(source.handPathAngle, DEFAULTS.handPathAngle, -15, 30),
     mass: bounded(source.mass, DEFAULTS.mass, 35, 100),
     drag: bounded(source.drag, DEFAULTS.drag, 15, 70),
     armImpulse: bounded(source.armImpulse, DEFAULTS.armImpulse, 30, 100),

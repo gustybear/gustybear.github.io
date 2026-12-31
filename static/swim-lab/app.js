@@ -4,8 +4,9 @@ import {
   normalizeSettings,
   simulate,
   instantSignals,
-} from "./model.js?v=1.1";
-import { createPoolRenderer } from "./renderer.js?v=1.1";
+} from "./model.js?v=1.2";
+import { createPoolRenderer } from "./renderer.js?v=1.2";
+import { handPathMetrics } from "./pose.js?v=1.2";
 
 const $ = (id) => document.getElementById(id);
 const fields = Object.keys(DEFAULTS);
@@ -46,6 +47,8 @@ function notify(message) {
 function updateLabels() {
   $("strokeRate-value").textContent = `${settings.strokeRate} strokes/min`;
   $("kickPhase-value").textContent = `${settings.kickPhase}°`;
+  $("handPathAngle-value").textContent =
+    `${settings.handPathAngle > 0 ? "+" : ""}${settings.handPathAngle}°`;
   $("pullDuty-value").textContent = `${Math.round(settings.pullDuty * 100)}%`;
   $("mass-value").textContent = `${settings.mass} kg`;
   $("drag-value").textContent = `${settings.drag} N/(m/s)²`;
@@ -86,6 +89,10 @@ function applySettings(next, announce = false) {
   time = 0;
   distance = 0;
   chartWindow = -1;
+  const geometry = handPathMetrics(settings);
+  $("entry-spacing").textContent = `${format(geometry.entrySpacing * 100, 1)} cm`;
+  $("midline-crossing").textContent = geometry.crossesMidline ? "Yes" : "No";
+  $("midline-crossing").classList.toggle("crossing", geometry.crossesMidline);
   const m = result.metrics;
   $("meanSpeed").textContent = format(m.meanSpeed);
   $("pace25").textContent = format(m.pace25, 1);
@@ -137,6 +144,12 @@ function renderComparison() {
     cell(row, format(s.strokeRate, 0));
     cell(row, `${s.kickBeats}-beat`);
     cell(row, `${s.breathEvery} / ${s.breathEvery % 2 ? "alt." : s.breathSide}`);
+    cell(row, `${s.handPathAngle}°`);
+    const geometry = handPathMetrics(s);
+    cell(
+      row,
+      `${format(geometry.entrySpacing * 100, 1)} cm${geometry.crossesMidline ? " · crosses" : ""}`,
+    );
     cell(row, `${format(m.meanSpeed)} m/s`);
     cell(row, `${format(m.pace25, 1)} s`);
     cell(row, `${format(m.speedCV * 100, 1)}%`);
@@ -345,6 +358,8 @@ function exportCSV() {
     "name",
     "model_version",
     ...fields,
+    "entrySpacing_m",
+    "crossesMidline",
     "meanSpeed_m_s",
     "pace25_s",
     "distancePerCycle_m",
@@ -356,6 +371,8 @@ function exportCSV() {
     item.label,
     MODEL_VERSION,
     ...fields.map((key) => item.settings[key]),
+    handPathMetrics(item.settings).entrySpacing,
+    handPathMetrics(item.settings).crossesMidline,
     ...["meanSpeed", "pace25", "distancePerCycle", "speedCV", "dragPower"].map(
       (key) => item.metrics[key],
     ),
@@ -429,6 +446,25 @@ function bind() {
         .forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
     }),
   );
+  $("focus").addEventListener("change", () => {
+    renderer.setFocus($("focus").value);
+    $("speed-overlay").hidden = $("focus").value !== "body";
+    document.querySelectorAll("[data-view]").forEach((button) => {
+      button.disabled = $("focus").value === "face";
+    });
+    needsRender = true;
+  });
+  $("inspect-path").addEventListener("click", () => {
+    $("focus").value = "body";
+    renderer.setFocus("body");
+    renderer.setView("top");
+    $("speed-overlay").hidden = false;
+    document.querySelectorAll("[data-view]").forEach((button) => {
+      button.disabled = false;
+      button.setAttribute("aria-pressed", String(button.dataset.view === "top"));
+    });
+    needsRender = true;
+  });
   $("save").addEventListener("click", () => {
     if (saved.length >= 4) return;
     serial++;

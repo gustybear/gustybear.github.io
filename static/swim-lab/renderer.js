@@ -4,8 +4,10 @@
  * downbeats per complete left+right arm cycle. This is a kinematic display,
  * not a fluid solver. Speed/performance estimates are supplied by the app.
  */
-import { normalizeSettings } from "./model.js?v=1.1";
-import { swimmerPose } from "./pose.js?v=1.1";
+import { normalizeSettings } from "./model.js?v=1.2";
+import { swimmerPose } from "./pose.js?v=1.2";
+import { drawHand, drawFoot } from "./anatomy.js?v=1.2";
+import { drawHead } from "./head.js?v=1.2";
 
 const TAU = Math.PI * 2;
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
@@ -27,7 +29,7 @@ const rx = (p, a) => [
 ];
 const mix = (a, b, t) => a.map((v, i) => v * (1 - t) + b[i] * t);
 const palette = {
-  skin: [226, 166, 116],
+  skin: [222, 177, 141],
   suit: [54, 170, 169],
   shorts: [19, 45, 68],
   cap: [255, 157, 77],
@@ -54,6 +56,7 @@ export function createPoolRenderer(canvas) {
     height = 1,
     pixelRatio = 1,
     disposed = false;
+  let focus = "body";
   let view = "angled",
     metrics = {},
     lastArgs = null;
@@ -80,26 +83,54 @@ export function createPoolRenderer(canvas) {
     if (lastArgs) render(lastArgs);
   }
 
-  function makeCamera() {
-    const eye = view === "top" ? [0, 8, 0.025] : view === "side" ? [0, 1.6, 7.5] : [3.1, 3.4, 6.8];
+  function setFocus(name) {
+    focus = ["hands", "feet", "face"].includes(name) ? name : "body";
+    if (lastArgs) render(lastArgs);
+  }
+
+  function makeCamera(pose) {
+    const faceView = focus === "face";
+    const eye = faceView
+      ? [1.4, -6, 2.1]
+      : view === "top"
+        ? [0, 8, 0.025]
+        : view === "side"
+          ? [0, 1.6, 7.5]
+          : [3.1, 3.4, 6.8];
     const back = unit(eye),
-      right = unit(cross([0, 1, 0], back)),
+      right = unit(cross(faceView ? [1, 0, 0] : [0, 1, 0], back)),
       up = cross(back, right);
-    const scale = Math.min(
+    let scale = Math.min(
       width / (view === "top" ? 3.5 : 3.8),
       height / (view === "top" ? 2.5 : 2.6),
     );
+    let target = [0, 0, 0];
+    if (focus === "hands") {
+      target = mix(pose.arms.right.wrist, pose.arms.right.fingertip, 0.5);
+      scale = Math.min(width / 0.72, height / 0.55);
+    }
+    if (focus === "feet") {
+      target = mix(pose.legs.right.ankle, pose.legs.right.toe, 0.5);
+      scale = Math.min(width / 0.85, height / 0.62);
+    }
+    if (faceView) {
+      target = pose.head;
+      scale = Math.min(width / 0.65, height / 0.48);
+    }
     camera = {
+      target,
+      orthographic: view === "top" && !faceView,
       back,
       right,
       up,
       scale,
-      origin: [width * 0.5, height * (view === "top" ? 0.51 : 0.45)],
+      origin: [width * 0.5, height * (view === "top" && !faceView ? 0.51 : 0.45)],
     };
   }
 
   function project(p) {
-    const perspective = view === "top" ? 1 : 1 / Math.max(0.35, 1 - dot(p, camera.back) / 13);
+    p = sub(p, camera.target);
+    const perspective = camera.orthographic ? 1 : 1 / Math.max(0.35, 1 - dot(p, camera.back) / 13);
     return [
       camera.origin[0] + dot(p, camera.right) * camera.scale * perspective,
       camera.origin[1] - dot(p, camera.up) * camera.scale * perspective,
@@ -190,15 +221,6 @@ export function createPoolRenderer(canvas) {
     tube(a, b, upper, lower * 1.1, color);
     ellipsoid(b, [lower * 1.2, lower * 1.2, lower * 1.2], color, 0, 4, 8);
     tube(b, c, lower * 1.12, lower * 0.65, color);
-  }
-
-  function paddle(start, tip, normal, width, thickness, color) {
-    const axis = unit(sub(tip, start));
-    const palmNormal = unit(sub(normal, mul(axis, dot(normal, axis))));
-    const across = unit(cross(axis, palmNormal));
-    const length = Math.hypot(...sub(tip, start));
-    const center = mix(start, tip, 0.52);
-    ellipsoid(center, [length * 0.53, thickness, width], color, [axis, palmNormal, across], 7, 12);
   }
 
   function pool(time, distance) {
@@ -311,8 +333,7 @@ export function createPoolRenderer(canvas) {
       }
   }
 
-  function swimmer(time, s) {
-    const pose = swimmerPose(time, s);
+  function swimmer(time, s, pose) {
     const { roll, hipRoll, headRoll, head, signals } = pose;
     const cycles = (time * s.strokeRate) / 120;
     // Overlapping tapered forms provide shoulders, a narrower waist and pelvis.
@@ -327,66 +348,15 @@ export function createPoolRenderer(canvas) {
     );
     ellipsoid(pose.pelvis, [0.17, 0.106, 0.135], palette.shorts, hipRoll, 8, 14);
     ellipsoid(pose.neck, [0.105, 0.063, 0.073], palette.skin, roll, 7, 12);
-    ellipsoid(head, [0.137, 0.105, 0.097], palette.skin, headRoll, 9, 16);
-    ellipsoid(
-      add(head, rx([-0.033, 0.025, 0], headRoll)),
-      [0.119, 0.097, 0.1],
-      palette.cap,
-      headRoll,
-      8,
-      16,
-    );
-    // Goggles and a small nose make breathing rotation legible without a head lift.
-    for (const side of [-1, 1]) {
-      ellipsoid(
-        add(head, rx([0.062, -0.073, side * 0.05], headRoll)),
-        [0.034, 0.024, 0.037],
-        palette.glass,
-        headRoll,
-        6,
-        10,
-      );
-      ellipsoid(
-        add(head, rx([0.067, -0.093, side * 0.051], headRoll)),
-        [0.023, 0.008, 0.024],
-        [107, 218, 228],
-        headRoll,
-        5,
-        10,
-      );
-    }
-    ellipsoid(
-      add(head, rx([0.087, -0.092, 0], headRoll)),
-      [0.027, 0.024, 0.018],
-      palette.skin,
-      headRoll,
-      5,
-      8,
-    );
-    tube(
-      add(head, rx([0.065, -0.076, -0.055], headRoll)),
-      add(head, rx([0.065, -0.076, 0.055], headRoll)),
-      0.008,
-      0.008,
-      palette.glass,
-      6,
-    );
+    drawHead({ ellipsoid, tube, face }, pose, palette);
     for (const side of ["left", "right"]) {
       const arm = pose.arms[side],
         leg = pose.legs[side];
       ellipsoid(arm.shoulder, [0.067, 0.06, 0.06], palette.skin, roll, 6, 10);
       limb(arm.shoulder, arm.elbow, arm.wrist, 0.05, 0.033);
-      paddle(arm.wrist, arm.fingertip, arm.palmNormal, 0.039, 0.014, palette.skin);
-      // A small thumb follows the palm's moving frame instead of a round hand tip.
-      const handAxis = unit(sub(arm.fingertip, arm.wrist));
-      const across = unit(cross(handAxis, arm.palmNormal));
-      const thumb = add(
-        mix(arm.wrist, arm.fingertip, 0.33),
-        mul(across, side === "right" ? 0.036 : -0.036),
-      );
-      ellipsoid(thumb, [0.019, 0.016, 0.017], palette.skin, 0, 4, 8);
+      drawHand({ ellipsoid, tube }, arm, side, palette);
       limb(leg.hip, leg.knee, leg.ankle, 0.069, 0.044);
-      paddle(leg.ankle, leg.toe, leg.footNormal, 0.044, 0.023, palette.skin);
+      drawFoot({ ellipsoid, tube }, leg, side, palette);
     }
     metrics = {
       armStrokes: Math.floor(cycles * 2 + 1e-8),
@@ -435,10 +405,11 @@ export function createPoolRenderer(canvas) {
     const speed = Math.max(0, Number(args.speed) || 0),
       distance = Math.max(0, Number(args.distance) || 0);
     resize();
-    makeCamera();
+    const pose = swimmerPose(time, s);
+    makeCamera(pose);
     faces = [];
     pool(time, distance);
-    swimmer(time, s);
+    swimmer(time, s, pose);
     faces.sort((a, b) => a.depth - b.depth);
     for (const f of faces) {
       path(f.points);
@@ -449,7 +420,25 @@ export function createPoolRenderer(canvas) {
       ctx.fill();
       ctx.stroke();
     }
-    wake(time, speed, args.running !== false);
+    if (focus === "body") wake(time, speed, args.running !== false);
+    if (view === "top" && focus === "body") {
+      line(
+        [
+          [-0.55, 0.05, 0],
+          [1.1, 0.05, 0],
+        ],
+        "rgba(255,210,126,.65)",
+        1,
+      );
+      for (const side of ["left", "right"]) {
+        const a = pose.arms[side];
+        line(
+          [a.shoulder, a.wrist, a.fingertip],
+          side === "left" ? "rgba(120,238,210,.65)" : "rgba(120,188,255,.65)",
+          1,
+        );
+      }
+    }
     // A faint vignette gives the lane depth without obscuring controls or text.
     const vignette = ctx.createRadialGradient(
       width * 0.5,
@@ -472,5 +461,5 @@ export function createPoolRenderer(canvas) {
     faces = [];
   }
   resize();
-  return { render, setView, resize, dispose, getMetrics: () => ({ ...metrics }) };
+  return { render, setView, setFocus, resize, dispose, getMetrics: () => ({ ...metrics }) };
 }

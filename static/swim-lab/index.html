@@ -9,8 +9,8 @@
       content="Explore freestyle stroke, kick, and breathing rhythms in the SwimCoach AI virtual pool. An interactive, illustrative model."
     />
     <title>Freestyle Rhythm Lab · SwimCoach AI</title>
-    <link rel="stylesheet" href="./style.css?v=1.1" />
-    <script type="module" src="./app.js?v=1.1"></script>
+    <link rel="stylesheet" href="./style.css?v=1.2" />
+    <script type="module" src="./app.js?v=1.2"></script>
   </head>
   <body>
     <main id="app">
@@ -35,12 +35,12 @@
             Change the timing. Watch the motion. Compare what the model predicts.
           </p>
         </div>
-        <span class="model-badge"><span aria-hidden="true"></span>Exploratory model · v1.1</span>
+        <span class="model-badge"><span aria-hidden="true"></span>Exploratory model · v1.2</span>
       </section>
       <p class="model-note">
         <strong>A place to explore, not a performance forecast.</strong> Results use adjustable,
-        uncalibrated assumptions. Breathing changes the animation only; this model does not estimate
-        oxygen demand or fatigue.
+        uncalibrated assumptions. Breathing and hand-path angle change the animation only; this
+        model does not estimate oxygen demand or fatigue.
       </p>
       <noscript
         >This interactive lab needs JavaScript. Its model estimates motion from illustrative thrust
@@ -91,6 +91,27 @@
             ><input id="pullDuty" type="range" min="0.3" max="0.65" step="0.01" value="0.45" />
             <p>Propulsive fraction of each arm's full cycle.</p>
           </div>
+          <div class="control hand-path-control">
+            <label for="handPathAngle"
+              >Hand-path inward angle
+              <output id="handPathAngle-value" for="handPathAngle">0°</output></label
+            >
+            <input
+              id="handPathAngle"
+              type="range"
+              min="-15"
+              max="30"
+              step="1"
+              value="0"
+              aria-describedby="hand-angle-help"
+            />
+            <div class="range-labels"><span>−15° outward</span><span>30° inward</span></div>
+            <p id="hand-angle-help">
+              0° reaches ahead of each shoulder. Positive angles turn both forward reaches toward
+              the head's midline. Geometry only.
+            </p>
+            <button id="inspect-path" type="button" class="quiet">Inspect from above ↗</button>
+          </div>
           <div class="control breathing">
             <label for="breathEvery">Take a breath</label
             ><select id="breathEvery">
@@ -118,12 +139,21 @@
                 ><button type="button" data-view="top" aria-pressed="false">Top</button>
               </div>
             </div>
+            <div class="focus-toolbar">
+              <label for="focus">Inspect</label>
+              <select id="focus">
+                <option value="body">Whole swimmer</option>
+                <option value="hands">Right hand · follow</option>
+                <option value="feet">Right foot · follow</option>
+                <option value="face">Face · underwater</option>
+              </select>
+            </div>
             <canvas
               id="pool"
               role="img"
               aria-label="A generic freestyle swimmer showing the selected arm, kick and breathing rhythms in a virtual lane."
             ></canvas>
-            <div class="pool-overlay">
+            <div class="pool-overlay" id="speed-overlay">
               <span id="live-speed">— m/s</span><small>instantaneous model speed</small>
             </div>
             <div class="playback">
@@ -134,8 +164,22 @@
                 <option value="0.5">½× slow</option>
                 <option value="0.25">¼× slow</option>
               </select>
-              <span class="motion-caption">Schematic motion · continuous clean swimming</span>
+              <span class="motion-caption">Articulated motion · generic swimmer</span>
             </div>
+          </section>
+          <section class="geometry-panel panel" aria-labelledby="geometry-title">
+            <div>
+              <h2 id="geometry-title">Hand-path geometry</h2>
+              <p>Body-relative measurements · each hand at its own entry</p>
+            </div>
+            <div class="geometry-values">
+              <span>Entry spacing <strong id="entry-spacing">—</strong></span
+              ><span>Crosses midline <strong id="midline-crossing">—</strong></span>
+            </div>
+            <p class="geometry-note">
+              Compare positions with the Top view. The angle's effects on speed and energy cost are
+              not calibrated; those estimates stay unchanged when only this angle changes.
+            </p>
           </section>
           <section class="metrics" aria-label="Simulated performance">
             <div class="metric">
@@ -198,6 +242,8 @@
                 <th scope="col">Arms / min</th>
                 <th scope="col">Kick</th>
                 <th scope="col">Breath</th>
+                <th scope="col">Inward angle</th>
+                <th scope="col">Entry spacing</th>
                 <th scope="col">Speed</th>
                 <th scope="col">25 m</th>
                 <th scope="col">Variation</th>
@@ -250,6 +296,13 @@
               >
             </div>
           </div>
+          <p>
+            The hand-path angle rotates each forward reach in the torso's horizontal plane about its
+            shoulder. It fades toward the hip finish, and is not elbow bend or the palm's pitch into
+            the water. Entry spacing is signed: negative values mean the two entry paths have
+            crossed. The midline indicator also checks the forward underwater path. This is a
+            geometric exploration, not an angle recommendation.
+          </p>
           <div class="model-explanation">
             <div>
               <h3>How to read the results</h3>
@@ -282,6 +335,40 @@
               </p>
             </div>
           </div>
+          <h3>Motion references</h3>
+          <p>
+            The articulated swimmer uses qualitative technique cues, not motion capture or
+            measurements of these athletes. The avatar is a generic swimmer, not a portrait.
+          </p>
+          <ul class="sources">
+            <li>
+              <a href="https://www.youtube.com/watch?v=_KxaReYoBBw" target="_blank" rel="noopener"
+                >Pan Zhanle — Propulsion Swimming technique analysis</a
+              >
+              (kick 5:27; arm pull 6:59).
+            </li>
+            <li>
+              <a href="https://www.youtube.com/watch?v=3oZo0I4oLfU" target="_blank" rel="noopener"
+                >David Popovici — Fares Ksebati technique analysis</a
+              >
+              (entry 0:57; recovery 4:20).
+            </li>
+            <li>
+              MySwimPro:
+              <a
+                href="https://blog.myswimpro.com/2021/03/17/how-to-improve-your-freestyle-pull-catch/"
+                target="_blank"
+                rel="noopener"
+                >pull and catch</a
+              >;
+              <a
+                href="https://blog.myswimpro.com/2023/02/21/how-to-improve-your-freestyle-kick/"
+                target="_blank"
+                rel="noopener"
+                >hip-led flutter kick</a
+              >.
+            </li>
+          </ul>
           <p class="numerics" id="numerics"></p>
           <h3>Scientific context</h3>
           <p>

@@ -29,9 +29,9 @@ The project combines a practical swimming goal with learning together about sens
 
 # Try the Freestyle Rhythm Lab
 
-Explore stroke, kick, and breathing rhythms in our interactive virtual pool. Change the arm cadence, choose a 2-, 4-, or 6-beat kick, shift the kick timing, and watch the swimmer respond. Save different settings to compare modeled speed, 25-metre cruising time, speed variation, and mechanical drag power.
+Explore stroke, kick, and breathing rhythms in our interactive virtual pool. Change the arm cadence, choose a 2-, 4-, or 6-beat kick, shift the kick timing, and watch the swimmer respond. Save different settings to compare modeled speed, 25-metre cruising time, speed variation, and mechanical drag power. Adjust the **hand-path inward angle** to compare shoulder-aligned and inward-reaching paths, with entry spacing and midline-crossing indicators. Follow the hand, foot, or face in a close-up view, and use slow motion to inspect the articulated fingers, wrist, ankle, and toes.
 
-**This is an exploratory prototype with uncalibrated assumptions.** The results are not predictions of Aaron's performance or personalized training advice. Breathing changes the animation only; oxygen demand, fatigue, starts, and turns are not modeled. Open **Inside the model** in the app to inspect the assumptions, adjust them, and read the scientific context.
+**This is an exploratory prototype with uncalibrated assumptions.** The results are not predictions of Aaron's performance or personalized training advice. Breathing and hand-path angle change the animation only; their effects on speed and energy cost have not been calibrated. Oxygen demand, fatigue, starts, and turns are not modeled. Open **Inside the model** in the app to inspect the assumptions, adjust them, and read the scientific context.
 
 {{< swim-lab >}}
 

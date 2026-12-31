@@ -930,3 +930,69 @@ noscript {
     scroll-behavior: auto;
   }
 }
+
+.focus-toolbar {
+  position: absolute;
+  z-index: 2;
+  top: 56px;
+  left: 17px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  color: #cfe7ec;
+}
+.focus-toolbar select {
+  width: auto;
+  font-size: 10px;
+  padding: 6px 8px;
+  background: #0a223be6;
+}
+.geometry-panel {
+  padding: 14px 17px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  justify-content: space-between;
+}
+.geometry-panel h2 {
+  font-size: 13px;
+}
+.geometry-panel p {
+  font-size: 10px;
+  color: var(--muted);
+  line-height: 1.5;
+  margin: 5px 0 0;
+}
+.geometry-values {
+  display: flex;
+  gap: 22px;
+  font-size: 10px;
+  color: var(--muted);
+}
+.geometry-values strong {
+  display: block;
+  font-size: 20px;
+  color: var(--mint);
+  margin-top: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.geometry-values strong.crossing {
+  color: var(--gold);
+}
+.geometry-note {
+  flex-basis: 100%;
+}
+#inspect-path {
+  font-size: 10px;
+  color: var(--mint);
+  margin-top: 5px;
+}
+@media (max-width: 680px) {
+  .hand-path-control {
+    grid-column: 1/-1;
+  }
+  .geometry-values {
+    gap: 35px;
+  }
+}

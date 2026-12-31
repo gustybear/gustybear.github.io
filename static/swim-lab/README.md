@@ -35,3 +35,13 @@ node --test static/swim-lab/model.test.mjs static/swim-lab/pose.test.mjs
 ```
 
 The tests check pulse impulse integrals, parameter bounds, breathing invariance, force balance, mass/drag/impulse responses, kick phase, and parameter extremes. Browser QA should cover live rendering, all controls, view selection, pause/reset, comparison loading, share links, CSV export and the embedded page.
+
+## v1.2: anatomy and hand-path comparison
+
+The avatar now has a generic East Asian appearance with short black hair and visible eyes, proportional articulated fingers and thumbs, heels, insteps, and toes. It is original procedural geometry, not an athlete portrait. Right-hand/right-foot follow cameras and an underwater face view make small details inspectable without enlarging their anatomical proportions.
+
+`handPathAngle` (−15° to +30°, default 0°) rotates the forward arm about its shoulder in the torso's horizontal plane; positive angles turn inward. The rotation fades toward the hip finish. It is not elbow flexion or hand pitch. `handPathMetrics()` reports signed entry fingertip spacing, with each arm evaluated at its own entry, and whether the forward underwater path crosses the torso midline. Negative spacing denotes crossed entry paths. Compare table, shared links, and CSV retain the angle; CSV also includes the geometric outputs. Geometry has no calibrated effect on thrust or drag, so speed and drag-power metrics remain exactly invariant to angle-only edits.
+
+Qualitative references: [Pan Zhanle analysis, Propulsion Swimming](https://www.youtube.com/watch?v=_KxaReYoBBw), [David Popovici analysis, Fares Ksebati](https://www.youtube.com/watch?v=3oZo0I4oLfU), MySwimPro [catch/pull](https://blog.myswimpro.com/2021/03/17/how-to-improve-your-freestyle-pull-catch/) and [hip-led flutter kick](https://blog.myswimpro.com/2023/02/21/how-to-improve-your-freestyle-kick/). The source videos are linked, not redistributed. Exact trajectories, timing, and proportions are animation choices, not extracted athlete measurements.
+
+Run all checks with `node --test static/swim-lab/*.test.mjs`.

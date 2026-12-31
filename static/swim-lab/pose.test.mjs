@@ -1,10 +1,15 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { swimmerPose, SEGMENTS } from "./pose.js";
+import { swimmerPose, handPathMetrics, SEGMENTS } from "./pose.js";
 import { DEFAULTS, instantSignals } from "./model.js";
 
 const distance = (a, b) => Math.hypot(...a.map((v, i) => v - b[i]));
 const close = (a, b, tolerance = 1e-9) => assert.ok(Math.abs(a - b) < tolerance, `${a} vs ${b}`);
+const inBody = (pose, point) => {
+  const p = [point[0], point[1] + 0.085, point[2]];
+  const r = -pose.roll;
+  return [p[0], p[1] * Math.cos(r) - p[2] * Math.sin(r), p[1] * Math.sin(r) + p[2] * Math.cos(r)];
+};
 const positions = (pose) => [
   pose.head,
   pose.neck,
@@ -19,28 +24,40 @@ test("all supported rhythms preserve segment lengths and finite joints", () => {
     for (const kickBeats of [2, 4, 6]) {
       for (const pullDuty of [0.3, 0.45, 0.65])
         for (const kickPhase of [0, 70, 360]) {
-          const s = { strokeRate, kickBeats, pullDuty, kickPhase };
-          const period = 120 / strokeRate;
-          for (let i = 0; i < 120; i++) {
-            const p = swimmerPose((period * i) / 120, s);
-            assert.ok(positions(p).flat().every(Number.isFinite));
-            assert.ok(p.arms.left.wrist[2] < -0.04 && p.arms.right.wrist[2] > 0.04);
-            for (const a of Object.values(p.arms)) {
-              close(distance(a.shoulder, a.elbow), SEGMENTS.upperArm);
-              close(distance(a.elbow, a.wrist), SEGMENTS.forearm);
-              close(distance(a.wrist, a.fingertip), SEGMENTS.hand);
-              close(Math.hypot(...a.palmNormal), 1);
-              const finger = a.fingertip.map((v, j) => v - a.wrist[j]);
-              close(
-                finger.reduce((sum, v, j) => sum + v * a.palmNormal[j], 0),
-                0,
-              );
-            }
-            for (const l of Object.values(p.legs)) {
-              close(distance(l.hip, l.knee), SEGMENTS.thigh);
-              close(distance(l.knee, l.ankle), SEGMENTS.shin);
-              close(distance(l.ankle, l.toe), SEGMENTS.foot);
-              assert.ok(l.kneeFlexion >= 0.025 && l.kneeFlexion <= 0.31500001);
+          for (const handPathAngle of [-15, 0, 30]) {
+            const s = { strokeRate, kickBeats, pullDuty, kickPhase, handPathAngle };
+            const period = 120 / strokeRate;
+            for (let i = 0; i < 120; i++) {
+              const p = swimmerPose((period * i) / 120, s);
+              assert.ok(positions(p).flat().every(Number.isFinite));
+              for (const [name, a] of Object.entries(p.arms)) {
+                if (handPathAngle === 0) {
+                  const tip = inBody(p, a.fingertip);
+                  assert.ok((name === "right" ? 1 : -1) * tip[2] > 0.02);
+                }
+                close(distance(a.shoulder, a.elbow), SEGMENTS.upperArm);
+                close(distance(a.elbow, a.wrist), SEGMENTS.forearm);
+                close(distance(a.wrist, a.fingertip), SEGMENTS.hand);
+                close(Math.hypot(...a.palmNormal), 1);
+                assert.ok(a.fingerCurl >= 0.04 && a.fingerCurl <= 0.36);
+                const finger = a.fingertip.map((v, j) => v - a.wrist[j]);
+                close(
+                  finger.reduce((sum, v, j) => sum + v * a.palmNormal[j], 0),
+                  0,
+                );
+              }
+              for (const l of Object.values(p.legs)) {
+                close(distance(l.hip, l.knee), SEGMENTS.thigh);
+                close(distance(l.knee, l.ankle), SEGMENTS.shin);
+                close(distance(l.ankle, l.toe), SEGMENTS.foot);
+                assert.ok(l.kneeFlexion >= 0.025 && l.kneeFlexion <= 0.27500001);
+                close(Math.hypot(...l.footNormal), 1);
+                const foot = l.toe.map((v, j) => v - l.ankle[j]);
+                close(
+                  foot.reduce((sum, v, j) => sum + v * l.footNormal[j], 0),
+                  0,
+                );
+              }
             }
           }
         }
@@ -60,20 +77,22 @@ test("hand paths and elbow motion are continuous in position and velocity at pha
       1,
     ];
     const period = 2;
-    for (const phase of phases) {
-      const left = swimmerPose((phase - epsilon) * period, { pullDuty }).arms.left;
-      const mid = swimmerPose(phase * period, { pullDuty }).arms.left;
-      const right = swimmerPose((phase + epsilon) * period, { pullDuty }).arms.left;
-      for (const joint of ["shoulder", "elbow", "wrist", "fingertip"]) {
-        assert.ok(distance(left[joint], right[joint]) < 0.001);
-        const backward = mid[joint].map((v, i) => (v - left[joint][i]) / (epsilon * period));
-        const forward = right[joint].map((v, i) => (v - mid[joint][i]) / (epsilon * period));
-        assert.ok(
-          distance(backward, forward) < 0.025,
-          `${joint} velocity at ${phase}: ${distance(backward, forward)}`,
-        );
+    for (const phase of phases)
+      for (const handPathAngle of [-15, 0, 30]) {
+        const left = swimmerPose((phase - epsilon) * period, { pullDuty, handPathAngle }).arms.left;
+        const mid = swimmerPose(phase * period, { pullDuty, handPathAngle }).arms.left;
+        const right = swimmerPose((phase + epsilon) * period, { pullDuty, handPathAngle }).arms
+          .left;
+        for (const joint of ["shoulder", "elbow", "wrist", "fingertip"]) {
+          assert.ok(distance(left[joint], right[joint]) < 0.001);
+          const backward = mid[joint].map((v, i) => (v - left[joint][i]) / (epsilon * period));
+          const forward = right[joint].map((v, i) => (v - mid[joint][i]) / (epsilon * period));
+          assert.ok(
+            distance(backward, forward) < 0.025,
+            `${joint} velocity at ${phase}: ${distance(backward, forward)}`,
+          );
+        }
       }
-    }
   }
 });
 
@@ -90,7 +109,37 @@ test("recovery leads with elbow, entry reaches forward and pull finishes at hip"
   }
 });
 
-test("flutter kick stays narrow, opposes legs and flexes only on the downbeat", () => {
+test("hand-path angle symmetrically changes entry spacing and reports crossover", () => {
+  const angles = [-15, -5, 0, 5, 10, 15, 30];
+  let previous = Infinity;
+  for (const handPathAngle of angles) {
+    const settings = { handPathAngle };
+    const metrics = handPathMetrics(settings);
+    assert.equal(metrics.angle, handPathAngle);
+    assert.ok(metrics.entrySpacing < previous);
+    previous = metrics.entrySpacing;
+    for (const q of [0, 0.1, 0.3, 0.5, 0.8]) {
+      const left = swimmerPose(2 * q, settings);
+      const right = swimmerPose(2 * (q + 0.5), settings);
+      for (const joint of ["shoulder", "elbow", "wrist", "fingertip"]) {
+        const a = inBody(left, left.arms.left[joint]);
+        const b = inBody(right, right.arms.right[joint]);
+        close(a[0], b[0]);
+        close(a[1], b[1]);
+        close(a[2], -b[2]);
+      }
+    }
+  }
+  close(handPathMetrics().entrySpacing, 0.33);
+  assert.equal(handPathMetrics({ handPathAngle: -15 }).crossesMidline, false);
+  assert.equal(handPathMetrics({ handPathAngle: 0 }).crossesMidline, false);
+  assert.equal(handPathMetrics({ handPathAngle: 30 }).crossesMidline, true);
+  assert.ok(handPathMetrics({ handPathAngle: 30 }).entrySpacing < 0);
+  const neutral = swimmerPose(0);
+  close(inBody(neutral, neutral.arms.left.fingertip)[2], -0.165);
+});
+
+test("flutter kick stays narrow, opposes legs and releases knee flexion on return", () => {
   for (const kickBeats of [2, 4, 6])
     for (let i = 0; i < 360; i++) {
       const p = swimmerPose(i / 180, { kickBeats });
@@ -103,9 +152,58 @@ test("flutter kick stays narrow, opposes legs and flexes only on the downbeat", 
           `${name} ankle ${l.ankle}`,
         );
         assert.ok(l.toe[0] < l.ankle[0] && l.ankle[0] < l.knee[0] && l.knee[0] < l.hip[0]);
-        if (l.phase >= 0.5) close(l.kneeFlexion, 0.025);
+        if (l.wavePhase >= 0.5) close(l.kneeFlexion, 0.025);
       }
     }
+});
+
+test("palm faces backward during the catch and pull, with a relaxed recovery hand", () => {
+  for (const duty of [0.3, 0.45, 0.65]) {
+    for (const side of ["left", "right"]) {
+      const offset = side === "right" ? 0.5 : 0;
+      const entry = swimmerPose(2 * offset, { pullDuty: duty }).arms[side];
+      assert.ok(entry.fingertip[0] > entry.wrist[0] + 0.17);
+      assert.ok(entry.fingertip[1] < entry.wrist[1]);
+      for (const progress of [0.19, 0.46, 0.75]) {
+        const arm = swimmerPose(2 * (offset + duty * progress), { pullDuty: duty }).arms[side];
+        assert.ok(arm.palmNormal[0] < -0.65);
+      }
+      const recovering = swimmerPose(2 * (offset + duty + 0.38 * (1 - duty)), { pullDuty: duty })
+        .arms[side];
+      assert.ok(recovering.fingerCurl > entry.fingerCurl + 0.2);
+    }
+  }
+});
+
+test("foot downbeat overlaps the assumed kick pulse and remains continuous at wave seams", () => {
+  const epsilon = 1e-5;
+  const localY = (pose, name) => {
+    const leg = pose.legs[name];
+    const d = leg.toe.map((v, i) => v - leg.hip[i]);
+    return d[1] * Math.cos(pose.hipRoll) + d[2] * Math.sin(pose.hipRoll);
+  };
+  for (const kickBeats of [2, 4, 6]) {
+    const legPeriod = 4 / kickBeats;
+    for (const name of ["right", "left"]) {
+      // Raised-cosine force peaks at .16 of a downbeat interval, i.e. .08
+      // of the same leg's complete up/down period.
+      const peak = (0.08 + (name === "left" ? 0.5 : 0)) * legPeriod;
+      const before = swimmerPose(peak - epsilon, { kickBeats });
+      const after = swimmerPose(peak + epsilon, { kickBeats });
+      assert.ok((localY(after, name) - localY(before, name)) / (2 * epsilon) < -0.5);
+      for (const phase of [0, 0.255, 0.755, 1]) {
+        const t = phase * legPeriod;
+        const a = swimmerPose(t - epsilon, { kickBeats }).legs[name];
+        const b = swimmerPose(t, { kickBeats }).legs[name];
+        const c = swimmerPose(t + epsilon, { kickBeats }).legs[name];
+        for (const joint of ["hip", "knee", "ankle", "toe"]) {
+          const backward = b[joint].map((v, i) => (v - a[joint][i]) / epsilon);
+          const forward = c[joint].map((v, i) => (v - b[joint][i]) / epsilon);
+          assert.ok(distance(backward, forward) < 0.03, `${name} ${joint} discontinuity`);
+        }
+      }
+    }
+  }
 });
 
 test("rhythm phases and breathing use the model clock; head has no breathing lift", () => {
