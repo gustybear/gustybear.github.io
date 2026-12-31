@@ -179,7 +179,7 @@ Individual scores, feedback and class records are planned for private access in 
 ![Raspberry Pi Pico W board](./images/raspi-pico.png)
 
 Components will be provided.
-* [SunFounder Raspberry Pi Pico W kit](https://www.amazon.com/SunFounder-Raspberry-Kit-MicroPython-Compatible/dp/B0BDFVL6FX)
+* [SunFounder Raspberry Pi Pico W kit](https://www.digikey.com/en/products/detail/sunfounder/CN0412D/24765277)
 * [OLED display](https://www.amazon.com/gp/product/B072Q2X2LL)
 
 
