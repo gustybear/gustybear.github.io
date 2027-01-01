@@ -11,6 +11,15 @@ export const defaultConfig = Object.freeze({
   bandwidthMHz: 20,
   carrierGHz: 3.5,
   commSnrDb: 25,
+  noiseType: "awgn",
+  noiseCorrelation: 0.85,
+  impulseProbability: 0.02,
+  impulseBoostDb: 20,
+  stationXM: 0,
+  stationYM: 0,
+  headingDeg: 0,
+  commRangeM: 160,
+  commAngleDeg: -35,
   cfoPercent: 0,
   phaseNoiseDeg: 0,
   clipDb: 12,
@@ -36,10 +45,19 @@ export function normalizeConfig(input = {}) {
   if (!["ofdm", "single", "chirp", "composite", "otfs", "dftsofdm", "afdm"].includes(c.waveform))
     c.waveform = "ofdm";
   c.modulation = [4, 16, 64].includes(Number(c.modulation)) ? Number(c.modulation) : 16;
+  if (!["awgn", "colored", "impulsive"].includes(c.noiseType)) c.noiseType = "awgn";
   const limits = {
     bandwidthMHz: [1, 100],
     carrierGHz: [1, 30],
     commSnrDb: [-10, 100],
+    noiseCorrelation: [0, 0.98],
+    impulseProbability: [0.001, 0.2],
+    impulseBoostDb: [3, 30],
+    stationXM: [-200, 200],
+    stationYM: [-200, 200],
+    headingDeg: [-180, 180],
+    commRangeM: [10, 300],
+    commAngleDeg: [-60, 60],
     cfoPercent: [-25, 25],
     phaseNoiseDeg: [0, 30],
     clipDb: [0, 40],
@@ -397,19 +415,65 @@ function welch(i, q) {
   }
   return Array.from({ length: N }, (_, k) => db(power[(k + N / 2) % N] / count));
 }
+// Independent random streams keep transmitted data and receiver phase jitter
+// unchanged when additive-noise shape or parameters change.
+export function channelNoise(input = {}, count = 2304) {
+  if (!Number.isInteger(count) || count < 1) throw Error("Noise sample count must be positive");
+  const c = normalizeConfig(input),
+    rng = random(c.seed ^ 0x4e4f4953),
+    i = new Float64Array(count),
+    q = new Float64Array(count),
+    sigma = 1 / Math.sqrt(2),
+    rho = c.noiseCorrelation,
+    innovation = Math.sqrt(1 - rho * rho),
+    burstAmplitude = Math.sqrt(lin(c.impulseBoostDb));
+  let previousI = sigma * rng.normal(),
+    previousQ = sigma * rng.normal(),
+    burstCount = 0;
+  if (c.noiseType === "colored") {
+    for (let n = 0; n < 256; n++) {
+      previousI = rho * previousI + innovation * sigma * rng.normal();
+      previousQ = rho * previousQ + innovation * sigma * rng.normal();
+    }
+  }
+  for (let n = 0; n < count; n++) {
+    if (c.noiseType === "colored") {
+      previousI = rho * previousI + innovation * sigma * rng.normal();
+      previousQ = rho * previousQ + innovation * sigma * rng.normal();
+      i[n] = previousI;
+      q[n] = previousQ;
+    } else {
+      const burst = c.noiseType === "impulsive" && rng.uniform() < c.impulseProbability;
+      const amplitude = burst ? burstAmplitude : 1;
+      if (burst) burstCount++;
+      i[n] = amplitude * sigma * rng.normal();
+      q[n] = amplitude * sigma * rng.normal();
+    }
+  }
+  // Equal finite-record energy permits controlled comparisons of noise shape.
+  const scale = Math.sqrt(lin(-c.commSnrDb) / meanPower(i, q));
+  let peak = 0;
+  for (let n = 0; n < count; n++) {
+    i[n] *= scale;
+    q[n] *= scale;
+    peak = Math.max(peak, i[n] * i[n] + q[n] * q[n]);
+  }
+  const power = meanPower(i, q);
+  return { i, q, power, relativePowerDb: db(power), peakToRmsDb: db(peak / power), burstCount };
+}
+
 function communications(c) {
-  const rng = random(c.seed),
-    s = makeSignal(c, rng),
+  const s = makeSignal(c, random(c.seed)),
+    phaseRng = random(c.seed ^ 0x50484153),
+    noise = channelNoise(c, s.i.length),
     txI = new Float64Array(s.i.length),
     txQ = new Float64Array(s.i.length),
     rxI = new Float64Array(s.i.length),
     rxQ = new Float64Array(s.i.length);
   const limit = Math.sqrt(lin(c.clipDb)),
-    noiseSigma = Math.sqrt(lin(-c.commSnrDb) / 2),
     cfoHz = ((c.cfoPercent / 100) * c.bandwidthMHz * 1e6) / 128;
   let clipped = 0,
-    peak = 0,
-    noiseEnergy = 0;
+    peak = 0;
   for (let n = 0; n < s.i.length; n++) {
     const power = s.i[n] ** 2 + s.q[n] ** 2;
     peak = Math.max(peak, power);
@@ -417,14 +481,14 @@ function communications(c) {
     if (gain < 1) clipped++;
     txI[n] = s.i[n] * gain;
     txQ[n] = s.q[n] * gain;
-    const phase = (TAU * cfoHz * n) / s.fs + ((c.phaseNoiseDeg * Math.PI) / 180) * rng.normal(),
+    const phase =
+        (TAU * cfoHz * n) / s.fs + ((c.phaseNoiseDeg * Math.PI) / 180) * phaseRng.normal(),
       co = Math.cos(phase),
       si = Math.sin(phase),
-      ni = noiseSigma * rng.normal(),
-      nq = noiseSigma * rng.normal();
+      ni = noise.i[n],
+      nq = noise.q[n];
     rxI[n] = txI[n] * co - txQ[n] * si + ni;
     rxQ[n] = txI[n] * si + txQ[n] * co + nq;
-    noiseEnergy += ni * ni + nq * nq;
   }
   let received = s.demod(rxI, rxQ),
     evmPercent = null,
@@ -475,7 +539,7 @@ function communications(c) {
       serPercent,
       paprDb: db(peak),
       clippedPercent: (100 * clipped) / s.i.length,
-      measuredSnrDb: db(meanPower(txI, txQ) / (noiseEnergy / s.i.length)),
+      measuredSnrDb: db(meanPower(txI, txQ) / noise.power),
       sampleRateMHz: s.fs / 1e6,
       cfoHz,
       reference: hasData ? s.reference : [],
@@ -484,10 +548,36 @@ function communications(c) {
       notes: [
         s.description,
         "EVM = RMS error / RMS reference after one complex gain/phase fit over the record. Timing is ideal; CFO and sample-independent Gaussian phase jitter remain.",
-        "AWGN SNR is per complex sample relative to unit pre-PA power. Different sample rates/filtering mean it is not equal to symbol SNR.",
+        "Additive-noise SNR is per complex sample relative to unit pre-PA power. Each realized noise record is normalized to this average power. Different sample rates/filtering mean it is not equal to symbol SNR.",
         "PAPR is the peak/mean power of this finite sampled record before clipping, not a continuous-time peak estimate or a statistical CCDF.",
         "Spectrum is Hann-window Welch power per FFT bin, in dB relative to unit signal power.",
         "CFO uses a common reference spacing B/128 in all modes. Candidate waveform transforms do not establish 6G standard conformance or performance in a time-varying multipath channel.",
+      ],
+    },
+    noise: {
+      type: c.noiseType,
+      label: {
+        awgn: "White Gaussian",
+        colored: "Colored Gaussian (AR1)",
+        impulsive: "Impulsive Gaussian mixture",
+      }[c.noiseType],
+      sampleRateMHz: s.fs / 1e6,
+      timeUs: Array.from({ length: count }, (_, n) => (n / s.fs) * 1e6),
+      i: Array.from(noise.i.slice(0, count)),
+      q: Array.from(noise.q.slice(0, count)),
+      frequencyMHz: Array.from({ length: 512 }, (_, n) => ((n - 256) * s.fs) / 512 / 1e6),
+      powerDb: welch(noise.i, noise.q),
+      relativePowerDb: noise.relativePowerDb,
+      measuredSnrDb: db(meanPower(txI, txQ) / noise.power),
+      peakToRmsDb: noise.peakToRmsDb,
+      totalSamples: s.i.length,
+      burstCount: noise.burstCount,
+      notes: [
+        "The trace is the additive noise alone; power is relative to normalized unit pre-PA signal power, not dBm. The spectrum uses the full noise record and the trace shows its first 512 samples.",
+        "White mode uses independent proper complex Gaussian samples. Colored mode uses n[k] = rho n[k-1] + sqrt(1-rho²) w[k], with a stationary Gaussian initial state and 256 warm-up samples; positive rho concentrates power near DC.",
+        "Impulsive mode independently selects a high-variance Gaussian sample with the configured probability. Boost is its variance ratio in dB relative to the background before total-power normalization; this is a Gaussian-mixture teaching model.",
+        "All three modes are scaled to the same exact average noise power over the finite record. This slightly conditions their sample statistics and makes comparisons reproducible. Measured SNR uses the actual post-clipping signal power, so clipping can reduce it.",
+        "Noise type and parameters affect only the communication link. The separate ISAC sensing branch retains its thermal Gaussian noise model and fixed per-cell threshold assumptions.",
       ],
     },
     time: {

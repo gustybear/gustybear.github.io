@@ -49,8 +49,9 @@
         <div class="chain-node">
           <span class="node-icon channel-icon" aria-hidden="true">⋯</span>
           <div>
-            <span class="tiny-label">RF CHANNEL</span><strong>Noise + impairments</strong
-            ><small>Direct link & target echoes</small>
+            <span class="tiny-label">RF CHANNEL</span
+            ><strong id="flow-noise">White Gaussian noise</strong
+            ><small id="flow-noise-level">25 dB input sample SNR</small>
           </div>
         </div>
         <span class="chain-arrow" aria-hidden="true">→</span>
@@ -64,6 +65,121 @@
             ><small>Range · angle · detection</small>
           </div>
         </div>
+      </section>
+
+      <section class="setup-card" aria-labelledby="setup-title">
+        <div class="setup-heading">
+          <div>
+            <p class="eyebrow">SYSTEM CONFIGURATION</p>
+            <h2 id="setup-title">Where the signal travels</h2>
+            <p>
+              Co-located transmitter and ISAC sensing receiver, with a separate communication
+              receiver.
+            </p>
+          </div>
+          <span class="chart-tag">TOP VIEW · METERS</span>
+        </div>
+        <div class="setup-grid">
+          <div>
+            <div class="scene-wrap">
+              <canvas
+                id="system-scene"
+                role="img"
+                aria-label="System layout showing the transmitter, co-located ISAC sensing receiver, communication receiver and targets in meters"
+              ></canvas>
+            </div>
+            <div class="legend">
+              <span><i class="line blue"></i> Direct communication</span
+              ><span><i class="line dashed amber"></i> Outbound + return echo</span
+              ><span><i class="line dashed muted"></i> Array broadside</span>
+            </div>
+          </div>
+          <div class="setup-sidebar">
+            <div class="setup-location-list" id="scene-locations"></div>
+            <div class="array-inset">
+              <span class="tiny-label">ISAC RECEIVE ARRAY · ENLARGED</span
+              ><canvas
+                id="array-geometry"
+                role="img"
+                aria-label="Enlarged receive array illustrating antenna elements and physical aperture"
+              ></canvas>
+              <p id="array-dimensions"></p>
+            </div>
+          </div>
+        </div>
+        <p id="scene-summary" class="setup-caption"></p>
+        <details class="setup-controls">
+          <summary>
+            Position & orientation controls <span>Move the station or communication receiver</span>
+          </summary>
+          <form id="geometry-form">
+            <div class="geometry-fields">
+              <div class="slider-control">
+                <label for="stationXM">Station x <output for="stationXM"></output></label
+                ><input
+                  id="stationXM"
+                  name="stationXM"
+                  type="range"
+                  min="-200"
+                  max="200"
+                  step="5"
+                />
+              </div>
+              <div class="slider-control">
+                <label for="stationYM">Station y <output for="stationYM"></output></label
+                ><input
+                  id="stationYM"
+                  name="stationYM"
+                  type="range"
+                  min="-200"
+                  max="200"
+                  step="5"
+                />
+              </div>
+              <div class="slider-control">
+                <label for="headingDeg"
+                  >Array broadside heading <output for="headingDeg"></output></label
+                ><input
+                  id="headingDeg"
+                  name="headingDeg"
+                  type="range"
+                  min="-180"
+                  max="180"
+                  step="5"
+                />
+              </div>
+              <div class="slider-control">
+                <label for="commRangeM"
+                  >Communication Rx range <output for="commRangeM"></output></label
+                ><input
+                  id="commRangeM"
+                  name="commRangeM"
+                  type="range"
+                  min="10"
+                  max="300"
+                  step="1"
+                />
+              </div>
+              <div class="slider-control">
+                <label for="commAngleDeg"
+                  >Communication Rx angle <output for="commAngleDeg"></output></label
+                ><input
+                  id="commAngleDeg"
+                  name="commAngleDeg"
+                  type="range"
+                  min="-60"
+                  max="60"
+                  step="1"
+                />
+              </div>
+            </div>
+            <p class="control-help">
+              Heading 0° points along +y; positive angles turn toward +x. Targets use the range and
+              angle controls in section 04. Station movement and heading rotate/translate the whole
+              scene; communication SNR is set independently below.
+            </p>
+          </form>
+        </details>
       </section>
 
       <div class="section-top">
@@ -167,12 +283,62 @@
             </fieldset>
             <fieldset>
               <legend><span>02</span> Communication channel</legend>
+              <label for="noiseType">Channel noise type</label
+              ><select id="noiseType" name="noiseType">
+                <option value="awgn">White Gaussian · AWGN</option>
+                <option value="colored">Colored Gaussian · correlated</option>
+                <option value="impulsive">Impulsive · Gaussian mixture</option>
+              </select>
+              <p id="noise-type-hint" class="control-help waveform-hint"></p>
+              <div id="colored-noise-control" class="slider-control" hidden>
+                <label for="noiseCorrelation"
+                  >Sample correlation ρ <output for="noiseCorrelation"></output></label
+                ><input
+                  id="noiseCorrelation"
+                  name="noiseCorrelation"
+                  type="range"
+                  min="0"
+                  max="0.98"
+                  step="0.01"
+                />
+                <p class="control-help">Higher correlation concentrates noise near DC.</p>
+              </div>
+              <div id="impulsive-noise-controls" hidden>
+                <div class="slider-control">
+                  <label for="impulseProbability"
+                    >Impulse probability <output for="impulseProbability"></output></label
+                  ><input
+                    id="impulseProbability"
+                    name="impulseProbability"
+                    type="range"
+                    min="0.001"
+                    max="0.2"
+                    step="0.001"
+                  />
+                </div>
+                <div class="slider-control">
+                  <label for="impulseBoostDb"
+                    >Impulse power boost <output for="impulseBoostDb"></output></label
+                  ><input
+                    id="impulseBoostDb"
+                    name="impulseBoostDb"
+                    type="range"
+                    min="3"
+                    max="30"
+                    step="1"
+                  />
+                  <p class="control-help">
+                    Burst-to-background power ratio; average noise stays fixed.
+                  </p>
+                </div>
+              </div>
+
               <div class="slider-control">
                 <label for="commSnrDb">Input sample SNR <output for="commSnrDb"></output></label
                 ><input id="commSnrDb" name="commSnrDb" type="range" min="0" max="40" step="1" />
                 <p class="control-help">
-                  Per complex sample before receive filtering, not symbol SNR. Independent of the
-                  radar link budget.
+                  Average noise power is set by this per-complex-sample SNR. It is not symbol SNR;
+                  the sensing branch retains its separate thermal-noise model.
                 </p>
               </div>
               <details class="advanced">
@@ -211,7 +377,7 @@
               </details>
             </fieldset>
             <fieldset>
-              <legend><span>03</span> Radar receiver</legend>
+              <legend><span>03</span> ISAC receiver</legend>
               <div class="slider-control">
                 <label for="txPowerDbm">Transmit power <output for="txPowerDbm"></output></label
                 ><input
@@ -425,6 +591,49 @@
                 ><span class="legend-end" id="sample-rate"></span>
               </div>
             </article>
+            <article class="chart-card wide noise-card">
+              <div class="chart-heading">
+                <div>
+                  <h3>Channel noise</h3>
+                  <p id="noise-subtitle">Noise-only samples added to the communication receiver</p>
+                </div>
+                <span id="noise-type-tag" class="chart-tag">AWGN</span>
+              </div>
+              <div class="noise-facts">
+                <span>Noise / reference power <strong id="noise-relative-power">—</strong></span
+                ><span>Measured input SNR <strong id="noise-measured-snr">—</strong></span
+                ><span>Noise peak / RMS <strong id="noise-peak-rms">—</strong></span>
+              </div>
+              <div class="noise-plots">
+                <div>
+                  <div class="chart-wrap noise-wrap">
+                    <canvas
+                      id="noise-time-chart"
+                      role="img"
+                      aria-label="Noise-only in-phase and quadrature samples added to the communication receiver"
+                    ></canvas>
+                  </div>
+                  <div class="legend">
+                    <span><i class="line amber"></i> Noise I</span
+                    ><span><i class="line blue"></i> Noise Q</span>
+                  </div>
+                </div>
+                <div>
+                  <div class="chart-wrap noise-wrap">
+                    <canvas
+                      id="noise-spectrum-chart"
+                      role="img"
+                      aria-label="Frequency spectrum of the selected channel noise, relative power per FFT bin"
+                    ></canvas>
+                  </div>
+                  <div class="legend">
+                    <span><i class="line amber"></i> Noise power per FFT bin</span
+                    ><span class="legend-end">Welch estimate</span>
+                  </div>
+                </div>
+              </div>
+              <p id="noise-note" class="fine-print noise-note"></p>
+            </article>
             <article class="chart-card wide">
               <div class="chart-heading">
                 <div>
@@ -565,10 +774,11 @@
           <section>
             <h3>Communication measurements</h3>
             <p>
-              The transmitter generates complex IQ samples. The receiver observes additive white
-              Gaussian noise, optional frequency offset, phase noise and amplifier clipping. EVM
-              compares recovered symbols, after one complex gain/phase fit, with their transmitted
-              reference: 100 × √(Σ|received − reference|² / Σ|reference|²).
+              The transmitter generates complex IQ samples. The receiver observes a selected white
+              Gaussian, correlated Gaussian or impulsive noise process, optional frequency offset,
+              phase noise and amplifier clipping. EVM compares recovered symbols, after one complex
+              gain/phase fit, with their transmitted reference: 100 × √(Σ|received − reference|² /
+              Σ|reference|²).
             </p>
             <p>
               Pure chirp has no communication symbols, so EVM and the constellation are not
@@ -595,6 +805,10 @@
           <section>
             <h3>Try this in class</h3>
             <ol>
+              <li>
+                Keep SNR fixed and switch between white, colored and impulsive noise. Compare the
+                noise spectrum, time trace and EVM.
+              </li>
               <li>Double bandwidth. What changes in resolution and receiver noise?</li>
               <li>Double range. How much does echo power fall?</li>
               <li>Add a second target, then increase bandwidth and array size independently.</li>

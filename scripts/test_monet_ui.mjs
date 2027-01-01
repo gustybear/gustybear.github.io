@@ -10,7 +10,10 @@ const els = [],
 let draws = 0,
   share = "";
 const ctx = new Proxy(
-  { createImageData: (w, h) => ({ data: new Uint8ClampedArray(w * h * 4) }) },
+  {
+    createImageData: (w, h) => ({ data: new Uint8ClampedArray(w * h * 4) }),
+    measureText: (s) => ({ width: String(s).length * 6 }),
+  },
   { get: (o, k) => o[k] ?? (o[k] = () => draws++) },
 );
 class El {
@@ -141,7 +144,8 @@ async function change(id, v) {
   const e = $(id);
   if (e.type === "checkbox") e.checked = v;
   else e.value = String(v);
-  $("controls-form").emit("input", e);
+  const geometryKeys = ["stationXM", "stationYM", "headingDeg", "commRangeM", "commAngleDeg"];
+  $(geometryKeys.includes(id) ? "geometry-form" : "controls-form").emit("input", e);
   await wait();
   ready();
 }
@@ -152,6 +156,33 @@ async function settings() {
 ready();
 assert.ok(draws > 100);
 assert.ok(document.body.classList.contains("embed"));
+assert.match(html, /<legend><span>03<\/span> ISAC receiver<\/legend>/);
+for (const type of ["awgn", "colored", "impulsive"]) {
+  await change("noiseType", type);
+  assert.equal((await settings()).noiseType, type);
+  assert.equal($("colored-noise-control").hidden, type !== "colored");
+  assert.equal($("impulsive-noise-controls").hidden, type !== "impulsive");
+  assert.ok(Number.isFinite(parseFloat($("noise-relative-power").textContent)));
+}
+await change("commSnrDb", 25);
+assert.equal(parseFloat($("noise-relative-power").textContent), -25);
+await change("noiseCorrelation", 0.92);
+await change("impulseProbability", 0.08);
+await change("impulseBoostDb", 25);
+assert.equal((await settings()).impulseProbability, 0.08);
+const initialScene = $("scene-locations").innerHTML;
+const initialRadar = $("metric-snr").textContent;
+await change("stationXM", 50);
+await change("stationYM", -20);
+await change("headingDeg", 90);
+await change("commRangeM", 200);
+await change("commAngleDeg", -20);
+assert.equal((await settings()).stationXM, 50);
+assert.equal((await settings()).commRangeM, 200);
+assert.notEqual($("scene-locations").innerHTML, initialScene);
+assert.equal($("metric-snr").textContent, initialRadar);
+assert.ok($("array-dimensions").textContent.length > 10);
+await change("noiseType", "awgn");
 for (const mode of ["ofdm", "single", "chirp", "composite", "otfs", "dftsofdm", "afdm"]) {
   assert.ok(html.includes(`value="${mode}"`));
   await change("waveform", mode);
@@ -186,20 +217,28 @@ for (const p of els.filter((e) => "preset" in e.dataset)) {
   ready();
   assert.equal(p.getAttribute("aria-pressed"), "true");
 }
+await change("noiseType", "colored");
+await change("stationXM", 40);
 $("export-csv").click();
 assert.match(downloads.at(-1).filename, /\.csv$/);
 const csv = await downloads.at(-1).blob.text();
 assert.match(csv, /"section","quantity"/);
 assert.match(csv, /"scene_truth"/);
 assert.match(csv, /"radar_range"/);
+assert.match(csv, /"noise_time"/);
+assert.match(csv, /"noise_spectrum"/);
+assert.match(csv, /"system_geometry"/);
 assert.doesNotMatch(csv, /NaN|undefined/);
 $("share").click();
 await wait();
 assert.ok(new URL(share).searchParams.get("config"));
+const sharedSettings = JSON.parse(new URL(share).searchParams.get("config"));
+assert.equal(sharedSettings.noiseType, "colored");
+assert.equal(sharedSettings.stationXM, 40);
 assert.equal(new URL(share).searchParams.get("embed"), null);
 $("reset").click();
 ready();
 assert.equal((await settings()).waveform, "ofdm");
 console.log(
-  "MONET UI passed: seven waveforms, controls, EVM/noise, bandwidth, targets, presets, CSV/JSON exports and shared settings.",
+  "MONET UI passed: seven waveforms, three noise modes and visuals, scene configuration, controls, CSV/JSON exports and shared settings.",
 );

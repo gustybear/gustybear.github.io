@@ -1,4 +1,5 @@
 import { defaultConfig, simulate } from "./model.mjs";
+import { sceneGeometry } from "./geometry.mjs";
 
 const $ = (id) => document.getElementById(id);
 const palette = {
@@ -17,6 +18,16 @@ const names = {
   otfs: "OTFS",
   dftsofdm: "DFT-s-OFDM",
   afdm: "AFDM",
+};
+const noiseNames = {
+  awgn: "White Gaussian",
+  colored: "Colored Gaussian",
+  impulsive: "Impulsive noise",
+};
+const noiseHints = {
+  awgn: "Independent Gaussian I/Q samples with a flat average spectrum.",
+  colored: "Correlated Gaussian samples from a first-order AR process.",
+  impulsive: "Occasional high-power Gaussian samples on a Gaussian background.",
 };
 const hints = {
   ofdm: "Independent QAM symbols on orthogonal subcarriers.",
@@ -110,6 +121,8 @@ function readUrl() {
     for (const key of Object.keys(defaultConfig)) {
       if (!(key in saved)) continue;
       if (key === "waveform" && names[saved[key]]) config[key] = saved[key];
+      else if (key === "noiseType" && Object.hasOwn(noiseNames, saved[key]))
+        config[key] = saved[key];
       else if (typeof defaultConfig[key] === "number" && Number.isFinite(saved[key])) {
         const control = $(key);
         let value = saved[key];
@@ -133,6 +146,14 @@ function outputFor(key, value) {
     bandwidthMHz: `${fixed(value, 0)} MHz`,
     carrierGHz: `${fixed(value, 1)} GHz`,
     commSnrDb: `${fixed(value, 0)} dB`,
+    noiseCorrelation: fixed(value, 2),
+    impulseProbability: `${fixed(value * 100, 1)}%`,
+    impulseBoostDb: `${fixed(value, 0)} dB`,
+    stationXM: `${fixed(value, 0)} m`,
+    stationYM: `${fixed(value, 0)} m`,
+    headingDeg: `${fixed(value, 0)}°`,
+    commRangeM: `${fixed(value, 0)} m`,
+    commAngleDeg: `${fixed(value, 0)}°`,
     sensingFraction: `${fixed(value * 100, 0)}%`,
     cfoPercent: `${fixed(value, 1)}%`,
     phaseNoiseDeg: `${fixed(value, 1)}°`,
@@ -170,6 +191,11 @@ function syncControls() {
   $("modulation").disabled = config.waveform === "chirp";
   $("sensing-control").hidden = config.waveform !== "composite";
   $("second-target-controls").hidden = !config.secondTarget;
+  $("colored-noise-control").hidden = config.noiseType !== "colored";
+  $("impulsive-noise-controls").hidden = config.noiseType !== "impulsive";
+  text("noise-type-hint", noiseHints[config.noiseType] || "");
+  text("flow-noise", noiseNames[config.noiseType] || "Channel noise");
+  text("flow-noise-level", `${fixed(config.commSnrDb, 0)} dB input sample SNR`);
   text("seed-label", config.seed);
   text("waveform-hint", hints[config.waveform] || "");
   text(
@@ -266,7 +292,24 @@ function updateMeasurements() {
     "radar-note",
     `Separate ideal radar model: known flat-spectrum waveform, independent of waveform choice and communication impairments. Peaks are associated within one nominal range and angle resolution cell. ${fixed(radar.processingGainDb, 1)} dB ideal integration gain; per-cell false-alarm setting ${radar.pfa}. False alarms and sidelobe peaks can occur.`,
   );
-  text("model-detail", [notes(result.notes), notes(comm.notes), notes(radar.notes)].join(" "));
+  text("noise-type-tag", config.noiseType === "awgn" ? "AWGN" : config.noiseType.toUpperCase());
+  text(
+    "noise-subtitle",
+    `${noiseNames[config.noiseType]} · noise added at the communication receiver · ${fixed(result.noise.sampleRateMHz, 1)} MS/s`,
+  );
+  text("noise-relative-power", `${fixed(result.noise.relativePowerDb, 1)} dB`);
+  text("noise-measured-snr", `${fixed(result.noise.measuredSnrDb, 1)} dB`);
+  text("noise-peak-rms", `${fixed(result.noise.peakToRmsDb, 1)} dB`);
+  text(
+    "noise-note",
+    `Noise power is relative to the normalized pre-amplifier signal; measured SNR uses the clipped signal. Average noise power stays fixed across types. Plots show noise alone and rescale. ${config.noiseType === "impulsive" ? `${result.noise.burstCount} boosted samples in this ${result.noise.totalSamples}-sample record. ` : ""}Sensing retains independent Gaussian thermal noise.`,
+  );
+  text(
+    "model-detail",
+    [notes(result.notes), notes(comm.notes), notes(result.noise.notes), notes(radar.notes)].join(
+      " ",
+    ),
+  );
 }
 
 function canvasFrame(
@@ -382,6 +425,249 @@ function marker(frame, value, label, color = palette.muted) {
     ctx.font = "9px system-ui, sans-serif";
     ctx.fillText(label, x(value), area.y + 11);
   });
+}
+
+function systemScene() {
+  const scene = sceneGeometry(config),
+    b = scene.bounds;
+  const canvas = $("system-scene"),
+    size = canvas.getBoundingClientRect();
+  const width = Math.max(180, size.width || 600),
+    height = Math.max(120, size.height || 320);
+  const aspect = (width - 60) / (height - 61);
+  const cx = (b.xMin + b.xMax) / 2,
+    cy = (b.yMin + b.yMax) / 2;
+  let dx = b.xMax - b.xMin,
+    dy = b.yMax - b.yMin;
+  if (dx / dy < aspect) dx = dy * aspect;
+  else dy = dx / aspect;
+  const f = canvasFrame("system-scene", {
+    xMin: cx - dx / 2,
+    xMax: cx + dx / 2,
+    yMin: cy - dy / 2,
+    yMax: cy + dy / 2,
+    xLabel: "x (m)",
+    yLabel: "y (m)",
+    xTicks: 5,
+    yTicks: 4,
+  });
+  if (!f) return;
+  const { ctx, x, y, area } = f,
+    station = scene.station,
+    receiver = scene.communicationReceiver;
+  const sx = x(station.xM),
+    sy = y(station.yM);
+  function arrow(x1, y1, x2, y2, color, dash = false, offset = 0) {
+    const angle = Math.atan2(y2 - y1, x2 - x1),
+      ox = -Math.sin(angle) * offset,
+      oy = Math.cos(angle) * offset;
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = 1.2;
+    ctx.setLineDash(dash ? [5, 5] : []);
+    ctx.beginPath();
+    ctx.moveTo(x1 + ox, y1 + oy);
+    ctx.lineTo(x2 + ox, y2 + oy);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    const ax = x1 + (x2 - x1) * 0.72 + ox,
+      ay = y1 + (y2 - y1) * 0.72 + oy;
+    ctx.beginPath();
+    ctx.moveTo(ax, ay);
+    ctx.lineTo(ax - 7 * Math.cos(angle - 0.42), ay - 7 * Math.sin(angle - 0.42));
+    ctx.lineTo(ax - 7 * Math.cos(angle + 0.42), ay - 7 * Math.sin(angle + 0.42));
+    ctx.closePath();
+    ctx.fill();
+  }
+  clipPlot(f, () => {
+    const reach = Math.min(dx, dy) * 0.27;
+    arrow(
+      sx,
+      sy,
+      x(station.xM + scene.broadside.x * reach),
+      y(station.yM + scene.broadside.y * reach),
+      palette.muted,
+      true,
+    );
+    arrow(sx, sy, x(receiver.xM), y(receiver.yM), palette.blue);
+    scene.targets.forEach((t, i) => {
+      const color = i ? palette.green : palette.amber;
+      arrow(sx, sy, x(t.xM), y(t.yM), color, true, 2);
+      arrow(x(t.xM), y(t.yM), sx, sy, color, true, 2);
+    });
+    ctx.fillStyle = "#102b23";
+    ctx.strokeStyle = palette.green;
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.arc(sx, sy, 11, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    const theta = (config.headingDeg * Math.PI) / 180,
+      ex = Math.cos(theta) * 8,
+      ey = Math.sin(theta) * 8;
+    ctx.beginPath();
+    ctx.moveTo(sx - ex, sy - ey);
+    ctx.lineTo(sx + ex, sy + ey);
+    ctx.stroke();
+    ctx.font = "10px system-ui,sans-serif";
+    ctx.fillStyle = palette.green;
+    ctx.textAlign = "center";
+    ctx.fillText("Tx / ISAC Rx", sx, Math.min(area.y + area.h - 4, sy + 26));
+    const rx = x(receiver.xM),
+      ry = y(receiver.yM);
+    ctx.fillStyle = "#122d33";
+    ctx.strokeStyle = palette.blue;
+    ctx.lineWidth = 1.5;
+    ctx.fillRect(rx - 7, ry - 9, 14, 18);
+    ctx.strokeRect(rx - 7, ry - 9, 14, 18);
+    ctx.fillStyle = palette.blue;
+    ctx.fillText(
+      "Communication Rx",
+      Math.max(area.x + 50, Math.min(area.x + area.w - 50, rx)),
+      Math.min(area.y + area.h - 5, ry + 24),
+    );
+    scene.targets.forEach((t, i) => {
+      const tx = x(t.xM),
+        ty = y(t.yM);
+      ctx.fillStyle = i ? palette.green : palette.amber;
+      ctx.strokeStyle = ctx.fillStyle;
+      ctx.beginPath();
+      ctx.moveTo(tx, ty - 7);
+      ctx.lineTo(tx + 7, ty);
+      ctx.lineTo(tx, ty + 7);
+      ctx.lineTo(tx - 7, ty);
+      ctx.closePath();
+      ctx.fill();
+      ctx.textAlign = "left";
+      ctx.fillText(
+        `Target ${t.id}`,
+        Math.min(area.x + area.w - 45, tx + 11),
+        Math.max(area.y + 12, ty + (i ? 21 : -10)),
+      );
+    });
+  });
+  const loc = (title, point, color, detail) =>
+    `<div class="scene-location"><i style="background:${color}"></i><div><strong>${title}</strong><span>(${fixed(point.xM, 1)}, ${fixed(point.yM, 1)}) m</span><small>${detail}</small></div></div>`;
+  $("scene-locations").innerHTML =
+    loc(
+      "Tx + ISAC sensing Rx",
+      station,
+      palette.green,
+      `Shared site · heading ${fixed(config.headingDeg, 0)}°`,
+    ) +
+    loc(
+      "Communication Rx",
+      receiver,
+      palette.blue,
+      `${fixed(receiver.rangeM, 0)} m · ${fixed(receiver.angleDeg, 0)}° from broadside`,
+    ) +
+    scene.targets
+      .map((t, i) =>
+        loc(
+          `Target ${t.id}`,
+          t,
+          i ? palette.green : palette.amber,
+          `${fixed(t.rangeM, 0)} m · ${fixed(t.angleDeg, 0)}° · ${fixed(t.rcsDbsm, 0)} dBsm`,
+        ),
+      )
+      .join("");
+  text(
+    "scene-summary",
+    "Positions use an equal meter scale. Station and target icons are enlarged; target size does not represent RCS. Sensing is monostatic: outgoing and reflected paths meet at the same Tx/ISAC site. Communication distance is visual; input SNR is set separately.",
+  );
+  $("system-scene").setAttribute(
+    "aria-label",
+    `System setup in meters. Tx and ISAC Rx at ${fixed(station.xM, 0)}, ${fixed(station.yM, 0)}. Communication Rx at ${fixed(receiver.xM, 1)}, ${fixed(receiver.yM, 1)}. ${scene.targets.map((t) => `Target ${t.id} at ${fixed(t.xM, 1)}, ${fixed(t.yM, 1)}`).join(". ")}`,
+  );
+  arrayInset(scene.array);
+}
+
+function arrayInset(array) {
+  const canvas = $("array-geometry"),
+    rect = canvas.getBoundingClientRect(),
+    w = Math.max(180, rect.width || 260),
+    h = Math.max(90, rect.height || 110),
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.round(w * dpr);
+  canvas.height = Math.round(h * dpr);
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+  const left = 18,
+    right = w - 18,
+    cy = 47;
+  ctx.strokeStyle = palette.muted;
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(left, cy);
+  ctx.lineTo(right, cy);
+  ctx.stroke();
+  for (let e = 0; e < array.elements; e++) {
+    const xx = left + (e * (right - left)) / (array.elements - 1);
+    ctx.fillStyle = palette.green;
+    ctx.fillRect(xx - 2, cy - 8, 4, 16);
+  }
+  ctx.strokeStyle = palette.green;
+  ctx.beginPath();
+  ctx.moveTo(w / 2, cy - 14);
+  ctx.lineTo(w / 2, cy - 34);
+  ctx.moveTo(w / 2 - 3, cy - 29);
+  ctx.lineTo(w / 2, cy - 34);
+  ctx.lineTo(w / 2 + 3, cy - 29);
+  ctx.stroke();
+  ctx.font = "9px system-ui,sans-serif";
+  ctx.textAlign = "left";
+  ctx.fillStyle = palette.muted;
+  ctx.fillText("Broadside", w / 2 + 8, cy - 25);
+  ctx.beginPath();
+  ctx.moveTo(left, cy + 26);
+  ctx.lineTo(right, cy + 26);
+  ctx.moveTo(left, cy + 22);
+  ctx.lineTo(left, cy + 30);
+  ctx.moveTo(right, cy + 22);
+  ctx.lineTo(right, cy + 30);
+  ctx.stroke();
+  ctx.textAlign = "center";
+  ctx.fillStyle = palette.text;
+  ctx.fillText(`${fixed(array.apertureM * 100, 1)} cm aperture`, w / 2, cy + 43);
+  text(
+    "array-dimensions",
+    `${array.elements} elements · λ/2 = ${fixed(array.spacingM * 1000, 1)} mm spacing. Array-local view; orientation follows the station heading.`,
+  );
+}
+
+function noiseCharts() {
+  const n = result.noise,
+    extent = Math.max(1e-7, ...n.i.map(Math.abs), ...n.q.map(Math.abs)) * 1.12;
+  let f = canvasFrame("noise-time-chart", {
+    xMin: n.timeUs[0],
+    xMax: n.timeUs.at(-1),
+    yMin: -extent,
+    yMax: extent,
+    xLabel: "Time (µs)",
+    yLabel: "Noise amplitude",
+    xTicks: 4,
+    yTicks: 2,
+    formatX: (v) => fixed(v, 1),
+    formatY: (v) => (extent < 0.01 ? v.toExponential(1) : fixed(v, 2)),
+  });
+  plotLine(f, n.timeUs, n.q, palette.blue, { alpha: 0.65, width: 1 });
+  plotLine(f, n.timeUs, n.i, palette.amber, { width: 1 });
+  const lo = Math.floor(Math.min(...n.powerDb) / 10) * 10,
+    hi = Math.ceil(Math.max(...n.powerDb) / 10) * 10;
+  f = canvasFrame("noise-spectrum-chart", {
+    xMin: n.frequencyMHz[0],
+    xMax: n.frequencyMHz.at(-1),
+    yMin: lo,
+    yMax: Math.max(lo + 10, hi),
+    xLabel: "Baseband frequency (MHz)",
+    yLabel: "Noise spectrum (dB/bin)",
+    xTicks: 4,
+    yTicks: 3,
+    formatX: (v) => fixed(v, config.bandwidthMHz < 10 ? 1 : 0),
+  });
+  plotLine(f, n.frequencyMHz, n.powerDb, palette.amber, { width: 1.2 });
 }
 
 function constellation() {
@@ -528,6 +814,8 @@ function renderCharts() {
   if (!result) return;
   constellation();
   radarMap();
+  systemScene();
+  noiseCharts();
   const { spectrum, time, radar } = result;
   const spectrumMax = Math.max(5, ...spectrum.txDb, ...spectrum.rxDb);
   let f = canvasFrame("spectrum-chart", {
@@ -702,6 +990,30 @@ function exportCsv() {
   r.detections.forEach((d, i) =>
     add("detected_peak", "range_angle", i, d.rangeM, d.angleDeg, "m", "deg"),
   );
+  const n = result.noise,
+    scene = sceneGeometry(config);
+  add("noise", "relative_power", "", n.relativePowerDb, "", "dB", "");
+  add("noise", "measured_snr", "", n.measuredSnrDb, "", "dB", "");
+  add("noise", "peak_to_rms", "", n.peakToRmsDb, "", "dB", "");
+  n.timeUs.forEach((t, i) => {
+    add("noise_time", "i", i, t, n.i[i], "us", "normalized");
+    add("noise_time", "q", i, t, n.q[i], "us", "normalized");
+  });
+  n.frequencyMHz.forEach((f, i) =>
+    add("noise_spectrum", "power_per_bin", i, f, n.powerDb[i], "MHz", "dB_ref"),
+  );
+  add("system_geometry", "tx_isac_station", "", scene.station.xM, scene.station.yM, "m", "m");
+  add(
+    "system_geometry",
+    "communication_receiver",
+    "",
+    scene.communicationReceiver.xM,
+    scene.communicationReceiver.yM,
+    "m",
+    "m",
+  );
+  scene.targets.forEach((t) => add("system_geometry", `target_${t.id}`, "", t.xM, t.yM, "m", "m"));
+  add("system_geometry", "receive_array_aperture", "", scene.array.apertureM, "", "m", "");
   const csv = rows
     .map((row) => row.map((v) => `"${String(v ?? "").replaceAll('"', '""')}"`).join(","))
     .join("\r\n");
@@ -710,7 +1022,7 @@ function exportCsv() {
 }
 
 $("controls-form").addEventListener("submit", (event) => event.preventDefault());
-$("controls-form").addEventListener("input", (event) => {
+function onControlInput(event) {
   const control = event.target;
   if (!(control.name in config)) return;
   config[control.name] =
@@ -730,7 +1042,10 @@ $("controls-form").addEventListener("input", (event) => {
   text("run-status", "Updating…");
   clearTimeout(updateTimer);
   updateTimer = setTimeout(run, 70);
-});
+}
+$("controls-form").addEventListener("input", onControlInput);
+$("geometry-form").addEventListener("input", onControlInput);
+$("geometry-form").addEventListener("submit", (event) => event.preventDefault());
 for (const button of document.querySelectorAll("[data-preset]"))
   button.addEventListener("click", () => {
     clearTimeout(updateTimer);
@@ -757,7 +1072,7 @@ $("export-csv").addEventListener("click", exportCsv);
 $("export-config").addEventListener("click", () => {
   download(
     "MONET_SDR_settings.json",
-    JSON.stringify({ app: "MONET Virtual SDR Lab", version: 1, config }, null, 2),
+    JSON.stringify({ app: "MONET Virtual SDR Lab", version: 2, config }, null, 2),
     "application/json",
   );
   text(
