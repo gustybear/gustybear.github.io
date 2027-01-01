@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Explore programmable aperture phase profiles, beam steering, focusing, Bessel-like beams, Airy-like beams, and optical vortices."
+    />
+    <meta name="color-scheme" content="dark" />
+    <title>RASRE Beam Lab — Shape the phase. See the beam.</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <header class="intro">
+        <div>
+          <p class="eyebrow">
+            <span class="signal" aria-hidden="true"></span> RASRE <span class="muted">/</span> BEAM
+            LAB
+          </p>
+          <h1>Shape the phase.<br /><span>See the beam.</span></h1>
+          <p class="lede">
+            One programmable surface. Many ways to shape a wave.<br class="desktop-break" />
+            Choose a beam, move a slider, or paint your own phase profile.
+          </p>
+        </div>
+        <a class="project-link" href="../projects/vip_reflectarray_and_applications/" target="_top"
+          >About the VIP project <span aria-hidden="true">↗</span></a
+        >
+      </header>
+
+      <section class="control-panel" aria-label="Beam controls">
+        <div class="section-heading">
+          <h2><span class="step">01</span> Choose a beam</h2>
+          <button type="button" id="reset" class="quiet">Reset lab</button>
+        </div>
+        <div class="presets" role="group" aria-label="Beam profile presets">
+          <button type="button" data-mode="steer" aria-pressed="true">
+            <span class="preset-mark" aria-hidden="true">↗</span
+            ><span>Steering<small>A tilted wavefront</small></span>
+          </button>
+          <button type="button" data-mode="focus" aria-pressed="false">
+            <span class="preset-mark" aria-hidden="true">◎</span
+            ><span>Focus<small>Bring waves together</small></span>
+          </button>
+          <button type="button" data-mode="bessel" aria-pressed="false">
+            <span class="preset-mark" aria-hidden="true">⋮</span
+            ><span>Bessel-like<small>An extended core</small></span>
+          </button>
+          <button type="button" data-mode="airy" aria-pressed="false">
+            <span class="preset-mark" aria-hidden="true">⤴</span
+            ><span>Airy-like<small>A curved caustic</small></span>
+          </button>
+          <button type="button" data-mode="vortex" aria-pressed="false">
+            <span class="preset-mark" aria-hidden="true">◌</span
+            ><span>Vortex<small>A twisting wavefront</small></span>
+          </button>
+          <button type="button" data-mode="split" aria-pressed="false">
+            <span class="preset-mark" aria-hidden="true">↔</span
+            ><span>Split beam<small>Two main directions</small></span>
+          </button>
+          <button type="button" data-mode="random" aria-pressed="false">
+            <span class="preset-mark" aria-hidden="true">⁙</span
+            ><span>Random<small>Discover speckle</small></span>
+          </button>
+          <button type="button" data-mode="custom" aria-pressed="false">
+            <span class="preset-mark" aria-hidden="true">▦</span
+            ><span>Custom<small>Make your own mask</small></span>
+          </button>
+        </div>
+        <p id="mode-help" class="mode-help">
+          A linear phase ramp tilts the outgoing wavefront. Change the angle to steer the beam.
+        </p>
+        <div class="sliders">
+          <label class="control" data-modes="steer split" for="theta"
+            ><span>Steering angle <output for="theta">20°</output></span
+            ><input type="range" id="theta" min="-55" max="55" value="20" step="1"
+          /></label>
+          <label class="control" data-modes="focus airy vortex" for="focusZ"
+            ><span>Focus / lens distance <output for="focusZ">20 λ</output></span
+            ><input type="range" id="focusZ" min="6" max="60" value="20" step="1"
+          /></label>
+          <label class="control" data-modes="focus" for="focusX"
+            ><span>Focus offset <output for="focusX">0 λ</output></span
+            ><input type="range" id="focusX" min="-12" max="12" value="0" step="0.5"
+          /></label>
+          <label class="control" data-modes="bessel" for="cone"
+            ><span>Cone angle <output for="cone">12°</output></span
+            ><input type="range" id="cone" min="5" max="25" value="12" step="1"
+          /></label>
+          <label class="control" data-modes="vortex" for="charge"
+            ><span>Vortex charge <output for="charge">1</output></span
+            ><input type="range" id="charge" min="-4" max="4" value="1" step="1"
+          /></label>
+          <label class="control" data-modes="airy" for="airyStrength"
+            ><span>Cubic phase strength <output for="airyStrength">4 rad</output></span
+            ><input type="range" id="airyStrength" min="-12" max="12" value="4" step="0.5"
+          /></label>
+          <div class="control random-control" data-modes="random">
+            <span>Try another phase realization</span
+            ><button type="button" id="shuffle">Shuffle phase</button>
+          </div>
+          <label class="control" for="zSlice"
+            ><span>Observation plane <output for="zSlice">20 λ</output></span
+            ><input type="range" id="zSlice" min="1" max="100" value="20" step="1"
+          /></label>
+        </div>
+        <div class="challenge">
+          <span class="challenge-label">TRY THIS</span>
+          <p id="challenge">
+            Increase the aperture size. What happens to the width of the far-field beam?
+          </p>
+        </div>
+      </section>
+
+      <div class="readouts" aria-label="Array dimensions">
+        <div><span>Active elements</span><strong id="count">448</strong></div>
+        <div><span>Aperture width</span><strong id="aperture-size">12 λ</strong></div>
+        <div><span>Far-field boundary ≈ 2D²/λ</span><strong id="far-distance">288 λ</strong></div>
+        <p id="status" role="status" aria-live="polite">Computing wave fields…</p>
+      </div>
+
+      <section id="plots" class="plots" aria-label="Phase and beam patterns">
+        <article class="plot-card phase-card">
+          <div class="plot-title">
+            <h2><span class="step">02</span> Aperture phase</h2>
+            <span class="view-tag">x–y · z = 0</span>
+          </div>
+          <canvas
+            id="phase"
+            width="560"
+            height="460"
+            tabindex="0"
+            aria-label="Editable aperture phase map. Enable painting below to set cell phases."
+            >Aperture phase profile. Use the cell editor below to select and modify a cell by row
+            and column.</canvas
+          >
+          <div class="legend phase-legend">
+            <span>0°</span><span class="legend-bar"></span><span>360°</span>
+          </div>
+          <p class="plot-caption">
+            Each color is a local phase delay. Edit individual elements below.
+          </p>
+        </article>
+        <article class="plot-card">
+          <div class="plot-title">
+            <h2><span class="step">03</span> Propagation</h2>
+            <span class="view-tag">x–z · y = 0</span>
+          </div>
+          <canvas
+            id="xz"
+            width="560"
+            height="460"
+            aria-label="Intensity through the propagation plane x z, at y equals zero."
+            >Intensity through the x–z propagation plane.</canvas
+          >
+          <div class="legend field-legend">
+            <span>−30 dB</span><span class="legend-bar"></span><span>0 dB</span>
+          </div>
+          <label class="check-control"
+            ><input id="row-normalize" type="checkbox" checked /><span
+              >Normalize each distance row</span
+            ></label
+          >
+          <p id="xz-caption" class="plot-caption">
+            Each distance row uses its own peak to reveal beam shape.
+          </p>
+        </article>
+        <article class="plot-card">
+          <div class="plot-title">
+            <h2><span class="step">04</span> Cross-section</h2>
+            <span class="view-tag" id="slice-label">z = 20 λ</span>
+          </div>
+          <canvas
+            id="xy"
+            width="560"
+            height="460"
+            aria-label="Transverse intensity cross-section at the selected observation distance."
+            >Transverse x–y intensity at the selected observation plane.</canvas
+          >
+          <div class="legend field-legend">
+            <span>−30 dB</span><span class="legend-bar"></span><span>0 dB</span>
+          </div>
+          <p class="plot-caption">
+            Move the observation plane to follow the beam. Normalized to this plane’s peak.
+          </p>
+        </article>
+      </section>
+
+      <details class="disclosure far-panel">
+        <summary>
+          <span>Far-field angular pattern</span
+          ><span class="summary-note">See main lobes and sidelobes</span>
+        </summary>
+        <div class="disclosure-body">
+          <canvas
+            id="far"
+            width="1120"
+            height="320"
+            aria-label="Far-field array factor in the x z plane, from minus 80 to plus 80 degrees."
+            >Far-field array factor in the x–z plane.</canvas
+          >
+          <p class="footnote">
+            x–z cut, −80° to +80° from broadside. Relative power is normalized to the peak of this
+            angular cut. This is the far-field limit, separate from the near-field maps above.
+          </p>
+        </div>
+      </details>
+
+      <details class="disclosure">
+        <summary>
+          <span>Aperture &amp; view settings</span
+          ><span class="summary-note">Size, phase resolution, and physical scale</span>
+        </summary>
+        <div class="disclosure-body">
+          <div class="advanced-grid">
+            <label class="select-control" for="n"
+              ><span>Grid size</span
+              ><select id="n">
+                <option value="16">16 × 16</option>
+                <option value="24" selected>24 × 24</option>
+                <option value="32">32 × 32</option></select
+              ><output for="n"></output
+            ></label>
+            <label class="select-control" for="spacing"
+              ><span>Element spacing</span
+              ><select id="spacing">
+                <option value="0.35">0.35 λ</option>
+                <option value="0.5" selected>0.50 λ</option>
+                <option value="0.75">0.75 λ</option>
+                <option value="1">1.00 λ</option></select
+              ><output for="spacing"></output
+            ></label>
+            <label class="select-control" for="shape"
+              ><span>Aperture shape</span
+              ><select id="shape">
+                <option value="circle">Circular</option>
+                <option value="square">Square</option></select
+              ><output for="shape"></output
+            ></label>
+            <label class="select-control" for="phaseLevels"
+              ><span>Phase resolution</span
+              ><select id="phaseLevels">
+                <option value="0">Continuous</option>
+                <option value="2">1 bit · 2 phases</option>
+                <option value="4">2 bits · 4 phases</option>
+                <option value="8">3 bits · 8 phases</option></select
+              ><output for="phaseLevels"></output
+            ></label>
+            <label class="select-control" for="taper"
+              ><span>Amplitude taper</span
+              ><select id="taper">
+                <option value="uniform">Uniform</option>
+                <option value="gaussian">Gaussian</option></select
+              ><output for="taper"></output
+            ></label>
+            <label class="control" for="frequency"
+              ><span>Frequency <output for="frequency">28 GHz</output></span
+              ><input type="range" id="frequency" min="1" max="300" value="28" step="1"
+            /></label>
+            <label class="control" for="xSpan"
+              ><span>View half-width <output for="xSpan">16 λ</output></span
+              ><input type="range" id="xSpan" min="8" max="30" value="16" step="1"
+            /></label>
+            <label class="control" for="zMax"
+              ><span>Propagation depth <output for="zMax">50 λ</output></span
+              ><input type="range" id="zMax" min="20" max="100" value="50" step="1"
+            /></label>
+          </div>
+          <p class="footnote">
+            All geometry is expressed in wavelengths (λ). Frequency changes the corresponding
+            physical dimensions. Larger element spacing can produce grating lobes. D is the circular
+            diameter or square diagonal used for the approximate far-field boundary.
+          </p>
+        </div>
+      </details>
+
+      <details class="disclosure" id="element-editor">
+        <summary>
+          <span>Edit the phase profile</span
+          ><span class="summary-note" id="edit-count">0 edited cells</span>
+        </summary>
+        <div class="disclosure-body">
+          <p class="editor-intro">
+            Start from any preset. Set a phase and paint the aperture, or select a cell by row and
+            column. Phase resolution is applied after your edits.
+          </p>
+          <div class="editor-grid">
+            <label class="check-control"
+              ><input id="paint" type="checkbox" /><span>Paint on the phase map</span></label
+            >
+            <label class="control" for="brush"
+              ><span>Brush phase <output for="brush">0°</output></span
+              ><input type="range" id="brush" min="0" max="359" value="0" step="1"
+            /></label>
+            <div class="cell-controls">
+              <label for="cell-row"
+                >Row
+                <input
+                  type="number"
+                  id="cell-row"
+                  min="1"
+                  max="24"
+                  value="12"
+                  inputmode="numeric" /></label
+              ><label for="cell-col"
+                >Column
+                <input
+                  type="number"
+                  id="cell-col"
+                  min="1"
+                  max="24"
+                  value="12"
+                  inputmode="numeric" /></label
+              ><button type="button" id="apply-cell">Apply phase</button>
+            </div>
+          </div>
+          <p id="cell-info" class="footnote" role="status" aria-live="polite">
+            Rows run top to bottom; columns run left to right. Cells outside a circular aperture are
+            inactive.
+          </p>
+          <div class="editor-actions">
+            <button type="button" id="clear-edits" class="quiet">Clear edits</button
+            ><button type="button" id="export">
+              Export phase CSV <span aria-hidden="true">↓</span>
+            </button>
+          </div>
+        </div>
+      </details>
+
+      <details class="disclosure model-panel">
+        <summary>
+          <span>Inside the model</span><span class="summary-note">How phase becomes a beam</span>
+        </summary>
+        <div class="disclosure-body model-copy">
+          <p>
+            Every active cell contributes a spherical wave. The complex fields add before their
+            magnitude is squared: constructive interference makes bright regions; destructive
+            interference makes dark ones.
+          </p>
+          <p class="equation">
+            E(x, y, z) = Σ A<sub>n</sub> exp[i(φ<sub>n</sub> + 2πR<sub>n</sub>)] / R<sub>n</sub>
+          </p>
+          <p>
+            Distances R are in wavelengths, using the time convention exp(−iωt). The phase map is
+            the <strong>outgoing aperture phase</strong> under uniform incident phase. For a
+            feed-illuminated reflectarray or transmitarray, the required element phase must also
+            compensate for the incident field: φ<sub>element</sub> = φ<sub>outgoing</sub> −
+            φ<sub>incident</sub>.
+          </p>
+          <dl>
+            <div>
+              <dt>Steering &amp; focusing</dt>
+              <dd>
+                A linear phase ramp tilts a wavefront. A spherical phase profile aligns the
+                contributions at a chosen near-field target.
+              </dd>
+            </div>
+            <div>
+              <dt>Bessel-like</dt>
+              <dd>
+                A conical phase creates a narrow core with rings over a finite distance. The finite
+                aperture limits the useful beam length; this is not an infinitely non-diffracting
+                beam.
+              </dd>
+            </div>
+            <div>
+              <dt>Airy-like</dt>
+              <dd>
+                A cubic phase is combined with a quadratic Fourier-lens phase. An asymmetric
+                Airy-like caustic forms around and beyond the selected lens plane. Finite sampling
+                and aperture size limit its extent.
+              </dd>
+            </div>
+            <div>
+              <dt>Vortex</dt>
+              <dd>
+                A helical phase winds around the axis. With focusing, it forms a ring around an
+                axial null. The signed integer charge controls the direction and number of phase
+                wraps.
+              </dd>
+            </div>
+            <div>
+              <dt>Split beam</dt>
+              <dd>
+                A phase-only projection of two opposite steering directions produces two principal
+                lobes and additional diffraction orders.
+              </dd>
+            </div>
+          </dl>
+          <p>
+            <strong>Model limits.</strong> This scalar point-radiator model omits polarization,
+            mutual coupling, element patterns, reactive near fields, feed nonuniformity, and
+            material losses. Maps begin one wavelength from the surface. Their normalized intensity
+            reveals shape, not absolute gain, efficiency, or delivered power. A full-wave
+            electromagnetic model is needed for hardware design.
+          </p>
+          <p class="footnote">
+            D is the aperture diameter, or the diagonal for a square. The far-field boundary is a
+            rough guide. Field maps are sampled on a finite grid; reduce the view span to inspect
+            narrow features.
+          </p>
+          <p class="footnote">
+            Further reading:
+            <a href="https://doi.org/10.1364/AO.48.003170" target="_blank" rel="noopener"
+              >Davis et al., phase-only Airy-beam encoding (2009)</a
+            >
+            ·
+            <a href="https://doi.org/10.1103/PhysRevLett.58.1499" target="_blank" rel="noopener"
+              >Durnin et al., diffraction-free beams (1987)</a
+            >.
+          </p>
+        </div>
+      </details>
+      <footer>
+        RASRE · Reconfigurable Arrays for Sensing, RF Computing, and Electromagnetic Intelligence
+        <span>Explore. Compare. Explain.</span>
+      </footer>
+    </main>
+    <noscript
+      ><p class="no-script">
+        Enable JavaScript to calculate and explore the beam patterns.
+      </p></noscript
+    >
+    <script type="module" src="app.mjs"></script>
+  </body>
+</html>

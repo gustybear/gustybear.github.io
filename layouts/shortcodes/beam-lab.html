@@ -1,0 +1,29 @@
+{{ $labURL := "beam-lab/" | relURL }}
+<div class="beam-lab-embed" style="margin:1.5rem 0;">
+  <p style="font-size:.9rem;margin-bottom:.75rem;">
+    <a href="{{ $labURL }}" target="_blank" rel="noopener">Open Beam Lab in a full window ↗</a>
+  </p>
+  <iframe
+    id="rasre-beam-lab"
+    src="{{ $labURL }}?embed=1"
+    title="RASRE Beam Lab — interactive aperture phase and beam patterns"
+    loading="lazy"
+    style="display:block;width:100%;height:1400px;border:1px solid #29454c;border-radius:16px;background:#081b20;"
+  ></iframe>
+  <script>
+    (() => {
+      const frame = document.getElementById("rasre-beam-lab");
+      window.addEventListener("message", (event) => {
+        if (
+          event.source !== frame.contentWindow ||
+          event.origin !== location.origin ||
+          event.data?.type !== "rasre-beam-lab-height"
+        )
+          return;
+        const height = Number(event.data.height);
+        if (Number.isFinite(height) && height > 0)
+          frame.style.height = `${Math.min(8000, Math.max(600, Math.ceil(height)))}px`;
+      });
+    })();
+  </script>
+</div>

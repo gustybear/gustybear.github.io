@@ -67,6 +67,14 @@ This offering starts with a **28 GHz transmitarray**, progressing from electroma
 
 **[Spring 2027 project documents and development schedule](../../docs/projects/rasre/spring-2027/)** — design requirements, unit-cell simulation, array simulation, fabrication gates and validation deliverables.
 
+# Try the Interactive Beam Lab
+
+Explore how an aperture's phase profile shapes its beam. Steer a beam, bring it to a near-field focus, and compare finite-aperture Bessel-like, Airy-like, vortex, and split-beam patterns. Change the array size and phase resolution, or edit individual elements and export the resulting phase map.
+
+The lab shows relative field patterns from an ideal scalar aperture model. It is a teaching tool for connecting phase profiles with beam behavior; fabricated arrays also require feed compensation and electromagnetic validation.
+
+{{< beam-lab >}}
+
 # Logistics {#logistics}
 
 ## CRN
@@ -153,8 +161,4 @@ Each threshold is the minimum final project percentage required for that grade. 
 
 [^1]: This course adheres to UH Manoa W focus requirements and ECE Department requirements. So you are required to write 4,000 words or more throughout the semester, split between the proposal and the final report.
 
-[^2]: Reports should be uploaded to the Google Drive before the deadline. Late reports are subject to a minimum 15% reduction in grade. Presentation files (PowerPoint or PDF) should be uploaded to the Google Drive before or immediately after your presentation. 
-
-
-
-
+[^2]: Reports should be uploaded to the Google Drive before the deadline. Late reports are subject to a minimum 15% reduction in grade. Presentation files (PowerPoint or PDF) should be uploaded to the Google Drive before or immediately after your presentation.
