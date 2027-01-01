@@ -61,12 +61,6 @@ crn_semesters:
 
 RASRE explores diverse architectures for large-aperture passive and active arrays with integrated under-array computation. The project investigates far-field beam steering, near-field beamforming and focusing, and programmable electromagnetic wave transformations as building blocks for wave-based computing, with applications in communication, sensing, and wireless energy transfer.
 
-## Spring 2027: 28 GHz transmitarray simulation and fabrication
-
-This offering starts with a **28 GHz transmitarray**, progressing from electromagnetic simulation of the unit cell to finite-array design and fabrication. Students will evaluate transmission phase and loss, build a realizable aperture phase profile, study the illuminated array, and prepare and assemble a fabrication-ready prototype. Reconfigurable elements and control are extensions after the basic design is validated.
-
-**[Spring 2027 project documents and development schedule](../../docs/projects/rasre/spring-2027/)** — design requirements, unit-cell simulation, array simulation, fabrication gates and validation deliverables.
-
 # Try the Interactive Beam Lab
 
 Explore how an aperture's phase profile shapes its beam. Steer a beam, bring it to a near-field focus, and compare finite-aperture Bessel-like, Airy-like, vortex, and split-beam patterns. Change the array size and phase resolution, or edit individual elements and export the resulting phase map.
