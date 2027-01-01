@@ -32,11 +32,11 @@ Our long-term direction brings together **multimodal sensing**, **real-time coac
 
 # Try the Freestyle Rhythm Lab
 
-Explore stroke, kick, and breathing rhythms in our interactive virtual pool. Change the arm cadence, choose a 2-, 4-, or 6-beat kick, shift the kick timing, and watch the swimmer respond. Save different settings to compare modeled speed, 25-metre cruising time, speed variation, and mechanical drag power. Adjust the **hand-path inward angle** to compare shoulder-aligned and inward-reaching paths, with entry spacing and midline-crossing indicators. Follow the hand, foot, or face in a close-up view, and use slow motion to inspect the articulated fingers, wrist, ankle, and toes. Fine-tune the **time between the two arm-propulsion peaks**, their duration, and each arm’s entry-to-pull delay. The overlaid waves show gaps and overlaps, while an automatic reference label describes whether the resulting entry snapshots resemble front-, middle-, rear-, or mixed-quadrant coordination. Pause at either hand’s entry or scrub through a cycle to compare the motion. Start from editable **front, middle, rear, or mixed coordination profiles**, including front–middle and front–rear variants. Adjust the **same-side arm–kick time offset** in milliseconds and compare the separate left/right kick waves across a continuous cycle boundary. Two- and six-beat kicks are evenly spaced. Four-beat timing adds two alternating kicks in the breathing-side arm interval and keeps one synchronized kick in the other interval; an even 2 + 2 option remains available for comparison. The app shows each side's actual offset and the kick count between arm peaks.
+- **Set the rhythm.** Adjust stroke rate and breathing, then try 2, 4, or 6 kicks per full arm cycle.
+- **See the timing.** Watch hand entry in slow motion and use the waveforms to spot gaps or overlaps between arm pulls.
+- **Compare settings.** Save combinations and compare simulated speed, 25 m time, speed variation, and power needed to overcome drag.
 
-The virtual swimmer now has a more detailed athletic build, with continuous shoulder and back contours, articulated hands and feet, a refined face, and smooth lighting. Close-up views help inspect posture and limb orientation throughout the stroke.
-
-**This is an exploratory prototype with uncalibrated assumptions.** The results are not predictions of Aaron's performance or personalized training advice. Hand-path angle changes the animation only. Breathing also selects the extra-kick interval in the four-beat mode; physiological effects of breathing on speed and energy cost have not been calibrated. Oxygen demand, fatigue, starts, and turns are not modeled. Open **Inside the model** in the app to inspect the assumptions, adjust them, and read the scientific context.
+**Model limits.** Hand path affects only the animation. The uncalibrated model cannot predict personal performance or guide individual training. See **Inside the model** for assumptions.
 
 {{< swim-lab >}}
 
