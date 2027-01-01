@@ -11,6 +11,7 @@ const all = [],
   downloads = [],
   blobs = new Map();
 let drawCalls = 0,
+  requestCount = 0,
   lastRequest,
   lastResult,
   nextBlob = 0;
@@ -134,6 +135,7 @@ globalThis.Worker = class {
     this.closed = false;
   }
   postMessage(data) {
+    requestCount++;
     lastRequest = structuredClone(data.params);
     queueMicrotask(() => {
       if (this.closed) return;
@@ -183,10 +185,19 @@ async function csv() {
   const download = downloads.at(-1);
   assert.ok(download?.blob, "Export must create a downloadable Blob");
   const lines = (await download.blob.text()).trim().split("\n");
-  assert.equal(lines[0], "row,column,x_lambda,y_lambda,amplitude,outgoing_phase_deg,frequency_GHz");
+  assert.equal(
+    lines[0],
+    "row,column,x_lambda,y_lambda,amplitude,outgoing_phase_deg,frequency_GHz,command_phase_deg,prephase_deg,target_phase_deg,beam,split_theta_a_deg,split_theta_b_deg,split_relative_phase_deg,split_global_phase_deg,split_prephase_seed",
+  );
   return {
     filename: download.filename,
-    rows: lines.slice(1).map((line) => line.split(",").map(Number)),
+    rows: lines
+      .slice(1)
+      .map((line) =>
+        line
+          .split(",")
+          .map((value, column) => (column === 10 || value === "" ? value : Number(value))),
+      ),
   };
 }
 
@@ -231,6 +242,108 @@ await test("steering sign and far-field accessible result update", async () => {
   assert.equal(lastResult.metrics.farPeakAngle, -30);
   assert.match($("far").getAttribute("aria-label"), /-30 degrees/);
 });
+await test("split controls steer independently and expose the far-field result", async () => {
+  await choose("split");
+  assert.ok($("far-panel").open, "Split preset should open the far-field angular pattern");
+  await input("splitThetaA", 10);
+  await input("splitThetaB", 35);
+  assert.equal(lastRequest.splitThetaA, 10);
+  assert.equal(lastRequest.splitThetaB, 35);
+  assert.match($("split-summary").textContent, /10/);
+  assert.match($("split-summary").textContent, /35/);
+  assert.ok($("split-target-power").textContent.length > 15);
+  await input("splitThetaB", -25);
+  assert.equal(lastRequest.splitThetaA, 10, "Changing B must leave A unchanged");
+  assert.equal(lastRequest.splitThetaB, -25);
+});
+await test("split resolution and shared aperture resolution stay synchronized", async () => {
+  await input("splitResolution", 2);
+  assert.equal(lastRequest.phaseLevels, 2);
+  assert.equal($("phaseLevels").value, "2");
+  assert.match($("split-summary").textContent, /mirror|symmetric|symmetry/i);
+  await input("phaseLevels", 4);
+  assert.equal($("splitResolution").value, "4");
+  await input("splitResolution", 0);
+  assert.equal(lastRequest.phaseLevels, 0);
+  assert.equal($("phaseLevels").value, "0");
+});
+await test("common phase offset is inert continuously and changes the quantized mask", async () => {
+  await input("splitPrephase", "none");
+  await input("splitRelativePhase", 0);
+  await input("splitGlobalPhase", 0);
+  const continuousPower = Array.from(lastResult.far.power);
+  await input("splitGlobalPhase", 67);
+  const scale = Math.max(...continuousPower, 1);
+  lastResult.far.power.forEach((power, i) =>
+    assert.ok(Math.abs(power - continuousPower[i]) / scale < 1e-10),
+  );
+  await input("splitResolution", 2);
+  const quantizedBefore = (await csv()).rows.map((row) => row[7]);
+  await input("splitGlobalPhase", 111);
+  assert.notDeepEqual(
+    (await csv()).rows.map((row) => row[7]),
+    quantizedBefore,
+  );
+  const offsetBefore = lastRequest.splitGlobalPhase;
+  $("split-random-offset").click();
+  await ready();
+  assert.notEqual(lastRequest.splitGlobalPhase, offsetBefore);
+  assert.ok(lastRequest.splitGlobalPhase >= 0 && lastRequest.splitGlobalPhase < 360);
+});
+await test("relative phase acts on the second interleaved subarray", async () => {
+  await input("splitResolution", 0);
+  await input("splitRelativePhase", 0);
+  const before = (await csv()).rows;
+  await input("splitRelativePhase", 90);
+  const after = (await csv()).rows;
+  const moduloError = (value) => Math.abs(((value + 540) % 360) - 180);
+  for (let i = 0; i < before.length; i++) {
+    const expected = after[i][10] === "B" ? 90 : 0;
+    assert.ok(moduloError(after[i][5] - before[i][5] - expected) < 0.00001);
+  }
+});
+await test("fixed pre-phasing exports hardware commands and can be reproduced by seed", async () => {
+  await input("splitResolution", 2);
+  await input("splitPrephase", "random");
+  await input("splitSeed", 17);
+  const before = (await csv()).rows;
+  assert.ok(before.every((row) => row[7] === 0 || row[7] === 180));
+  assert.ok(before.some((row) => row[5] !== 0 && row[5] !== 180));
+  assert.ok(before.some((row) => row[8] > 0));
+  for (let i = 0; i < before.length; i++) {
+    const row = before[i],
+      element = lastResult.aperture.elements[i];
+    assert.ok(Math.abs(row[5] - (element.phase * 180) / Math.PI) < 0.000001);
+    assert.equal(row[10], (row[0] + row[1]) % 2 === 0 ? "A" : "B");
+    assert.equal(row[11], lastRequest.splitThetaA);
+    assert.equal(row[12], lastRequest.splitThetaB);
+    assert.equal(row[13], lastRequest.splitRelativePhase);
+    assert.equal(row[14], lastRequest.splitGlobalPhase);
+    assert.equal(row[15], 17);
+  }
+  $("split-new-prephase").click();
+  await ready();
+  assert.equal(lastRequest.splitSeed, 18);
+  assert.notDeepEqual(
+    (await csv()).rows.map((row) => row[8]),
+    before.map((row) => row[8]),
+  );
+  await input("splitSeed", 17);
+  assert.deepEqual((await csv()).rows, before);
+});
+await test("phase map views redraw without changing or recomputing the beam", async () => {
+  const requestsBefore = requestCount,
+    fieldsBefore = lastResult,
+    drawsBefore = drawCalls;
+  for (const value of ["command", "assignment", "outgoing"]) {
+    $("phase-map-view").value = value;
+    $("phase-map-view").emit("change");
+  }
+  await sleep(150);
+  assert.equal(requestCount, requestsBefore);
+  assert.equal(lastResult, fieldsBefore);
+  assert.ok(drawCalls > drawsBefore);
+});
 await test("focus and observation distance synchronization", async () => {
   await choose("focus");
   await input("focusZ", 57);
@@ -258,6 +371,9 @@ await test("phase edits, hardware quantization, and CSV values", async () => {
   assert.equal(exported.rows.find((row) => row[0] === 8 && row[1] === 8)[5], 90);
   assert.match($("cell-info").textContent, /90°/);
   assert.ok(exported.rows.every((row) => Number.isInteger(row[5] / 90)));
+  assert.ok(
+    exported.rows.every((row) => row[10] === "" && row.slice(11).every((value) => value === "")),
+  );
   await input("phaseLevels", 2);
   exported = await csv();
   // The original 80-degree desired phase is re-quantized, not the previous 90.
@@ -327,6 +443,14 @@ await test("reset restores defaults and clears editing state", async () => {
   assert.equal(lastRequest.phaseLevels, 0);
   assert.equal(lastRequest.frequency, 28);
   assert.equal(lastRequest.theta, 20);
+  assert.equal(lastRequest.splitThetaA, 20);
+  assert.equal(lastRequest.splitThetaB, -35);
+  assert.equal(lastRequest.splitRelativePhase, 0);
+  assert.equal(lastRequest.splitGlobalPhase, 0);
+  assert.equal(lastRequest.splitPrephase, "none");
+  assert.equal(lastRequest.splitSeed, 17);
+  assert.equal($("splitResolution").value, "0");
+  assert.equal($("phase-map-view").value, "outgoing");
   assert.equal(Object.keys(lastRequest.edits).length, 0);
   assert.equal($("paint").checked, false);
   assert.equal($("row-normalize").checked, true);

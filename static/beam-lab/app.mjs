@@ -1,9 +1,15 @@
-import { DEFAULTS, createAperture } from "./physics.mjs";
+import { DEFAULTS, createAperture, farFieldAt } from "./physics.mjs";
 const $ = (id) => document.getElementById(id),
   TAU = Math.PI * 2;
 const state = { ...DEFAULTS, edits: {} };
 const controlIds = [
   "theta",
+  "splitThetaA",
+  "splitThetaB",
+  "splitRelativePhase",
+  "splitGlobalPhase",
+  "splitPrephase",
+  "splitSeed",
   "focusZ",
   "focusX",
   "cone",
@@ -19,7 +25,7 @@ const controlIds = [
   "xSpan",
   "zMax",
 ];
-const textControls = new Set(["shape", "taper"]);
+const textControls = new Set(["shape", "taper", "splitPrephase"]);
 let currentAperture,
   result,
   worker,
@@ -50,8 +56,8 @@ const modes = {
     "Change the vortex charge from 0 to 1, then to 2. Watch the central null and ring; opposite charges can have the same intensity.",
   ],
   split: [
-    "A phase-only approximation of two plane waves sends energy toward ± the selected angle. Additional diffraction orders can appear.",
-    "Increase element spacing to 1 λ, then vary the beam angle. Look for extra lobes in the far-field cut.",
+    "Alternate checkerboard cells steer toward two independent angles in the x–z plane. Try two angles on the same side, or an asymmetric pair across broadside.",
+    "Set A to +10° and B to +35°. Compare continuous and 1-bit phases, then try fixed random pre-phasing. Can you explain the mirror lobes?",
   ],
   random: [
     "Uncorrelated element phases create a speckled field instead of a coherent main beam.",
@@ -68,7 +74,17 @@ const presets = {
   bessel: { cone: 12, xSpan: 10, zSlice: 12, zMax: 50 },
   airy: { airyStrength: 8, focusZ: 20, xSpan: 10, zSlice: 28, zMax: 50, taper: "gaussian" },
   vortex: { charge: 1, focusZ: 20, xSpan: 8, zSlice: 20, zMax: 50 },
-  split: { theta: 20, xSpan: 16, zSlice: 20, zMax: 50 },
+  split: {
+    splitThetaA: 20,
+    splitThetaB: -35,
+    splitRelativePhase: 0,
+    splitGlobalPhase: 0,
+    splitPrephase: "none",
+    splitSeed: 17,
+    xSpan: 16,
+    zSlice: 20,
+    zMax: 50,
+  },
   random: { xSpan: 12, zSlice: 15, zMax: 50 },
   custom: { xSpan: 12, zSlice: 20, zMax: 50 },
 };
@@ -76,7 +92,18 @@ if (new URLSearchParams(location.search).has("embed")) document.body.classList.a
 const tidy = (n) => Number(n.toFixed(1)).toString();
 function labelValue(id, value) {
   if (id === "frequency") return `${value} GHz`;
-  if (["theta", "cone", "brush"].includes(id)) return `${value}°`;
+  if (
+    [
+      "theta",
+      "cone",
+      "brush",
+      "splitThetaA",
+      "splitThetaB",
+      "splitRelativePhase",
+      "splitGlobalPhase",
+    ].includes(id)
+  )
+    return `${value}°`;
   if (["focusZ", "focusX", "zSlice", "zMax"].includes(id)) return `${value} λ`;
   if (id === "xSpan") return `±${value} λ`;
   if (id === "airyStrength") return `${value} rad`;
@@ -90,7 +117,14 @@ function syncUI() {
     const o = document.querySelector(`output[for="${id}"]`);
     if (o) o.value = labelValue(id, state[id]);
   });
-  $("zSlice").max = state.zMax;
+  $("splitResolution").value = state.phaseLevels;
+  $("split-summary").textContent =
+    `Checkerboard A: ${state.splitThetaA}° · B: ${state.splitThetaB}°. ` +
+    (state.phaseLevels === 2 && state.splitPrephase === "none"
+      ? "1-bit phases with uniform illumination create equal-power mirror lobes. Common phase offsets cannot remove this symmetry."
+      : state.splitPrephase === "random"
+        ? `Compensated fixed pre-phasing, seed ${state.splitSeed}. Requires a matching phase layer or illumination; improvement is not guaranteed.`
+        : "Angles are independent; closely spaced beams may merge. Interleaving can create additional lobes outside this cut.");
   ["cell-row", "cell-col"].forEach((id) => ($(id).max = state.n));
   document
     .querySelectorAll("[data-mode]")
@@ -109,6 +143,8 @@ function syncUI() {
 function pickMode(mode) {
   Object.assign(state, { mode, taper: "uniform" }, presets[mode], { edits: {} });
   selected = -1;
+  $("phase-map-view").value = "outgoing";
+  if (mode === "split") $("far-panel").open = true;
   if (mode === "custom") {
     $("element-editor").open = true;
     $("paint").checked = true;
@@ -124,6 +160,8 @@ controlIds.forEach((id) =>
     if (!textControls.has(id) && ($(id).value === "" || !Number.isFinite(Number($(id).value))))
       return;
     state[id] = textControls.has(id) ? $(id).value : Number($(id).value);
+    if (id === "splitSeed")
+      state.splitSeed = Math.max(1, Math.min(4294967295, Math.round(state.splitSeed)));
     if (id === "frequency") state.frequency = Math.max(1, Math.min(300, state.frequency));
     if (["n", "shape"].includes(id)) {
       state.edits = {};
@@ -143,6 +181,7 @@ $("reset").addEventListener("click", () => {
   selected = -1;
   $("paint").checked = false;
   $("row-normalize").checked = true;
+  $("phase-map-view").value = "outgoing";
   syncUI();
   schedule();
 });
@@ -152,6 +191,22 @@ $("shuffle").addEventListener("click", () => {
   syncUI();
   schedule();
 });
+$("splitResolution").addEventListener("input", () => {
+  state.phaseLevels = Number($("splitResolution").value);
+  syncUI();
+  schedule();
+});
+$("split-random-offset").addEventListener("click", () => {
+  state.splitGlobalPhase = (state.splitGlobalPhase + 1 + Math.floor(Math.random() * 359)) % 360;
+  syncUI();
+  schedule();
+});
+$("split-new-prephase").addEventListener("click", () => {
+  state.splitSeed = state.splitSeed >= 4294967295 ? 1 : state.splitSeed + 1;
+  syncUI();
+  schedule();
+});
+$("phase-map-view").addEventListener("change", drawPhase);
 $("row-normalize").addEventListener("change", () => {
   if (result) drawFields();
 });
@@ -174,6 +229,7 @@ function schedule() {
   updateCellInfo();
   $("status").classList.remove("error");
   $("status").textContent = "Computing field…";
+  $("split-target-power").textContent = "Computing power at target directions…";
   $("plots").classList.add("pending");
   document.body.dataset.ready = "false";
   const myRevision = revision;
@@ -253,13 +309,19 @@ function axes(ctx, box, xMin, xMax, yMin, yMax, yLabel) {
 function drawPhase() {
   const ctx = base($("phase")),
     a = currentAperture,
-    box = square;
+    box = square,
+    view = state.mode === "split" ? $("phase-map-view").value : "outgoing";
   ctx.fillStyle = "#071319";
   ctx.fillRect(box.x, box.y, box.w, box.h);
   a.elements.forEach((e) => {
     const row = Math.floor(e.index / a.n),
       col = e.index % a.n;
-    ctx.fillStyle = `hsl(${(e.phase / TAU) * 360} 77% 60%)`;
+    ctx.fillStyle =
+      view === "assignment"
+        ? e.beam === "A"
+          ? "#72e5b3"
+          : "#f3bb73"
+        : `hsl(${((view === "command" ? e.commandPhase : e.phase) / TAU) * 360} 77% 60%)`;
     ctx.fillRect(
       box.x + (col * box.w) / a.n,
       box.y + (row * box.h) / a.n,
@@ -278,9 +340,20 @@ function drawPhase() {
     }
   });
   axes(ctx, box, -a.width / 2, a.width / 2, -a.width / 2, a.width / 2, "y / λ");
+  $("phase-legend").classList[view === "assignment" ? "add" : "remove"]("assignment");
+  $("phase-legend-start").textContent = view === "assignment" ? "A" : "0°";
+  $("phase-legend-end").textContent = view === "assignment" ? "B" : "360°";
+  $("phase-caption").textContent =
+    view === "assignment"
+      ? "Green cells steer toward A; amber cells steer toward B. Each group spans the aperture."
+      : view === "command"
+        ? "Programmable phase after compensation and quantization. With pre-phasing, this differs from the outgoing phase."
+        : state.mode === "split" && state.splitPrephase === "random"
+          ? "Outgoing phase drives the field calculation. Fixed pre-phasing lets it vary across cells even with 1-bit commands."
+          : "Each color is an outgoing phase. Edit individual elements below.";
   $("phase").setAttribute(
     "aria-label",
-    `${state.mode} aperture phase map, ${a.elements.length} active elements. Use the element editor for keyboard access.`,
+    `${state.mode} aperture ${view} map, ${a.elements.length} active elements. Use the element editor for keyboard access.`,
   );
 }
 const stops = [
@@ -396,6 +469,31 @@ function drawFar() {
   ctx.fillText("Relative power / dB", 0, 0);
   ctx.restore();
   ctx.fillText("Angle from broadside · x–z cut", box.x + box.w / 2, box.y + box.h + 57);
+  if (state.mode === "split") {
+    [
+      ["A", state.splitThetaA, "#72e5b3"],
+      ["B", state.splitThetaB, "#f3bb73"],
+    ].forEach(([name, angle, color], i) => {
+      const x = box.x + ((angle + 80) / 160) * box.w;
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([6, 6]);
+      ctx.beginPath();
+      ctx.moveTo(x, box.y);
+      ctx.lineTo(x, box.y + box.h);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = color;
+      ctx.textAlign = "center";
+      ctx.fillText(`${name} ${angle}°`, x, box.y + 18 + i * 19);
+    });
+    const elements = result.aperture.elements,
+      coherent = Math.max(1e-30, elements.reduce((sum, e) => sum + e.amplitude, 0) ** 2),
+      targetDB = (angle) =>
+        (10 * Math.log10(Math.max(1e-30, farFieldAt(elements, angle).power) / coherent)).toFixed(1);
+    $("split-target-power").textContent =
+      `At targets: A (${state.splitThetaA}°) ${targetDB(state.splitThetaA)} dB · B (${state.splitThetaB}°) ${targetDB(state.splitThetaB)} dB. Reference: this full aperture coherently steered into one direction. These are not power fractions or efficiencies.`;
+  }
   ctx.strokeStyle = "#72e5b3";
   ctx.lineWidth = 3;
   ctx.beginPath();
@@ -409,7 +507,10 @@ function drawFar() {
   ctx.stroke();
   $("far").setAttribute(
     "aria-label",
-    `Far-field angular cut. Peak in this cut at ${result.metrics.farPeakAngle} degrees; power normalized to the cut peak.`,
+    `Far-field angular cut. Peak in this cut at ${result.metrics.farPeakAngle} degrees; power normalized to the cut peak.` +
+      (state.mode === "split"
+        ? ` Requested A ${state.splitThetaA} degrees and B ${state.splitThetaB} degrees.`
+        : ""),
   );
 }
 function updateCellInfo() {
@@ -419,7 +520,11 @@ function updateCellInfo() {
     $("cell-row").value = Math.floor(e.index / state.n) + 1;
     $("cell-col").value = (e.index % state.n) + 1;
     $("cell-info").textContent =
-      `Row ${Math.floor(e.index / state.n) + 1}, column ${(e.index % state.n) + 1}: outgoing phase ${tidy((e.phase / TAU) * 360)}°, amplitude ${e.amplitude.toFixed(2)}. Rows run from +y to −y.`;
+      `Row ${Math.floor(e.index / state.n) + 1}, column ${(e.index % state.n) + 1}: outgoing phase ${tidy((e.phase / TAU) * 360)}°, amplitude ${e.amplitude.toFixed(2)}.` +
+      (state.mode === "split"
+        ? ` Beam ${e.beam}; programmable phase ${tidy((e.commandPhase / TAU) * 360)}°, fixed pre-phase ${tidy((e.prephase / TAU) * 360)}°.`
+        : "") +
+      " Rows run from +y to −y.";
   } else
     $("cell-info").textContent =
       "Select an active cell on the phase map, or enter a row and column. Rows run from +y to −y.";
@@ -498,7 +603,9 @@ $("phase").addEventListener("pointermove", (event) => {
   }),
 );
 $("export").addEventListener("click", () => {
-  const rows = ["row,column,x_lambda,y_lambda,amplitude,outgoing_phase_deg,frequency_GHz"];
+  const rows = [
+    "row,column,x_lambda,y_lambda,amplitude,outgoing_phase_deg,frequency_GHz,command_phase_deg,prephase_deg,target_phase_deg,beam,split_theta_a_deg,split_theta_b_deg,split_relative_phase_deg,split_global_phase_deg,split_prephase_seed",
+  ];
   currentAperture.elements.forEach((e) =>
     rows.push(
       [
@@ -509,6 +616,19 @@ $("export").addEventListener("click", () => {
         e.amplitude.toFixed(6),
         ((e.phase / TAU) * 360).toFixed(6),
         state.frequency,
+        ((e.commandPhase / TAU) * 360).toFixed(6),
+        ((e.prephase / TAU) * 360).toFixed(6),
+        ((e.targetPhase / TAU) * 360).toFixed(6),
+        e.beam,
+        ...(state.mode === "split"
+          ? [
+              state.splitThetaA,
+              state.splitThetaB,
+              state.splitRelativePhase,
+              state.splitGlobalPhase,
+              state.splitSeed,
+            ]
+          : ["", "", "", "", ""]),
       ].join(","),
     ),
   );

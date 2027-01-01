@@ -62,14 +62,154 @@ for (const focusX of [0, 4]) {
 }
 
 // An inward axicon phase builds an axial Bessel-like zone; reversing its sign
-// sends the conical waves outward. The split hologram has equal opposite beams.
+// sends the conical waves outward. Symmetric split targets have equal beams.
 {
   const a = createAperture({ mode: "bessel", n: 24 });
   const outward = a.elements.map((e) => ({ ...e, phase: -e.phase }));
   assert.ok(fieldAt(a.elements, 0, 0, 15).power > 50 * fieldAt(outward, 0, 0, 15).power);
-  const b = createAperture({ mode: "split", theta: 20 });
+  const b = createAperture({ mode: "split", splitThetaA: 20, splitThetaB: -20 });
   close(farFieldAt(b.elements, 20).power, farFieldAt(b.elements, -20).power);
   assert.ok(farFieldAt(b.elements, 20).power > 50 * farFieldAt(b.elements, 0).power);
+}
+
+// Every checkerboard subarray is coherent at its own independently chosen
+// target, even when both desired beams are on the same side of broadside.
+{
+  const p = { mode: "split", n: 24, shape: "square", splitThetaA: 10, splitThetaB: 35 };
+  const a = createAperture(p);
+  for (const [beam, theta] of [
+    ["A", 10],
+    ["B", 35],
+  ]) {
+    const subarray = a.elements.filter((e) => e.beam === beam);
+    assert.equal(subarray.length, (p.n * p.n) / 2);
+    const coherent = subarray.reduce((sum, e) => sum + e.amplitude, 0) ** 2;
+    close(farFieldAt(subarray, theta).power, coherent);
+    assert.ok(farFieldAt(subarray, -theta).power < coherent * 0.03);
+  }
+  a.elements.forEach((e) => {
+    const row = Math.floor(e.index / p.n),
+      col = e.index % p.n;
+    assert.equal(e.beam, (row + col) % 2 === 0 ? "A" : "B");
+    close(e.phase, e.commandPhase);
+    close(e.prephase, 0);
+  });
+  for (const theta of [10, 35]) {
+    assert.ok(farFieldAt(a.elements, theta).power > 30 * farFieldAt(a.elements, -theta).power);
+  }
+
+  // Identical targets and relative phase collapse to the complete single beam.
+  const same = createAperture({ ...p, splitThetaA: 20, splitThetaB: 20 });
+  const steer = createAperture({ ...p, mode: "steer", theta: 20 });
+  same.elements.forEach((e, i) => close(e.phase, steer.elements[i].phase));
+}
+
+// A relative offset rotates only B; the array still adds complex fields. Equal
+// directions with a 180-degree B shift cancel on axis for equal subarray sizes.
+{
+  const p = { mode: "split", shape: "square", splitThetaA: 15, splitThetaB: 15 };
+  const a = createAperture({ ...p, splitRelativePhase: 180 });
+  assert.ok(farFieldAt(a.elements, 15).power < 1e-20);
+  for (const beam of ["A", "B"]) {
+    const subarray = a.elements.filter((e) => e.beam === beam);
+    close(farFieldAt(subarray, 15).power, subarray.length ** 2);
+  }
+}
+
+// A common phase offset cannot change a continuous intensity pattern, including
+// masks with manual target edits, but shifting before quantization can change
+// the selected hardware states and hence the quantized pattern.
+{
+  const p = { mode: "split", splitThetaA: 10, splitThetaB: 35, edits: { 100: 75 } };
+  const a = createAperture(p);
+  const b = createAperture({ ...p, splitGlobalPhase: 47 });
+  for (const theta of [-35, -10, 0, 10, 35, 60]) {
+    close(farFieldAt(a.elements, theta).power, farFieldAt(b.elements, theta).power);
+  }
+  close(fieldAt(a.elements, 2, -1, 20).power, fieldAt(b.elements, 2, -1, 20).power);
+  const aq = createAperture({ ...p, phaseLevels: 2 });
+  const bq = createAperture({ ...p, phaseLevels: 2, splitGlobalPhase: 47 });
+  assert.ok(aq.elements.some((e, i) => e.commandPhase !== bq.elements[i].commandPhase));
+  assert.ok(
+    relativeDifference(farFieldAt(aq.elements, 10).power, farFieldAt(bq.elements, 10).power) > 1e-4,
+  );
+}
+
+// Prephasing is a fixed hardware/illumination assumption. Exact compensation
+// makes continuous fields identical, while the quantized command remains a
+// legal hardware state and the outgoing phase includes the physical prephase.
+{
+  const p = { mode: "split", splitThetaA: 10, splitThetaB: 35, splitSeed: 17 };
+  const plain = createAperture(p);
+  const prephased = createAperture({ ...p, splitPrephase: "random" });
+  const shifted = createAperture({
+    ...p,
+    splitPrephase: "random",
+    splitThetaB: -25,
+    phaseLevels: 2,
+  });
+  const square = createAperture({ ...p, splitPrephase: "random", shape: "square" });
+  prephased.elements.forEach((e, i) => {
+    close(e.phase, plain.elements[i].phase);
+    assert.ok(e.prephase >= 0 && e.prephase < Math.PI);
+    close(e.prephase, shifted.elements[i].prephase);
+    close(e.prephase, square.elements[e.index].prephase);
+    close(Math.cos(e.phase), Math.cos(e.commandPhase + e.prephase));
+    close(Math.sin(e.phase), Math.sin(e.commandPhase + e.prephase));
+  });
+  for (const theta of [-40, -10, 0, 10, 35, 60]) {
+    close(farFieldAt(plain.elements, theta).power, farFieldAt(prephased.elements, theta).power);
+  }
+  shifted.elements.forEach((e) => {
+    assert.ok(e.commandPhase === 0 || e.commandPhase === Math.PI);
+    close(Math.cos(e.phase), Math.cos(e.commandPhase + e.prephase));
+    close(Math.sin(e.phase), Math.sin(e.commandPhase + e.prephase));
+  });
+  const repeated = createAperture({ ...p, splitPrephase: "random" });
+  const reseeded = createAperture({ ...p, splitPrephase: "random", splitSeed: 18 });
+  assert.deepEqual(repeated, prephased);
+  assert.ok(reseeded.elements.some((e, i) => e.prephase !== prephased.elements[i].prephase));
+}
+
+// A plain 0/pi aperture has a conjugate-symmetric far-field intensity for every
+// mask; no global threshold or relative-target offset can remove its mirror
+// lobes. Fixed nonuniform physical prephases can break that symmetry.
+{
+  const p = {
+    mode: "split",
+    splitThetaA: 10,
+    splitThetaB: 35,
+    phaseLevels: 2,
+    splitRelativePhase: 29,
+    splitGlobalPhase: 47,
+  };
+  const plain = createAperture(p);
+  const prephased = createAperture({ ...p, splitPrephase: "random", splitSeed: 17 });
+  for (let theta = 0; theta <= 80; theta += 2.5) {
+    close(farFieldAt(plain.elements, theta).power, farFieldAt(plain.elements, -theta).power);
+  }
+  const a = farFieldAt(prephased.elements, 35).power;
+  const mirror = farFieldAt(prephased.elements, -35).power;
+  assert.ok(Math.abs(a - mirror) > 0.1 * Math.max(a, mirror));
+}
+
+// Split-only controls must not change any other preset's physical cell state.
+for (const mode of ["steer", "focus", "bessel", "airy", "vortex", "random", "custom"]) {
+  const plain = createAperture({ mode });
+  const changed = createAperture({
+    mode,
+    splitThetaA: -60,
+    splitThetaB: 45,
+    splitRelativePhase: 71,
+    splitGlobalPhase: 124,
+    splitPrephase: "random",
+    splitSeed: 999,
+  });
+  assert.deepEqual(plain, changed);
+  plain.elements.forEach((e) => {
+    assert.equal(e.beam, "");
+    close(e.prephase, 0);
+  });
 }
 
 // Phase edits are absolute and applied before quantization.
@@ -174,5 +314,5 @@ for (const mode of ["steer", "focus", "bessel", "airy", "vortex", "split", "rand
 }
 
 console.log(
-  "Beam physics: steering signs, target coherence, focused vortex ring, Bessel and split beams, Airy mirror symmetry, phase edits, quantization bounds, determinism, and field-map checks passed.",
+  "Beam physics: steering/focusing, focused vortex, Bessel, asymmetric checkerboard split, coherent interference, global-phase invariance, compensated prephase, 1-bit symmetry, Airy mirror symmetry, edits, quantization, determinism, and field maps passed.",
 );

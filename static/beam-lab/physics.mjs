@@ -7,7 +7,9 @@
  * Polarization, coupling, element patterns, losses and reactive fields are omitted.
  * Sources: Silva et al., https://doi.org/10.1038/s41598-019-55221-8 ;
  * Davis et al., https://doi.org/10.1364/AO.48.003170 ;
- * Durnin et al., https://doi.org/10.1103/PhysRevLett.58.1499 .
+ * Durnin et al., https://doi.org/10.1103/PhysRevLett.58.1499 ;
+ * Kashyap et al., https://doi.org/10.1109/OJAP.2020.3034049 ;
+ * Yin et al., https://doi.org/10.1109/TAP.2020.2978285 .
  */
 
 const TAU = 2 * Math.PI;
@@ -24,6 +26,12 @@ export const DEFAULTS = Object.freeze({
   cone: 12,
   charge: 1,
   airyStrength: 4,
+  splitThetaA: 20,
+  splitThetaB: -35,
+  splitRelativePhase: 0,
+  splitGlobalPhase: 0,
+  splitPrephase: "none",
+  splitSeed: 17,
   phaseLevels: 0,
   taper: "uniform",
   shape: "circle",
@@ -50,6 +58,12 @@ function parameters(input = {}) {
   p.cone = clamp(finite(p.cone, 12), 1, 45);
   p.charge = Math.round(clamp(finite(p.charge, 1), -6, 6));
   p.airyStrength = clamp(finite(p.airyStrength, 4), -30, 30);
+  p.splitThetaA = clamp(finite(p.splitThetaA, 20), -80, 80);
+  p.splitThetaB = clamp(finite(p.splitThetaB, -35), -80, 80);
+  p.splitRelativePhase = finite(p.splitRelativePhase, 0);
+  p.splitGlobalPhase = finite(p.splitGlobalPhase, 0);
+  p.splitPrephase = p.splitPrephase === "random" ? "random" : "none";
+  p.splitSeed = finite(p.splitSeed, 17) >>> 0;
   p.phaseLevels = Math.round(clamp(finite(p.phaseLevels, 0), 0, 256));
   if (p.phaseLevels < 2) p.phaseLevels = 0;
   p.seed = finite(p.seed, 7) >>> 0;
@@ -77,6 +91,12 @@ function randomGenerator(seed) {
  * diameter is the bounding aperture diameter (circle D or square diagonal).
  * Cell phases are radians in [0,2pi). Editing sets an absolute phase in degrees;
  * quantization is applied after the edit, as it would be by a hardware controller.
+ * In split mode the common offset is added to all targets, including edits.
+ * commandPhase is the quantized control state, prephase is a fixed physically
+ * assumed cell/illumination offset, and phase is their outgoing phase sum.
+ * targetPhase records the desired outgoing phase before quantization.
+ * The optional seeded prephase is uniform on [0,pi). It stays fixed as steering
+ * and phase controls change. A new seed means a different prephase layout.
  */
 export function createAperture(input = {}) {
   const p = parameters(input);
@@ -87,6 +107,9 @@ export function createAperture(input = {}) {
   const sx = Math.sin(p.theta * RAD) * Math.cos(p.azimuth * RAD);
   const sy = Math.sin(p.theta * RAD) * Math.sin(p.azimuth * RAD);
   const random = randomGenerator(p.seed);
+  const prephaseRandom = randomGenerator(p.splitSeed);
+  const splitSinA = Math.sin(p.splitThetaA * RAD);
+  const splitSinB = Math.sin(p.splitThetaB * RAD);
   const elements = [];
   const referenceFocus = Math.hypot(p.focusX, p.focusZ);
 
@@ -95,9 +118,13 @@ export function createAperture(input = {}) {
     for (let col = 0; col < n; col++) {
       const x = (col - (n - 1) / 2) * spacing;
       const index = row * n + col;
+      // Advance over all nominal cells, including masked-out circular corners,
+      // so a retained cell keeps its prephase when the aperture shape changes.
+      const fixedPrephase = Math.PI * prephaseRandom();
       const r = Math.hypot(x, y);
       if (p.shape !== "square" && r > radius) continue;
       const amplitude = p.taper === "gaussian" ? Math.exp(-2 * (r / radius) ** 2) : 1;
+      const beam = p.mode === "split" ? ((row + col) % 2 === 0 ? "A" : "B") : "";
       let phase = 0;
       switch (p.mode) {
         case "steer":
@@ -121,10 +148,12 @@ export function createAperture(input = {}) {
           phase = p.charge * Math.atan2(y, x) - TAU * (Math.hypot(x, y, p.focusZ) - p.focusZ);
           break;
         case "split": {
-          // Phase-only projection of two equal counter-steered complex waves.
-          // Its binary profile also creates higher diffraction orders.
-          const value = Math.cos(TAU * (x * sx + y * sy));
-          phase = value < 0 ? Math.PI : 0;
+          // Two checkerboard-interleaved subapertures, independently steered in
+          // the x-z plane. This is cell assignment, not phase superposition.
+          // Their coherent fields are summed by the same propagator as all modes.
+          phase =
+            TAU * x * (beam === "A" ? splitSinA : splitSinB) +
+            (beam === "B" ? p.splitRelativePhase * RAD : 0);
           break;
         }
         case "random":
@@ -140,10 +169,21 @@ export function createAperture(input = {}) {
       ) {
         phase = Number(p.edits[index]) * RAD;
       }
-      phase = wrap(phase);
+      if (p.mode === "split") phase += p.splitGlobalPhase * RAD;
+      const targetPhase = wrap(phase);
+      const prephase = p.mode === "split" && p.splitPrephase === "random" ? fixedPrephase : 0;
+      let commandPhase = wrap(targetPhase - prephase);
       if (p.phaseLevels)
-        phase = wrap((Math.round((phase / TAU) * p.phaseLevels) * TAU) / p.phaseLevels);
-      elements.push({ index, x, y, amplitude, phase });
+        commandPhase = wrap(
+          (Math.round((commandPhase / TAU) * p.phaseLevels) * TAU) / p.phaseLevels,
+        );
+      // Compensation is essential: adding arbitrary random phase noise to a
+      // computed mask would distort the intended beams. With continuous phase,
+      // prephase + (target - prephase) reproduces the exact target. With 1-bit
+      // control it can break the real-aperture conjugate symmetry, but it does
+      // not guarantee lower sidelobes or improve every finite-array realization.
+      phase = p.phaseLevels ? wrap(prephase + commandPhase) : targetPhase;
+      elements.push({ index, x, y, amplitude, phase, commandPhase, prephase, beam, targetPhase });
     }
   }
   return {

@@ -73,9 +73,17 @@
           A linear phase ramp tilts the outgoing wavefront. Change the angle to steer the beam.
         </p>
         <div class="sliders">
-          <label class="control" data-modes="steer split" for="theta"
+          <label class="control" data-modes="steer" for="theta"
             ><span>Steering angle <output for="theta">20°</output></span
             ><input type="range" id="theta" min="-55" max="55" value="20" step="1"
+          /></label>
+          <label class="control" data-modes="split" for="splitThetaA"
+            ><span>Beam A angle <output for="splitThetaA">20°</output></span
+            ><input type="range" id="splitThetaA" min="-65" max="65" value="20" step="1"
+          /></label>
+          <label class="control" data-modes="split" for="splitThetaB"
+            ><span>Beam B angle <output for="splitThetaB">−35°</output></span
+            ><input type="range" id="splitThetaB" min="-65" max="65" value="-35" step="1"
           /></label>
           <label class="control" data-modes="focus airy vortex" for="focusZ"
             ><span>Focus / lens distance <output for="focusZ">20 λ</output></span
@@ -106,6 +114,72 @@
             ><input type="range" id="zSlice" min="1" max="100" value="20" step="1"
           /></label>
         </div>
+        <div class="split-options" data-modes="split" hidden>
+          <p id="split-summary" class="split-summary" aria-live="polite"></p>
+          <details class="disclosure split-settings">
+            <summary>
+              <span>Interleaving &amp; phase offsets</span
+              ><span class="summary-note">Compare quantization and pre-phasing</span>
+            </summary>
+            <div class="disclosure-body">
+              <div class="advanced-grid">
+                <label class="select-control" for="splitResolution"
+                  ><span>Phase resolution</span
+                  ><select id="splitResolution">
+                    <option value="0">Continuous</option>
+                    <option value="2">1 bit · 2 phases</option>
+                    <option value="4">2 bits · 4 phases</option>
+                    <option value="8">3 bits · 8 phases</option>
+                  </select></label
+                >
+                <label class="control" for="splitRelativePhase"
+                  ><span>Beam B phase offset <output for="splitRelativePhase">0°</output></span
+                  ><input type="range" id="splitRelativePhase" min="0" max="359" value="0" step="1"
+                /></label>
+                <label class="control" for="splitGlobalPhase"
+                  ><span>Common phase offset <output for="splitGlobalPhase">0°</output></span
+                  ><input type="range" id="splitGlobalPhase" min="0" max="359" value="0" step="1"
+                /></label>
+                <div class="control">
+                  <span>Explore a different quantization mask</span
+                  ><button type="button" id="split-random-offset">Try random common offset</button>
+                </div>
+                <label class="select-control" for="splitPrephase"
+                  ><span>Fixed element pre-phasing</span
+                  ><select id="splitPrephase">
+                    <option value="none">None · uniform incident phase</option>
+                    <option value="random">Random · compensated</option>
+                  </select></label
+                >
+                <div class="control">
+                  <label for="splitSeed">Pre-phase seed</label>
+                  <div class="seed-controls">
+                    <input
+                      type="number"
+                      id="splitSeed"
+                      min="1"
+                      max="4294967295"
+                      step="1"
+                      value="17"
+                    /><button type="button" id="split-new-prephase">New seed</button>
+                  </div>
+                </div>
+              </div>
+              <p class="footnote">
+                Checkerboard cells alternate between A and B, each using the full aperture extent.
+                Offsets are applied before quantization. A common offset leaves continuous-phase
+                intensity unchanged; with discrete phases it changes quantization error and may help
+                or hurt.
+              </p>
+              <p class="footnote">
+                Random pre-phasing assigns fixed offsets from 0° to 180°. It assumes a fixed phase
+                layer or nonuniform incident phase. The programmable phase compensates for it:
+                <strong>outgoing = pre-phase + Q(target − pre-phase)</strong>. This is an additional
+                physical assumption, not random noise added to a uniform array.
+              </p>
+            </div>
+          </details>
+        </div>
         <div class="challenge">
           <span class="challenge-label">TRY THIS</span>
           <p id="challenge">
@@ -127,6 +201,14 @@
             <h2><span class="step">02</span> Aperture phase</h2>
             <span class="view-tag">x–y · z = 0</span>
           </div>
+          <label class="select-control phase-view" data-modes="split" for="phase-map-view" hidden
+            ><span>Show aperture</span
+            ><select id="phase-map-view">
+              <option value="outgoing">Outgoing phase</option>
+              <option value="command">Programmable phase</option>
+              <option value="assignment">Checkerboard A / B</option>
+            </select></label
+          >
           <canvas
             id="phase"
             width="560"
@@ -136,11 +218,12 @@
             >Aperture phase profile. Use the cell editor below to select and modify a cell by row
             and column.</canvas
           >
-          <div class="legend phase-legend">
-            <span>0°</span><span class="legend-bar"></span><span>360°</span>
+          <div id="phase-legend" class="legend phase-legend">
+            <span id="phase-legend-start">0°</span><span class="legend-bar"></span
+            ><span id="phase-legend-end">360°</span>
           </div>
-          <p class="plot-caption">
-            Each color is a local phase delay. Edit individual elements below.
+          <p id="phase-caption" class="plot-caption">
+            Each color is an outgoing phase. Edit individual elements below.
           </p>
         </article>
         <article class="plot-card">
@@ -188,7 +271,7 @@
         </article>
       </section>
 
-      <details class="disclosure far-panel">
+      <details class="disclosure far-panel" id="far-panel">
         <summary>
           <span>Far-field angular pattern</span
           ><span class="summary-note">See main lobes and sidelobes</span>
@@ -201,9 +284,18 @@
             aria-label="Far-field array factor in the x z plane, from minus 80 to plus 80 degrees."
             >Far-field array factor in the x–z plane.</canvas
           >
+          <p
+            id="split-target-power"
+            class="target-power"
+            data-modes="split"
+            hidden
+            aria-live="polite"
+          ></p>
           <p class="footnote">
             x–z cut, −80° to +80° from broadside. Relative power is normalized to the peak of this
-            angular cut. This is the far-field limit, separate from the near-field maps above.
+            angular cut. Dashed A/B lines mark requested split directions, not measured peaks.
+            Off-plane lobes from checkerboard interleaving are not shown in this cut. This is the
+            far-field limit, separate from the near-field maps above.
           </p>
         </div>
       </details>
@@ -284,7 +376,8 @@
         <div class="disclosure-body">
           <p class="editor-intro">
             Start from any preset. Set a phase and paint the aperture, or select a cell by row and
-            column. Phase resolution is applied after your edits.
+            column. Edits set the desired outgoing phase. In split mode the common offset is then added,
+            before pre-phase compensation and quantization.
           </p>
           <div class="editor-grid">
             <label class="check-control"
@@ -344,10 +437,11 @@
           </p>
           <p>
             Distances R are in wavelengths, using the time convention exp(−iωt). The phase map is
-            the <strong>outgoing aperture phase</strong> under uniform incident phase. For a
-            feed-illuminated reflectarray or transmitarray, the required element phase must also
-            compensate for the incident field: φ<sub>element</sub> = φ<sub>outgoing</sub> −
-            φ<sub>incident</sub>.
+            the <strong>outgoing aperture phase</strong> by default. Split mode can also show the
+            programmable phase and cell assignments. Illumination has uniform phase unless fixed
+            pre-phasing is enabled. For a feed-illuminated reflectarray or transmitarray, the
+            required element phase must also compensate for the incident field: φ<sub>element</sub>
+            = φ<sub>outgoing</sub> − φ<sub>incident</sub>.
           </p>
           <dl>
             <div>
@@ -384,8 +478,14 @@
             <div>
               <dt>Split beam</dt>
               <dd>
-                A phase-only projection of two opposite steering directions produces two principal
-                lobes and additional diffraction orders.
+                Two independently steered phase ramps are assigned to alternate checkerboard cells.
+                Each subarray has about half the elements, so splitting reduces coherent power per
+                beam. The periodic assignment can create additional off-plane lobes; it is a simple
+                interleaving scheme, not an optimized sidelobe design. Nearby directions may merge
+                into one lobe. With uniform incident phase, 0°/180° commands produce a real aperture
+                and equal-power mirror lobes. A common offset cannot remove that 1-bit symmetry.
+                Fixed random pre-phasing can break the symmetry, but needs a corresponding physical
+                phase layer or illumination.
               </dd>
             </div>
           </dl>
@@ -410,6 +510,19 @@
             <a href="https://doi.org/10.1103/PhysRevLett.58.1499" target="_blank" rel="noopener"
               >Durnin et al., diffraction-free beams (1987)</a
             >.
+          </p>
+          <p class="footnote">
+            Pre-phasing references:
+            <a href="https://doi.org/10.1109/OJAP.2020.3034049" target="_blank" rel="noopener"
+              >Kashyap et al., fixed random phase delays (2020)</a
+            >
+            (<a href="https://doi.org/10.1109/OJAP.2021.3109674" target="_blank" rel="noopener"
+              >Figure 5 correction, 2021</a
+            >) ·
+            <a href="https://doi.org/10.1109/TAP.2020.2978285" target="_blank" rel="noopener"
+              >Yin et al., prephased 1-bit cells (2020)</a
+            >. These motivate the fixed-offset model; this lab's checkerboard layout is not an
+            optimized design.
           </p>
         </div>
       </details>

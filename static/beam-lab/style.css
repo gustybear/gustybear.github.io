@@ -903,3 +903,55 @@ footer span {
     transition: none;
   }
 }
+
+/* Split mode keeps the two target angles prominent and the phase experiments optional. */
+.split-summary {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 0 0 14px;
+}
+.split-settings {
+  margin-bottom: 18px;
+  background: #091b15;
+}
+.split-settings .advanced-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.seed-controls {
+  display: flex;
+  gap: 8px;
+}
+.seed-controls input {
+  min-width: 0;
+  width: 105px;
+  flex: 1;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 8px;
+}
+.seed-controls button {
+  white-space: nowrap;
+}
+.phase-view {
+  margin: 12px 0 0;
+}
+.target-power {
+  color: var(--green);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.phase-legend.assignment .legend-bar {
+  background: linear-gradient(90deg, #72e5b3 50%, #f3bb73 50%);
+}
+@media (max-width: 850px) {
+  .split-settings .advanced-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .split-settings .advanced-grid {
+    grid-template-columns: 1fr;
+  }
+}
