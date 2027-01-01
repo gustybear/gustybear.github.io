@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Explore waveforms, EVM, bandwidth and radar sensing in MONET's interactive virtual SDR laboratory."
+    />
+    <meta name="theme-color" content="#071513" />
+    <title>MONET · Virtual SDR Lab</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <header class="topbar">
+        <a
+          class="brand"
+          href="../projects/vip_mmwave_comm_and_sensg_integtn/"
+          aria-label="MONET project"
+          ><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span
+          >MONET <span class="brand-divider">/</span><span class="brand-sub">OPENISAC LAB</span></a
+        >
+        <span class="local-tag"><span></span> Browser simulation</span>
+      </header>
+      <section class="intro">
+        <div>
+          <p class="eyebrow">EXPERIMENT 01 · COMMUNICATION + SENSING</p>
+          <h1>Virtual SDR Lab<span>.</span></h1>
+          <p class="intro-copy">
+            Build a waveform. Tune the channel. Discover what your receiver can see.
+          </p>
+        </div>
+        <div class="hero-note">
+          <span class="tiny-label">ONE SIGNAL, TWO QUESTIONS</span>
+          <p>How well can it communicate?<br />How precisely can it sense?</p>
+        </div>
+      </section>
+      <section class="signal-chain" aria-label="Virtual transmitter and receiver signal chain">
+        <div class="chain-node">
+          <span class="node-icon" aria-hidden="true">∿</span>
+          <div>
+            <span class="tiny-label">TRANSMITTER</span
+            ><strong id="flow-waveform">OFDM · 16-QAM</strong
+            ><small id="flow-bandwidth">20 MHz bandwidth</small>
+          </div>
+        </div>
+        <span class="chain-arrow" aria-hidden="true">→</span>
+        <div class="chain-node">
+          <span class="node-icon channel-icon" aria-hidden="true">⋯</span>
+          <div>
+            <span class="tiny-label">RF CHANNEL</span><strong>Noise + impairments</strong
+            ><small>Direct link & target echoes</small>
+          </div>
+        </div>
+        <span class="chain-arrow" aria-hidden="true">→</span>
+        <div class="chain-receivers">
+          <div>
+            <span class="receiver-dot"></span><strong>Communication Rx</strong
+            ><small>EVM · constellation</small>
+          </div>
+          <div>
+            <span class="receiver-dot amber"></span><strong>Sensing Rx</strong
+            ><small>Range · angle · detection</small>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-top">
+        <h2>Choose an experiment</h2>
+        <span>Or make it your own with the controls below</span>
+      </div>
+      <nav class="presets" aria-label="Experiment presets">
+        <button class="preset active" data-preset="clean" aria-pressed="true">
+          <span class="preset-number">01</span
+          ><span><strong>Clean link</strong><small>OFDM communication baseline</small></span
+          ><span class="preset-arrow">↗</span>
+        </button>
+        <button class="preset" data-preset="ranging" aria-pressed="false">
+          <span class="preset-number">02</span
+          ><span
+            ><strong>Resolve two targets</strong
+            ><small>Watch bandwidth separate echoes</small></span
+          ><span class="preset-arrow">↗</span>
+        </button>
+        <button class="preset" data-preset="weak" aria-pressed="false">
+          <span class="preset-number">03</span
+          ><span
+            ><strong>Find the weak target</strong><small>Explore RCS and link budget</small></span
+          ><span class="preset-arrow">↗</span>
+        </button>
+        <button class="preset" data-preset="composite" aria-pressed="false">
+          <span class="preset-number">04</span
+          ><span><strong>Share the waveform</strong><small>OFDM + chirp power tradeoff</small></span
+          ><span class="preset-arrow">↗</span>
+        </button>
+      </nav>
+      <p id="experiment-note" class="experiment-note">
+        Start with a clean OFDM link, then lower communication SNR and watch the constellation
+        spread.
+      </p>
+
+      <div class="lab-layout">
+        <aside class="controls" aria-label="Experiment controls">
+          <div class="controls-title">
+            <h2>Control desk</h2>
+            <button id="reset" class="text-button" type="button">Reset ↺</button>
+          </div>
+          <form id="controls-form">
+            <fieldset>
+              <legend><span>01</span> Waveform source</legend>
+              <label for="waveform">Waveform</label
+              ><select id="waveform" name="waveform">
+                <option value="ofdm">OFDM</option>
+                <option value="single">Single-carrier QAM</option>
+                <option value="chirp">LFM chirp</option>
+                <option value="composite">Composite · OFDM + chirp</option>
+                <option value="otfs">OTFS · delay–Doppler</option>
+                <option value="dftsofdm">DFT-s-OFDM · transform precoding</option>
+                <option value="afdm">AFDM · affine Fourier</option>
+              </select>
+              <p id="waveform-hint" class="control-help waveform-hint"></p>
+              <div id="modulation-control">
+                <label for="modulation">Modulation</label
+                ><select id="modulation" name="modulation">
+                  <option value="4">QPSK</option>
+                  <option value="16">16-QAM</option>
+                  <option value="64">64-QAM</option>
+                </select>
+              </div>
+              <div class="slider-control">
+                <label for="bandwidthMHz">Bandwidth <output for="bandwidthMHz"></output></label
+                ><input
+                  id="bandwidthMHz"
+                  name="bandwidthMHz"
+                  type="range"
+                  min="1"
+                  max="100"
+                  step="1"
+                />
+                <div class="range-extents"><span>1 MHz</span><span>100 MHz</span></div>
+              </div>
+              <div class="slider-control">
+                <label for="carrierGHz">Carrier frequency <output for="carrierGHz"></output></label
+                ><input
+                  id="carrierGHz"
+                  name="carrierGHz"
+                  type="range"
+                  min="1"
+                  max="30"
+                  step="0.1"
+                />
+              </div>
+              <div id="sensing-control" class="slider-control">
+                <label for="sensingFraction"
+                  >Chirp power share <output for="sensingFraction"></output></label
+                ><input
+                  id="sensingFraction"
+                  name="sensingFraction"
+                  type="range"
+                  min="0.05"
+                  max="0.95"
+                  step="0.05"
+                />
+                <p class="control-help">The remaining power carries OFDM data.</p>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend><span>02</span> Communication channel</legend>
+              <div class="slider-control">
+                <label for="commSnrDb">Input sample SNR <output for="commSnrDb"></output></label
+                ><input id="commSnrDb" name="commSnrDb" type="range" min="0" max="40" step="1" />
+                <p class="control-help">
+                  Per complex sample before receive filtering, not symbol SNR. Independent of the
+                  radar link budget.
+                </p>
+              </div>
+              <details class="advanced">
+                <summary>Receiver & amplifier impairments</summary>
+                <div class="slider-control">
+                  <label for="cfoPercent">Carrier offset <output for="cfoPercent"></output></label
+                  ><input
+                    id="cfoPercent"
+                    name="cfoPercent"
+                    type="range"
+                    min="0"
+                    max="20"
+                    step="0.5"
+                  />
+                  <p class="control-help">
+                    Percent of the common B/128 reference spacing for every waveform.
+                  </p>
+                </div>
+                <div class="slider-control">
+                  <label for="phaseNoiseDeg"
+                    >Phase noise RMS <output for="phaseNoiseDeg"></output></label
+                  ><input
+                    id="phaseNoiseDeg"
+                    name="phaseNoiseDeg"
+                    type="range"
+                    min="0"
+                    max="15"
+                    step="0.5"
+                  />
+                </div>
+                <div class="slider-control">
+                  <label for="clipDb">PA headroom <output for="clipDb"></output></label
+                  ><input id="clipDb" name="clipDb" type="range" min="0" max="20" step="1" />
+                  <p class="control-help">Lower headroom clips waveform peaks.</p>
+                </div>
+              </details>
+            </fieldset>
+            <fieldset>
+              <legend><span>03</span> Radar receiver</legend>
+              <div class="slider-control">
+                <label for="txPowerDbm">Transmit power <output for="txPowerDbm"></output></label
+                ><input
+                  id="txPowerDbm"
+                  name="txPowerDbm"
+                  type="range"
+                  min="-10"
+                  max="30"
+                  step="1"
+                />
+              </div>
+              <div class="slider-control">
+                <label for="gainDb">Gain, each Tx / Rx <output for="gainDb"></output></label
+                ><input id="gainDb" name="gainDb" type="range" min="0" max="30" step="1" />
+              </div>
+              <div class="slider-control">
+                <label for="elements">Receive array elements <output for="elements"></output></label
+                ><input id="elements" name="elements" type="range" min="4" max="32" step="2" />
+                <p class="control-help">Half-wavelength spacing; gain is set separately above.</p>
+              </div>
+              <div class="slider-control">
+                <label for="integrationMs"
+                  >Coherent dwell <output for="integrationMs"></output></label
+                ><input
+                  id="integrationMs"
+                  name="integrationMs"
+                  type="range"
+                  min="0.01"
+                  max="2"
+                  step="0.01"
+                />
+              </div>
+              <details class="advanced">
+                <summary>Noise & system losses</summary>
+                <div class="slider-control">
+                  <label for="noiseFigureDb"
+                    >Noise figure <output for="noiseFigureDb"></output></label
+                  ><input
+                    id="noiseFigureDb"
+                    name="noiseFigureDb"
+                    type="range"
+                    min="0"
+                    max="15"
+                    step="0.5"
+                  />
+                </div>
+                <div class="slider-control">
+                  <label for="lossDb">System loss <output for="lossDb"></output></label
+                  ><input id="lossDb" name="lossDb" type="range" min="0" max="20" step="0.5" />
+                </div>
+              </details>
+            </fieldset>
+            <fieldset>
+              <legend><span>04</span> Target scene</legend>
+              <p class="target-label"><span class="target-dot"></span> Target A</p>
+              <div class="slider-control">
+                <label for="targetRangeM">Range <output for="targetRangeM"></output></label
+                ><input
+                  id="targetRangeM"
+                  name="targetRangeM"
+                  type="range"
+                  min="10"
+                  max="300"
+                  step="1"
+                />
+              </div>
+              <div class="slider-control">
+                <label for="targetAngleDeg"
+                  >Angle from broadside <output for="targetAngleDeg"></output></label
+                ><input
+                  id="targetAngleDeg"
+                  name="targetAngleDeg"
+                  type="range"
+                  min="-60"
+                  max="60"
+                  step="1"
+                />
+              </div>
+              <div class="slider-control">
+                <label for="targetRcsDbsm"
+                  >Radar cross section <output for="targetRcsDbsm"></output></label
+                ><input
+                  id="targetRcsDbsm"
+                  name="targetRcsDbsm"
+                  type="range"
+                  min="-30"
+                  max="20"
+                  step="1"
+                />
+              </div>
+              <label class="switch-row" for="secondTarget"
+                ><span>Add target B</span
+                ><input id="secondTarget" name="secondTarget" type="checkbox" /><span
+                  class="switch"
+                  aria-hidden="true"
+                ></span
+              ></label>
+              <div id="second-target-controls" hidden>
+                <p class="target-label"><span class="target-dot second"></span> Target B</p>
+                <div class="slider-control">
+                  <label for="secondRangeM">Range <output for="secondRangeM"></output></label
+                  ><input
+                    id="secondRangeM"
+                    name="secondRangeM"
+                    type="range"
+                    min="10"
+                    max="300"
+                    step="1"
+                  />
+                </div>
+                <div class="slider-control">
+                  <label for="secondAngleDeg"
+                    >Angle from broadside <output for="secondAngleDeg"></output></label
+                  ><input
+                    id="secondAngleDeg"
+                    name="secondAngleDeg"
+                    type="range"
+                    min="-60"
+                    max="60"
+                    step="1"
+                  />
+                </div>
+                <div class="slider-control">
+                  <label for="secondRcsDbsm"
+                    >Radar cross section <output for="secondRcsDbsm"></output></label
+                  ><input
+                    id="secondRcsDbsm"
+                    name="secondRcsDbsm"
+                    type="range"
+                    min="-30"
+                    max="20"
+                    step="1"
+                  />
+                </div>
+              </div>
+            </fieldset>
+          </form>
+          <div class="seed-control">
+            <span>Noise realization <strong id="seed-label">42</strong></span
+            ><button id="reroll" type="button">Resample ↻</button>
+          </div>
+        </aside>
+
+        <section class="dashboard" aria-label="Receiver measurements">
+          <div class="dashboard-top">
+            <h2>Receiver measurements</h2>
+            <span id="run-status" role="status" aria-live="polite"
+              ><span class="status-dot"></span> Ready</span
+            >
+          </div>
+          <div class="metrics">
+            <article class="metric">
+              <span class="tiny-label">RMS EVM</span><strong id="metric-evm">—</strong
+              ><small id="metric-evm-note">Measured communication symbols</small
+              ><small class="papr-submetric">Sampled PAPR <b id="metric-papr">—</b></small>
+            </article>
+            <article class="metric">
+              <span class="tiny-label">RANGE RESOLUTION</span
+              ><strong id="metric-resolution">—</strong
+              ><small>Nominal c / 2B · not ranging accuracy</small>
+            </article>
+            <article class="metric">
+              <span class="tiny-label">TARGET A · RADAR SNR</span><strong id="metric-snr">—</strong
+              ><small>After ideal coherent integration</small>
+            </article>
+            <article class="metric detection-metric">
+              <span class="tiny-label">TARGET A · DETECTION</span
+              ><strong id="metric-detection">—</strong
+              ><small id="metric-detection-note">Modeled threshold decision</small>
+            </article>
+          </div>
+          <div class="charts-grid">
+            <article class="chart-card">
+              <div class="chart-heading">
+                <div>
+                  <h3>Signal constellation</h3>
+                  <p id="constellation-subtitle">Received symbols against the ideal alphabet</p>
+                </div>
+                <span class="chart-tag">COMM Rx</span>
+              </div>
+              <div class="chart-wrap">
+                <canvas
+                  id="constellation-chart"
+                  role="img"
+                  aria-label="Received communication symbol constellation in the in-phase and quadrature plane"
+                ></canvas>
+              </div>
+              <div class="legend">
+                <span><i class="dot green"></i> Received</span
+                ><span><i class="cross"></i> Ideal</span
+                ><span id="symbol-count" class="legend-end"></span>
+              </div>
+            </article>
+            <article class="chart-card">
+              <div class="chart-heading">
+                <div>
+                  <h3>Baseband spectrum</h3>
+                  <p>Transmit and received IQ · normalized power</p>
+                </div>
+                <span class="chart-tag">FFT</span>
+              </div>
+              <div class="chart-wrap">
+                <canvas
+                  id="spectrum-chart"
+                  role="img"
+                  aria-label="Transmitted and received signal spectrum over baseband frequency"
+                ></canvas>
+              </div>
+              <div class="legend">
+                <span><i class="line green"></i> Tx</span><span><i class="line blue"></i> Rx</span
+                ><span class="legend-end" id="sample-rate"></span>
+              </div>
+            </article>
+            <article class="chart-card wide">
+              <div class="chart-heading">
+                <div>
+                  <h3>Range–angle scene</h3>
+                  <p>Modeled matched response · power relative to mean cell noise</p>
+                </div>
+                <span class="chart-tag amber-tag">SENSING</span>
+              </div>
+              <div class="chart-wrap map-wrap">
+                <canvas
+                  id="radar-map"
+                  role="img"
+                  aria-label="Two-dimensional radar response over range and angle, with true targets and detected peaks"
+                ></canvas>
+              </div>
+              <div class="legend">
+                <span><i class="cross"></i> Scene truth</span
+                ><span><i class="ring"></i> Threshold peaks</span
+                ><span class="legend-end"
+                  ><i class="color-scale"></i><span id="map-scale">Low → high</span></span
+                >
+              </div>
+            </article>
+            <article class="chart-card">
+              <div class="chart-heading">
+                <div>
+                  <h3>Range response</h3>
+                  <p id="range-subtitle">Cut through the strongest observed cell</p>
+                </div>
+                <span class="chart-tag amber-tag">SENSING</span>
+              </div>
+              <div class="chart-wrap">
+                <canvas
+                  id="range-chart"
+                  role="img"
+                  aria-label="Radar range response showing target positions, peaks and detection threshold"
+                ></canvas>
+              </div>
+              <div class="legend">
+                <span><i class="line green"></i> Response</span
+                ><span><i class="line dashed amber"></i> Threshold</span
+                ><span><i class="line dashed muted"></i> Scene truth</span>
+              </div>
+            </article>
+            <article class="chart-card">
+              <div class="chart-heading">
+                <div>
+                  <h3>Angle response</h3>
+                  <p id="angle-subtitle">Uniform linear receive array</p>
+                </div>
+                <span class="chart-tag amber-tag">SENSING</span>
+              </div>
+              <div class="chart-wrap">
+                <canvas
+                  id="angle-chart"
+                  role="img"
+                  aria-label="Radar angle response measured from array broadside"
+                ></canvas>
+              </div>
+              <div class="legend">
+                <span><i class="line green"></i> Response</span
+                ><span><i class="line dashed muted"></i> Scene truth</span
+                ><span class="legend-end" id="beamwidth"></span>
+              </div>
+            </article>
+            <article class="chart-card wide">
+              <div class="chart-heading">
+                <div>
+                  <h3>Transmit IQ</h3>
+                  <p>Complex baseband waveform · first samples</p>
+                </div>
+                <span id="papr" class="chart-tag"></span>
+              </div>
+              <div class="chart-wrap short">
+                <canvas
+                  id="time-chart"
+                  role="img"
+                  aria-label="In-phase and quadrature transmit samples over time"
+                ></canvas>
+              </div>
+              <div class="legend">
+                <span><i class="line green"></i> In-phase</span
+                ><span><i class="line blue"></i> Quadrature</span
+                ><span class="legend-end">Normalized amplitude</span>
+              </div>
+            </article>
+          </div>
+
+          <section class="results-card">
+            <div class="chart-heading">
+              <div>
+                <h3>Scene & receiver estimates</h3>
+                <p>Scene values are inputs. Estimates come from the modeled response.</p>
+              </div>
+            </div>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Target</th>
+                    <th>Scene range / angle</th>
+                    <th>RCS</th>
+                    <th>Nearby peak range / angle</th>
+                    <th>Detection</th>
+                  </tr>
+                </thead>
+                <tbody id="target-results"></tbody>
+              </table>
+            </div>
+            <div class="result-facts">
+              <span>Threshold-equivalent RCS at A <strong id="min-rcs">—</strong></span
+              ><span>Receiver noise power <strong id="noise-power">—</strong></span>
+            </div>
+            <p id="radar-note" class="fine-print"></p>
+          </section>
+
+          <div class="export-bar">
+            <div>
+              <strong>Keep your experiment</strong
+              ><span>Export the settings and measurements for your lab notebook.</span>
+            </div>
+            <div class="export-actions">
+              <button id="export-csv" type="button">Measurements ↓</button
+              ><button id="export-config" type="button">Settings ↓</button
+              ><button id="share" type="button">Copy link ↗</button>
+            </div>
+          </div>
+          <p id="app-message" class="app-message" role="status" aria-live="polite"></p>
+        </section>
+      </div>
+
+      <details class="model-notes">
+        <summary>
+          <span>Inside the experiment</span
+          ><span class="summary-sub">Equations, assumptions & teaching notes</span>
+        </summary>
+        <div class="notes-grid">
+          <section>
+            <h3>Communication measurements</h3>
+            <p>
+              The transmitter generates complex IQ samples. The receiver observes additive white
+              Gaussian noise, optional frequency offset, phase noise and amplifier clipping. EVM
+              compares recovered symbols, after one complex gain/phase fit, with their transmitted
+              reference: 100 × √(Σ|received − reference|² / Σ|reference|²).
+            </p>
+            <p>
+              Pure chirp has no communication symbols, so EVM and the constellation are not
+              applicable. Composite mode superposes OFDM and a chirp; the chirp interferes with data
+              reception without cancellation. PAPR is measured on the sampled record. The SNR
+              control is per input sample; waveform sample rates and receive filters differ, so
+              equal input SNR is not equal symbol SNR.
+            </p>
+          </section>
+          <section>
+            <h3>Range, angle & detection</h3>
+            <p>
+              Nominal range resolution is ΔR = c/(2B), not ranging accuracy. Echo power uses the
+              monostatic radar equation: Pᵣ = PₜGₜGᵣλ²σ / [(4π)³R⁴L]. Receiver noise is kTBF.
+              Coherent integration uses an ideal stationary target and the entire known waveform.
+            </p>
+            <p>
+              Range and angle displays are analytic matched-response models with synthetic noise.
+              Their ideal sensing branch is independent of communication impairments and chirp power
+              allocation. Array spacing is λ/2. Array gain is entered separately, so element count
+              changes angular resolution without counting gain twice.
+            </p>
+          </section>
+          <section>
+            <h3>Try this in class</h3>
+            <ol>
+              <li>Double bandwidth. What changes in resolution and receiver noise?</li>
+              <li>Double range. How much does echo power fall?</li>
+              <li>Add a second target, then increase bandwidth and array size independently.</li>
+              <li>Increase chirp power in composite mode. What happens to communication EVM?</li>
+              <li>
+                Compare OFDM, OTFS, DFT-s-OFDM and AFDM. Explore PAPR and sensitivity to
+                impairments.
+              </li>
+            </ol>
+          </section>
+          <section>
+            <h3>Research waveforms & scope</h3>
+            <p>
+              OTFS, DFT-s-OFDM and AFDM are educational baseband comparisons relevant to 6G waveform
+              research, not standards-compliant 6G implementations. This flat-channel model does not
+              demonstrate their proposed multipath or high-Doppler benefits.
+            </p>
+            <p>
+              This browser model does not run GNU Radio, OCUDU, a 3GPP stack or radios. Targets are
+              stationary free-space point scatterers. Multipath, clutter, Doppler, synchronization
+              acquisition and full CFAR are outside its scope. A threshold crossing is a simulated
+              detection, not a guaranteed detection probability.
+            </p>
+            <p>
+              <a
+                href="https://wiki.gnuradio.org/index.php/Guided_Tutorial_Introduction"
+                target="_blank"
+                rel="noopener"
+                >GNU Radio ↗</a
+              >
+              · <a href="https://docs.ocudu.org/" target="_blank" rel="noopener">OCUDU ↗</a> ·
+              <a
+                href="https://www.mathworks.com/help/radar/ug/radar-equation.html"
+                target="_blank"
+                rel="noopener"
+                >Radar equation ↗</a
+              ><br /><a href="https://arxiv.org/abs/1808.00519" target="_blank" rel="noopener"
+                >OTFS ↗</a
+              >
+              ·
+              <a
+                href="https://www.mathworks.com/help/5g/ug/6g-dft-s-ofdm-uplink-waveform-evaluation.html"
+                target="_blank"
+                rel="noopener"
+                >DFT-s-OFDM ↗</a
+              >
+              · <a href="https://arxiv.org/abs/2204.12798" target="_blank" rel="noopener">AFDM ↗</a>
+            </p>
+            <p id="model-detail" class="fine-print"></p>
+          </section>
+        </div>
+      </details>
+      <footer>
+        <span>MONET <span class="footer-dot">·</span> OpenISAC Lab</span
+        ><span>Explore in simulation. Validate with measurements.</span
+        ><a href="../projects/vip_mmwave_comm_and_sensg_integtn/" class="project-link"
+          >Back to project ↗</a
+        >
+      </footer>
+    </main>
+    <noscript
+      ><p class="no-script">
+        JavaScript is needed to generate waveforms and receiver measurements. Enable it to use this
+        lab.
+      </p></noscript
+    >
+    <script type="module" src="app.mjs"></script>
+  </body>
+</html>

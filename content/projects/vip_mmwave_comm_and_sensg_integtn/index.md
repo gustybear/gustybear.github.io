@@ -33,6 +33,8 @@ image:
 links:
   - name: CRN
     url: /projects/vip_mmwave_comm_and_sensg_integtn/#logistics
+  - name: Virtual SDR Lab
+    url: /monet-lab/
   - name: Spring 2027 documents
     url: /docs/projects/openisac-lab/spring-2027/
 
@@ -55,6 +57,12 @@ crn_semesters:
 # Executive Summary
 
 MONET integrates RF communication, sensing, edge computing, and machine intelligence in cellular and Wi-Fi networks. Applications span object detection and tracking, localization and environmental mapping, connected mobility, autonomous systems, industrial automation, and sensing-aware network optimization.
+
+## Virtual SDR & ISAC Lab
+
+Experiment with a virtual transmitter and receiver: choose OFDM, DFT-s-OFDM, OTFS, AFDM, single-carrier QAM, an LFM chirp, or a composite OFDM + chirp waveform. Change bandwidth, channel conditions and target properties to compare EVM, constellations, peak-to-average power ratio (PAPR), range resolution, radar cross section (RCS), ranging and angle estimation.
+
+{{< monet-lab >}}
 
 ## Spring 2027: OpenISAC Lab development
 
@@ -165,3 +173,5 @@ Each threshold is the minimum final project percentage required for that grade. 
 [edge-github]: https://github.com/OpenISAC-Edge
 [csi-page]: https://openisac-edge.github.io/products/csi/
 [csi-repo]: https://github.com/OpenISAC-Edge/OpenISAC-CSI
+
+
