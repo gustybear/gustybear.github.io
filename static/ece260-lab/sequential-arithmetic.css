@@ -1,0 +1,68 @@
+/* Scoped sequential arithmetic workbench. */
+.sa-lab{min-width:0;--sa-last:#f3c777}
+.sa-lab .sa-intro{padding:15px 17px;border:1px solid var(--border);border-radius:9px;background:#132119;color:var(--muted);font-size:14px;line-height:1.7;margin:0 0 17px}
+.sa-lab b{color:#d5eac7}
+.sa-lab .sa-inputs{display:flex;flex-wrap:wrap;align-items:center;gap:15px;border:1px solid var(--border);border-radius:10px;background:var(--surface);padding:17px}
+.sa-lab .sa-operand{display:flex;flex-direction:column;gap:5px;min-width:150px;flex:1}
+.sa-lab .sa-operand label{font-size:13px;color:var(--muted)}
+.sa-lab .sa-operand input{width:100%;font:23px var(--mono);background:#0c1b12;border:1px solid #425a3c;border-radius:7px;padding:9px 12px;color:#e0f1d0}
+.sa-lab .sa-operand small{font-size:11px;color:var(--subtle)}
+.sa-lab .sa-presets{display:flex;flex-wrap:wrap;align-items:center;gap:8px;flex-basis:100%;font-size:12px;color:var(--muted)}
+.sa-lab .sa-presets button{font:12px var(--mono);padding:7px 11px}
+.sa-lab .sa-input-note{flex-basis:100%;margin:0;font-size:12px;line-height:1.6;color:var(--muted)}
+.sa-lab .sa-error{color:#ffbea8}
+.sa-lab .sa-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:17px 0 14px}
+.sa-lab .sa-toolbar label{font-size:12px;color:var(--muted);margin-left:auto}
+.sa-lab .sa-toolbar select{font-size:12px;max-width:100%;padding:8px 10px;background:#15251b;color:#d5e5c9;border:1px solid #41573a;border-radius:6px}
+.sa-lab .sa-status{padding:12px 15px;background:#20301b;border:1px solid #425c35;border-radius:8px;color:#d8eac6;font-size:13px;line-height:1.7;margin-bottom:15px}
+.sa-lab .sa-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.sa-lab .sa-metrics>div{border:1px solid #334a35;border-radius:8px;padding:13px;background:#102017;min-width:0}
+.sa-lab .sa-metrics span,.sa-lab .sa-metrics small{display:block;font-size:11px;color:var(--muted);line-height:1.6}
+.sa-lab .sa-metrics strong{display:block;font:24px/1.5 var(--mono);color:var(--accent);margin:2px 0}
+.sa-lab .sa-registers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.sa-lab .sa-register{border:1px solid #3b523b;border-radius:9px;padding:14px;background:#102117;min-width:0}
+.sa-lab .sa-register.was-written{border-color:#b08c4f;box-shadow:inset 0 0 0 1px #6b5731}
+.sa-lab .sa-register>div{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.sa-lab .sa-register b{font:16px var(--mono);color:var(--accent)}
+.sa-lab .sa-register span,.sa-lab .sa-register small{font-size:11px;color:var(--muted);line-height:1.6}
+.sa-lab .sa-register strong{display:block;font:29px/1.5 var(--mono);color:#dff4cb}
+.sa-lab .sa-register code{display:block;white-space:normal;overflow-wrap:anywhere;font:12px/1.7 var(--mono);color:#bbd69d}
+.sa-lab .sa-register small{display:block;margin-top:5px}
+.sa-lab .is-stale{opacity:.65}
+.sa-lab .sa-next{padding:13px 15px;background:#13231a;border-left:3px solid var(--accent);margin:16px 0;font-size:13px;line-height:1.7}
+.sa-lab .sa-next p{color:var(--muted);margin:5px 0 0}
+.sa-lab .sa-visuals{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:15px;align-items:start}
+.sa-lab .sa-panel{border:1px solid var(--border);border-radius:10px;background:var(--surface);min-width:0;overflow:hidden}
+.sa-lab .sa-panel-heading{padding:15px 17px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.sa-lab .sa-panel-heading h2{font-size:16px;letter-spacing:-.02em;line-height:1.5;margin:0}
+.sa-lab .sa-panel-heading span{font:10px var(--mono);color:var(--muted)}
+.sa-lab .sa-panel-body{padding:15px 17px}
+.sa-lab .sa-figure-scroll{overflow:auto}
+.sa-lab .sa-controller,.sa-lab .sa-datapath{display:block;width:100%;height:auto;min-width:390px;max-width:650px;margin:auto}
+.sa-lab .sa-small,.sa-lab .sa-empty{font-size:12px;line-height:1.7;color:var(--muted);margin:12px 0 0}
+.sa-lab .sa-arrow{fill:none;stroke:#839b77;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.sa-lab .sa-control-wire{stroke-dasharray:5 4}
+.sa-lab .sa-arrow.was-used{stroke:var(--sa-last);stroke-width:3}
+.sa-lab .sa-path-label{font:12px var(--mono);fill:#a7bf98}
+.sa-lab .sa-control-node rect,.sa-lab .sa-block rect{fill:#152b1d;stroke:#607857;stroke-width:2}
+.sa-lab .sa-control-node.was-active rect,.sa-lab .sa-block.was-used rect{stroke:var(--sa-last);stroke-width:3}
+.sa-lab .sa-control-node.is-current rect{fill:#314b24;stroke:var(--accent);stroke-width:3}
+.sa-lab .sa-control-node text{font:19px var(--mono);fill:#d6ebc3}
+.sa-lab .sa-block text{font:14px var(--mono);fill:#c4deb1}
+.sa-lab .sa-block .sa-block-value{font-size:17px;fill:#e0edcf}
+.sa-lab .sa-trace-panel{margin-top:16px}
+.sa-lab .sa-table-scroll{overflow:auto;max-height:390px}
+.sa-lab .sa-table{width:100%;border-collapse:collapse;font:12px/1.5 var(--mono);margin:0}
+.sa-lab .sa-table caption{text-align:left;color:var(--muted);font:12px var(--sans);padding:0 0 12px}
+.sa-lab .sa-table th,.sa-lab .sa-table td{padding:8px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid #2b4130}
+.sa-lab .sa-table th{font:11px var(--sans);color:#a5be99;background:#102117;position:sticky;top:0}
+.sa-lab .sa-table th:nth-child(2),.sa-lab .sa-table td:nth-child(2){text-align:left}
+.sa-lab .sa-table td{color:#c7dfb6}
+.sa-lab .sa-table .is-latest td{background:#293d21;color:#e0f3c9}
+.sa-lab .sa-help{font-size:13px;line-height:1.7;color:var(--muted)}
+.sa-lab .sa-help p{font-size:13px}
+.sa-lab .sa-help ol{padding-left:25px}
+@media(max-width:1200px){.sa-lab .sa-visuals{grid-template-columns:1fr}.sa-lab .sa-controller{max-width:650px}.sa-lab .sa-datapath{max-width:600px}}
+@media(max-width:850px){.sa-lab .sa-registers{grid-template-columns:1fr}.sa-lab .sa-register{display:grid;grid-template-columns:1fr 1fr;gap:3px 15px}.sa-lab .sa-register strong{grid-column:2;grid-row:1/3;text-align:right;align-self:center}.sa-lab .sa-register code{grid-column:1}.sa-lab .sa-register small{grid-column:1/3}.sa-lab .sa-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.sa-lab .sa-toolbar label{margin-left:0}.sa-lab .sa-inputs{padding:14px}.sa-lab .sa-operand{min-width:120px}.sa-lab #sa-load{width:100%}.sa-lab .sa-panel-body{padding:13px}.sa-lab .sa-metrics strong{font-size:22px}.sa-lab .sa-register{padding:12px}.sa-lab .sa-presets{gap:6px}}
+@media(prefers-reduced-motion:reduce){.sa-lab *{transition:none!important;scroll-behavior:auto}}

@@ -29,6 +29,8 @@ function harness(hash = '', savedProgress = []) {
   const processorStub = {mount(){processorCalls.mount++;},stop(){processorCalls.stop++;},reset(){processorCalls.reset++;},check(){return {ok:true,text:'Final output is 55.'};}};
   const fsmCalls = {mount:0,stop:0,reset:0};
   const fsmStub = {mount(){fsmCalls.mount++;},stop(){fsmCalls.stop++;},reset(){fsmCalls.reset++;},check(){return {ok:true,text:'Two overlapping detections.'};}};
+  const arithmeticCalls = {mount:0,stop:0,reset:0};
+  const arithmeticStub = {mount(){arithmeticCalls.mount++;},stop(){arithmeticCalls.stop++;},reset(){arithmeticCalls.reset++;},check(){return {ok:true,text:'Completed 13 × 11 = 143 in 17 rising edges.'};}};
   const document = {
     activeElement: null,
     hidden: false,
@@ -37,7 +39,7 @@ function harness(hash = '', savedProgress = []) {
     addEventListener: (type, handler) => { listeners[type] = handler; }
   };
   const context = {
-    window: { DigitalModel: model, ProcessorLab: processorStub, FSMLab: fsmStub,
+    window: { DigitalModel: model, ProcessorLab: processorStub, FSMLab: fsmStub, SequentialArithmeticLab: arithmeticStub,
       addEventListener(type, handler) { windowListeners[type] = handler; } },
     document,
     location: { hash },
@@ -71,6 +73,8 @@ function harness(hash = '', savedProgress = []) {
     processorCalls,
     fsmCalls,
     fsmChanged() { listeners['fsm-change'](); },
+    arithmeticCalls,
+    arithmeticChanged() { listeners['arithmetic-change'](); },
     timers: () => intervals.size
   };
 }
@@ -106,6 +110,7 @@ has(logic.html(), 'Y=1', 'output inversion updates circuit');
 
 // Arithmetic: presets drive both results and flags, and subtraction excerpts.
 const arithmetic = harness('#arithmetic');
+arithmetic.click('arithmetic-mode', {value:'adder'});
 arithmetic.click('mode', { value: 'challenge' });
 arithmetic.click('check');
 has(arithmetic.html(), 'You found it.', '7+1 distinguishes overflow from carry');
@@ -161,6 +166,7 @@ assertions += 3;
 
 // Predict mode reveals its explanation after an answer and advances questions.
 const predict = harness('#arithmetic');
+predict.click('arithmetic-mode', {value:'adder'});
 predict.click('mode', { value: 'predict' });
 has(predict.html(), 'Question 1 of 3', 'first prediction');
 predict.click('answer', { index: '1' });
@@ -223,6 +229,40 @@ assert.equal(fsm.fsmCalls.stop, fsmStops + 1, 'hidden page stops FSM playback');
 fsm.click('topic', {value:'registers'});
 has(fsm.html(), 'Registers & stored values', 'FSM to Registers transition');
 assertions += 4;
+
+// Sequential arithmetic is the default; foundation subtab retains its own learning content.
+const sequential = harness('#arithmetic');
+has(sequential.html(), 'Arithmetic across clock cycles', 'arithmetic heading');
+has(sequential.html(), 'sequential-arithmetic-workbench', 'sequential multiplier default');
+assert.equal(sequential.arithmeticCalls.mount, 1);
+sequential.click('mode', {value:'predict'});
+has(sequential.html(), 'next ADD edge', 'sequential prediction');
+assert.equal(sequential.arithmeticCalls.mount, 1, 'Predict excludes live multiplier');
+sequential.click('answer', {index:'1'});
+has(sequential.html(), 'Exactly.', 'ADD prediction answer');
+sequential.click('next-question');
+sequential.click('arithmetic-mode', {value:'adder'});
+has(sequential.html(), 'Question 1 of 3', 'subtab resets prediction index');
+has(sequential.html(), 'Predict the four-bit sum', 'foundation prediction retained');
+sequential.click('arithmetic-mode', {value:'multiply'});
+sequential.click('mode', {value:'challenge'});
+has(sequential.html(), 'Multiply with a controller', 'sequential challenge');
+sequential.click('check');
+has(sequential.html(), 'Completed 13 × 11 = 143', 'multiplier challenge dispatch');
+sequential.arithmeticChanged();
+assert.equal(sequential.announcement(), '', 'stale arithmetic feedback clears');
+sequential.click('restart');
+assert.equal(sequential.arithmeticCalls.reset, 1);
+const arithmeticStops = sequential.arithmeticCalls.stop;
+sequential.hide();
+assert.equal(sequential.arithmeticCalls.stop, arithmeticStops + 1, 'hiding stops multiplier');
+const multiplierMounts = sequential.arithmeticCalls.mount;
+sequential.click('arithmetic-mode', {value:'adder'});
+assert.equal(sequential.arithmeticCalls.mount, multiplierMounts, 'foundation does not mount multiplier');
+has(sequential.html(), 'Overflow without carry', 'foundation challenge retained');
+sequential.click('mode', {value:'explore'});
+has(sequential.html(), 'Set your operands', 'foundation adder retained');
+assertions += 6;
 
 console.log(`PASS: ${assertions} app integration checks across all six experiments, ` +
   'challenge feedback, predictions, progress, and clock lifecycle.');
