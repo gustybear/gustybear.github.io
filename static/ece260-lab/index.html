@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1512">
+  <meta name="description" content="A hands-on ECE 260 digital lab. Explore binary numbers, logic gates, four-bit arithmetic, and clocked storage with a virtual circuit board.">
+  <title>ECE 260 Lab · Digital Playground</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="model.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="embed.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#workspace">Skip to experiment</a>
+  <header class="site-header">
+    <a class="brand" href="#bits" aria-label="Digital Playground home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none"><path d="M8 10h9v16H8zM22 10h6v6h-6zM22 21h6v5h-6z" stroke="currentColor" stroke-width="2"/><path d="M3 14h5M3 22h5M17 14h5M17 23h5M28 13h5M28 23h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+      <span class="brand-copy"><strong>Digital Playground</strong><span>ECE 260 <span aria-hidden="true">/</span> Spring 2027</span></span>
+    </a>
+    <a class="course-link" href="https://gustybear.github.io/teaching/course_ece260_2027_spring/" target="_blank" rel="noopener">Course materials <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M10 5C7 3 5 3 2 4v12c3-1 5-1 8 1m0-12c3-2 5-2 8-1v12c-3-1-5-1-8 1V5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </header>
+  <div class="layout">
+    <aside class="sidebar" aria-label="Experiments">
+      <p class="sidebar-label">YOUR LAB BENCH</p>
+      <nav id="modules" aria-label="Choose an experiment"></nav>
+      <div class="sidebar-bottom">
+        <div class="progress-head"><span>Challenge progress</span><strong id="progress-label">0 of 4</strong></div>
+        <div class="progress-track" aria-hidden="true"><div id="progress-bar"></div></div>
+        <p class="sidebar-note">Flip a switch.<br>Follow the signal.<br>See the idea click.</p>
+        <span class="sidebar-footnote">Built for curious engineers.</span>
+      </div>
+    </aside>
+    <main id="workspace" tabindex="-1">
+      <div id="app"></div>
+      <footer class="workspace-footer"><span class="footer-symbol" aria-hidden="true">◈</span><span>Ideal digital model. Explore one idea at a time, then take it to the lab.</span></footer>
+    </main>
+  </div>
+  <div id="announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+  <noscript><p class="noscript">Enable JavaScript to use the interactive experiments.</p></noscript>
+</body>
+</html>

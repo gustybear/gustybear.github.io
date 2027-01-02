@@ -42,6 +42,8 @@ projects: []
 links:
   - name: CRN
     url: "#logistics"
+  - name: Digital Lab
+    url: "#virtual-digital-lab"
 ---
 
 {{< course-workspace >}}
@@ -77,6 +79,12 @@ The associated laboratories use Verilog HDL and FPGAs to model, implement and te
 
 Assignment-specific support is planned for CampusTutor. Until the course workspace is ready, follow the teaching team's current submission instructions.
 {{< /course-ai >}}
+
+# Virtual Digital Lab {#virtual-digital-lab}
+
+Try the **ECE 260 Digital Playground**: explore binary numbers, logic gates, four-bit arithmetic, and clocked storage with switches, LEDs, circuit diagrams, and timing traces. Choose **Explore**, **Predict**, or **Challenge** to work through a short experiment. No hardware or software installation is required.
+
+{{< ece260-lab >}}
 
 # Logistics {#logistics}
 
@@ -278,5 +286,6 @@ These books connect the course to the people, companies and decisions shaping co
 [handout 15 url]: ../../docs/lectures/course_ece260_2027_spring/week_15/
 [handout 16 url]: ../../docs/lectures/course_ece260_2027_spring/week_16/
 [handout 17 url]: ../../docs/lectures/course_ece260_2027_spring/week_17/
+
 
 
