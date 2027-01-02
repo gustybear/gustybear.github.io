@@ -24,6 +24,8 @@ function harness(hash = '') {
   const storage = new Map();
   const intervals = new Map();
   let nextTimer = 1;
+  const processorCalls = {mount:0,stop:0,reset:0};
+  const processorStub = {mount(){processorCalls.mount++;},stop(){processorCalls.stop++;},reset(){processorCalls.reset++;},check(){return {ok:true,text:'Final output is 55.'};}};
   const document = {
     activeElement: null,
     hidden: false,
@@ -31,7 +33,7 @@ function harness(hash = '') {
     addEventListener: (type, handler) => { listeners[type] = handler; }
   };
   const context = {
-    window: { DigitalModel: model, addEventListener() {} },
+    window: { DigitalModel: model, ProcessorLab: processorStub, addEventListener() {} },
     document,
     location: { hash },
     history: { replaceState() {} },
@@ -59,6 +61,7 @@ function harness(hash = '') {
     },
     tick() { for (const fn of [...intervals.values()]) fn(); },
     hide() { document.hidden = true; listeners.visibilitychange(); },
+    processorCalls,
     timers: () => intervals.size
   };
 }
@@ -75,7 +78,7 @@ has(bits.html(), '<code>1101</code>', 'interpretation preserves wiring');
 bits.click('mode', { value: 'challenge' });
 bits.click('check');
 has(bits.html(), 'Yes. 1101 represents', 'signed challenge passes');
-has(bits.progress(), '1 of 4', 'progress updates');
+has(bits.progress(), '1 of 5', 'progress updates');
 assert.equal(bits.storage.get('ece260-completed-v1'), '["bits"]');
 assertions += 1;
 
@@ -159,5 +162,22 @@ has(predict.html(), 'Question 2 of 3', 'next prediction');
 predict.click('answer', { index: '1' });
 has(predict.html(), 'Exactly.', 'correct prediction');
 
-console.log(`PASS: ${assertions} app integration checks across all four experiments, ` +
+const processor = harness('#processor');
+has(processor.html(), 'Run a tiny processor', 'fifth tab route');
+assert.equal(processor.processorCalls.mount,1);
+processor.click('mode',{value:'predict'});
+has(processor.html(),'After these three instructions','processor prediction');
+assert.equal(processor.processorCalls.mount,1,'prediction mode does not mount processor');
+processor.click('mode',{value:'challenge'});
+processor.click('check');
+has(processor.html(),'Final output is 55.','processor challenge dispatch');
+has(processor.progress(),'1 of 5','five experiment progress');
+processor.click('restart');
+assert.equal(processor.processorCalls.reset,1);
+const stops=processor.processorCalls.stop;
+processor.hide();
+assert.equal(processor.processorCalls.stop,stops+1,'hidden page pauses processor');
+assertions += 4;
+
+console.log(`PASS: ${assertions} app integration checks across all five experiments, ` +
   'challenge feedback, predictions, progress, and clock lifecycle.');

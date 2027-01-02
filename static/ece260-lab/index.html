@@ -4,11 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1512">
-  <meta name="description" content="A hands-on ECE 260 digital lab. Explore binary numbers, logic gates, four-bit arithmetic, and clocked storage with a virtual circuit board.">
+  <meta name="description" content="A hands-on ECE 260 digital lab. Explore binary numbers, logic gates, four-bit arithmetic, clocked storage, and a programmable Tiny8 processor with a virtual lab bench.">
   <title>ECE 260 Lab · Digital Playground</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=processor-1">
+  <link rel="stylesheet" href="processor.css">
   <script defer src="model.js"></script>
-  <script defer src="app.js"></script>
+  <script defer src="processor-model.js"></script>
+  <script defer src="processor-ui.js"></script>
+  <script defer src="app.js?v=processor-1"></script>
   <script defer src="embed.js"></script>
 </head>
 <body>
@@ -25,7 +28,7 @@
       <p class="sidebar-label">YOUR LAB BENCH</p>
       <nav id="modules" aria-label="Choose an experiment"></nav>
       <div class="sidebar-bottom">
-        <div class="progress-head"><span>Challenge progress</span><strong id="progress-label">0 of 4</strong></div>
+        <div class="progress-head"><span>Challenge progress</span><strong id="progress-label">0 of 5</strong></div>
         <div class="progress-track" aria-hidden="true"><div id="progress-bar"></div></div>
         <p class="sidebar-note">Flip a switch.<br>Follow the signal.<br>See the idea click.</p>
         <span class="sidebar-footnote">Built for curious engineers.</span>

@@ -328,3 +328,6 @@ body.embed .site-header{display:none}
 body.embed .layout{min-height:0}
 body.embed .sidebar-bottom{padding-top:28px}
 body.embed #workspace{padding-top:26px}
+
+/* Keep five experiment tabs usable on narrow course embeds. */
+@media(max-width:700px){#modules{display:flex;overflow-x:auto;padding:2px 0 6px;gap:7px}.nav-item{flex:0 0 86px}.nav-icon{font-size:.75rem}}
