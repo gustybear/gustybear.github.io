@@ -82,7 +82,7 @@ Assignment-specific support is planned for CampusTutor. Until the course workspa
 
 # Virtual Digital Lab {#virtual-digital-lab}
 
-Try the **ECE 260 Digital Playground**: explore binary numbers, logic gates, four-bit arithmetic, clocked storage, and a tiny programmable processor. In the **Processor** tab, write a small program, compile it to assembly, then step or run the processor while following its registers, memory, and program counter. Choose **Explore**, **Predict**, or **Challenge** to work through a short experiment. No hardware or software installation is required.
+Try the **ECE 260 Digital Playground**: explore binary numbers, logic gates, registers, finite state machines, four-bit arithmetic, and a tiny programmable processor. In the **FSM** tab, clock in a bit sequence, follow the state diagram, and discover how overlapping pattern detection works. In the **Processor** tab, write a small program, compile it to assembly, then step or run the processor while following its registers, memory, and program counter. Choose **Explore**, **Predict**, or **Challenge** to work through a short experiment. No hardware or software installation is required.
 
 {{< ece260-lab >}}
 

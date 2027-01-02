@@ -15,25 +15,30 @@ function has(actual, expected, context) {
   assertions += 1;
 }
 
-function harness(hash = '') {
+function harness(hash = '', savedProgress = []) {
   const elements = new Map();
   for (const id of ['modules', 'app', 'announcement', 'progress-label', 'progress-bar']) {
     elements.set(id, { innerHTML: '', textContent: '', style: {} });
   }
   const listeners = {};
-  const storage = new Map();
+  const storage = new Map([['ece260-completed-v1', JSON.stringify(savedProgress)]]);
+  const windowListeners = {};
   const intervals = new Map();
   let nextTimer = 1;
   const processorCalls = {mount:0,stop:0,reset:0};
   const processorStub = {mount(){processorCalls.mount++;},stop(){processorCalls.stop++;},reset(){processorCalls.reset++;},check(){return {ok:true,text:'Final output is 55.'};}};
+  const fsmCalls = {mount:0,stop:0,reset:0};
+  const fsmStub = {mount(){fsmCalls.mount++;},stop(){fsmCalls.stop++;},reset(){fsmCalls.reset++;},check(){return {ok:true,text:'Two overlapping detections.'};}};
   const document = {
     activeElement: null,
     hidden: false,
+    querySelector: () => null,
     getElementById: id => elements.get(id) || null,
     addEventListener: (type, handler) => { listeners[type] = handler; }
   };
   const context = {
-    window: { DigitalModel: model, ProcessorLab: processorStub, addEventListener() {} },
+    window: { DigitalModel: model, ProcessorLab: processorStub, FSMLab: fsmStub,
+      addEventListener(type, handler) { windowListeners[type] = handler; } },
     document,
     location: { hash },
     history: { replaceState() {} },
@@ -47,6 +52,7 @@ function harness(hash = '') {
   vm.runInNewContext(source, context);
   return {
     html: () => elements.get('app').innerHTML,
+    nav: () => elements.get('modules').innerHTML,
     announcement: () => elements.get('announcement').textContent,
     progress: () => elements.get('progress-label').textContent,
     storage,
@@ -61,7 +67,10 @@ function harness(hash = '') {
     },
     tick() { for (const fn of [...intervals.values()]) fn(); },
     hide() { document.hidden = true; listeners.visibilitychange(); },
+    hash(value) { context.location.hash = value; windowListeners.hashchange(); },
     processorCalls,
+    fsmCalls,
+    fsmChanged() { listeners['fsm-change'](); },
     timers: () => intervals.size
   };
 }
@@ -78,7 +87,7 @@ has(bits.html(), '<code>1101</code>', 'interpretation preserves wiring');
 bits.click('mode', { value: 'challenge' });
 bits.click('check');
 has(bits.html(), 'Yes. 1101 represents', 'signed challenge passes');
-has(bits.progress(), '1 of 5', 'progress updates');
+has(bits.progress(), '1 of 6', 'progress updates');
 assert.equal(bits.storage.get('ece260-completed-v1'), '["bits"]');
 assertions += 1;
 
@@ -163,7 +172,7 @@ predict.click('answer', { index: '1' });
 has(predict.html(), 'Exactly.', 'correct prediction');
 
 const processor = harness('#processor');
-has(processor.html(), 'Run a tiny processor', 'fifth tab route');
+has(processor.html(), 'Run a tiny processor', 'processor route');
 assert.equal(processor.processorCalls.mount,1);
 processor.click('mode',{value:'predict'});
 has(processor.html(),'After these three instructions','processor prediction');
@@ -171,7 +180,7 @@ assert.equal(processor.processorCalls.mount,1,'prediction mode does not mount pr
 processor.click('mode',{value:'challenge'});
 processor.click('check');
 has(processor.html(),'Final output is 55.','processor challenge dispatch');
-has(processor.progress(),'1 of 5','five experiment progress');
+has(processor.progress(),'1 of 6','six experiment progress');
 processor.click('restart');
 assert.equal(processor.processorCalls.reset,1);
 const stops=processor.processorCalls.stop;
@@ -179,5 +188,41 @@ processor.hide();
 assert.equal(processor.processorCalls.stop,stops+1,'hidden page pauses processor');
 assertions += 4;
 
-console.log(`PASS: ${assertions} app integration checks across all five experiments, ` +
+// Registers keeps previous Clock deep links and completed challenges valid.
+const registers = harness('#registers', ['clock', 'registers', 'bits']);
+has(registers.html(), 'Registers & stored values', 'canonical Registers route');
+has(registers.progress(), '2 of 6', 'old Clock progress migrates without duplicates');
+assert.deepEqual([...registers.nav().matchAll(/id="nav-([^"]+)"/g)].map(x=>x[1]),
+  ['bits', 'logic', 'registers', 'fsm', 'arithmetic', 'processor'], 'requested learning sequence');
+registers.hash('#clock');
+has(registers.html(), 'Registers & stored values', 'legacy Clock hash remains usable');
+assertions += 1;
+
+// FSM mounts only in interactive modes and participates in progress/lifecycle.
+const fsm = harness('#fsm');
+has(fsm.html(), 'Follow a finite state machine', 'FSM deep link');
+assert.equal(fsm.fsmCalls.mount, 1);
+fsm.click('mode', {value:'predict'});
+has(fsm.html(), 'No clock edge occurs', 'FSM prediction');
+assert.equal(fsm.fsmCalls.mount, 1, 'prediction does not mount FSM');
+fsm.click('answer', {index:'0'});
+has(fsm.html(), 'Exactly.', 'FSM prediction answer');
+fsm.click('mode', {value:'challenge'});
+has(fsm.html(), 'Detect an overlapping pattern', 'FSM challenge');
+fsm.click('check');
+has(fsm.html(), 'Two overlapping detections.', 'FSM challenge delegates to module');
+has(fsm.progress(), '1 of 6', 'FSM completion counted');
+fsm.fsmChanged();
+assert.equal(fsm.announcement(), '', 'stale FSM feedback announcement clears');
+assertions += 1;
+fsm.click('restart');
+assert.equal(fsm.fsmCalls.reset, 1);
+const fsmStops = fsm.fsmCalls.stop;
+fsm.hide();
+assert.equal(fsm.fsmCalls.stop, fsmStops + 1, 'hidden page stops FSM playback');
+fsm.click('topic', {value:'registers'});
+has(fsm.html(), 'Registers & stored values', 'FSM to Registers transition');
+assertions += 4;
+
+console.log(`PASS: ${assertions} app integration checks across all six experiments, ` +
   'challenge feedback, predictions, progress, and clock lifecycle.');

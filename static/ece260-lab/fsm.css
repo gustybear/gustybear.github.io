@@ -1,0 +1,75 @@
+/* A compact FSM experiment within the Digital Playground shell. */
+.fsm-lab{--fsm-line:#344e3c;--fsm-last:#f2c777;min-width:0}
+.fsm-lab .fsm-intro{margin:0 0 18px;padding:15px 17px;background:#132119;border:1px solid var(--border);border-radius:9px;color:var(--muted);font-size:14px;line-height:1.7}
+.fsm-lab .fsm-intro b,.fsm-lab .fsm-small b{color:#d2e8c4;font-weight:550}
+.fsm-lab .fsm-controls{display:flex;align-items:center;flex-wrap:wrap;gap:20px;border:1px solid var(--border);border-radius:10px;background:var(--surface);padding:17px 19px}
+.fsm-lab .fsm-input-control{display:flex;align-items:center;gap:12px;font-size:14px}
+.fsm-lab .fsm-input-control button{min-width:54px;font:18px var(--mono)}
+.fsm-lab .fsm-controls>.fsm-small{flex-basis:100%;margin:0}
+.fsm-lab .fsm-small{font-size:12px;line-height:1.7;color:var(--muted);margin:13px 0 0}
+.fsm-lab .fsm-state-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:15px 0}
+.fsm-lab .fsm-state-strip>div{padding:15px;border:1px solid var(--fsm-line);border-radius:9px;background:#102017;min-width:0}
+.fsm-lab .fsm-state-strip span,.fsm-lab .fsm-state-strip small{display:block;font-size:12px;line-height:1.4;color:var(--muted)}
+.fsm-lab .fsm-state-strip strong{display:block;font:28px/1.4 var(--mono);color:var(--accent);margin:5px 0}
+.fsm-lab .fsm-output strong{display:flex;align-items:center;gap:13px}
+.fsm-lab .fsm-led{display:inline-block;width:21px;height:21px;border:1px solid #6d8b67;border-radius:50%;background:#1a3220}
+.fsm-lab .fsm-led.on{background:#c9fb79;border-color:#e2ffb4;box-shadow:0 0 12px #b5ec6d66}
+.fsm-lab .fsm-status{border:1px solid #415c36;background:#1e2e1b;padding:12px 15px;border-radius:8px;margin-bottom:17px;color:#cee4bd;font-size:14px;line-height:1.6}
+.fsm-lab .fsm-main-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(260px,1fr);gap:17px;align-items:start}
+.fsm-lab .fsm-panel{border:1px solid var(--border);border-radius:10px;background:var(--surface);overflow:hidden;min-width:0}
+.fsm-lab .fsm-panel-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:15px 17px;border-bottom:1px solid var(--border)}
+.fsm-lab .fsm-panel-heading h2{font-size:16px;line-height:1.5;font-weight:600;letter-spacing:-.02em;margin:0}
+.fsm-lab .fsm-panel-heading>span{font:11px var(--mono);color:var(--muted)}
+.fsm-lab .fsm-panel-body{padding:16px 17px}
+.fsm-lab .fsm-diagram-scroll{overflow-x:auto}
+.fsm-lab .fsm-diagram{width:100%;min-width:440px;height:auto;display:block}
+.fsm-lab .fsm-edge-base,.fsm-lab .fsm-edge-last,.fsm-lab .fsm-edge-next{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.fsm-lab .fsm-edge-base{stroke:#667d6b;stroke-width:2}
+.fsm-lab .fsm-edge-last{stroke:var(--fsm-last);stroke-width:5}
+.fsm-lab .fsm-edge-next{stroke:var(--accent);stroke-width:3;stroke-dasharray:7 5}
+.fsm-lab .fsm-edge-label{font:17px var(--mono);fill:#bdcfb6;paint-order:stroke;stroke:#15221b;stroke-width:6px;stroke-linejoin:round}
+.fsm-lab .fsm-edge-label.was-taken{fill:var(--fsm-last)}
+.fsm-lab .fsm-edge-label.is-next{fill:var(--accent)}
+.fsm-lab .fsm-node circle{fill:#142a1c;stroke:#61795d;stroke-width:2}
+.fsm-lab .fsm-node.is-current circle{fill:#2a4222;stroke:#b6ef8c}
+.fsm-lab .fsm-node .fsm-current-ring{fill:none;stroke:#b6ef8c;stroke-width:2}
+.fsm-lab .fsm-node text{font:18px var(--mono);fill:#d8eaca}
+.fsm-lab .fsm-node .fsm-node-output{font:14px var(--mono);fill:#b4d79e}
+.fsm-lab .fsm-node .fsm-node-meaning{font:14px var(--mono);fill:#91aa87}
+.fsm-lab .fsm-reset-label{font:12px var(--sans);fill:#91aa87}
+.fsm-lab .fsm-legend{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:15px;font-size:11px;color:var(--muted);margin-top:6px}
+.fsm-lab .fsm-legend>span{display:flex;align-items:center;gap:6px}
+.fsm-lab .fsm-legend i{display:inline-block;width:22px;height:0}
+.fsm-lab .fsm-legend .fsm-key-current{width:12px;height:12px;border:2px double var(--accent);border-radius:50%}
+.fsm-lab .fsm-key-next{border-top:3px dashed var(--accent)}
+.fsm-lab .fsm-key-last{border-top:4px solid var(--fsm-last)}
+.fsm-lab .fsm-table-wrap{overflow:auto}
+.fsm-lab .fsm-table{width:100%;border-collapse:collapse;margin:0;font:13px/1.5 var(--mono)}
+.fsm-lab .fsm-table th,.fsm-lab .fsm-table td{text-align:center;padding:8px 9px;border-bottom:1px solid #2c4131;white-space:nowrap}
+.fsm-lab .fsm-table thead th{font:11px/1.5 var(--sans);color:#a3bb98;background:#102117}
+.fsm-lab .fsm-table tbody th{font-weight:400;color:#d0e5c3}
+.fsm-lab .fsm-table tbody td{color:#c2d6b7}
+.fsm-lab .fsm-table .is-selected th,.fsm-lab .fsm-table .is-selected td{color:#daf3bd;background:#2a4022}
+.fsm-lab .fsm-sequence-panel{margin-top:17px}
+.fsm-lab .fsm-sequence-controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.fsm-lab .fsm-sequence-controls label{font-size:13px;color:var(--muted)}
+.fsm-lab #fsm-sequence{font:16px var(--mono);color:#d8eacb;background:#0d1c13;border:1px solid #46603e;border-radius:6px;padding:10px 12px;min-width:150px;width:220px;max-width:100%}
+.fsm-lab #fsm-sequence:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fsm-lab .fsm-error{color:#ffc9b8}
+.fsm-lab .fsm-queue{display:flex;flex-wrap:wrap;gap:6px;margin-top:17px}
+.fsm-lab .fsm-queue>span{display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 9px;border:1px solid #40563c;border-radius:5px;background:#12251a;min-width:32px}
+.fsm-lab .fsm-queue b{font:17px var(--mono);color:#ccdcbf}
+.fsm-lab .fsm-queue small{font:10px var(--mono);color:#8aa17f}
+.fsm-lab .fsm-queue .was-clocked{opacity:.5}
+.fsm-lab .fsm-queue .is-next{border-color:#b6ef8c;background:#293d21}
+.fsm-lab .fsm-trace-scroll{margin-top:19px;border-top:1px solid var(--border)}
+.fsm-lab .fsm-trace caption{font:12px var(--sans);text-align:left;color:var(--muted);padding:12px 0;caption-side:top}
+.fsm-lab .fsm-trace th,.fsm-lab .fsm-trace td{padding:8px 13px;min-width:48px}
+.fsm-lab .fsm-trace tbody th,.fsm-lab .fsm-trace thead th:first-child{position:sticky;left:0;background:#102117;text-align:left;z-index:1}
+.fsm-lab .fsm-trace td.is-hit{background:#354c23;color:#d7f5af;font-weight:600}
+.fsm-lab .fsm-empty{font-size:14px;color:var(--muted);border-top:1px solid var(--border);padding-top:18px;margin-top:20px}
+.fsm-lab .fsm-help{margin-top:18px}
+.fsm-lab .fsm-help pre{margin-top:15px;font:13px/1.7 var(--mono);overflow:auto;white-space:pre}
+@media(max-width:1200px){.fsm-lab .fsm-main-grid{grid-template-columns:1fr}.fsm-lab .fsm-diagram{max-width:680px;margin:auto}.fsm-lab .fsm-table th,.fsm-lab .fsm-table td{padding:6px 10px}}
+@media(max-width:740px){.fsm-lab .fsm-state-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.fsm-lab .fsm-state-strip>div{padding:12px}.fsm-lab .fsm-controls{gap:14px;padding:14px}.fsm-lab .fsm-panel-body{padding:14px}.fsm-lab .fsm-sequence-controls label{flex-basis:100%}.fsm-lab #fsm-sequence{flex:1;min-width:130px}.fsm-lab .fsm-sequence-controls button{padding:10px 12px}.fsm-lab .fsm-sequence-controls #fsm-run,.fsm-lab .fsm-sequence-controls #fsm-queue-step{flex:1}.fsm-lab .fsm-panel-heading{padding:13px 14px}}
+@media(prefers-reduced-motion:reduce){.fsm-lab *{transition:none!important;scroll-behavior:auto}}
