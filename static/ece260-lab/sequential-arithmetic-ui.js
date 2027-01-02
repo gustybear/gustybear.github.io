@@ -79,7 +79,9 @@
     const xs = {IDLE:15,ADD:165,SHIFT:315,DONE:465};
     return `<svg class="sa-controller" viewBox="0 0 610 180" role="img" aria-label="Controller state ${phase}. Load selects ADD. ADD always selects SHIFT. SHIFT returns to ADD until eight bits are processed, then selects DONE.">
       <defs><marker id="sa-controller-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#8fa782"/></marker></defs>
-      <path class="sa-arrow" d="M130 55 H160 M280 55 H310 M430 55 H460" marker-end="url(#sa-controller-arrow)"/>
+      <path class="sa-arrow" d="M130 55 H160" marker-end="url(#sa-controller-arrow)"/>
+      <path class="sa-arrow" d="M280 55 H310" marker-end="url(#sa-controller-arrow)"/>
+      <path class="sa-arrow" d="M430 55 H460" marker-end="url(#sa-controller-arrow)"/>
       <path class="sa-arrow" d="M372 85 V142 H222 V85" marker-end="url(#sa-controller-arrow)"/>
       <text class="sa-path-label" x="146" y="30" text-anchor="middle">load</text><text class="sa-path-label" x="296" y="30" text-anchor="middle">edge</text><text class="sa-path-label" x="446" y="30" text-anchor="middle">8 bits</text>
       <text class="sa-path-label" x="297" y="166" text-anchor="middle">fewer than 8 bits: repeat</text>
@@ -91,10 +93,12 @@
     const pWrite=last?.phase==='LOAD'||(add&&last.addPerformed), shiftWrite=last?.phase==='LOAD'||shift;
     return `<svg class="sa-datapath" viewBox="0 0 620 340" role="img" aria-label="One reused sixteen-bit adder reads P and M. Q bit zero controls whether P loads the sum. SHIFT shifts M left and Q right. Last operation ${last?.phase||'none'}.">
       <defs><marker id="sa-data-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#91aa84"/></marker></defs>
-      <path class="sa-arrow ${add&&last.addPerformed?'was-used':''}" d="M95 100 V170 H230 M520 100 V170 H390" marker-end="url(#sa-data-arrow)"/>
+      <path class="sa-arrow ${add&&last.addPerformed?'was-used':''}" d="M95 100 V170 H230" marker-end="url(#sa-data-arrow)"/>
+      <path class="sa-arrow ${add&&last.addPerformed?'was-used':''}" d="M520 100 V170 H390" marker-end="url(#sa-data-arrow)"/>
       <path class="sa-arrow ${add&&last.addPerformed?'was-used':''}" d="M310 205 V222 H555 V100" marker-end="url(#sa-data-arrow)"/>
       <text class="sa-path-label" x="449" y="216" text-anchor="middle">sum → P</text>
-      <path class="sa-arrow sa-control-wire" d="M170 282 H230 M385 282 H610 V67 H595" marker-end="url(#sa-data-arrow)"/>
+      <path class="sa-arrow sa-control-wire" d="M170 282 H230" marker-end="url(#sa-data-arrow)"/>
+      <path class="sa-arrow sa-control-wire" d="M385 282 H610 V67 H595" marker-end="url(#sa-data-arrow)"/>
       <g class="sa-block ${shiftWrite?'was-used':''}"><rect x="20" y="35" width="150" height="65" rx="8"/><text x="95" y="59" text-anchor="middle">M · 16 bits</text><text class="sa-block-value" x="95" y="83" text-anchor="middle">${m.m}</text></g>
       <g class="sa-block ${pWrite?'was-used':''}"><rect x="445" y="35" width="150" height="65" rx="8"/><text x="520" y="59" text-anchor="middle">P · 16 bits</text><text class="sa-block-value" x="520" y="83" text-anchor="middle">${m.p}</text></g>
       <g class="sa-block ${add&&last.addPerformed?'was-used':''}"><rect x="235" y="140" width="150" height="65" rx="8"/><text x="310" y="164" text-anchor="middle">ONE ADDER</text><text class="sa-block-value" x="310" y="189" text-anchor="middle">P + M</text></g>
