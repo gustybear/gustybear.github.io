@@ -47,7 +47,7 @@
     text('light-value', light + '%');
     text('adc-reading', fmt(state.adc));
     text('pwm-duty', state.valid ? state.dutyPercent.toFixed(1) + '%' : '—');
-    text('gpio-reading', state.gpio + ($('button-pressed').checked ? ' · pressed' : ' · released'));
+    text('gpio-reading', state.gpio);
     text('pwm-count', state.valid ? 'duty_u16(' + state.duty + ')' : 'Calibration needed');
     const fraction = state.valid ? state.duty / 65535 : 0;
     $('lamp').firstElementChild.style.opacity = String(0.07 + 0.93 * fraction);
