@@ -1,6 +1,8 @@
 ---
 title: "Introduction to Computer Engineering Laboratories"
 subtitle: "Raspberry Pi Pico W project course, Spring 2026–present"
+project_type: x96
+subtext: "x96 project"
 
 summary: "Build, test, and explain embedded systems through nine Pico W laboratories, human–AI collaboration, and a personal IoT project."
 
@@ -73,6 +75,14 @@ Students from other engineering majors can explore physical computing through ap
 
 This tutor explains the current x96 project's course materials. Assignment-specific support is planned for CampusTutor. Until the course workspace is ready, follow the teaching team's current submission instructions.
 {{< /course-ai >}}
+
+# Virtual Pico W Lab {#virtual-pico-lab}
+
+Try four exercises from the lab sequence before working with the board: a light-controlled lamp and digital input, an OLED paddle game, HTTP and MQTT messages, and a clock that shares work with a web server. Move the controls, predict what will happen, and compare the results with the linked workbooks.
+
+{{< picow-lab >}}
+
+These browser models illustrate program behavior. They do not emulate MicroPython or verify wiring, electrical safety, sensor accuracy, or Wi-Fi connectivity. Use the physical kit and workbook procedures to test the real system.
 
 # Logistics {#logistics}
 

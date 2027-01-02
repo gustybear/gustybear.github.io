@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Try the Pico W laboratory concepts in your browser: sensors, OLED Pong, networked devices, and multitasking.">
+  <title>Pico W Virtual Lab</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#workspace">Skip to experiment</a>
+<main class="lab">
+  <header class="intro">
+    <div><p class="eyebrow">X96 · Introduction to Computer Engineering Laboratories</p><h1>Pico W Virtual Lab</h1><p>Change an input. Watch the system respond. Then try it on your board.</p></div>
+    <a class="course-link" href="/projects/x96_intro_ceng_pico/" target="_blank" rel="noopener">Course & workbooks ↗</a>
+  </header>
+  <nav class="tabs" role="tablist" aria-label="Lab experiments">
+    <button id="tab-signals" role="tab" aria-selected="true" aria-controls="signals" data-tab="signals"><span>01</span> Signals</button>
+    <button id="tab-oled" role="tab" aria-selected="false" aria-controls="oled" tabindex="-1" data-tab="oled"><span>02</span> OLED</button>
+    <button id="tab-network" role="tab" aria-selected="false" aria-controls="network" tabindex="-1" data-tab="network"><span>03</span> Network</button>
+    <button id="tab-multitasking" role="tab" aria-selected="false" aria-controls="multitasking" tabindex="-1" data-tab="multitasking"><span>04</span> Multitasking</button>
+  </nav>
+  <div id="workspace" tabindex="-1">
+    <section id="signals" role="tabpanel" aria-labelledby="tab-signals">
+      <div class="module-heading"><div><h2>A lamp that follows the light</h2><p>A photoresistor becomes an ADC reading; PWM controls the lamp.</p></div><a href="/docs/labs/picow/lab_02/" target="_blank" rel="noopener">Lab 2 workbook ↗</a></div>
+      <div class="workbench">
+        <div class="panel">
+          <div class="signal-board"><div class="sensor-icon" aria-hidden="true">☀</div><div class="signal-link"><span>ADC → PWM</span><i></i></div><div id="lamp" class="lamp" aria-label="Virtual lamp"><span></span></div></div>
+          <div class="stats"><div><span>ADC reading</span><strong id="adc-reading">32,000</strong></div><div><span>PWM duty</span><strong id="pwm-duty">50%</strong></div><div><span>GPIO input</span><strong id="gpio-reading">1 · released</strong></div></div>
+          <div class="wave-label"><span>PWM output · one idealized period</span><span id="pwm-count">duty_u16(32768)</span></div>
+          <svg class="pwm-wave" viewBox="0 0 400 66" role="img" aria-labelledby="wave-title"><title id="wave-title">PWM waveform at 50 percent duty</title><path class="wave-axis" d="M20 10V52H380"/><text x="3" y="16">1</text><text x="3" y="55">0</text><path id="pwm-path" d="M20 52V12H200V52H380"/></svg>
+          <p class="note">More time high → more average LED brightness. The pulse frequency is unchanged.</p>
+        </div>
+        <div class="panel controls">
+          <label for="room-light">Room light <output id="light-value" for="room-light">50%</output></label>
+          <input id="room-light" type="range" min="0" max="100" value="50"><div class="range-labels"><span>Dark</span><span>Bright</span></div>
+          <h3>Calibrate the endpoints</h3><p class="small">Move the light slider, then capture the bright and dark readings.</p>
+          <div class="button-row"><button id="capture-bright">Capture bright</button><button id="capture-dark">Capture dark</button><button id="reset-calibration" class="quiet">Reset</button></div>
+          <p id="calibration-values" class="mono small">Bright: 8,000 · Dark: 56,000</p><p id="calibration-status" class="status" role="status">Calibration ready.</p>
+          <div class="divider"></div>
+          <label class="check"><input id="button-pressed" type="checkbox"> Press the virtual pushbutton</label><p class="small">An active-low input reads 0 when pressed. A pull-up holds it at 1 when released. <a href="/docs/labs/picow/lab_03/" target="_blank" rel="noopener">Lab 3 ↗</a></p>
+        </div>
+      </div>
+      <aside class="try"><strong>Predict → try → explain</strong><p>At half the calibrated light range, what PWM duty do you expect? Capture two identical readings next. Why can’t those readings define a range?</p></aside>
+      <p class="scope">Model: a 10 kΩ upper resistor and photoresistor below it. Darkness raises the ADC reading. Values from <code>read_u16()</code> are scaled 16-bit readings; this does not mean the physical ADC has 16-bit resolution. Real sensors need measured calibration and current-limiting resistors.</p>
+    </section>
+
+    <section id="oled" role="tabpanel" aria-labelledby="tab-oled" hidden>
+      <div class="module-heading"><div><h2>Play one frame at a time</h2><p>Map joystick input to paddle speed on a 128 × 64 OLED.</p></div><a href="/docs/labs/picow/lab_04/" target="_blank" rel="noopener">Lab 4 workbook ↗</a></div>
+      <div class="workbench">
+        <div class="panel oled-panel"><div class="screen-bezel"><span>SSD1306 · 128 × 64</span><canvas id="oled-screen" width="128" height="64" aria-label="Pong display with ball and paddle"></canvas><div class="screen-pins"><i></i><i></i><i></i><i></i><small>GND &nbsp; VCC &nbsp; SDA &nbsp; SCL</small></div></div>
+          <div class="stats"><div><span>Returns</span><strong id="pong-score">0</strong></div><div><span>Misses</span><strong id="pong-misses">0</strong></div><div><span>Paddle x</span><strong id="paddle-x">49</strong></div></div>
+        </div>
+        <div class="panel controls">
+          <label for="joystick">Joystick x <output id="joystick-value" for="joystick">32,768</output></label><input id="joystick" type="range" min="0" max="65535" value="32768" step="1"><div class="range-labels"><span>Left</span><span>Center</span><span>Right</span></div>
+          <div class="button-row"><button id="center-joystick" class="quiet">Center joystick</button></div>
+          <div class="formula"><code>deflection = 2 × ADC / 65535 − 1</code><br><code>step = 3 × deflection</code></div>
+          <p class="small">Paddle step: <strong id="paddle-speed">0.00</strong> pixels per frame. Farther from center means faster movement.</p>
+          <div class="button-row"><button id="pong-step" class="primary">Step frame</button><button id="pong-run">Run Pong</button><button id="pong-reset" class="quiet">Reset</button></div>
+          <p class="small">Use the slider’s arrow keys for fine adjustments. Step the simulation to inspect collisions and edges.</p>
+          <div class="divider"></div><p class="small">The workbook uses GP27 for joystick x, GP26 for y, and I²C1 on GP2 (SDA) / GP3 (SCL). This exercise uses x only.</p>
+        </div>
+      </div>
+      <aside class="try"><strong>Predict → try → explain</strong><p>Put the joystick all the way left and step 20 frames. Can the paddle leave the screen? What should your code clamp: the joystick value, the paddle position, or both?</p></aside>
+      <p class="scope">The virtual OLED shows the framebuffer after each frame. This is a simplified Pong model inspired by Lab 4; its paddle placement and miss rules differ from the workbook. Running speed is 20 frames per second, independent of actual I²C transfer timing.</p>
+    </section>
+
+    <section id="network" role="tabpanel" aria-labelledby="tab-network" hidden>
+      <div class="module-heading"><div><h2>Connect a command to a device</h2><p>Send a color with HTTP, or share a room reading with MQTT.</p></div><a href="/docs/labs/picow/lab_05/" target="_blank" rel="noopener">Lab 5 workbook ↗</a></div>
+      <div class="mode-picker"><label for="network-mode">Protocol</label><select id="network-mode"><option value="http">HTTP · command a lamp</option><option value="mqtt">MQTT · publish a sensor reading</option></select><span class="pill">Simulated locally</span></div>
+      <div id="http-demo" class="workbench">
+        <div class="panel controls"><label for="led-color">Choose an RGB color</label><div class="color-picker"><input id="led-color" type="color" value="#73e7af"><code id="color-value">#73e7af</code></div><button id="http-send" class="primary">Send HTTP request</button><p class="small">The browser acts as a client. The Pico W server reads the query parameter, changes the LED, and sends a response.</p><p class="small">Workbook server port: <code>5000</code></p></div>
+        <div class="panel"><div class="network-path"><span>Client</span><b aria-hidden="true">→</b><span>Pico W server</span><div id="rgb-led" class="rgb-led" aria-label="RGB LED is off"></div></div><h3>Request</h3><pre id="http-request">Waiting for a request…</pre><h3>Sample JSON response</h3><pre id="http-response">No response yet.</pre><p id="http-status" class="status" role="status">Choose a color and send it.</p></div>
+      </div>
+      <div id="mqtt-demo" class="workbench" hidden>
+        <div class="panel controls"><label for="publish-topic">Publish topic</label><input id="publish-topic" value="room/lab" maxlength="80"><label for="subscribe-topic">Subscriber topic</label><input id="subscribe-topic" value="room/lab" maxlength="80"><div class="field-pair"><div><label for="temperature">Temperature (°C)</label><input id="temperature" type="number" value="24" min="0" max="50" step="1"></div><div><label for="humidity">Humidity (%)</label><input id="humidity" type="number" value="60" min="20" max="90" step="1"></div></div><button id="mqtt-publish" class="primary">Publish next reading</button><p class="small">Each click advances the virtual room monitor by 5 seconds, matching the Lab 9 publication interval. <a href="/docs/labs/picow/lab_09/" target="_blank" rel="noopener">Lab 9 workbook ↗</a></p></div>
+        <div class="panel"><div class="network-path"><span>Pico W</span><b aria-hidden="true">→</b><span>Broker</span><b aria-hidden="true">→</b><span>Subscriber</span></div><h3>Published JSON</h3><pre id="mqtt-payload">No reading published.</pre><h3>Subscriber inbox</h3><pre id="mqtt-inbox">No message received.</pre><p id="mqtt-status" class="status" role="status">Matching topics connect publisher and subscriber.</p></div>
+      </div>
+      <aside class="try"><strong>Predict → try → explain</strong><p id="network-prompt">Choose a second color without sending it. Should the device change immediately? Explain which event actually updates the server’s LED.</p></aside>
+      <p class="scope">No Wi-Fi, internet connection, broker, or physical device is contacted. The sample HTTP response uses JSON; the workbook’s server returns HTML. MQTT topic matching here is exact and case-sensitive; wildcards, retained messages, and quality-of-service levels are outside this model. Message timestamps use a fixed virtual date of January 1, 2027.</p>
+    </section>
+
+    <section id="multitasking" role="tabpanel" aria-labelledby="tab-multitasking" hidden>
+      <div class="module-heading"><div><h2>Keep time while serving a request</h2><p>A clock tick every second. A sensor reading every 7.5 seconds. One blocking server.</p></div><a href="/docs/labs/picow/lab_07/" target="_blank" rel="noopener">Lab 7 workbook ↗</a></div>
+      <div class="mode-picker"><label for="clock-mode">Task layout</label><select id="clock-mode"><option value="blocking">One core · blocking server</option><option value="dual">Two cores · server on core 1</option></select></div>
+      <div class="workbench">
+        <div class="panel"><div id="clock-display" class="clock-display" aria-label="Virtual clock">23:59:57</div><div class="stats"><div><span>Elapsed</span><strong id="clock-time">0.0 s</strong></div><div><span>Clock updates</span><strong id="clock-ticks">0</strong></div><div><span>Sensor reads</span><strong id="sensor-reads">0</strong></div></div><div class="core-grid"><div><span>Core 0</span><strong id="core-zero">Clock + sensor + server</strong></div><div><span>Core 1</span><strong id="core-one">Unused</strong></div></div><p id="clock-flags" class="mono small">Clock flag: clear · Sensor flag: clear</p></div>
+        <div class="panel controls"><div class="button-row"><button id="clock-step" class="primary">Step 0.5 s</button><button id="clock-run">Run timeline</button><button id="clock-reset" class="quiet">Reset</button></div><p class="small">The server blocks from <strong>2 s to 8 s</strong>. Timer interrupts set Boolean flags; the main loop handles the work when it can.</p><div class="timeline" aria-label="Twelve-second simulation timeline"><div id="clock-progress"></div><div class="blocked-window"><span>Server blocked</span></div></div><div class="range-labels"><span>0 s</span><span>6 s</span><span>12 s</span></div><div id="clock-events" class="event-log" role="status">Ready. Step or run to begin.</div><p class="small">A Boolean flag records “work is due,” not how many ticks were missed. Moving the server to core 1 lets core 0 keep handling clock and sensor flags.</p></div>
+      </div>
+      <aside class="try"><strong>Predict → try → explain</strong><p>Run both layouts to 12 seconds. Will a single pending clock flag recover every tick missed during the blocking call? Compare the displayed time and sensor updates.</p></aside>
+      <p class="scope">This models timer flags and task placement from Lab 7. The display increments only when the main loop handles a clock flag, exposing a missed-tick bug. A real clock should derive time from a reliable time source; real multicore programs also need safe shared-data handling.</p>
+    </section>
+  </div>
+  <footer>Browser models for exploring the workbooks. Build, measure, and test the real circuit in the lab. <a href="/docs/labs/picow/" target="_blank" rel="noopener">All nine lab workbooks ↗</a></footer>
+</main>
+<script src="model.js"></script>
+<script src="app.js"></script>
+<script src="embed.js"></script>
+</body>
+</html>

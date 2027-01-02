@@ -14,6 +14,7 @@ sections:
     id: projects
     content:
       title: ""
+      count: 0
       filters:
         folders:
           - projects
